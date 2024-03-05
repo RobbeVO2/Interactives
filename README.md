@@ -1,5 +1,5 @@
 # Phygital Engagement Tool voor Jongeren en Lokale Verkiezingen
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=50&duration=1000&pause=1000&color=3DF7C6&center=true&vCenter=true&multiline=true&random=false&width=1250&height=500&lines=Phygital+app;--------------------------------------------;Interactives)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=50&duration=1000&pause=1000&color=3DF7C6&center=true&vCenter=true&multiline=true&random=false&width=1250&height=300&lines=Phygital+app;--------------------------------------------;Interactives)](https://git.io/typing-svg)
 # Team
 
 Ons projectteam bestaat uit vijf toegewijde leden die samenwerken om de Phygital tool voor jongerenbetrokkenheid bij lokale verkiezingen te ontwikkelen. Elk teamlid brengt unieke vaardigheden en expertise naar het project, van softwareontwikkeling tot projectmanagement en gebruikerservaring.
