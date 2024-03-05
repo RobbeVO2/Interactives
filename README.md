@@ -31,4 +31,4 @@ Ons projectteam bestaat uit vijf toegewijde leden die samenwerken om de Phygital
 **Verantwoordelijkheden:** Ontwerp en implementatie van de applicatie, inclusief de architectuur en de technische vereisten.
 **Contact:** mathias.leys@student.kdg.be
 
-[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=35&duration=1000&pause=1000&color=3DF7C6&center=true&multiline=true&repeat=false&random=false&width=435&height=500&lines=Phygital+app;--------------------------------------------;Interactives)](https://git.io/typing-svg)
+[![Typing SVG](https://readme-typing-svg.demolab.com?font=Fira+Code&size=50&duration=1000&pause=1000&color=3DF7C6&center=true&multiline=true&repeat=false&random=false&width=1000&height=500&lines=Phygital+app;--------------------------------------------;Interactives)](https://git.io/typing-svg)
