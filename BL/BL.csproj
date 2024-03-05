@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net7.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>disable</Nullable>
+        <AssemblyName>IA.BL</AssemblyName>
+        <RootNamespace>IA.BL</RootNamespace>
+    </PropertyGroup>
+
+</Project>
