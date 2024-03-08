@@ -3,14 +3,14 @@
 public class MultipleChoice : Question
 {
     public List<string> Choices { get; set; }
-    public override string Type => "Multiple Choice";
+    public string Type => "Multiple Choice";
 
     public MultipleChoice(string content, List<string> choices) : base(content)
     {
         Choices = choices;
     }
 
-    public override void ShowQuestion()
+    public void ShowQuestion()
     {
         Console.WriteLine($"Multiple Choice Question: {Content}");
         foreach (var choice in Choices)

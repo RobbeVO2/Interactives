@@ -1,3 +1,4 @@
+using IA.DAL;
 using IA.Domain;
 
 public class UserManager : IManager<User>

@@ -1,4 +1,5 @@
-﻿using IA.Domain;
+﻿using IA.DAL;
+using IA.Domain;
 
 namespace IA.BL;
 

@@ -4,7 +4,7 @@ public class RangeQuestion : Question
 {
     public int Minimum { get; set; }
     public int Maximum { get; set; }
-    public override string Type => "Range";
+    public string Type => "Range";
 
     public RangeQuestion(string content, int minimum, int maximum) : base(content)
     {
@@ -12,7 +12,7 @@ public class RangeQuestion : Question
         Maximum = maximum;
     }
 
-    public override void ShowQuestion()
+    public void ShowQuestion()
     {
         Console.WriteLine($"Range Question: {Content} (choose between {Minimum} and {Maximum})");
         // Logica om de vraag en het bereik te tonen

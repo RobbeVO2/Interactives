@@ -1,3 +1,5 @@
+namespace IA.DAL;
+
 public interface IRepository<T>
 {
     IEnumerable<T> GetAll();
