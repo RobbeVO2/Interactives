@@ -1,0 +1,36 @@
+using IA.Domain;
+
+public class UserManager : IManager<User>
+{
+    private readonly IRepository<User> _userRepository;
+
+    public UserManager(IRepository<User> userRepository)
+    {
+        _userRepository = userRepository;
+    }
+
+    public IEnumerable<User> GetAll()
+    {
+        return _userRepository.GetAll();
+    }
+
+    public User GetById(int id)
+    {
+        return _userRepository.GetById(id);
+    }
+
+    public User Create(User user)
+    {
+        return _userRepository.Add(user);
+    }
+
+    public void Update(User user)
+    {
+        _userRepository.Update(user);
+    }
+
+    public void Delete(int id)
+    {
+        _userRepository.Delete(id);
+    }
+}
