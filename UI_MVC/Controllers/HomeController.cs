@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
@@ -22,5 +23,21 @@ public class HomeController : Controller
     public IActionResult Privacy()
     {
         return View();
+    }
+    public IActionResult OpenQuestion()
+{
+    var viewModel = new OpenQuestionViewModel
+    {
+        Id = 1,
+        QuestionText = "What is the capital of the Netherlands?",
+        AnswerText = ""
+    };
+
+    return View(viewModel);
+}
+
+    public IActionResult SubmitAnswer()
+    {
+        throw new NotImplementedException();
     }
 }

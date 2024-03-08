@@ -62,5 +62,17 @@ namespace UI_MVC.Controllers
         {
             return View();
         }
+
+        [HttpPost]
+        public IActionResult SubmitAnswer(OpenQuestionViewModel model)
+        {
+            if (ModelState.IsValid)
+            {
+                // Verwerk het ingediende antwoord hier, bijvoorbeeld door het op te slaan in de database
+                return RedirectToAction("ThankYou");
+            }
+
+            return RedirectToAction("ThankYou");
+        }
     }
 }
