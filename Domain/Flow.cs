@@ -3,6 +3,6 @@
 public class Flow
 {
     public int Id { get; set; }
-    public string Naam { get; set; }
-    public List<Vraag> Vragen { get; set; } = new List<Vraag>();
+    public string Name { get; set; }
+    public List<Question> Questions { get; set; } = new List<Question>();
 }

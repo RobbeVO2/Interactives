@@ -3,8 +3,8 @@
 public class Sessie
 {
     public int Id { get; set; }
-    public string GebruikerId { get; set; }
+    public int UserId { get; set; }
     public int FlowId { get; set; }
-    public DateTime StartTijd { get; set; }
-    public DateTime? EindTijd { get; set; }
+    public DateTime StartTime { get; set; }
+    public DateTime? EindTime { get; set; }
 }

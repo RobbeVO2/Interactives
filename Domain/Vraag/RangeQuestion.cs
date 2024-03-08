@@ -1,20 +1,20 @@
 ﻿namespace IA.Domain;
 
-public class RangeVraag : Vraag
+public class RangeQuestion : Question
 {
     public int Minimum { get; set; }
     public int Maximum { get; set; }
     public override string Type => "Range";
 
-    public RangeVraag(string inhoud, int minimum, int maximum) : base(inhoud)
+    public RangeQuestion(string content, int minimum, int maximum) : base(content)
     {
         Minimum = minimum;
         Maximum = maximum;
     }
 
-    public override void ToonVraag()
+    public override void ShowQuestion()
     {
-        Console.WriteLine($"Range Vraag: {Inhoud} (kies tussen {Minimum} en {Maximum})");
+        Console.WriteLine($"Range Question: {Content} (choose between {Minimum} and {Maximum})");
         // Logica om de vraag en het bereik te tonen
     }
 }
