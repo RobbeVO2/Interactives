@@ -2,6 +2,8 @@ using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain;
 
+namespace IA.DAL.EF;
+
 public class QuestionRepository : IRepository<Question>
 {
     private readonly IaDbContext _context;
