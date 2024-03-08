@@ -12,17 +12,17 @@ public class QuestionRepository : IRepository<Question>
     }
 
     // Implementeer hier de CRUD-operaties voor Question
-    public IEnumerable<Question> GetAll()
+    public IEnumerable<Question> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Question GetById(int id)
+    public Question ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Question Add(Question entity)
+    public Question Create(Question entity)
     {
         throw new NotImplementedException();
     }

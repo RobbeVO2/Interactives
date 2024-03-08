@@ -12,17 +12,17 @@ public class UserManager : IManager<User>
 
     public IEnumerable<User> GetAll()
     {
-        return _userRepository.GetAll();
+        return _userRepository.ReadAll();
     }
 
     public User GetById(int id)
     {
-        return _userRepository.GetById(id);
+        return _userRepository.ReadById(id);
     }
 
     public User Create(User user)
     {
-        return _userRepository.Add(user);
+        return _userRepository.Create(user);
     }
 
     public void Update(User user)

@@ -14,17 +14,17 @@ public class FlowManager : IManager<Flow>
 
     public IEnumerable<Flow> GetAll()
     {
-        return _flowRepository.GetAll();
+        return _flowRepository.ReadAll();
     }
 
     public Flow GetById(int id)
     {
-        return _flowRepository.GetById(id);
+        return _flowRepository.ReadById(id);
     }
 
     public Flow Create(Flow flow)
     {
-        return _flowRepository.Add(flow);
+        return _flowRepository.Create(flow);
     }
 
     public void Update(Flow flow)

@@ -14,17 +14,17 @@ public class QuestionManager : IManager<Question>
 
     public IEnumerable<Question> GetAll()
     {
-        return _questionRepository.GetAll();
+        return _questionRepository.ReadAll();
     }
 
     public Question GetById(int id)
     {
-        return _questionRepository.GetById(id);
+        return _questionRepository.ReadById(id);
     }
 
     public Question Create(Question question)
     {
-        return _questionRepository.Add(question);
+        return _questionRepository.Create(question);
     }
 
     public void Update(Question question)

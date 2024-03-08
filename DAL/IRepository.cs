@@ -2,9 +2,9 @@ namespace IA.DAL;
 
 public interface IRepository<T>
 {
-    IEnumerable<T> GetAll();
-    T GetById(int id);
-    T Add(T entity);
+    IEnumerable<T> ReadAll();
+    T ReadById(int id);
+    T Create(T entity);
     void Update(T entity);
     void Delete(int id);
 }

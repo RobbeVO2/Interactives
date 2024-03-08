@@ -10,17 +10,17 @@ public class AnswerRepository : IRepository<Answer>
     {
         _context = context;
     }
-    public IEnumerable<Answer> GetAll()
+    public IEnumerable<Answer> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Answer GetById(int id)
+    public Answer ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Answer Add(Answer entity)
+    public Answer Create(Answer entity)
     {
         throw new NotImplementedException();
     }

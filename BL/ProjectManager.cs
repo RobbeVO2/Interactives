@@ -14,17 +14,17 @@ public class ProjectManager : IManager<Project>
 
     public IEnumerable<Project> GetAll()
     {
-        return _projectRepository.GetAll();
+        return _projectRepository.ReadAll();
     }
 
     public Project GetById(int id)
     {
-        return _projectRepository.GetById(id);
+        return _projectRepository.ReadById(id);
     }
 
     public Project Create(Project project)
     {
-       return _projectRepository.Add(project);
+       return _projectRepository.Create(project);
     }
 
     public void Update(Project project)
@@ -39,7 +39,7 @@ public class ProjectManager : IManager<Project>
 
     public void ActivateProject(int id)
     {
-        var project = _projectRepository.GetById(id);
+        var project = _projectRepository.ReadById(id);
         if(project != null)
         {
             project.IsActive = true;
@@ -49,7 +49,7 @@ public class ProjectManager : IManager<Project>
 
     public void DeactivateProject(int id)
     {
-        var project = _projectRepository.GetById(id);
+        var project = _projectRepository.ReadById(id);
         if(project != null)
         {
             project.IsActive = false;

@@ -11,17 +11,17 @@ public class FlowRepository : IRepository<Flow>
         _context = context;
     }
 
-    public IEnumerable<Flow> GetAll()
+    public IEnumerable<Flow> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Flow GetById(int id)
+    public Flow ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Flow Add(Flow entity)
+    public Flow Create(Flow entity)
     {
         throw new NotImplementedException();
     }

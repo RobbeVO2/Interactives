@@ -12,17 +12,17 @@ public class SubthemaRepository : IRepository<Subthema>
     }
 
 
-    public IEnumerable<Subthema> GetAll()
+    public IEnumerable<Subthema> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Subthema GetById(int id)
+    public Subthema ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Subthema Add(Subthema entity)
+    public Subthema Create(Subthema entity)
     {
         throw new NotImplementedException();
     }

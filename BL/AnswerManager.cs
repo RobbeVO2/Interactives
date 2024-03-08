@@ -14,17 +14,17 @@ public class AnswerManager
 
     public IEnumerable<Answer> GetAll()
     {
-        return _answerRepository.GetAll();
+        return _answerRepository.ReadAll();
     }
 
     public Answer GetById(int id)
     {
-        return _answerRepository.GetById(id);
+        return _answerRepository.ReadById(id);
     }
 
     public void Create(Answer answer)
     {
-        _answerRepository.Add(answer);
+        _answerRepository.Create(answer);
     }
 
     public void Update(Answer answer)

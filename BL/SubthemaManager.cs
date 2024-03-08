@@ -14,17 +14,17 @@ public class SubthemaManager : IManager<Subthema>
 
     public IEnumerable<Subthema> GetAll()
     {
-        return _subthemaRepository.GetAll();
+        return _subthemaRepository.ReadAll();
     }
 
     public Subthema GetById(int id)
     {
-        return _subthemaRepository.GetById(id);
+        return _subthemaRepository.ReadById(id);
     }
 
     public Subthema Create(Subthema subthema)
     {
-        return _subthemaRepository.Add(subthema);
+        return _subthemaRepository.Create(subthema);
     }
 
     public void Update(Subthema subthema)

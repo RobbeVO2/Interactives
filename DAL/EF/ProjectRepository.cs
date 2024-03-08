@@ -12,17 +12,17 @@ public class ProjectRepository : IRepository<Project>
         _context = context;
     }
     
-    public IEnumerable<Project> GetAll()
+    public IEnumerable<Project> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Project GetById(int id)
+    public Project ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Project Add(Project entity)
+    public Project Create(Project entity)
     {
         throw new NotImplementedException();
     }
