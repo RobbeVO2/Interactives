@@ -1,3 +1,4 @@
+namespace IA.BL;
 public interface IManager<T>
 {
     IEnumerable<T> GetAll();

@@ -1,5 +1,8 @@
+using IA.BL;
 using IA.DAL;
 using IA.Domain;
+
+namespace IA.BL;
 
 public class UserManager : IManager<User>
 {
