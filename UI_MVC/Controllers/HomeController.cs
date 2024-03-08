@@ -1,19 +1,21 @@
-﻿using System.Diagnostics;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    public IActionResult Index()
     {
-        _logger = logger;
+        return View();
     }
 
-    public IActionResult Index()
+    public IActionResult About()
+    {
+        return View();
+    }
+
+    public IActionResult Contact()
     {
         return View();
     }
@@ -22,10 +24,20 @@ public class HomeController : Controller
     {
         return View();
     }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
+    public IActionResult OpenQuestion()
+{
+    var viewModel = new OpenQuestionViewModel
     {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        Id = 1,
+        QuestionText = "What is the capital of the Netherlands?",
+        AnswerText = ""
+    };
+
+    return View(viewModel);
+}
+
+    public IActionResult SubmitAnswer()
+    {
+        throw new NotImplementedException();
     }
 }

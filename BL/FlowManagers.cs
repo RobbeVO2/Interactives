@@ -36,4 +36,14 @@ public class FlowManager : IManager<Flow>
     {
         _flowRepository.Delete(id);
     }
+
+    public Task<Flow> GetNextQuestion()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ProcessAnswer(int questionId, int answerId)
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -37,6 +37,16 @@ public class ProjectManager : IManager<Project>
         _projectRepository.Delete(id);
     }
 
+    public Task<Project> GetNextQuestion()
+    {
+        throw new NotImplementedException();
+    }
+
+    public void ProcessAnswer(int questionId, int answerId)
+    {
+        throw new NotImplementedException();
+    }
+
     public void ActivateProject(int id)
     {
         var project = _projectRepository.ReadById(id);

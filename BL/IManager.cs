@@ -6,4 +6,6 @@ public interface IManager<T>
     T Create(T entity);
     void Update(T entity);
     void Delete(int id);
+    Task<T> GetNextQuestion();
+    void ProcessAnswer(int questionId, int answerId);
 }
