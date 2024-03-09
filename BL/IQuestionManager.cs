@@ -1,0 +1,20 @@
+﻿using IA.Domain;
+
+namespace IA.BL;
+
+public interface IQuestionManager
+{
+    Question GetQuestion(int id);
+    
+    IQueryable<Question> GetAllQuestions();
+    
+    void AddQuestion(Question question);
+    
+    void UpdateQuestion(Question question);
+    
+    void DeleteQuestion(int id);
+    
+    Task<Question> GetNextQuestion();
+    
+    void ProcessAnswer(int questionId, int answerId);
+}

@@ -14,7 +14,7 @@ public class QuestionRepository : IRepository<Question>
     }
 
     // Implementeer hier de CRUD-operaties voor Question
-    public IEnumerable<Question> ReadAll()
+    public IQueryable<Question> ReadAll()
     {
         throw new NotImplementedException();
     }

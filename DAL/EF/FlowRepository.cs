@@ -11,7 +11,7 @@ public class FlowRepository : IRepository<Flow>
         _context = context;
     }
 
-    public IEnumerable<Flow> ReadAll()
+    public IQueryable<Flow> ReadAll()
     {
         throw new NotImplementedException();
     }

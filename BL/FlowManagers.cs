@@ -3,7 +3,7 @@ using IA.Domain;
 
 namespace IA.BL;
 
-public class FlowManager : IManager<Flow>
+public class FlowManager : IFlowManager
 {
     private readonly IRepository<Flow> _flowRepository;
 
@@ -12,38 +12,28 @@ public class FlowManager : IManager<Flow>
         _flowRepository = flowRepository;
     }
 
-    public IEnumerable<Flow> GetAll()
-    {
-        return _flowRepository.ReadAll();
-    }
-
-    public Flow GetById(int id)
+    public Flow GetFlow(int id)
     {
         return _flowRepository.ReadById(id);
     }
 
-    public Flow Create(Flow flow)
+    public IQueryable<Flow> GetAllFlows()
     {
-        return _flowRepository.Create(flow);
+        return _flowRepository.ReadAll();
     }
 
-    public void Update(Flow flow)
+    public void AddFlow(Flow flow)
+    {
+       _flowRepository.Create(flow);
+    }
+
+    public void UpdateFlow(Flow flow)
     {
         _flowRepository.Update(flow);
     }
 
-    public void Delete(int id)
+    public void DeleteFlow(int id)
     {
         _flowRepository.Delete(id);
-    }
-
-    public Task<Flow> GetNextQuestion()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void ProcessAnswer(int questionId, int answerId)
-    {
-        throw new NotImplementedException();
     }
 }

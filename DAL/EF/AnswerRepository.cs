@@ -10,7 +10,7 @@ public class AnswerRepository : IRepository<Answer>
     {
         _context = context;
     }
-    public IEnumerable<Answer> ReadAll()
+    public IQueryable<Answer> ReadAll()
     {
         throw new NotImplementedException();
     }

@@ -12,7 +12,7 @@ public class ProjectRepository : IRepository<Project>
         _context = context;
     }
     
-    public IEnumerable<Project> ReadAll()
+    public IQueryable<Project> ReadAll()
     {
         throw new NotImplementedException();
     }

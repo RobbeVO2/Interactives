@@ -3,7 +3,7 @@ using IA.Domain;
 
 namespace IA.BL;
 
-public class SubthemaManager : IManager<Subthema>
+public class SubthemaManager : ISubthemaManager
 {
     private readonly IRepository<Subthema> _subthemaRepository;
 
@@ -11,39 +11,29 @@ public class SubthemaManager : IManager<Subthema>
     {
         _subthemaRepository = subthemaRepository;
     }
-
-    public IEnumerable<Subthema> GetAll()
-    {
-        return _subthemaRepository.ReadAll();
-    }
-
-    public Subthema GetById(int id)
+    
+    public Subthema GetSubthema(int id)
     {
         return _subthemaRepository.ReadById(id);
     }
 
-    public Subthema Create(Subthema subthema)
+    public IQueryable<Subthema> GetAllSubthemas()
     {
-        return _subthemaRepository.Create(subthema);
+        return _subthemaRepository.ReadAll();
     }
 
-    public void Update(Subthema subthema)
+    public void AddSubthema(Subthema subthema)
+    {
+        _subthemaRepository.Create(subthema);
+    }
+
+    public void UpdateSubthema(Subthema subthema)
     {
         _subthemaRepository.Update(subthema);
     }
 
-    public void Delete(int id)
+    public void DeleteSubthema(int id)
     {
         _subthemaRepository.Delete(id);
-    }
-
-    public Task<Subthema> GetNextQuestion()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void ProcessAnswer(int questionId, int answerId)
-    {
-        throw new NotImplementedException();
     }
 }

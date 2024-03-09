@@ -12,7 +12,7 @@ public class SubthemaRepository : IRepository<Subthema>
     }
 
 
-    public IEnumerable<Subthema> ReadAll()
+    public IQueryable<Subthema> ReadAll()
     {
         throw new NotImplementedException();
     }

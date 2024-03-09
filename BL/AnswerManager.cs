@@ -3,7 +3,7 @@ using IA.Domain;
 
 namespace IA.BL;
 
-public class AnswerManager
+public class AnswerManager : IAnswerManager
 {
     private readonly IRepository<Answer> _answerRepository;
 
@@ -11,28 +11,28 @@ public class AnswerManager
     {
         _answerRepository = answerRepository;
     }
-
-    public IEnumerable<Answer> GetAll()
-    {
-        return _answerRepository.ReadAll();
-    }
-
-    public Answer GetById(int id)
+    
+    public Answer GetAnswer(int id)
     {
         return _answerRepository.ReadById(id);
     }
 
-    public void Create(Answer answer)
+    public IQueryable<Answer> GetAllAnswers()
+    {
+        return _answerRepository.ReadAll();
+    }
+
+    public void AddAnswer(Answer answer)
     {
         _answerRepository.Create(answer);
     }
 
-    public void Update(Answer answer)
+    public void UpdateAnswer(Answer answer)
     {
         _answerRepository.Update(answer);
     }
 
-    public void Delete(int id)
+    public void DeleteAnswer(int id)
     {
         _answerRepository.Delete(id);
     }

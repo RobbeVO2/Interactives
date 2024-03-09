@@ -3,7 +3,7 @@ using IA.Domain;
 
 namespace IA.BL;
 
-public class ProjectManager : IManager<Project>
+public class ProjectManager : IProjectManager
 {
     private readonly IRepository<Project> _projectRepository;
 
@@ -11,42 +11,7 @@ public class ProjectManager : IManager<Project>
     {
         _projectRepository = projectRepository;
     }
-
-    public IEnumerable<Project> GetAll()
-    {
-        return _projectRepository.ReadAll();
-    }
-
-    public Project GetById(int id)
-    {
-        return _projectRepository.ReadById(id);
-    }
-
-    public Project Create(Project project)
-    {
-       return _projectRepository.Create(project);
-    }
-
-    public void Update(Project project)
-    {
-        _projectRepository.Update(project);
-    }
-
-    public void Delete(int id)
-    {
-        _projectRepository.Delete(id);
-    }
-
-    public Task<Project> GetNextQuestion()
-    {
-        throw new NotImplementedException();
-    }
-
-    public void ProcessAnswer(int questionId, int answerId)
-    {
-        throw new NotImplementedException();
-    }
-
+    
     public void ActivateProject(int id)
     {
         var project = _projectRepository.ReadById(id);
@@ -65,5 +30,30 @@ public class ProjectManager : IManager<Project>
             project.IsActive = false;
             _projectRepository.Update(project);
         }
+    }
+
+    public Project GetProject(int id)
+    {
+        return _projectRepository.ReadById(id);
+    }
+
+    public IQueryable<Project> GetAllProjects()
+    {
+        return _projectRepository.ReadAll();
+    }
+
+    public void AddProject(Project project)
+    {
+        _projectRepository.Create(project);
+    }
+
+    public void UpdateProject(Project project)
+    {
+        _projectRepository.Update(project);
+    }
+
+    public void DeleteProject(int id)
+    {
+        _projectRepository.Delete(id);
     }
 }

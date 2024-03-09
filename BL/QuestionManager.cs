@@ -3,7 +3,7 @@ using IA.Domain;
 
 namespace IA.BL;
 
-public class QuestionManager : IManager<Question>
+public class QuestionManager : IQuestionManager
 {
     private readonly IRepository<Question> _questionRepository;
     private readonly IRepository<Answer> _answerRepository;
@@ -13,43 +13,6 @@ public class QuestionManager : IManager<Question>
         _questionRepository = questionRepository;
         _answerRepository = answerRepository;
     }
-
-    public IEnumerable<Question> GetAll()
-    {
-        return _questionRepository.ReadAll();
-    }
-
-    public Question GetById(int id)
-    {
-        return _questionRepository.ReadById(id);
-    }
-
-    public Question Create(Question question)
-    {
-        return _questionRepository.Create(question);
-    }
-
-    public void Update(Question question)
-    {
-        _questionRepository.Update(question);
-    }
-
-    public void Delete(int id)
-    {
-        _questionRepository.Delete(id);
-    }
-
-    public Task<Question> GetNextQuestion()
-    {
-        // Retrieve all questions
-        var allQuestions = _questionRepository.ReadAll();
-
-        // Find the first question that hasn't been answered yet
-        var nextQuestion = allQuestions.FirstOrDefault(q => !q.IsAnswered);
-
-        return Task.FromResult(nextQuestion);
-    }
-
     public void ProcessAnswer(int questionId, int answerId)
     {
         // Retrieve the question
@@ -68,5 +31,41 @@ public class QuestionManager : IManager<Question>
             answer.QuestionId = questionId;
             _answerRepository.Update(answer);
         }
+    }
+
+    public Question GetQuestion(int id)
+    {
+        return _questionRepository.ReadById(id);
+    }
+
+    public IQueryable<Question> GetAllQuestions()
+    {
+        return _questionRepository.ReadAll();
+    }
+
+    public void AddQuestion(Question question)
+    {
+        _questionRepository.Create(question);
+    }
+
+    public void UpdateQuestion(Question question)
+    {
+        _questionRepository.Update(question);
+    }
+
+    public void DeleteQuestion(int id)
+    {
+        _questionRepository.Delete(id);
+    }
+
+    public Task<Question> GetNextQuestion()
+    {
+        // Retrieve all questions
+        var allQuestions = _questionRepository.ReadAll();
+
+        // Find the first question that hasn't been answered yet
+        var nextQuestion = allQuestions.FirstOrDefault(q => !q.IsAnswered);
+
+        return Task.FromResult(nextQuestion);
     }
 }
