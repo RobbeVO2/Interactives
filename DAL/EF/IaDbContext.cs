@@ -30,6 +30,7 @@ public class IaDbContext : DbContext
         if (!optionsBuilder.IsConfigured)
         {
             optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234");
+            
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
     }
