@@ -6,4 +6,7 @@ public class Subthema
     public string Name { get; set; }
     public string Description { get; set; }
     public string Title { get; set; }
+
+    public List<Question> Questions { get; set; }
+    public Flow Flow { get; set; }
 }

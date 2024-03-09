@@ -7,6 +7,7 @@ namespace IA.DAL.EF;
 
 public static class DataSeeder
 {
+    //TODO: Seeding
     public static void Seed(IaDbContext dbContext)
     {
         // ModelBuilder modelBuilder

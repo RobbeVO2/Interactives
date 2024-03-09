@@ -14,7 +14,7 @@ public class IaDbContext : DbContext
     public DbSet<Subthema> Subthemas { get; set; }
     public DbSet<Project> Projects { get; set; }
     public DbSet<User> Users { get; set; }
-    public DbSet<Notes> Notes { get; set; }
+    public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
    
 
@@ -39,43 +39,101 @@ public class IaDbContext : DbContext
     {
         base.OnModelCreating(modelBuilder);
 
-        /*modelBuilder.Entity<Series>(s =>
+        modelBuilder.Entity<Question>(q =>
         {
-            modelBuilder.Entity<Series>(entity =>
-            {
-                entity.HasKey(s => s.Id); // Set 'Id' as the primary key for the 'Series' entity.
-                entity.Property(s => s.Genres).HasConversion(
-                    v => string.Join(',', v.Select(g => g.ToString())),
-                    v => v.Split(',', StringSplitOptions.RemoveEmptyEntries).Select(s => Enum.Parse<Genre>(s)).ToList()
-                ).IsRequired(); // This maps the List<Genre> property without creating a separate table.
-            });
+            q.HasKey(question => question.Id);
         });
         
-        /* Series <-> Season #1#
-        modelBuilder.Entity<Series>()
-            .HasMany(series => series.Seasons)
-            .WithOne(season => season.Series)
+        modelBuilder.Entity<Option>(o =>
+        {
+            o.HasKey(options => options.Id);
+        });
+        
+        modelBuilder.Entity<Answer>(a =>
+        {
+            a.HasKey(answer => answer.Id);
+        });
+        
+        modelBuilder.Entity<Flow>(f =>
+        {
+            f.HasKey(flow => flow.Id);
+        });
+        
+        modelBuilder.Entity<Note>(n =>
+        {
+            n.HasKey(note => note.Id);
+        });
+        
+        modelBuilder.Entity<Project>(p =>
+        {
+            p.HasKey(project => project.Id);
+        });
+        
+        modelBuilder.Entity<Session>(se =>
+        {
+            se.HasKey(session => session.Id);
+        });
+        
+        modelBuilder.Entity<Subthema>(st =>
+        {
+            st.HasKey(subthema => subthema.Id);
+        });
+        
+        modelBuilder.Entity<User>(u =>
+        {
+            u.HasKey(user => user.Id);
+        });
+        
+        modelBuilder.Entity<Question>()
+            .HasMany(q => q.Answers)
+            .WithOne(a => a.Question)
             .IsRequired(false);
         
-        /* Contract <-> Series #1#
-        modelBuilder.Entity<Contract>().Property<int>("FK_SeriesId");
-        modelBuilder.Entity<Contract>()
-            .HasOne(c => c.Series)
-            .WithMany(s => s.StreamingPlatforms)
-            .HasForeignKey("FK_SeriesId")
+        modelBuilder.Entity<Question>()
+            .HasOne(q => q.Subthema)
+            .WithMany(st => st.Questions)
             .IsRequired(false);
         
-        /* Contract <-> StreamingPlatform #1#
-        modelBuilder.Entity<Contract>().Property<int>("FK_PlatformId");
-        modelBuilder.Entity<Contract>()
-            .HasOne(c => c.Platform)
-            .WithMany(p => p.Series)
-            .HasForeignKey("FK_PlatformId")
+        modelBuilder.Entity<MultipleChoiceQuestion>()
+            .HasMany(q => q.Choices)
+            .WithOne(o => o.Question)
             .IsRequired(false);
         
-        /* Contract #1#
-        modelBuilder.Entity<Contract>()
-            .HasKey("FK_SeriesId", "FK_PlatformId");*/
+        modelBuilder.Entity<Answer>()
+            .HasMany(a => a.Notes)
+            .WithOne(n => n.Answer)
+            .IsRequired(false);
+        
+        modelBuilder.Entity<Answer>()
+            .HasOne(a => a.User)
+            .WithMany(u => u.Answers)
+            .IsRequired(false);
+        
+        modelBuilder.Entity<Note>()
+            .HasOne(n => n.Session)
+            .WithMany(se => se.Notes)
+            .IsRequired(false);
+
+        //it's still weird to me that a user can only have 1 session/runthrough of a flow especially the "begeleider"
+        modelBuilder.Entity<Session>()
+            .HasMany(se => se.Users)
+            .WithOne(u => u.Session)
+            .IsRequired();
+        
+        modelBuilder.Entity<Session>()
+            .HasOne(se => se.Flow)
+            .WithMany(f => f.Sessions)
+            .IsRequired();
+        
+        modelBuilder.Entity<Flow>()
+            .HasMany(f => f.Subthemas)
+            .WithOne(st => st.Flow)
+            .IsRequired();
+        
+        modelBuilder.Entity<Flow>()
+            .HasOne(f => f.Project)
+            .WithMany(p => p.Flows)
+            .IsRequired();
     }
 
     public bool CreateDatabase(bool deleteDb)

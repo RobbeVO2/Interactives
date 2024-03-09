@@ -1,13 +1,13 @@
 ﻿namespace IA.Domain;
 
-public class MultipleChoice : Question
+public class MultipleChoiceQuestion : Question
 {
-    public List<string> Choices { get; set; }
-    public string Type => "Multiple Choice";
+    public List<Option> Choices { get; set; }
 
-    public MultipleChoice(string content, List<string> choices) : base(content)
+    public MultipleChoiceQuestion(string content, List<Option> choices) : base(content)
     {
         Choices = choices;
+        Type = "Multiple choice";
     }
 
     public void ShowQuestion()
