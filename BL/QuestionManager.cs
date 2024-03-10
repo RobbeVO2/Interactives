@@ -28,7 +28,7 @@ public class QuestionManager : IQuestionManager
             _questionRepository.Update(question);
 
             // Save the user's answer to the database
-            answer.QuestionId = questionId;
+            answer.Question = _questionRepository.ReadById(questionId);
             _answerRepository.Update(answer);
         }
     }

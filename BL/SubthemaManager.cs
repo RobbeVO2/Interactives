@@ -5,31 +5,31 @@ namespace IA.BL;
 
 public class SubthemaManager : ISubthemaManager
 {
-    private readonly IRepository<Subthema> _subthemaRepository;
+    private readonly IRepository<Subtheme> _subthemaRepository;
 
-    public SubthemaManager(IRepository<Subthema> subthemaRepository)
+    public SubthemaManager(IRepository<Subtheme> subthemaRepository)
     {
         _subthemaRepository = subthemaRepository;
     }
     
-    public Subthema GetSubthema(int id)
+    public Subtheme GetSubthema(int id)
     {
         return _subthemaRepository.ReadById(id);
     }
 
-    public IQueryable<Subthema> GetAllSubthemas()
+    public IQueryable<Subtheme> GetAllSubthemas()
     {
         return _subthemaRepository.ReadAll();
     }
 
-    public void AddSubthema(Subthema subthema)
+    public void AddSubthema(Subtheme subtheme)
     {
-        _subthemaRepository.Create(subthema);
+        _subthemaRepository.Create(subtheme);
     }
 
-    public void UpdateSubthema(Subthema subthema)
+    public void UpdateSubthema(Subtheme subtheme)
     {
-        _subthemaRepository.Update(subthema);
+        _subthemaRepository.Update(subtheme);
     }
 
     public void DeleteSubthema(int id)
