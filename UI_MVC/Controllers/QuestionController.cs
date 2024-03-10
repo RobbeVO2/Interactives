@@ -7,16 +7,16 @@ namespace UI_MVC.Controllers
 {
     public class QuestionController : Controller
     {
-        private readonly IManager<Question> _manager;
+        private readonly IQuestionManager _questionManager;
 
-        public QuestionController(IManager<Question> manager)
+        public QuestionController(IQuestionManager questionManager)
         {
-            _manager = manager;
+            _questionManager = questionManager;
         }
 
         public async Task<IActionResult> Flow()
         {
-            var questions = _manager.GetAll();
+            var questions = _questionManager.GetAllQuestions();
 
             var currentQuestion = questions.FirstOrDefault();
 
@@ -33,7 +33,7 @@ namespace UI_MVC.Controllers
         {
             if (ModelState.IsValid)
             {
-                _manager.ProcessAnswer(questionId, answerId);
+                _questionManager.ProcessAnswer(questionId, answerId);
 
                 return RedirectToAction("NextQuestion");
             }
@@ -43,7 +43,7 @@ namespace UI_MVC.Controllers
 
         public IActionResult NextQuestion()
         {
-            var nextQuestion = _manager.GetNextQuestion();
+            var nextQuestion = _questionManager.GetNextQuestion();
 
             if (nextQuestion == null)
             {
