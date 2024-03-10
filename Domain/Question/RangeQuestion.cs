@@ -5,10 +5,8 @@ public class RangeQuestion : Question
     public int Minimum { get; set; }
     public int Maximum { get; set; }
 
-    public RangeQuestion(string content, int minimum, int maximum) : base(content)
+    public RangeQuestion()
     {
-        Minimum = minimum;
-        Maximum = maximum;
         Type = "Range";
     }
 

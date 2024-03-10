@@ -2,9 +2,9 @@
 
 public class OpenQuestion : Question
 {
-    public OpenQuestion(string content) : base(content)
+    public OpenQuestion()
     {
-        Type = "Open"; 
+        Type = "Open";
     }
 
     public void ShowQuestion()

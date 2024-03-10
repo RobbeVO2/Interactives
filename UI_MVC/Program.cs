@@ -2,7 +2,6 @@ using IA.DAL.EF;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
-
 // Add services to the container.
 builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
     optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234"));
@@ -10,6 +9,10 @@ builder.Services.AddDbContext<IaDbContext>(optionsBuilder =>
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
+
 using (IServiceScope scope = app.Services.CreateScope())
 {
     IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
@@ -17,8 +20,6 @@ using (IServiceScope scope = app.Services.CreateScope())
     bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
     if (isCreated)
     {
-
-        
         DataSeeder.Seed(dbContext);
     }
 }
