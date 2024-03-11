@@ -4,7 +4,7 @@ using IA.Domain;
 
 namespace IA.DAL.EF;
 
-public class QuestionRepository : IRepository<Question>
+public class QuestionRepository : IQuestionRepository
 {
     private readonly IaDbContext _context;
     
@@ -14,27 +14,27 @@ public class QuestionRepository : IRepository<Question>
     }
 
     // Implementeer hier de CRUD-operaties voor Question
-    public IQueryable<Question> ReadAll()
+    public IQueryable<Question> ReadAllQuestions()
     {
         throw new NotImplementedException();
     }
 
-    public Question ReadById(int id)
+    public Question ReadQuestion(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Question Create(Question entity)
+    public Question CreateQuestions(Question entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Update(Question entity)
+    public void UpdateQuestion(Question entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Delete(int id)
+    public void DeleteQuestion(int id)
     {
         throw new NotImplementedException();
     }

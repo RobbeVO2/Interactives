@@ -1,0 +1,17 @@
+﻿using IA.Domain;
+
+namespace IA.DAL;
+
+public interface IFlowRepository
+{
+    public IQueryable<Flow> ReadAllFlows();
+
+    public Flow ReadFlow(int id);
+
+    public Flow CreateFlow(Flow entity);
+
+    public void UpdateFlow(Flow entity);
+
+    public void DeleteFlow(int id);
+
+}

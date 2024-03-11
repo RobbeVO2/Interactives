@@ -2,7 +2,7 @@
 
 namespace IA.DAL.EF;
 
-public class FlowRepository : IRepository<Flow>
+public class FlowRepository : IFlowRepository
 {
     private readonly IaDbContext _context;
     
@@ -11,27 +11,27 @@ public class FlowRepository : IRepository<Flow>
         _context = context;
     }
 
-    public IQueryable<Flow> ReadAll()
+    public IQueryable<Flow> ReadAllFlows()
     {
         throw new NotImplementedException();
     }
 
-    public Flow ReadById(int id)
+    public Flow ReadFlow(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Flow Create(Flow entity)
+    public Flow CreateFlow(Flow entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Update(Flow entity)
+    public void UpdateFlow(Flow entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Delete(int id)
+    public void DeleteFlow(int id)
     {
         throw new NotImplementedException();
     }

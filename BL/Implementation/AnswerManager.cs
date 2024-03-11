@@ -1,7 +1,7 @@
 ﻿using IA.DAL;
 using IA.Domain;
 
-namespace IA.BL;
+namespace IA.BL.Implementation;
 
 public class AnswerManager : IAnswerManager
 {

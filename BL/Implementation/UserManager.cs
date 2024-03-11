@@ -2,7 +2,7 @@ using IA.BL;
 using IA.DAL;
 using IA.Domain;
 
-namespace IA.BL;
+namespace IA.BL.Implementation;
 
 public class UserManager : IUserManager
 {
