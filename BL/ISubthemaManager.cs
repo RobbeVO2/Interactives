@@ -4,13 +4,13 @@ namespace IA.BL;
 
 public interface ISubthemaManager
 {
-    Subthema GetSubthema(int id);
+    Subtheme GetSubthema(int id);
     
-    IQueryable<Subthema> GetAllSubthemas();
+    IQueryable<Subtheme> GetAllSubthemas();
     
-    void AddSubthema(Subthema subthema);
+    void AddSubthema(Subtheme subtheme);
     
-    void UpdateSubthema(Subthema subthema);
+    void UpdateSubthema(Subtheme subtheme);
     
     void DeleteSubthema(int id);
 }

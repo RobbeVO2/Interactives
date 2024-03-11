@@ -2,7 +2,7 @@
 
 namespace IA.DAL.EF;
 
-public class SubthemaRepository : IRepository<Subthema>
+public class SubthemaRepository : IRepository<Subtheme>
 {
     private readonly IaDbContext _context;
     
@@ -12,22 +12,22 @@ public class SubthemaRepository : IRepository<Subthema>
     }
 
 
-    public IQueryable<Subthema> ReadAll()
+    public IQueryable<Subtheme> ReadAll()
     {
         throw new NotImplementedException();
     }
 
-    public Subthema ReadById(int id)
+    public Subtheme ReadById(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Subthema Create(Subthema entity)
+    public Subtheme Create(Subtheme entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Update(Subthema entity)
+    public void Update(Subtheme entity)
     {
         throw new NotImplementedException();
     }

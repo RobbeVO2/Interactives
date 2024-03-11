@@ -8,7 +8,7 @@ public class Question
     public bool IsAnswered { get; set; }
 
     public List<Answer> Answers { get; set; }
-    public Subthema Subthema { get; set; }
+    public Subtheme Subtheme { get; set; }
 
     public Question(){}
     public Question(string content)

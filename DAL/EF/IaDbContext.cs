@@ -11,11 +11,12 @@ public class IaDbContext : DbContext
     public DbSet<Question> Questions { get; set; }
     public DbSet<Answer> Answers { get; set; }
     public DbSet<Flow> Flows { get; set; }
-    public DbSet<Subthema> Subthemas { get; set; }
+    public DbSet<Subtheme> Subthemes { get; set; }
     public DbSet<Project> Projects { get; set; }
     public DbSet<User> Users { get; set; }
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
+    public DbSet<Option> Options { get; set; }
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
@@ -74,7 +75,7 @@ public class IaDbContext : DbContext
             se.HasKey(session => session.Id);
         });
         
-        modelBuilder.Entity<Subthema>(st =>
+        modelBuilder.Entity<Subtheme>(st =>
         {
             st.HasKey(subthema => subthema.Id);
         });
@@ -84,40 +85,35 @@ public class IaDbContext : DbContext
             u.HasKey(user => user.Id);
         });
         
-        modelBuilder.Entity<Question>()
-            .HasMany(q => q.Answers)
-            .WithOne(a => a.Question)
+        modelBuilder.Entity<Answer>()
+            .HasOne(a => a.Question)
+            .WithMany(q => q.Answers)
             .IsRequired(false);
         
         modelBuilder.Entity<Question>()
-            .HasOne(q => q.Subthema)
+            .HasOne(q => q.Subtheme)
             .WithMany(st => st.Questions)
-            .IsRequired(false);
+            .IsRequired();
         
-        modelBuilder.Entity<MultipleChoiceQuestion>()
-            .HasMany(q => q.Choices)
-            .WithOne(o => o.Question)
-            .IsRequired(false);
+        modelBuilder.Entity<Option>()
+            .HasOne(o => o.Question)
+            .WithMany(q => q.Choices)
+            .IsRequired();
         
-        modelBuilder.Entity<Answer>()
-            .HasMany(a => a.Notes)
-            .WithOne(n => n.Answer)
-            .IsRequired(false);
-        
-        modelBuilder.Entity<Answer>()
-            .HasOne(a => a.User)
-            .WithMany(u => u.Answers)
+        modelBuilder.Entity<Note>()
+            .HasOne(n => n.Answer)
+            .WithMany(a => a.Notes)
             .IsRequired(false);
         
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
-            .IsRequired(false);
+            .IsRequired();
 
         //it's still weird to me that a user can only have 1 session/runthrough of a flow especially the "begeleider"
-        modelBuilder.Entity<Session>()
-            .HasMany(se => se.Users)
-            .WithOne(u => u.Session)
+        modelBuilder.Entity<User>()
+            .HasOne(u => u.Session)
+            .WithMany(se => se.Users)
             .IsRequired();
         
         modelBuilder.Entity<Session>()
@@ -125,9 +121,9 @@ public class IaDbContext : DbContext
             .WithMany(f => f.Sessions)
             .IsRequired();
         
-        modelBuilder.Entity<Flow>()
-            .HasMany(f => f.Subthemas)
-            .WithOne(st => st.Flow)
+        modelBuilder.Entity<Subtheme>()
+            .HasOne(st => st.Flow)
+            .WithMany(f => f.Subthemes)
             .IsRequired();
         
         modelBuilder.Entity<Flow>()
