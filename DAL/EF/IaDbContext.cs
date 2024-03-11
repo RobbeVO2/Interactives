@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using IA.Domain;
+using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 

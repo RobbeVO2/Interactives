@@ -1,61 +1,78 @@
 html {
-  font-size: 14px;
+    font-size: 14px;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
+    html {
+        font-size: 16px;
+    }
 }
 
 .btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+    box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
 }
 
 html {
-  position: relative;
-  min-height: 100%;
+    position: relative;
+    min-height: 100%;
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
 }
+
 .hero-section {
-  background: #007bff;
-  color: white;
-  padding: 50px 0;
+    background: #007bff;
+    color: white;
+    padding: 50px 0;
 }
 
 .info-section, .how-it-works-section {
-  padding: 50px 0;
+    padding: 50px 0;
 }
 
 .footer-section {
-  background: #333;
-  color: white;
-  padding: 20px 0;
+    background: #333;
+    color: white;
+    padding: 20px 0;
 }
 
 .btn-primary {
-  background-color: #0044cc;
-  border: none;
-  padding: 10px 20px;
-  color: white;
+    background-color: #0044cc;
+    border: none;
+    padding: 10px 20px;
+    color: white;
 }
 
 .container {
-  max-width: 1200px;
-  margin: auto;
-  padding: 0 15px;
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 15px;
 }
+
+#sliderLabels {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#sliderLabels li {
+    text-align: center;
+    flex: 1;
+  
+}
+
 
 /* Responsive gedrag voor verschillende schermformaten */
 @media (max-width: 768px) {
-  .hero-section, .info-section, .how-it-works-section {
-    padding: 30px 0;
-  }
+    .hero-section, .info-section, .how-it-works-section {
+        padding: 30px 0;
+    }
 
-  .btn-primary {
-    padding: 10px 15px;
-  }
+    .btn-primary {
+        padding: 10px 15px;
+    }
 }

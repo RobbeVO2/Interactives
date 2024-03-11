@@ -1,5 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL;
 
@@ -31,6 +32,11 @@ public class QuestionManager : IQuestionManager
             answer.Question = _questionRepository.ReadById(questionId);
             _answerRepository.Update(answer);
         }
+    }
+
+    public void SaveRangeQuestion(RangeQuestion rangeQuestion)
+    {
+        throw new NotImplementedException();
     }
 
     public Question GetQuestion(int id)

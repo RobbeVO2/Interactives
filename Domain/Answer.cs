@@ -6,6 +6,6 @@ public class Answer
     public string Content { get; set; }
 
     public User User { get; set; }
-    public Question Question { get; set; }
+    public Question.Question Question { get; set; }
     public List<Note> Notes { get; set; }
 }

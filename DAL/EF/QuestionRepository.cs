@@ -1,6 +1,7 @@
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.DAL.EF;
 

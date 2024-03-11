@@ -1,6 +1,6 @@
 ﻿namespace IA.Domain;
 
-public class OpenQuestion : Question
+public class OpenQuestion : Question.Question
 {
     public OpenQuestion()
     {
