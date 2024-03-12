@@ -1,5 +1,6 @@
 ﻿using IA.BL;
 using IA.Domain;
+using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 

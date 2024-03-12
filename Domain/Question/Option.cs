@@ -1,4 +1,6 @@
-﻿namespace IA.Domain;
+﻿using IA.Domain.Question;
+
+namespace IA.Domain;
 
 public class Option
 {
