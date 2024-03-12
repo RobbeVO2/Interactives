@@ -18,6 +18,8 @@ public class IaDbContext : DbContext
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
+    
+
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
