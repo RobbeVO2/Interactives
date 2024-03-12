@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL;
 
@@ -17,4 +18,5 @@ public interface IQuestionManager
     Task<Question> GetNextQuestion();
     
     void ProcessAnswer(int questionId, int answerId);
+    void SaveRangeQuestion(RangeQuestion rangeQuestion);
 }

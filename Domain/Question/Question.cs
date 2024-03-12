@@ -1,4 +1,4 @@
-﻿namespace IA.Domain;
+﻿namespace IA.Domain.Question;
 
 public class Question
 {
@@ -9,6 +9,9 @@ public class Question
 
     public List<Answer> Answers { get; set; }
     public Subtheme Subtheme { get; set; }
+    
+    public int MinValue { get; set; }
+    public int MaxValue { get; set; }
 
     public Question(){}
     public Question(string content)

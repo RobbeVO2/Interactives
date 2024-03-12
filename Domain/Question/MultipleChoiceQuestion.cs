@@ -1,6 +1,6 @@
 ﻿namespace IA.Domain;
 
-public class MultipleChoiceQuestion : Question
+public class MultipleChoiceQuestion : Question.Question
 {
     public List<Option> Choices { get; set; }
 

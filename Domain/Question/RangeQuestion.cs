@@ -1,6 +1,6 @@
 ﻿namespace IA.Domain;
 
-public class RangeQuestion : Question
+public class RangeQuestion : Question.Question
 {
     public int Minimum { get; set; }
     public int Maximum { get; set; }

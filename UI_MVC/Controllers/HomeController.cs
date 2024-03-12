@@ -24,19 +24,47 @@ public class HomeController : Controller
     {
         return View();
     }
-    public IActionResult OpenQuestion()
-{
-    var viewModel = new OpenQuestionViewModel
-    {
-        Id = 1,
-        QuestionText = "What is the capital of the Netherlands?",
-        AnswerText = ""
-    };
 
-    return View(viewModel);
-}
+    public IActionResult RangeQuestion()
+    {
+        var viewModel = new RangeQuestionViewModel
+        {
+            QuestionText = "Dit is het leukste vak dat ik ooit heb gevolgd.",
+            SelectedValue = 0
+        };
+        return View(viewModel);
+    }
+
+    public IActionResult OpenQuestion()
+    {
+        var viewModel = new OpenQuestionViewModel
+        {
+            Id = 1,
+            QuestionText = "What is the capital of the Netherlands?",
+            AnswerText = ""
+        };
+
+        return View(viewModel);
+    }
+
+    public IActionResult UserResponse()
+    {
+        var viewModel = new UserResponseViewModel
+        {
+            Name = "",
+            Email = "",
+            PhoneNumber = ""
+        };
+        
+        return View(viewModel);
+    }
 
     public IActionResult SubmitAnswer()
+    {
+        throw new NotImplementedException();
+    }
+
+    public IActionResult SubmitResponse()
     {
         throw new NotImplementedException();
     }
