@@ -51,7 +51,7 @@ public class HomeController : Controller
 
     public IActionResult MultipleChoice()
     {
-        var viewModel = new MultipleChoiceViewModel()
+        /*var viewModel = new MultipleChoiceViewModel()
         {
             Id = 2,
             Content = "Jij gaf aan dat je waarschijnlijk niet zal gaan stemmen. Om welke reden(en) komt dit?",
@@ -64,9 +64,9 @@ public class HomeController : Controller
                 "Geen idee voor wie ik moet stemmmen"
             },
             Answers = new List<Int32>()
-        };
+        };*/
 
-        return View(viewModel);
+        return View();
     }
 
     public IActionResult SubmitAnswer()
