@@ -1,6 +1,3 @@
-using IA.DAL;
-using IA.DAL.EF;
-using IA.Domain;
 using IA.Domain.Question;
 
 namespace IA.DAL.EF;
@@ -22,7 +19,7 @@ public class QuestionRepository : IQuestionRepository
 
     public Question ReadQuestion(int id)
     {
-        throw new NotImplementedException();
+        return _context.Questions.Find(id);
     }
 
     public Question CreateQuestions(Question entity)

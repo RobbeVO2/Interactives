@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL;
 
@@ -13,5 +14,7 @@ public interface IAnswerManager
     void UpdateAnswer(Answer answer);
     
     void DeleteAnswer(int id);
+    
+    void AddAnswerToOpenQuestion(int questionId, string answerText);
     
 }

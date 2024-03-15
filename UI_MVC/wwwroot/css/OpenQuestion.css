@@ -1,5 +1,14 @@
 /* OpenQuestion.css */
 
+.navbar {
+    background-color: #ffffff;
+    border-bottom: 2px solid #007bff;
+    padding: 0.5rem 1rem;
+    position: relative;
+    width: 100%;
+    z-index: 1000;
+}
+
 body {
     font-family: 'Arial', sans-serif;
     background-color: #f9f9f9;
@@ -9,7 +18,7 @@ body {
 
 form {
     max-width: 600px;
-    margin: 50px auto;
+    margin: 50px auto ;
     padding: 20px;
     background-color: #fff;
     border-radius: 10px;

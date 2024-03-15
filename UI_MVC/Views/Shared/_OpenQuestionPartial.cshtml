@@ -1,0 +1,31 @@
+﻿@model IA.Domain.Question.Question
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Vraag</title>
+    <link rel="stylesheet" href="/css/OpenQuestion.css">
+</head>
+<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToOpenQuestion" asp-route-questionId=@Model.Id method="post">
+    <div>
+        <label>@Model.Content</label>
+         <textarea id="answerText" name="answerText"></textarea>
+    </div>
+    <button type="submit">Submit</button>
+</form>
+
+<script>
+        document.getElementById('openQuestionForm').addEventListener('submit', function(event) {
+            // Prevent the default form submission
+            event.preventDefault();
+
+            // Get the value of the textarea
+            var answerText = document.getElementById('answerText').value;
+
+            // Set the value of asp-route-answerText attribute
+            document.getElementById('openQuestionForm').setAttribute('asp-route-answerText', answerText);
+
+            // Submit the form
+            this.submit();
+        });
+</script>

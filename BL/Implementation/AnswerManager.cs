@@ -1,5 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -35,5 +36,10 @@ public class AnswerManager : IAnswerManager
     public void DeleteAnswer(int id)
     {
         _answerRepository.DeleteAnswer(id);
+    }
+    
+    public void AddAnswerToOpenQuestion(int questionId, string answerText)
+    {
+        _answerRepository.CreateAnswerToOpenQuestion(questionId, answerText);
     }
 }

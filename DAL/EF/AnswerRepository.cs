@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.DAL.EF;
 
@@ -33,5 +34,18 @@ public class AnswerRepository : IAnswerRepository
     public void DeleteAnswer(int id)
     {
         throw new NotImplementedException();
+    }
+    
+    public void CreateAnswerToOpenQuestion(int questionId, string answerText)
+    {
+        var question = _context.Questions.Find(questionId);
+        
+        _context.Answers.Add(new Answer()
+        {
+            Content = answerText,
+            Question = question
+        });
+        
+        _context.SaveChanges();
     }
 }

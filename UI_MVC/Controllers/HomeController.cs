@@ -1,10 +1,20 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using IA.BL;
+using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
 public class HomeController : Controller
 {
+
+    private readonly IQuestionManager _questionManager;
+    
+    public HomeController(IQuestionManager questionManager)
+    {
+        _questionManager = questionManager;
+    }
+    
+    
     public IActionResult Index()
     {
         return View();
@@ -35,16 +45,13 @@ public class HomeController : Controller
         return View(viewModel);
     }
 
-    public IActionResult OpenQuestion()
+    public IActionResult OpenQuestion(int id)
     {
-        var viewModel = new OpenQuestionViewModel
-        {
-            Id = 1,
-            QuestionText = "What is the capital of the Netherlands?",
-            AnswerText = ""
-        };
 
-        return View(viewModel);
+        var question = _questionManager.GetQuestion(2);
+        
+
+        return View(question);
     }
 
     public IActionResult UserResponse()

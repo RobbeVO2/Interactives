@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.DAL;
 
@@ -15,5 +16,7 @@ public interface IAnswerRepository
     public void UpdateAnswer(Answer entity);
 
     public void DeleteAnswer(int id);
+    
+    public void CreateAnswerToOpenQuestion(int questionId, string answerText);
 
 }
