@@ -1,0 +1,21 @@
+﻿@model RangeQuestionViewModel
+
+<form asp-action="SubmitAnswer" asp-controller="RangeQuestion" method="post">
+    <input asp-for="RangeQuestionId" type="hidden"/>
+
+    <div class="range">
+        <input type="range" min="1" max="7" steps="1" value="1">
+    </div>
+
+    <ul  class="range-labels">
+        <li>Helemaal oneens</li>
+        <li>Oneens</li>
+        <li>Enigszins oneens</li>
+        <li class="active selected">Neutraal</li>
+        <li>Enigszins eens</li>
+        <li>Eens</li>
+        <li>Helemaal eens</li>
+    </ul>
+
+    <input type="submit" value="Submit" class="btn"/>
+</form>
