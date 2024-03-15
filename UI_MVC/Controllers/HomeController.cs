@@ -1,20 +1,10 @@
-﻿using IA.BL;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-
-    private readonly IQuestionManager _questionManager;
-    
-    public HomeController(IQuestionManager questionManager)
-    {
-        _questionManager = questionManager;
-    }
-    
-    
     public IActionResult Index()
     {
         return View();
@@ -35,24 +25,17 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult RangeQuestion()
+    public IActionResult OpenQuestion()
+{
+    var viewModel = new OpenQuestionViewModel
     {
-        var viewModel = new RangeQuestionViewModel
-        {
-            QuestionText = "Dit is het leukste vak dat ik ooit heb gevolgd.",
-            SelectedValue = 0
-        };
-        return View(viewModel);
-    }
+        Id = 1,
+        QuestionText = "What is the capital of the Netherlands?",
+        AnswerText = ""
+    };
 
-    public IActionResult OpenQuestion(int id)
-    {
-
-        var question = _questionManager.GetQuestion(2);
-        
-
-        return View(question);
-    }
+    return View(viewModel);
+}
 
     public IActionResult UserResponse()
     {
@@ -63,6 +46,26 @@ public class HomeController : Controller
             PhoneNumber = ""
         };
         
+        return View(viewModel);
+    }
+
+    public IActionResult MultipleChoice()
+    {
+        var viewModel = new MultipleChoiceViewModel()
+        {
+            Id = 2,
+            Content = "Jij gaf aan dat je waarschijnlijk niet zal gaan stemmen. Om welke reden(en) komt dit?",
+            Options = new List<string>
+            {
+                "Geen interesse",
+                "Geen tijd om te gaan stemmen",
+                "Stemkantoor niet beschikbaar",
+                "Mijn stem maakt geen verschil",
+                "Geen idee voor wie ik moet stemmmen"
+            },
+            Answers = new List<Int32>()
+        };
+
         return View(viewModel);
     }
 

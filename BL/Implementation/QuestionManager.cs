@@ -39,6 +39,11 @@ public class QuestionManager : IQuestionManager
         throw new NotImplementedException();
     }
 
+    public void SaveMultipleChoice(Answer answer)
+    {
+        _answerRepository.CreateAnswer(answer);
+    }
+
     public Question GetQuestion(int id)
     {
         return _questionRepository.ReadQuestion(id);

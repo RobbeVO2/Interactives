@@ -1,4 +1,6 @@
-﻿namespace IA.Domain.Question;
+﻿using Microsoft.Extensions.Options;
+
+namespace IA.Domain.Question;
 
 public class Question
 {
@@ -12,10 +14,15 @@ public class Question
     
     public int MinValue { get; set; }
     public int MaxValue { get; set; }
+  public IEnumerable<Option> Option { get; set; }
 
-    public Question(){}
+    
     public Question(string content)
     {
         Content = content;
+    }
+
+    protected Question()
+    {
     }
 }

@@ -97,13 +97,13 @@ public class IaDbContext : DbContext
         
         modelBuilder.Entity<Option>()
             .HasOne(o => o.Question)
-            .WithMany(q => q.Choices)
-            .IsRequired();
+            .WithMany(q => q.Option)
+            .IsRequired(false);
         
-        modelBuilder.Entity<Note>()
+        /*modelBuilder.Entity<Note>()
             .HasOne(n => n.Answer)
             .WithMany(a => a.Notes)
-            .IsRequired(false);
+            .IsRequired(false);*/
         
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)

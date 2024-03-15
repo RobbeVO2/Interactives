@@ -1,0 +1,15 @@
+﻿@model IA.Domain.Question.Question
+
+<form asp-action="ThankYou" asp-controller="Question" method="post">
+    <input type="hidden" name="Id" value="@Model.Id"/>
+
+    <h2>@Model.Content</h2>
+    @foreach (var option in Model.Option.Select((value, index) => new {Value = value, Index = index}))
+    {
+        <div>
+            <input type="radio" name="Answers" value="@option.Index" id="@($"option_{(int)option.Index}")"/>
+            <label for="@($"option_{(int)option.Index}")">@option.Value</label>
+        </div>
+    }
+    <button type="submit">Submit</button>
+</form>

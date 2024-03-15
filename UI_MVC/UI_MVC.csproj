@@ -38,7 +38,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Remove="Controllers\UserController.cs" />
+      <Folder Include="Controllers\Api" />
     </ItemGroup>
 
 </Project>
