@@ -100,10 +100,10 @@ public class IaDbContext : DbContext
             .WithMany(q => q.Choices)
             .IsRequired();
         
-        modelBuilder.Entity<Note>()
+        /*modelBuilder.Entity<Note>()
             .HasOne(n => n.Answer)
             .WithMany(a => a.Notes)
-            .IsRequired(false);
+            .IsRequired(false);*/
         
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
