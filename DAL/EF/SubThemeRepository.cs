@@ -2,37 +2,37 @@
 
 namespace IA.DAL.EF;
 
-public class SubthemaRepository : ISubthemaRepository
+public class SubThemeRepository : ISubThemeRepository
 {
     private readonly IaDbContext _context;
     
-    public SubthemaRepository(IaDbContext context)
+    public SubThemeRepository(IaDbContext context)
     {
         _context = context;
     }
 
 
-    public IQueryable<Subtheme> ReadAllSubthemas()
+    public IQueryable<Subtheme> ReadAllSubThemes()
     {
         throw new NotImplementedException();
     }
 
-    public Subtheme ReadSubthema(int id)
+    public Subtheme ReadSubTheme(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Subtheme CreateSubthema(Subtheme entity)
+    public Subtheme CreateSubTheme(Subtheme entity)
     {
         throw new NotImplementedException();
     }
 
-    public void UpdateSubthema(Subtheme entity)
+    public void UpdateSubTheme(Subtheme entity)
     {
         throw new NotImplementedException();
     }
 
-    public void DeleteSubthema(int id)
+    public void DeleteSubTheme(int id)
     {
         throw new NotImplementedException();
     }
