@@ -1,4 +1,4 @@
-﻿@model IA.Domain.Question.Question
+﻿@model IA.Domain.Question.OpenQuestion
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,7 @@
 <form asp-action="SubmitAnswer" method="post">
     <div>
         <label>@Model.Content</label>
-        <textarea asp-for="AnswerText"></textarea>
+        <textarea></textarea>
     </div>
     <button type="submit">Submit</button>
 </form>
@@ -23,7 +23,7 @@
     </div>
     <div class="extra-info-expansion">
         <p>
-            
+            @Model.Subtheme.Description
         </p>
     </div>
 </div>
