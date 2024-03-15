@@ -21,9 +21,12 @@
         case "Range":
             @Html.Partial("RangeQuestionPartial", Model)
             break;
-         case "MultipleChoice": 
-            @Html.Partial("MultipleChoiceQuestionPartial" , Model)
-             break;
+        case "MultipleChoice":
+            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            break;
+        case "Open":
+            @Html.Partial("_OpenQuestionPartial", Model)
+            break;
         // Voeg hier extra cases toe voor andere vraagtypes
         default:
             <p>Onbekend vraagtype</p>

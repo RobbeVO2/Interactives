@@ -6,7 +6,7 @@
     <title>Open Vraag</title>
     <link rel="stylesheet" href="/css/OpenQuestion.css">
 </head>
-<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToOpenQuestion" asp-route-questionId=@Model.Id method="post">
+<form id="openQuestionForm" asp-controller="Question" asp-action="ThankYou" asp-route-questionId=@Model.Id method="post">
     <div>
         <label>@Model.Content</label>
          <textarea id="answerText" name="answerText"></textarea>
