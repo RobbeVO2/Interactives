@@ -2,58 +2,73 @@
 body {
     font-family: 'Arial', sans-serif;
     margin: 0;
-    padding-top: 15px; /* Ruimte voor de vaste menubalk */
-    background: #f4f4f4; /* Achtergrondkleur van de pagina */
-    color: #333; /* Basistekstkleur */
+    padding-top: 15px; 
+    background: #f4f4f4; 
+    color: #333; 
 }
 
 /* Navigatiebalk stijlen */
 .navbar {
-    background-color: #ffffff; /* Lichte achtergrond voor de menubalk */
-    border-bottom: 2px solid #007bff; /* Blauwe accentlijn onder de menubalk */
-    padding: 0.5rem 1rem; /* Padding rondom de menubalk voor ruimte */
-    position: fixed; /* Vastmaken van de menubalk */
-    width: 100%; /* Volledige breedte */
-    z-index: 1000; /* Zorgt ervoor dat de menubalk bovenop komt te liggen */
+    background-color: #ffffff; 
+    border-bottom: 2px solid #007bff; 
+    padding: 0.5rem 1rem; 
+    position: fixed; 
+    width: 100%; 
+    z-index: 1000; 
 }
 
 .navbar-brand, .nav-link {
-    color: #007bff !important; /* Blauwe accentkleur voor links */
-    font-weight: bold; /* Vetgedrukte tekst voor betere leesbaarheid */
-    text-transform: uppercase; /* Hoofdletters voor een strakke uitstraling */
-    letter-spacing: 1px; /* Ruimte tussen letters voor betere leesbaarheid */
+    color: #007bff !important; 
+    font-weight: bold; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
 }
 
 .nav-link {
-    margin-right: 1rem; /* Ruimte tussen navigatie-items */
-    transition: color 0.3s; /* Animatie voor kleurverandering */
+    margin-right: 1rem; 
+    transition: color 0.3s; 
 }
 
 .nav-link:hover, .navbar-brand:hover {
-    color: #0056b3 !important; /* Donkerdere blauwe kleur voor hover-effect */
-    text-decoration: none; /* Geen onderstreping bij hover */
+    color: #0056b3 !important; 
+    text-decoration: none; 
 }
 
 /* Hero sectie stijlen */
 .hero-section {
-    background-color: #007bff; /* Blauwe achtergrond voor de hero-sectie */
-    color: #ffffff; /* Witte tekst voor contrast */
-    padding: 2rem 0; /* Ruimte boven en onder de tekst */
-    margin-top: 60px; /* Ruimte toevoegen onder de menubalk */
+    background-color: #007bff; 
+    color: #ffffff; 
+    padding: 2rem 0;  
+    margin-top: 60px; 
 }
 
 /* Info sectie stijlen */
 .info-section {
-    padding: 2rem; /* Ruimte binnen de secties */
-    background-color: #ffffff; /* Witte achtergrond voor de info-secties */
-    box-shadow: 0 2px 5px rgba(0,0,0,.1); /* Schaduweffect voor diepte */
-    margin: -50px 0 2rem; /* Positieve z-as ruimte en ruimte onder secties */
+    padding: 2rem; 
+    background-color: #ffffff; 
+    box-shadow: 0 2px 5px rgba(0,0,0,.1); 
+    margin: -50px 0 2rem; 
 }
 
 /* Footer stijlen */
 .footer-section {
-    background-color: #333; /* Donkere achtergrond voor de footer */
-    color: #ffffff; /* Witte tekst voor contrast */
-    padding: 1rem 0; /* Ruimte boven en onder de tekst */
-    text-align: center; /* Tekst centreren */
+    background-color: #333; 
+    color: #ffffff; 
+    padding: 1rem 0; 
+    text-align: center; 
 }
+
+#contactForm {
+    margin-top: 2rem;
+}
+body h2 {
+    margin-top: 70px;
+}
+#QuestionForm {
+    margin-top: 70px;
+}
+
+
+
+
+
