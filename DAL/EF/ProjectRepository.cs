@@ -2,7 +2,7 @@
 
 namespace IA.DAL.EF;
 
-public class ProjectRepository : IRepository<Project>
+public class ProjectRepository : IProjectRepository
 {
     
     private readonly IaDbContext _context;
@@ -12,27 +12,27 @@ public class ProjectRepository : IRepository<Project>
         _context = context;
     }
     
-    public IEnumerable<Project> ReadAll()
+    public IQueryable<Project> ReadAllProjects()
     {
         throw new NotImplementedException();
     }
 
-    public Project ReadById(int id)
+    public Project ReadProject(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Project Create(Project entity)
+    public Project CreateProject(Project entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Update(Project entity)
+    public void UpdateProject(Project entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Delete(int id)
+    public void DeleteProject(int id)
     {
         throw new NotImplementedException();
     }

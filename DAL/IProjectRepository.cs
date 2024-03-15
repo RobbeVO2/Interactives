@@ -1,0 +1,16 @@
+﻿using IA.Domain;
+
+namespace IA.DAL;
+
+public interface IProjectRepository
+{
+    public IQueryable<Project> ReadAllProjects();
+
+    public Project ReadProject(int id);
+
+    public Project CreateProject(Project entity);
+
+    public void UpdateProject(Project entity);
+
+    public void DeleteProject(int id);
+}

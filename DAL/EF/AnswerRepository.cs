@@ -2,7 +2,7 @@
 
 namespace IA.DAL.EF;
 
-public class AnswerRepository : IRepository<Answer>
+public class AnswerRepository : IAnswerRepository
 {
     private readonly IaDbContext _context;
     
@@ -10,27 +10,27 @@ public class AnswerRepository : IRepository<Answer>
     {
         _context = context;
     }
-    public IEnumerable<Answer> ReadAll()
+    public IQueryable<Answer> ReadAllAnswers()
     {
         throw new NotImplementedException();
     }
 
-    public Answer ReadById(int id)
+    public Answer ReadAnswer(int id)
     {
         throw new NotImplementedException();
     }
 
-    public Answer Create(Answer entity)
+    public Answer CreateAnswer(Answer entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Update(Answer entity)
+    public void UpdateAnswer(Answer entity)
     {
         throw new NotImplementedException();
     }
 
-    public void Delete(int id)
+    public void DeleteAnswer(int id)
     {
         throw new NotImplementedException();
     }

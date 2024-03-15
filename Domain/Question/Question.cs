@@ -1,16 +1,21 @@
-﻿namespace IA.Domain;
+﻿namespace IA.Domain.Question;
 
 public class Question
 {
     public int Id { get; set; }
     public string Content { get; set; }
-    public string Type { get; }
+    public string Type { get; set; }
     public bool IsAnswered { get; set; }
+
+    public List<Answer> Answers { get; set; }
+    public Subtheme Subtheme { get; set; }
+    
+    public int MinValue { get; set; }
+    public int MaxValue { get; set; }
 
     public Question(){}
     public Question(string content)
     {
         Content = content;
     }
-    
 }

@@ -7,72 +7,17 @@ namespace UI_MVC.Controllers
 {
     public class QuestionController : Controller
     {
-        private readonly IManager<Question> _manager;
+        private readonly IQuestionManager _questionManager;
 
-        public QuestionController(IManager<Question> manager)
+        public QuestionController(IQuestionManager questionManager)
         {
-            _manager = manager;
+            _questionManager = questionManager;
         }
-
-        public async Task<IActionResult> Flow()
-        {
-            var questions = _manager.GetAll();
-
-            var currentQuestion = questions.FirstOrDefault();
-
-            var questionViewModel = new QuestionViewModel
-            {
-                // Map properties from currentQuestion to questionViewModel
-            };
-
-            return View(questionViewModel);
-        }
-
-        [HttpPost]
-        public IActionResult Flow(int questionId, int answerId)
-        {
-            if (ModelState.IsValid)
-            {
-                _manager.ProcessAnswer(questionId, answerId);
-
-                return RedirectToAction("NextQuestion");
-            }
-
-            return View();
-        }
-
-        public IActionResult NextQuestion()
-        {
-            var nextQuestion = _manager.GetNextQuestion();
-
-            if (nextQuestion == null)
-            {
-                return RedirectToAction("ThankYou");
-            }
-
-            var questionViewModel = new QuestionViewModel
-            {
-                // Map properties from nextQuestion to questionViewModel
-            };
-
-            return View("Flow", questionViewModel);
-        }
-
+        
         public IActionResult ThankYou()
         {
             return View();
         }
-
-        [HttpPost]
-        public IActionResult SubmitAnswer(OpenQuestionViewModel model)
-        {
-            if (ModelState.IsValid)
-            {
-                // Verwerk het ingediende antwoord hier, bijvoorbeeld door het op te slaan in de database
-                return RedirectToAction("ThankYou");
-            }
-
-            return RedirectToAction("ThankYou");
-        }
+        
     }
 }
