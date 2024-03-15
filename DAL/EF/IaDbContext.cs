@@ -97,8 +97,8 @@ public class IaDbContext : DbContext
         
         modelBuilder.Entity<Option>()
             .HasOne(o => o.Question)
-            .WithMany(q => q.Choices)
-            .IsRequired();
+            .WithMany(q => q.Option)
+            .IsRequired(false);
         
         /*modelBuilder.Entity<Note>()
             .HasOne(n => n.Answer)

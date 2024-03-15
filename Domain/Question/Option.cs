@@ -6,7 +6,7 @@ public class Option
     public string Text { get; set; }
     public int? NextQuestionId { get; set; }
 
-    public MultipleChoiceQuestion Question { get; set; }
+    public Question Question { get; set; }
 
     public override string ToString()
     {

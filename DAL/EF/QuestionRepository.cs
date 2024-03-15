@@ -2,6 +2,7 @@ using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -22,8 +23,7 @@ public class QuestionRepository : IQuestionRepository
 
     public Question ReadQuestion(int id)
     {
-        throw new NotImplementedException();
-    }
+        return _context.Questions.Include(q => q.Option).FirstOrDefault(q => q.Id == id);    }
 
     public Question CreateQuestions(Question entity)
     {

@@ -5,15 +5,3 @@
     <title>Multiple choice Vraag</title>
 </head>
 <h2>@Model.Content</h2>
-<form asp-action="SubmitAnswer" method="post">
-    <input type="hidden" name="Id" value="@Model.Id"/>
-    
-    @foreach (var option in Model.Options.Select((value, index) => new {Value = value, Index = index}))
-    {
-        <div>
-            <input type="checkbox" name="Answers" value="@option.Index" id="@($"option_{option.Index}")"/>
-            <label for="@($"option_{option.Index}")">@option.Value</label>
-        </div>
-    }
-    <button type="submit">Submit</button>
-</form>

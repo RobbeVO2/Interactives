@@ -4,9 +4,9 @@ public class MultipleChoiceQuestion : Question
 {
     public List<Option> Choices { get; set; }
 
-    public MultipleChoiceQuestion()
+    public MultipleChoiceQuestion() : base()
     {
-        Type = "Multiple choice";
+        Type = "MultipleChoice";
     }
 
     public void ShowQuestion()

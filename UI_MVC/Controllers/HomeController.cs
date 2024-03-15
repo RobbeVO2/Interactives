@@ -25,16 +25,6 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult RangeQuestion()
-    {
-        var viewModel = new RangeQuestionViewModel
-        {
-            QuestionText = "Dit is het leukste vak dat ik ooit heb gevolgd.",
-            SelectedValue = 0
-        };
-        return View(viewModel);
-    }
-
     public IActionResult OpenQuestion()
 {
     var viewModel = new OpenQuestionViewModel

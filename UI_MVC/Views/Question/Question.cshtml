@@ -1,0 +1,37 @@
+﻿@model IA.Domain.Question.Question
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question</title>
+    <link rel="stylesheet" href="/css/RangeQuestion.css">
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+<h2>@Model.Type</h2>
+
+@{
+    switch (Model.Type)
+    {
+        // case "OpenQuestion":
+        //  @Html.Partial("", Model)
+        //  break;
+        case "Range":
+            @Html.Partial("RangeQuestionPartial", Model)
+            break;
+         case "MultipleChoice": 
+            @Html.Partial("MultipleChoiceQuestionPartial" , Model)
+             break;
+        // Voeg hier extra cases toe voor andere vraagtypes
+        default:
+            <p>Onbekend vraagtype</p>
+            break;
+    }
+}
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="/js/RangeQuestion.js"></script>
+</body >
+</html >
