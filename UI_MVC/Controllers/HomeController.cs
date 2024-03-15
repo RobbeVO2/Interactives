@@ -15,8 +15,20 @@ public class HomeController : Controller
         return View();
     }
 
+    [HttpGet]
     public IActionResult Contact()
     {
+        return View();
+    }
+
+    [HttpPost]
+    public IActionResult Contact(ContactViewModel viewModel)
+    {
+        if (ModelState.IsValid)
+        {
+            return RedirectToAction("Index");
+        }
+
         return View();
     }
 
