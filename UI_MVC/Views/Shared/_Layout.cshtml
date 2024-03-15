@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - UI_MVC</title>
     <script src="~/dist/site.entry.js" defer></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    <link rel="stylesheet" href="~/dist/site.css"/>
 </head>
 <body>
 <header>
@@ -17,6 +19,7 @@
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav">
                     <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     <a class="nav-link" asp-controller="Home" asp-action="UserResponse">UserResponse</a>
 
                     <a class="nav-link" asp-controller="Home" asp-action="RangeQuestion">RangeQuestion</a>
@@ -39,6 +42,5 @@
         &copy; 2024 - UI_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
     </div>
 </footer>
-@await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>
