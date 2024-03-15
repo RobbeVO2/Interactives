@@ -6,10 +6,10 @@ namespace IA.BL.Implementation;
 
 public class QuestionManager : IQuestionManager
 {
-    private readonly IRepository<Question> _questionRepository;
-    private readonly IRepository<Answer> _answerRepository;
+    private readonly IQuestionRepository _questionRepository;
+    private readonly IAnswerRepository _answerRepository;
 
-    public QuestionManager(IRepository<Question> questionRepository, IRepository<Answer> answerRepository)
+    public QuestionManager(IQuestionRepository questionRepository, IAnswerRepository answerRepository)
     {
         _questionRepository = questionRepository;
         _answerRepository = answerRepository;
@@ -17,20 +17,20 @@ public class QuestionManager : IQuestionManager
     public void ProcessAnswer(int questionId, int answerId)
     {
         // Retrieve the question
-        var question = _questionRepository.ReadById(questionId);
+        var question = _questionRepository.ReadQuestion(questionId);
 
         // Assuming you have an _answerRepository field of type IRepository<Answer>
-        var answer = _answerRepository.ReadById(answerId);
+        var answer = _answerRepository.ReadAnswer(answerId);
 
         if (question != null && answer != null)
         {
             // Update the question to indicate that it has been answered
             question.IsAnswered = true;
-            _questionRepository.Update(question);
+            _questionRepository.UpdateQuestion(question);
 
             // Save the user's answer to the database
-            answer.Question = _questionRepository.ReadById(questionId);
-            _answerRepository.Update(answer);
+            answer.Question = _questionRepository.ReadQuestion(questionId);
+            _answerRepository.UpdateAnswer(answer);
         }
     }
 
@@ -41,33 +41,33 @@ public class QuestionManager : IQuestionManager
 
     public Question GetQuestion(int id)
     {
-        return _questionRepository.ReadById(id);
+        return _questionRepository.ReadQuestion(id);
     }
 
     public IQueryable<Question> GetAllQuestions()
     {
-        return _questionRepository.ReadAll();
+        return _questionRepository.ReadAllQuestions();
     }
 
     public void AddQuestion(Question question)
     {
-        _questionRepository.Create(question);
+        _questionRepository.CreateQuestions(question);
     }
 
     public void UpdateQuestion(Question question)
     {
-        _questionRepository.Update(question);
+        _questionRepository.UpdateQuestion(question);
     }
 
     public void DeleteQuestion(int id)
     {
-        _questionRepository.Delete(id);
+        _questionRepository.DeleteQuestion(id);
     }
 
     public Task<Question> GetNextQuestion()
     {
         // Retrieve all questions
-        var allQuestions = _questionRepository.ReadAll();
+        var allQuestions = _questionRepository.ReadAllQuestions();
 
         // Find the first question that hasn't been answered yet
         var nextQuestion = allQuestions.FirstOrDefault(q => !q.IsAnswered);

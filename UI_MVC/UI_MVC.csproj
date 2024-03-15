@@ -37,4 +37,8 @@
       <ProjectReference Include="..\Domain\Domain.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+      <Compile Remove="Controllers\UserController.cs" />
+    </ItemGroup>
+
 </Project>

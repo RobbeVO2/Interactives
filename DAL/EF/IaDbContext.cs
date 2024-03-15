@@ -14,7 +14,7 @@ public class IaDbContext : DbContext
     public DbSet<Flow> Flows { get; set; }
     public DbSet<Subtheme> Subthemes { get; set; }
     public DbSet<Project> Projects { get; set; }
-    public DbSet<User> Users { get; set; }
+    
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
@@ -33,7 +33,7 @@ public class IaDbContext : DbContext
         
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=KdGpSAN1");
+            optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234");
             
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
@@ -83,10 +83,7 @@ public class IaDbContext : DbContext
             st.HasKey(subthema => subthema.Id);
         });
         
-        modelBuilder.Entity<User>(u =>
-        {
-            u.HasKey(user => user.Id);
-        });
+        
         
         modelBuilder.Entity<Answer>()
             .HasOne(a => a.Question)
@@ -111,12 +108,6 @@ public class IaDbContext : DbContext
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
-            .IsRequired();
-
-        //it's still weird to me that a user can only have 1 session/runthrough of a flow especially the "begeleider"
-        modelBuilder.Entity<User>()
-            .HasOne(u => u.Session)
-            .WithMany(se => se.Users)
             .IsRequired();
         
         modelBuilder.Entity<Session>()
