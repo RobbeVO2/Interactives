@@ -1,4 +1,4 @@
-﻿@model OpenQuestionViewModel
+﻿@model IA.Domain.Question.Question
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +7,30 @@
 </head>
 <form asp-action="SubmitAnswer" method="post">
     <div>
-        <label>@Model.QuestionText</label>
+        <label>@Model.Content</label>
         <textarea asp-for="AnswerText"></textarea>
     </div>
     <button type="submit">Submit</button>
 </form>
+
+<div class="extra-info-accordion">
+    <div class="extra-info-entry">
+        <h3>Extra Info?</h3>
+        
+        <svg width="15" height="10" viewBox="0 0 42 25">
+            <path d="M3 3L21 21L39 3" stroke="white" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+    </div>
+    <div class="extra-info-expansion">
+        <p>
+            
+        </p>
+    </div>
+</div>
+
+@section Scripts
+{
+    <script src="js/extraInfo.js"></script>
+}
+
 
