@@ -13,10 +13,12 @@ builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
 builder.Services.AddScoped<IAnswerRepository, AnswerRepository>();
 builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<ISubThemeRepository, SubThemeRepository>();
+builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
 builder.Services.AddScoped<IAnswerManager, AnswerManager>();
 builder.Services.AddScoped<IProjectManager, ProjectManager>();
+builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddControllersWithViews();
 
