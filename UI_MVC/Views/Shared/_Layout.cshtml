@@ -18,10 +18,12 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav">
-                    <a class="nav-link active" aria-current="page" href="#">Home</a>
-                    <a class="nav-link" href="#over-het-project">Over het Project</a>
-                    <a class="nav-link" href="#hoe-het-werkt">Hoe het Werkt</a>
-                    <a class="nav-link" href="#contact">Contact</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="UserResponse">UserResponse</a>
+
+                    <a class="nav-link" asp-controller="Home" asp-action="RangeQuestion">RangeQuestion</a>
+
+                    <a class="nav-link" asp-controller="Home" asp-action="OpenQuestion">Open Question</a>
                 </div>
             </div>
         </div>
