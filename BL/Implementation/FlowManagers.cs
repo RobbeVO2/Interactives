@@ -5,35 +5,35 @@ namespace IA.BL.Implementation;
 
 public class FlowManager : IFlowManager
 {
-    private readonly IRepository<Flow> _flowRepository;
+    private readonly IFlowRepository _flowRepository;
 
-    public FlowManager(IRepository<Flow> flowRepository)
+    public FlowManager(IFlowRepository flowRepository)
     {
         _flowRepository = flowRepository;
     }
 
     public Flow GetFlow(int id)
     {
-        return _flowRepository.ReadById(id);
+        return _flowRepository.ReadFlow(id);
     }
 
     public IQueryable<Flow> GetAllFlows()
     {
-        return _flowRepository.ReadAll();
+        return _flowRepository.ReadAllFlows();
     }
 
     public void AddFlow(Flow flow)
     {
-       _flowRepository.Create(flow);
+       _flowRepository.CreateFlow(flow);
     }
 
     public void UpdateFlow(Flow flow)
     {
-        _flowRepository.Update(flow);
+        _flowRepository.UpdateFlow(flow);
     }
 
     public void DeleteFlow(int id)
     {
-        _flowRepository.Delete(id);
+        _flowRepository.DeleteFlow(id);
     }
 }

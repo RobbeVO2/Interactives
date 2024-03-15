@@ -1,3 +1,6 @@
+using IA.BL;
+using IA.BL.Implementation;
+using IA.DAL;
 using IA.DAL.EF;
 using Microsoft.EntityFrameworkCore;
 
@@ -5,7 +8,18 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
     optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234"));
-
+builder.Services.AddScoped<IFlowRepository, FlowRepository>();
+builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
+builder.Services.AddScoped<IAnswerRepository, AnswerRepository>();
+builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
+builder.Services.AddScoped<ISubThemeRepository, SubThemeRepository>();
+builder.Services.AddScoped<IOptionRepository, OptionRepository>();
+builder.Services.AddScoped<IFlowManager, FlowManager>();
+builder.Services.AddScoped<IQuestionManager, QuestionManager>();
+builder.Services.AddScoped<IAnswerManager, AnswerManager>();
+builder.Services.AddScoped<IProjectManager, ProjectManager>();
+builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
+builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

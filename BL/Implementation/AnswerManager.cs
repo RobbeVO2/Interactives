@@ -5,35 +5,35 @@ namespace IA.BL.Implementation;
 
 public class AnswerManager : IAnswerManager
 {
-    private readonly IRepository<Answer> _answerRepository;
+    private readonly IAnswerRepository _answerRepository;
 
-    public AnswerManager(IRepository<Answer> answerRepository)
+    public AnswerManager(IAnswerRepository  answerRepository)
     {
         _answerRepository = answerRepository;
     }
     
     public Answer GetAnswer(int id)
     {
-        return _answerRepository.ReadById(id);
+        return _answerRepository.ReadAnswer(id);
     }
 
     public IQueryable<Answer> GetAllAnswers()
     {
-        return _answerRepository.ReadAll();
+        return _answerRepository.ReadAllAnswers();
     }
 
     public void AddAnswer(Answer answer)
     {
-        _answerRepository.Create(answer);
+        _answerRepository.CreateAnswer(answer);
     }
 
     public void UpdateAnswer(Answer answer)
     {
-        _answerRepository.Update(answer);
+        _answerRepository.UpdateAnswer(answer);
     }
 
     public void DeleteAnswer(int id)
     {
-        _answerRepository.Delete(id);
+        _answerRepository.DeleteAnswer(id);
     }
 }
