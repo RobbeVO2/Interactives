@@ -9,7 +9,7 @@
     @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
     {
         <div>
-            <input type="radio" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
+            <input type="checkbox" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
             <label for="@($"option{(int)option.Index}")">@option.Value</label>
         </div>
     }
@@ -20,19 +20,22 @@
         // Prevent the default form submission
         event.preventDefault();
 
-        // Get the selected radio button
-        var selectedRadioButton = document.querySelector('input[name="Answers"]:checked');
+        var selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked');
 
-        // Get the label that corresponds to the selected radio button
-        var correspondingLabel = document.querySelector('label[for="' + selectedRadioButton.id + '"]');
+        var answerTexts = Array.from(selectedCheckboxes).map(function(checkbox) {
+                    // Get the label that corresponds to the checkbox
+                    var correspondingLabel = document.querySelector('label[for="' + checkbox.id + '"]');
+                    // Get the text content of the label
+                    return correspondingLabel.textContent;
+                });
 
         // Get the text content of the label
-        var answerText = correspondingLabel.textContent;
-
+        var answerText = answerTexts.join(', ');
+        
         // Set the value of the answerText input field
         document.getElementById('answerText').value = answerText;
-
-        // Submit the form
-        this.submit();
+        
+      // Submit the form
+      this.submit();
     });
 </script>
