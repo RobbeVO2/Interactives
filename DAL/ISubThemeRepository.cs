@@ -1,4 +1,4 @@
-using IA.Domain;
+﻿using IA.Domain;
 
 namespace IA.DAL;
 
@@ -13,4 +13,5 @@ public interface ISubThemeRepository
     public void UpdateSubTheme(Subtheme entity);
 
     public void DeleteSubTheme(int id);
+    public Subtheme ReadSubThemeWithQuestions(int id);
 }

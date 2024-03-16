@@ -36,4 +36,8 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.DeleteFlow(id);
     }
+    public Flow GetFlowWithSubThemes(int id)
+    {
+        return _flowRepository.ReadFlowWithSubThemes(id);
+    }
 }

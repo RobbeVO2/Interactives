@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -14,12 +15,12 @@ public class SubThemeRepository : ISubThemeRepository
 
     public IQueryable<Subtheme> ReadAllSubThemes()
     {
-        throw new NotImplementedException();
+        return _context.Subthemes;
     }
 
     public Subtheme ReadSubTheme(int id)
     {
-        throw new NotImplementedException();
+        return _context.Subthemes.Find(id);
     }
 
     public Subtheme CreateSubTheme(Subtheme entity)
@@ -35,5 +36,10 @@ public class SubThemeRepository : ISubThemeRepository
     public void DeleteSubTheme(int id)
     {
         throw new NotImplementedException();
+    }
+
+    public Subtheme ReadSubThemeWithQuestions(int id)
+    {
+        return _context.Subthemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
 }

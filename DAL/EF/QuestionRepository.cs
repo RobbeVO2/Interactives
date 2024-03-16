@@ -39,4 +39,9 @@ public class QuestionRepository : IQuestionRepository
     {
         throw new NotImplementedException();
     }
+
+    public Question ReadQuestionWithSubTheme(int id)
+    {
+        return _context.Questions.Include(q => q.Option).Include(q => q.Subtheme).FirstOrDefault(q => q.Id == id);
+    }
 }

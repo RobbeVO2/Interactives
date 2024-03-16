@@ -9,15 +9,17 @@ namespace UI_MVC.Controllers
     public class QuestionController : Controller
     {
         private readonly IQuestionManager _questionManager;
+        private readonly ISubThemeManager _subThemeManager;
 
-        public QuestionController(IQuestionManager questionManager)
+        public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager)
         {
             _questionManager = questionManager;
+            _subThemeManager = subThemeManager;
         }
 
         public IActionResult Question(int id)
         {
-            var question = _questionManager.GetQuestion(id);
+            Question question = _questionManager.GetQuestionWithSubtheme(id);
             if (question == null)
             {
                 return NotFound();

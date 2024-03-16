@@ -33,7 +33,7 @@ public class IaDbContext : DbContext
         
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234");
+            optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=KdGpSAN1");
             
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
@@ -115,15 +115,15 @@ public class IaDbContext : DbContext
             .WithMany(f => f.Sessions)
             .IsRequired();
         
-        modelBuilder.Entity<Subtheme>()
-            .HasOne(st => st.Flow)
-            .WithMany(f => f.Subthemes)
-            .IsRequired();
+        modelBuilder.Entity<Flow>()
+            .HasMany(st => st.Subthemes)
+            .WithOne(f => f.Flow)
+            .IsRequired(false);
         
         modelBuilder.Entity<Flow>()
             .HasOne(f => f.Project)
             .WithMany(p => p.Flows)
-            .IsRequired();
+            .IsRequired(false);
     }
 
     public bool CreateDatabase(bool deleteDb)

@@ -1,0 +1,20 @@
+﻿@model IEnumerable<IA.Domain.Flow>
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Flows</h2>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>select</th>
+    </tr>
+    @foreach (var flow in @Model )
+    {
+        <tr>
+            <td>@flow.Name</td>
+            <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id">select</a></td>
+        </tr>
+    }
+</table>

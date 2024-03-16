@@ -13,4 +13,7 @@ public interface IFlowManager
     void UpdateFlow(Flow flow);
     
     void DeleteFlow(int id);
+    public Flow GetFlowWithSubThemes(int id);
+
+
 }
