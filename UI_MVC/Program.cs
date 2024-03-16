@@ -7,7 +7,7 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-    optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234"));
+    optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=KdGpSAN1"));
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();

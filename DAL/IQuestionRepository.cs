@@ -1,4 +1,4 @@
-﻿using IA.Domain;
+using IA.Domain;
 using IA.Domain.Question;
 
 namespace IA.DAL;
@@ -13,4 +13,5 @@ public interface IQuestionRepository
     public void UpdateQuestion(Question entity);
 
     public void DeleteQuestion(int id);
+    Question ReadQuestionWithSubTheme(int id);
 }

@@ -1,0 +1,20 @@
+﻿@model IA.Domain.Flow
+
+@{
+    ViewBag.Title = "choose subtheme";
+    Layout = "_Layout";
+}
+<h2>Subthemes of @Model.Name</h2>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>select</th>
+    </tr>
+    @foreach (var subtheme in Model.Subthemes)
+    {
+        <tr>
+            <td>@subtheme.Title</td>
+            <td><a asp-controller="Question" asp-action="Question" asp-route-Id=@subtheme.Questions.First().Id>Select</a></td>
+        </tr>
+    }
+</table>

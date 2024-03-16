@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -13,12 +14,12 @@ public class FlowRepository : IFlowRepository
 
     public IQueryable<Flow> ReadAllFlows()
     {
-        throw new NotImplementedException();
+        return _context.Flows;
     }
 
     public Flow ReadFlow(int id)
     {
-        throw new NotImplementedException();
+        return _context.Flows.FirstOrDefault(f => f.Id == id);
     }
 
     public Flow CreateFlow(Flow entity)
@@ -34,5 +35,10 @@ public class FlowRepository : IFlowRepository
     public void DeleteFlow(int id)
     {
         throw new NotImplementedException();
+    }
+
+    public Flow ReadFlowWithSubThemes(int id)
+    {
+        return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
     }
 }

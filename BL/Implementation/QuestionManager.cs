@@ -1,4 +1,5 @@
 ﻿using IA.DAL;
+using IA.Domain.Question;
 using IA.Domain;
 using IA.Domain.Question;
 
@@ -37,6 +38,11 @@ public class QuestionManager : IQuestionManager
     public void SaveRangeQuestion(RangeQuestion rangeQuestion)
     {
         throw new NotImplementedException();
+    }
+
+    public Question GetQuestionWithSubtheme(int id)
+    {
+        return _questionRepository.ReadQuestionWithSubTheme(id);
     }
 
     public void SaveMultipleChoice(Answer answer)

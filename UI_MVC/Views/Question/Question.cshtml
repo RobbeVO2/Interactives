@@ -6,8 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Question</title>
-    <link rel="stylesheet" href="/css/RangeQuestion.css">
     <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/Collapsible.css">
 </head>
 <body>
 <h2>@Model.Type</h2>
@@ -33,7 +33,21 @@
             break;
     }
 }
-
+<details>
+    <summary>
+        info about the subtheme: @Model.Subtheme.Title
+        <span class="icon">^</span>
+    </summary>
+   
+     @if(Model.Subtheme.Description != null)
+     {
+         <p>@Model.Subtheme.Description</p>
+     }
+     else
+     {
+         <p>No description available</p>
+     }
+</details>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="/js/RangeQuestion.js"></script>
 </body >

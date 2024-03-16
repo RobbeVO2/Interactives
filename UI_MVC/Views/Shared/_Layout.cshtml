@@ -12,20 +12,17 @@
 <header>
     <nav class="navbar navbar-expand-lg navbar-light bg-light">
         <div class="container-fluid">
-            <a class="navbar-brand" href="#">PHYGITAL</a>
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">PHYGITAL</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav">
                     <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
-                    <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Contact">Contact</a>
                     <a class="nav-link" asp-controller="Home" asp-action="UserResponse">UserResponse</a>
+                    <a class="nav-link" asp-controller="Flow" asp-action="Index">choose Flow</a>
 
-                    <a class="nav-link" asp-controller="Question" asp-action="Question" asp-route-id="3">RangeQuestion</a>
-
-                    <a class="nav-link" asp-controller="Question" asp-action="Question" asp-route-id="2">Open Question</a>
-                    <a class="nav-link" asp-controller="Question" asp-action="Question" asp-route-id="1">MultipleChoiceQuestion</a>
+                    
                 </div>
             </div>
         </div>
