@@ -41,10 +41,15 @@ public static class DataSeeder
         var o5 = new Option { Text = "Geen idee voor wie ik moet stemmen"};
         q1.Option = new List<Option> { o1, o2, o3, o4, o5 };
 
-        var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
+        var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?"};
         var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
+        
+        q1.NextQuestionId = 2;
+        q2.NextQuestionId = 3;
+        q3.NextQuestionId = 4;
+        q4.NextQuestionId = 5;
 
         
 

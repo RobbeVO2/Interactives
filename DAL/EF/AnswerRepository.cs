@@ -48,4 +48,15 @@ public class AnswerRepository : IAnswerRepository
         
         _context.SaveChanges();
     }
+
+    public void CreateAnswerToMultipleChoiceQuestion(int questionId, int answerId)
+    {
+        var question = _context.Questions.Find(questionId);
+        _context.Answers.Add(new Answer()
+        {
+            Question = question,
+            Id = answerId
+        });
+        _context.SaveChanges();
+    }
 }

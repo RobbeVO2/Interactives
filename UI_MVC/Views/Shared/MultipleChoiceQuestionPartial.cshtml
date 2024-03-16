@@ -1,15 +1,38 @@
 ﻿@model IA.Domain.Question.Question
 
-<form asp-action="ThankYou" asp-controller="Question" method="post">
-    <input type="hidden" name="Id" value="@Model.Id"/>
+<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
+    <input type="hidden" name="questionId" value="@Model.Id"/>
+    <input type="hidden" id="answerText" name="answerText"/>
+
 
     <h2>@Model.Content</h2>
-    @foreach (var option in Model.Option.Select((value, index) => new {Value = value, Index = index}))
+    @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
     {
         <div>
-            <input type="radio" name="Answers" value="@option.Index" id="@($"option_{(int)option.Index}")"/>
-            <label for="@($"option_{(int)option.Index}")">@option.Value</label>
+            <input type="radio" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
+            <label for="@($"option{(int)option.Index}")">@option.Value</label>
         </div>
     }
     <button type="submit">Submit</button>
 </form>
+<script>
+    document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
+        // Prevent the default form submission
+        event.preventDefault();
+
+        // Get the selected radio button
+        var selectedRadioButton = document.querySelector('input[name="Answers"]:checked');
+
+        // Get the label that corresponds to the selected radio button
+        var correspondingLabel = document.querySelector('label[for="' + selectedRadioButton.id + '"]');
+
+        // Get the text content of the label
+        var answerText = correspondingLabel.textContent;
+
+        // Set the value of the answerText input field
+        document.getElementById('answerText').value = answerText;
+
+        // Submit the form
+        this.submit();
+    });
+</script>

@@ -31,7 +31,7 @@ namespace UI_MVC.Controllers
         {
             return View();
         }
-        public IActionResult SubmitAnswer(int id, List<int> answers)
+        public IActionResult SubmitAnswer(int id, string answers)
         {
             var question = _questionManager.GetQuestion(id);
             if (question == null)
@@ -39,11 +39,16 @@ namespace UI_MVC.Controllers
                 return NotFound();
             }
 
-            // Save the user's answers...
-            // This is just a placeholder. Replace this with your actual implementation.
-            Console.WriteLine($"Question ID: {id}, Answers: {string.Join(", ", answers)}");
+            if (question.NextQuestionId != 0)
+            {
+                return RedirectToAction("Question", _questionManager.GetQuestion(question.NextQuestionId));
+            }
+           
+            
+            Console.WriteLine($"Question ID: {id}, Answers: {answers}");
 
             return RedirectToAction("ThankYou");
         }
+        
     }
 }

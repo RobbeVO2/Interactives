@@ -8,6 +8,7 @@ public class Question
     public string Content { get; set; }
     public string Type { get; set; }
     public bool IsAnswered { get; set; }
+    public int NextQuestionId { get; set; }
 
     public List<Answer> Answers { get; set; }
     public Subtheme Subtheme { get; set; }

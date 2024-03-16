@@ -7,12 +7,14 @@ namespace UI_MVC.Controllers;
 public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
+    private readonly IQuestionManager _questionManager;
     
-    public AnswerController(IAnswerManager answerManager)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager)
     {
         _answerManager = answerManager;
+        _questionManager = questionManager;
     }
-    // GET
+   
     public IActionResult Index()
     {
         return View();
@@ -20,9 +22,22 @@ public class AnswerController : Controller
     
     
     [HttpPost]
-    public IActionResult AddAnswerToOpenQuestion(int questionId, string answerText)
+    public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
-        _answerManager.AddAnswerToOpenQuestion(questionId, answerText);
+        _answerManager.AddAnswerToQuestion(questionId, answerText);
+        var question = _questionManager.GetQuestion(questionId);
+        if (question.NextQuestionId != 0)
+        {
+            return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
+        }
+        
+        return RedirectToAction("ThankYou", "Question");
+    }
+    
+    [HttpPost]
+    public IActionResult AddAnswerToMultipleChoiceQuestion(int questionId, int answerId)
+    {
+        _answerManager.AddAnswerToMultipleChoiceQuestion(questionId, answerId);
         return Ok();
     }
    

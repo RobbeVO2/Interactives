@@ -38,8 +38,13 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public void AddAnswerToOpenQuestion(int questionId, string answerText)
+    public void AddAnswerToQuestion(int questionId, string answerText)
     {
         _answerRepository.CreateAnswerToOpenQuestion(questionId, answerText);
+    }
+
+    public void AddAnswerToMultipleChoiceQuestion(int questionId, int answerId)
+    {
+        _answerRepository.CreateAnswerToMultipleChoiceQuestion(questionId, answerId);
     }
 }

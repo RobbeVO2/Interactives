@@ -19,4 +19,5 @@ public interface IAnswerRepository
     
     public void CreateAnswerToOpenQuestion(int questionId, string answerText);
 
+    void CreateAnswerToMultipleChoiceQuestion(int questionId, int answerId);
 }

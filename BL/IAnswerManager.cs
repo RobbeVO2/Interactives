@@ -15,6 +15,7 @@ public interface IAnswerManager
     
     void DeleteAnswer(int id);
     
-    void AddAnswerToOpenQuestion(int questionId, string answerText);
-    
+    void AddAnswerToQuestion(int questionId, string answerText);
+
+    void AddAnswerToMultipleChoiceQuestion(int questionId, int answerId);
 }
