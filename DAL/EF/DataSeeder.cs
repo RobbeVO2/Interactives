@@ -13,12 +13,12 @@ public static class DataSeeder
     {
         var pr1 = new Project
         {
-            Name = "TestProject", StartDate = new DateTime(2024, 3, 22), EndDate = new DateTime(2024, 6, 26),
+            Name = "TestProject", StartDate = new DateOnly(2024, 3, 22), EndDate = new DateOnly(2024, 6, 26),
             Description = "Testproject for devs"
         };
         var pr2 = new Project
         {
-            Name = "Verkiezingen", StartDate = new DateTime(2024, 6, 26),
+            Name = "Verkiezingen", StartDate = new DateOnly(2024, 6, 26),
             Description =
                 "Project bedoeld voor verzamelen informatie omtrend verkiezingsvoorkeuren jongeren op vlak van gemeentebestuur"
         };
