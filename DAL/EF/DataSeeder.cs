@@ -28,7 +28,7 @@ public static class DataSeeder
         var su2 = new Subtheme
             { Title = "Milieu", Description = "Alle informatie van belang van milieubewustheid tot eigen input" };
         var su3 = new Subtheme { Title = "Technologie" };
-
+        var su4 = new Subtheme { Title = "Verkiezingen" };
         var q1 = new MultipleChoiceQuestion
         {
             Content = "Jij gaf aan dat je waarschijnlijk niet zal gaan stemmen. Om welke reden(en) komt dit?",
@@ -45,11 +45,26 @@ public static class DataSeeder
         var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
+        var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
+        var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
+        var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen.", Minimum = 1, Maximum = 5 };
+        var q9 = new OpenQuestion
+        {
+            Content =
+                "Als jij de begroting van je stad of gemeente zou opmaken, waar zou je dan in de komende jaren vooral op inzetten?"
+        };
+        var q10 = new RangeQuestion
+            { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd", Minimum = 1, Maximum = 5 };
         
         q1.NextQuestionId = 2;
         q2.NextQuestionId = 3;
         q3.NextQuestionId = 4;
         q4.NextQuestionId = 5;
+        q5.NextQuestionId = 6;
+        q6.NextQuestionId = 7;
+        q7.NextQuestionId = 8;
+        q8.NextQuestionId = 9;
+        q9.NextQuestionId = 10;
 
         
 
@@ -90,7 +105,8 @@ public static class DataSeeder
         fl2.Subthemes = new List<Subtheme>
         {
             su2,
-            su3
+            su3, 
+            su4
         };
         fl2.Sessions = new List<Session>
         {
@@ -132,20 +148,21 @@ public static class DataSeeder
         };
 
         q5.Subtheme = su3;
-
+        q6.Subtheme = su4;
+        q7.Subtheme = su4;
+        q8.Subtheme = su4;
+        q9.Subtheme = su4;
+        q10.Subtheme = su4;
         
-
         an1.Question = q4;
-
         an2.Question = q4;
 
         se1.Flow = fl1;
-
         se2.Flow = fl2;
 
         dbContext.Projects.AddRange(pr1, pr2);
-        dbContext.Subthemes.AddRange(su1, su2, su3);
-        dbContext.Questions.AddRange(q1, q2, q3, q4, q5);
+        dbContext.Subthemes.AddRange(su1, su2, su3, su4);
+        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10);
         dbContext.Options.AddRange(o1, o2, o3, o4, o5);
 
         dbContext.Answers.AddRange(an1, an2);
