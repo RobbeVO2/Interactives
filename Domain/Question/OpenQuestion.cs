@@ -4,7 +4,7 @@ public class OpenQuestion : Question
 {
     public OpenQuestion()
     {
-        Type = "Open";
+        Type = Type.Open;
     }
 
     public void ShowQuestion()

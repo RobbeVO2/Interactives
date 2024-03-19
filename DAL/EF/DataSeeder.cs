@@ -55,6 +55,17 @@ public static class DataSeeder
         };
         var q10 = new RangeQuestion
             { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd", Minimum = 1, Maximum = 5 };
+        var q11 = new SingleChoiceQuestion
+        {
+            Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
+        
+        var o6 = new Option { Text = "CD&V" };
+        var o7 = new Option { Text = "N-VA" };
+        var o8 = new Option { Text = "Vlaams Belang"};
+        var o9 = new Option { Text = "Groen"};
+        var o10 = new Option { Text = "Open VLD"};
+        var o11 = new Option { Text = "PVDA"};
+        q11.Option = new List<Option> { o6, o7, o8, o9, o10, o11 };
         
         q1.NextQuestionId = 2;
         q2.NextQuestionId = 3;
@@ -65,6 +76,7 @@ public static class DataSeeder
         q7.NextQuestionId = 8;
         q8.NextQuestionId = 9;
         q9.NextQuestionId = 10;
+        q10.NextQuestionId = 11;
 
         
 
@@ -153,6 +165,7 @@ public static class DataSeeder
         q8.Subtheme = su4;
         q9.Subtheme = su4;
         q10.Subtheme = su4;
+        q11.Subtheme = su4;
         
         an1.Question = q4;
         an2.Question = q4;
@@ -162,8 +175,8 @@ public static class DataSeeder
 
         dbContext.Projects.AddRange(pr1, pr2);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4);
-        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5);
+        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11);
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Flows.AddRange(fl1, fl2);

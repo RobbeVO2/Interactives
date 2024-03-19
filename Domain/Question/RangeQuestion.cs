@@ -7,7 +7,7 @@ public class RangeQuestion : Question
 
     public RangeQuestion()
     {
-        Type = "Range";
+        Type = Type.Range;
     }
 
     public void ShowQuestion()

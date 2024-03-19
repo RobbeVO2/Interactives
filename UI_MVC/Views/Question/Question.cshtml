@@ -1,4 +1,5 @@
-﻿@model IA.Domain.Question.Question
+﻿@using Type = IA.Domain.Question.Type
+@model IA.Domain.Question.Question
 
 <!DOCTYPE html>
 <html lang="en">
@@ -18,16 +19,18 @@
         // case "OpenQuestion":
         //  @Html.Partial("", Model)
         //  break;
-        case "Range":
+        case Type.Range:
             @Html.Partial("RangeQuestionPartial", Model)
             break;
-        case "MultipleChoice":
+        case Type.MultipleChoice:
             @Html.Partial("MultipleChoiceQuestionPartial", Model)
             break;
-        case "Open":
+        case Type.Open:
             @Html.Partial("_OpenQuestionPartial", Model)
             break;
-        // Voeg hier extra cases toe voor andere vraagtypes
+        case Type.SingleChoice:
+            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            break;
         default:
             <p>Onbekend vraagtype</p>
             break;

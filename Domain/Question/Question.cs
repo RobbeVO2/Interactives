@@ -6,7 +6,7 @@ public class Question
 {
     public int Id { get; set; }
     public string Content { get; set; }
-    public string Type { get; set; }
+    public Type Type { get; set; }
     public bool IsAnswered { get; set; }
     public int NextQuestionId { get; set; }
 

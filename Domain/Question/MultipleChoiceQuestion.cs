@@ -6,7 +6,7 @@ public class MultipleChoiceQuestion : Question
 
     public MultipleChoiceQuestion() : base()
     {
-        Type = "MultipleChoice";
+        Type = Type.MultipleChoice;
     }
 
     public void ShowQuestion()

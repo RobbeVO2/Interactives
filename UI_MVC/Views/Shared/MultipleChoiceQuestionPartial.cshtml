@@ -1,4 +1,5 @@
-﻿@model IA.Domain.Question.Question
+﻿@using Type = IA.Domain.Question.Type
+@model IA.Domain.Question.Question
 
 <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
     <input type="hidden" name="questionId" value="@Model.Id"/>
@@ -9,7 +10,10 @@
     @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
     {
         <div>
-            <input type="checkbox" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
+            @{
+                var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
+            }
+            <input type="@inputType" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
             <label for="@($"option{(int)option.Index}")">@option.Value</label>
         </div>
     }
