@@ -9,7 +9,7 @@ namespace IA.DAL.EF;
 public class QuestionRepository : IQuestionRepository
 {
     private readonly IaDbContext _context;
-    
+
     public QuestionRepository(IaDbContext context)
     {
         _context = context;
@@ -23,7 +23,11 @@ public class QuestionRepository : IQuestionRepository
 
     public Question ReadQuestion(int id)
     {
-        return _context.Questions.Include(q => q.Option).FirstOrDefault(q => q.Id == id);    }
+        return _context.Questions.Include(q => q.Option)
+            .Include(q => q.Subtheme)
+            .ThenInclude(s => s.Flow)
+            .FirstOrDefault(q => q.Id == id);
+    }
 
     public Question CreateQuestions(Question entity)
     {
@@ -42,6 +46,9 @@ public class QuestionRepository : IQuestionRepository
 
     public Question ReadQuestionWithSubTheme(int id)
     {
-        return _context.Questions.Include(q => q.Option).Include(q => q.Subtheme).FirstOrDefault(q => q.Id == id);
+        return _context.Questions.Include(q => q.Option)
+            .Include(q => q.Subtheme)
+            .ThenInclude(s => s.Flow)
+            .FirstOrDefault(q => q.Id == id);
     }
 }

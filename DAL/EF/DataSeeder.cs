@@ -69,7 +69,8 @@ public static class DataSeeder
         
         q1.NextQuestionId = 2;
         q2.NextQuestionId = 3;
-        q3.NextQuestionId = 4;
+        q3.NextQuestionId = 1;
+        
         q4.NextQuestionId = 5;
         q5.NextQuestionId = 6;
         q6.NextQuestionId = 7;
@@ -84,8 +85,8 @@ public static class DataSeeder
         var an2 = new Answer { Content = "Slecht" };
 
 
-        var fl1 = new Flow { Name = "TestFlow", Type = "circulair" };
-        var fl2 = new Flow { Name = "Verkiezingen 2024", Type = "lineair" };
+        var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
+        var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
 
 
         var se1 = new Session

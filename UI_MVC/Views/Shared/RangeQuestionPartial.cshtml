@@ -1,4 +1,6 @@
-﻿@model IA.Domain.Question.Question
+﻿@using IA.Domain.Question
+@using Microsoft.AspNetCore.Mvc.TagHelpers
+@model IA.Domain.Question.Question
 
 <link rel="stylesheet" href="~/css/RangeQuestion.css">
 <h2>@Model.Content</h2>
@@ -22,8 +24,34 @@
     </ul>
 
     <button type="submit">Submit</button>
+    
 </form>
+@{
+    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    {
+        <div id="timer">30 seconden over</div>
+    }
+}
+
 <script>
+var flowType = "@Model.Subtheme.Flow.FlowType";
+
+   
+    if (flowType === "Circular") {
+        var countdown = 30;
+        var timerId = setInterval(function() {
+            countdown--;
+            document.getElementById('timer').innerText = countdown + " seconden over";
+
+            if (countdown <= 0) {
+                clearInterval(timerId);
+                document.getElementById('MultipleChoiceForm').submit();
+            }
+        }, 1000);
+
+        // Initieer de timer tekst
+        document.getElementById('timer').innerText = "30 seconden over";
+    }
     document.getElementById('QuestionForm').addEventListener('submit', function(event) {
         // Prevent the default form submission
         event.preventDefault();
@@ -37,4 +65,5 @@
         // Submit the form
         this.submit();
     });
+    
 </script>

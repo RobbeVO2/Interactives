@@ -16,6 +16,7 @@ public class Question
     public int MinValue { get; set; }
     public int MaxValue { get; set; }
   public IEnumerable<Option> Option { get; set; }
+  
 
     
     public Question(string content)
