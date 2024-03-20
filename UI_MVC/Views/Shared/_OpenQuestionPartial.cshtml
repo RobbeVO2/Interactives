@@ -9,8 +9,9 @@
     <link rel="stylesheet" href="/css/OpenQuestion.css">
 </head>
 <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id method="post">
+    <h2>@Model.Content</h2>
     <div>
-        <label>@Model.Content</label>
+        
         <textarea id="answerText" name="answerText"></textarea>
     </div>
     <button type="submit">Submit</button>
