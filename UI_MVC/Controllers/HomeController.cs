@@ -44,18 +44,6 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult OpenQuestion()
-{
-    var viewModel = new OpenQuestionViewModel
-    {
-        Id = 1,
-        QuestionText = "What is the capital of the Netherlands?",
-        AnswerText = ""
-    };
-
-    return View(viewModel);
-}
-
     public IActionResult UserResponse()
     {
         var viewModel = new UserResponseViewModel
@@ -66,35 +54,5 @@ public class HomeController : Controller
         };
         
         return View(viewModel);
-    }
-
-    public IActionResult MultipleChoice()
-    {
-        /*var viewModel = new MultipleChoiceViewModel()
-        {
-            Id = 2,
-            Content = "Jij gaf aan dat je waarschijnlijk niet zal gaan stemmen. Om welke reden(en) komt dit?",
-            Options = new List<string>
-            {
-                "Geen interesse",
-                "Geen tijd om te gaan stemmen",
-                "Stemkantoor niet beschikbaar",
-                "Mijn stem maakt geen verschil",
-                "Geen idee voor wie ik moet stemmmen"
-            },
-            Answers = new List<Int32>()
-        };*/
-
-        return View();
-    }
-
-    public IActionResult SubmitAnswer()
-    {
-        throw new NotImplementedException();
-    }
-
-    public IActionResult SubmitResponse()
-    {
-        throw new NotImplementedException();
     }
 }

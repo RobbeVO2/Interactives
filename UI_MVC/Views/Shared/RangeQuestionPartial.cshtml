@@ -1,7 +1,7 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @model IA.Domain.Question.Question
-
+<link rel="stylesheet" type="text/css" href="../ClientApp/src/css/site.css" />
 <link rel="stylesheet" href="~/css/RangeQuestion.css">
 <h2>@Model.Content</h2>
 <form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
@@ -45,7 +45,7 @@ var flowType = "@Model.Subtheme.Flow.FlowType";
 
             if (countdown <= 0) {
                 clearInterval(timerId);
-                document.getElementById('MultipleChoiceForm').submit();
+                document.getElementById('QuestionForm').submit();
             }
         }, 1000);
 
