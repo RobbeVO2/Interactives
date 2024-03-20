@@ -1,8 +1,10 @@
-﻿@model UserResponseViewModel
+﻿@using IA.Domain
+@model UserResponseViewModel
 
 @{
     Layout = "_Layout";
     ViewData["Title"] = "Dien je Reactie In";
+    IList<SelectListItem> flows = new List<SelectListItem>(ViewBag.Flows);
 }
 
 <h2>Laat je gegevens achter</h2>
@@ -20,7 +22,7 @@
     <link rel="stylesheet" href="/css/Response.css">
     <link rel="stylesheet" href="/css/site.css">
 </head>
-<form id="contactForm" asp-action="ThankYou" asp-controller="Question" method="post">
+<form id="contactForm" asp-controller="UserInfo" asp-action="PostUserInfo" method="post">
 
     <div class="form-group">
         <label asp-for="Name">Naam</label>
@@ -39,6 +41,11 @@
         <input asp-for="PhoneNumber" class="form-control" />
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
+    <div class="form-group">
+            <label asp-for="FlowId">Flow</label>
+            <select  asp-for="FlowId" asp-items="flows" class="form-control" ></select>
+            <span asp-validation-for="FlowId" class="text-danger"></span>
+        </div>
 
     <div class="form-group">
         <input type="submit" value="Verzend" class="btn btn-primary" />

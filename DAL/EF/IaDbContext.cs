@@ -18,6 +18,7 @@ public class IaDbContext : DbContext
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
+    public DbSet<UserInfo> UserInfo { get; set; }
     
 
    
@@ -33,7 +34,7 @@ public class IaDbContext : DbContext
         
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseNpgsql("Host=localhost; Database=InteractivesDb; Username=postgres; Password=Student_1234");
+            optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGpSAN1 ");
             
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
@@ -82,6 +83,10 @@ public class IaDbContext : DbContext
         {
             st.HasKey(subthema => subthema.Id);
         });
+        modelBuilder.Entity<UserInfo>(ui =>
+        {
+            ui.HasKey(userInfo => userInfo.Id);
+        });
         
         
         
@@ -104,7 +109,13 @@ public class IaDbContext : DbContext
             .HasOne(n => n.Answer)
             .WithMany(a => a.Notes)
             .IsRequired(false);*/
-        
+
+        modelBuilder.Entity<UserInfo>(ui =>
+        {
+            ui.HasOne(u => u.Flow)
+                .WithMany(f => f.UserInfo)
+                .IsRequired(false);
+        });
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)

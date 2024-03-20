@@ -7,6 +7,7 @@ namespace UI_MVC.Controllers;
 public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
+    private readonly IUserInfoManager _userInfoManager;
     public HomeController(ISubThemeManager mgr)
     {
         _mgr = mgr;
@@ -44,15 +45,5 @@ public class HomeController : Controller
         return View();
     }
 
-    public IActionResult UserResponse()
-    {
-        var viewModel = new UserResponseViewModel
-        {
-            Name = "",
-            Email = "",
-            PhoneNumber = ""
-        };
-        
-        return View(viewModel);
-    }
+   
 }
