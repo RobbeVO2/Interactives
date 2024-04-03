@@ -9,8 +9,6 @@ public interface IAnswerManager
     
     public IQueryable<Answer> GetAllAnswers();
     
-    public void AddAnswer(string answerText);
-    
     public void UpdateAnswer(Answer answer);
     
     public void DeleteAnswer(int id);
