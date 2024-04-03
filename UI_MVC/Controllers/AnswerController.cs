@@ -34,11 +34,6 @@ public class AnswerController : Controller
         return RedirectToAction("ThankYou", "Question");
     }
     
-    [HttpPost]
-    public IActionResult AddAnswerToMultipleChoiceQuestion(int questionId, int answerId)
-    {
-        _answerManager.AddAnswerToMultipleChoiceQuestion(questionId, answerId);
-        return Ok();
-    }
+  
    
 }

@@ -7,10 +7,12 @@ namespace IA.BL.Implementation;
 public class AnswerManager : IAnswerManager
 {
     private readonly IAnswerRepository _answerRepository;
+    private readonly IQuestionRepository _questionRepository;
 
-    public AnswerManager(IAnswerRepository  answerRepository)
+    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository)
     {
         _answerRepository = answerRepository;
+        _questionRepository = questionRepository;
     }
     
     public Answer GetAnswer(int id)
@@ -40,11 +42,16 @@ public class AnswerManager : IAnswerManager
     
     public void AddAnswerToQuestion(int questionId, string answerText)
     {
-        _answerRepository.CreateAnswerToOpenQuestion(questionId, answerText);
+       var question = _questionRepository.ReadQuestion(questionId);
+       var  answer = new Answer()
+       {
+           Question = question,
+           Content = answerText
+       };
+       
+       
+       _answerRepository.CreateAnswerToQuestion(answer);
     }
 
-    public void AddAnswerToMultipleChoiceQuestion(int questionId, int answerId)
-    {
-        _answerRepository.CreateAnswerToMultipleChoiceQuestion(questionId, answerId);
-    }
+  
 }

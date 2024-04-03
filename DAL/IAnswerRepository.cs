@@ -17,7 +17,5 @@ public interface IAnswerRepository
 
     public void DeleteAnswer(int id);
     
-    public void CreateAnswerToOpenQuestion(int questionId, string answerText);
-
-    void CreateAnswerToMultipleChoiceQuestion(int questionId, int answerId);
+    public void CreateAnswerToQuestion(Answer answer);
 }

@@ -17,5 +17,4 @@ public interface IAnswerManager
     
     void AddAnswerToQuestion(int questionId, string answerText);
 
-    void AddAnswerToMultipleChoiceQuestion(int questionId, int answerId);
 }
