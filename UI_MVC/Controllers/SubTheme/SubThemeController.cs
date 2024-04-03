@@ -17,7 +17,7 @@ public class SubThemeController : Controller
     // GET
     public IActionResult ChooseSubTheme(int flowId)
     {
-        var flow = _fmgr.GetFlowWithSubThemes(flowId);
+        var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
         return View(flow);
     }
 

@@ -1,5 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -21,10 +22,17 @@ public class FlowManager : IFlowManager
     {
         return _flowRepository.ReadAllFlows();
     }
+    
+    public Flow AddFlow(string name, FlowType type)
+    { 
+        var flow = new Flow {Name = name, FlowType = type};
+       return _flowRepository.CreateFlow(flow);
+    }
 
-    public void AddFlow(Flow flow)
+    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes)
     {
-       _flowRepository.CreateFlow(flow);
+        var flow = new Flow {Name = name, FlowType = type, Subthemes = subthemes};
+        return _flowRepository.CreateFlow(flow);
     }
 
     public void UpdateFlow(Flow flow)
@@ -36,8 +44,9 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.DeleteFlow(id);
     }
-    public Flow GetFlowWithSubThemes(int id)
+    
+    public Flow GetFlowWithSubThemesAndQuestions(int id)
     {
-        return _flowRepository.ReadFlowWithSubThemes(id);
+        return _flowRepository.ReadFlowWithSubThemesAndQuestions(id);
     }
 }

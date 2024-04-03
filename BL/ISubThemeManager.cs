@@ -1,17 +1,28 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL;
 
 public interface ISubThemeManager
 {
-    Subtheme GetSubTheme(int id);
+    public Subtheme GetSubTheme(int id);
     
-    IEnumerable<Subtheme> GetAllSubThemes();
+    public IEnumerable<Subtheme> GetAllSubThemes();
+
+    public Subtheme AddSubTheme(string description, string title, IEnumerable<Question> questions, Flow flow);
+
+    public Subtheme AddSubTheme(string description, string title, Flow flow);
+
+    public Subtheme AddSubTheme(string description, string title);
+
+    public Subtheme AddSubTheme(string title, IEnumerable<Question> questions, Flow flow);
+
+    public Subtheme AddSubTheme(string title, Flow flow);
+
+    public Subtheme AddSubTheme(string title);
     
-    void AddSubTheme(Subtheme subtheme);
+    public void UpdateSubTheme(Subtheme subtheme);
     
-    void UpdateSubTheme(Subtheme subtheme);
-    
-    void DeleteSubTheme(int id);
-    Subtheme GetSubThemeWithQuestions(int id);
+    public void DeleteSubTheme(int id);
+    public Subtheme GetSubThemeWithQuestions(int id);
 }

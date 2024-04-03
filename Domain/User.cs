@@ -7,6 +7,6 @@ public class User
     public string Email { get; set; }
     public string Tel { get; set; }
     public string Role { get; set; } // E.G.: "Begeleider", "Eindgebruiker", "Beheerder"
-    public List<Answer> Answers { get; set; }
+    public IEnumerable<Answer> Answers { get; set; }
     public Session Session { get; set; } //dit klopt niet naar mijn gevoel (geen geschiedenis)
 }

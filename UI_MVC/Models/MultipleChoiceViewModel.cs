@@ -4,6 +4,6 @@ public class MultipleChoiceViewModel
 {
     public int Id { get; set; }
     public string Content { get; set; }
-    public List<string> Options { get; set; }
-    public List<Int32> Answers { get; set; }
+    public IEnumerable<string> Options { get; set; }
+    public IEnumerable<Int32> Answers { get; set; }
 }

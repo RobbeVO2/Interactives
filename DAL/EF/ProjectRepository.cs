@@ -14,22 +14,39 @@ public class ProjectRepository : IProjectRepository
     
     public IQueryable<Project> ReadAllProjects()
     {
-        throw new NotImplementedException();
+        return _context.Projects;
     }
 
     public Project ReadProject(int id)
     {
-        throw new NotImplementedException();
+        return _context.Projects.Find(id);
     }
 
     public Project CreateProject(Project entity)
     {
-        throw new NotImplementedException();
+        var dbProject = _context.Projects.Add(entity);
+        return dbProject.Entity;
     }
 
     public void UpdateProject(Project entity)
     {
-        throw new NotImplementedException();
+        var existingProject = ReadProject(entity.Id);
+
+        if (existingProject == null)
+        {
+            return;
+        }
+
+        var entityProperties = typeof(Project).GetProperties();
+
+        foreach (var prop in entityProperties)
+        {
+            if (prop.Name == "Id") continue;
+            var updatedValue = prop.GetValue(entity);
+
+            prop.SetValue(existingProject, updatedValue);
+        }
+        _context.SaveChanges();
     }
 
     public void DeleteProject(int id)

@@ -8,7 +8,13 @@ public interface IProjectManager
     
     IQueryable<Project> GetAllProjects();
     
-    void AddProject(Project project);
+    Project AddProject(string name, DateOnly startDate);
+    
+    Project AddProject(string name, DateOnly startDate, string description);
+    
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate);
+    
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description);
     
     void UpdateProject(Project project);
     

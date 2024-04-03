@@ -14,11 +14,10 @@ public class QuestionRepository : IQuestionRepository
     {
         _context = context;
     }
-
-    // Implementeer hier de CRUD-operaties voor Question
+    
     public IQueryable<Question> ReadAllQuestions()
     {
-        throw new NotImplementedException();
+        return _context.Questions;
     }
 
     public Question ReadQuestion(int id)
@@ -31,20 +30,37 @@ public class QuestionRepository : IQuestionRepository
 
     public Question CreateQuestions(Question entity)
     {
-        throw new NotImplementedException();
+        var dbQuestion = _context.Questions.Add(entity);
+        return dbQuestion.Entity;
     }
 
     public void UpdateQuestion(Question entity)
     {
-        throw new NotImplementedException();
+        var existingQuestion = ReadQuestion(entity.Id);
+
+        if (existingQuestion == null)
+        {
+            return;
+        }
+
+        var entityProperties = typeof(Question).GetProperties();
+
+        foreach (var prop in entityProperties)
+        {
+            if (prop.Name == "Id") continue;
+            var updatedValue = prop.GetValue(entity);
+
+            prop.SetValue(existingQuestion, updatedValue);
+        }
+        _context.SaveChanges();
     }
 
     public void DeleteQuestion(int id)
     {
-        throw new NotImplementedException();
+        _context.Questions.Remove(ReadQuestion(id));
     }
 
-    public Question ReadQuestionWithSubTheme(int id)
+    public Question ReadQuestionWithSubThemeAndFlow(int id)
     {
         return _context.Questions.Include(q => q.Option)
             .Include(q => q.Subtheme)

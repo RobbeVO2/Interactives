@@ -13,5 +13,5 @@ public interface IFlowRepository
     public void UpdateFlow(Flow entity);
 
     public void DeleteFlow(int id);
-    public Flow ReadFlowWithSubThemes(int id);
+    public Flow ReadFlowWithSubThemesAndQuestions(int id);
 }

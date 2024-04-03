@@ -2,7 +2,7 @@
 
 public class SingleChoiceQuestion : Question
 {
-    public List<Option> Choices { get; set; }
+    public IEnumerable<Option> Choices { get; set; }
 
     public SingleChoiceQuestion() : base()
     {

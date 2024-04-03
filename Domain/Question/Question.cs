@@ -7,15 +7,18 @@ public class Question
     public int Id { get; set; }
     public string Content { get; set; }
     public Type Type { get; set; }
+    //een question is toch niet afhankelijk van de session dus waarom zou je dit bijhouden?
     public bool IsAnswered { get; set; }
     public int NextQuestionId { get; set; }
-
-    public List<Answer> Answers { get; set; }
+    
+    public IEnumerable<Answer> Answers { get; set; }
     public Subtheme Subtheme { get; set; }
     
+    //hoort bij range toch?
     public int MinValue { get; set; }
     public int MaxValue { get; set; }
-  public IEnumerable<Option> Option { get; set; }
+    //en deze bij multiple choice?
+    public IEnumerable<Option> Option { get; set; }
   
 
     

@@ -4,28 +4,52 @@ namespace IA.DAL.EF;
 
 public class OptionRepository : IOptionRepository
 {
+    private readonly IaDbContext _context;
+    
+    public OptionRepository(IaDbContext context)
+    {
+        _context = context;
+    }
     public IQueryable<Option> ReadAllOptions()
     {
-        throw new NotImplementedException();
+        return _context.Options;
     }
-
-    public Option ReadOptions(int id)
+    
+    //
+    public Option ReadOption(int id)
     {
-        throw new NotImplementedException();
+        return _context.Options.Find(id);
     }
 
     public Option CreateOption(Option option)
     {
-        throw new NotImplementedException();
+        var dbOption = _context.Options.Add(option);
+        return dbOption.Entity;
     }
 
     public void UpdateOption(Option option)
     {
-        throw new NotImplementedException();
+        var existingOption = ReadOption(option.Id);
+
+        if (existingOption == null)
+        {
+            return;
+        }
+
+        var entityProperties = typeof(Option).GetProperties();
+
+        foreach (var prop in entityProperties)
+        {
+            if (prop.Name == "Id") continue;
+            var updatedValue = prop.GetValue(option);
+
+            prop.SetValue(existingOption, updatedValue);
+        }
+        _context.SaveChanges();
     }
 
     public void DeleteOption(int id)
     {
-        throw new NotImplementedException();
+        _context.Options.Remove(ReadOption(id));
     }
 }

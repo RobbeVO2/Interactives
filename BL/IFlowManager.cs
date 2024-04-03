@@ -1,19 +1,22 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL;
 
 public interface IFlowManager
 {
-    Flow GetFlow(int id);
+    public Flow GetFlow(int id);
     
-    IQueryable<Flow> GetAllFlows();
+    public IQueryable<Flow> GetAllFlows();
     
-    void AddFlow(Flow flow);
+    public Flow AddFlow(string name, FlowType type);
+
+    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes);
     
-    void UpdateFlow(Flow flow);
+    public void UpdateFlow(Flow flow);
     
-    void DeleteFlow(int id);
-    public Flow GetFlowWithSubThemes(int id);
+    public void DeleteFlow(int id);
+    public Flow GetFlowWithSubThemesAndQuestions(int id);
 
 
 }

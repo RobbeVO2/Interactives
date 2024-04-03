@@ -15,21 +15,17 @@ public class ProjectManager : IProjectManager
     public void ActivateProject(int id)
     {
         var project = _projectRepository.ReadProject(id);
-        if(project != null)
-        {
-            project.IsActive = true;
-            _projectRepository.UpdateProject(project);
-        }
+        if (project == null) return;
+        project.IsActive = true;
+        _projectRepository.UpdateProject(project);
     }
 
     public void DeactivateProject(int id)
     {
         var project = _projectRepository.ReadProject(id);
-        if(project != null)
-        {
-            project.IsActive = false;
-            _projectRepository.UpdateProject(project);
-        }
+        if (project == null) return;
+        project.IsActive = false;
+        _projectRepository.UpdateProject(project);
     }
 
     public Project GetProject(int id)
@@ -41,10 +37,30 @@ public class ProjectManager : IProjectManager
     {
         return _projectRepository.ReadAllProjects();
     }
-
-    public void AddProject(Project project)
+    
+    public Project AddProject(string name, DateOnly startDate)
     {
-        _projectRepository.CreateProject(project);
+        var project = new Project { Name = name, StartDate = startDate, IsActive = false};
+        return _projectRepository.CreateProject(project);
+    }
+    
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate)
+    {
+        var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, IsActive = false};
+        return _projectRepository.CreateProject(project);
+    }
+    
+    public Project AddProject(string name, DateOnly startDate, string description)
+    {
+        var project = new Project { Name = name, StartDate = startDate, Description = description, IsActive = false};
+        return _projectRepository.CreateProject(project);
+    }
+    
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description)
+    {
+        var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, Description = description, 
+            IsActive = false};
+        return _projectRepository.CreateProject(project);
     }
 
     public void UpdateProject(Project project)
