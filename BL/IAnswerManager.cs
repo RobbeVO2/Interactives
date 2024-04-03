@@ -5,16 +5,14 @@ namespace IA.BL;
 
 public interface IAnswerManager
 {
-    Answer GetAnswer(int id);
+    public Answer GetAnswer(int id);
     
-    IQueryable<Answer> GetAllAnswers();
+    public IQueryable<Answer> GetAllAnswers();
     
-    void AddAnswer(Answer answer);
+    public void UpdateAnswer(Answer answer);
     
-    void UpdateAnswer(Answer answer);
+    public void DeleteAnswer(int id);
     
-    void DeleteAnswer(int id);
-    
-    void AddAnswerToQuestion(int questionId, string answerText);
+    public Answer AddAnswerToQuestion(int questionId, string answerText);
 
 }

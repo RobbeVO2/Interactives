@@ -25,17 +25,34 @@ public class SubThemeRepository : ISubThemeRepository
 
     public Subtheme CreateSubTheme(Subtheme entity)
     {
-        throw new NotImplementedException();
+        var dbSubtheme = _context.Subthemes.Add(entity);
+        return dbSubtheme.Entity;
     }
 
     public void UpdateSubTheme(Subtheme entity)
     {
-        throw new NotImplementedException();
+        var existingSubTheme = ReadSubTheme(entity.Id);
+
+        if (existingSubTheme == null)
+        {
+            return;
+        }
+
+        var entityProperties = typeof(Subtheme).GetProperties();
+
+        foreach (var prop in entityProperties)
+        {
+            if (prop.Name == "Id") continue;
+            var updatedValue = prop.GetValue(entity);
+
+            prop.SetValue(existingSubTheme, updatedValue);
+        }
+        _context.SaveChanges();
     }
 
     public void DeleteSubTheme(int id)
     {
-        throw new NotImplementedException();
+        _context.Subthemes.Remove(ReadSubTheme(id));
     }
 
     public Subtheme ReadSubThemeWithQuestions(int id)

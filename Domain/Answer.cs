@@ -7,5 +7,5 @@ public class Answer
 
     //public User User { get; set; }
     public Question.Question Question { get; set; }
-    //public List<Note> Notes { get; set; }
+    //public IEnumerable<Note> Notes { get; set; }
 }

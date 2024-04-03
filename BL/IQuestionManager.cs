@@ -18,6 +18,6 @@ public interface IQuestionManager
     Task<Question> GetNextQuestion();
     
     void ProcessAnswer(int questionId, int answerId);
-    void SaveRangeQuestion(RangeQuestion rangeQuestion);
-    Question GetQuestionWithSubtheme(int id);
+    void AddRangeQuestion(RangeQuestion rangeQuestion);
+    Question GetQuestionWithSubthemeAndFlow(int id);
 }

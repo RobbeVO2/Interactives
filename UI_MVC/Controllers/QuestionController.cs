@@ -19,7 +19,7 @@ namespace UI_MVC.Controllers
 
         public IActionResult Question(int id)
         {
-            Question question = _questionManager.GetQuestionWithSubtheme(id);
+            Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
             if (question == null)
             {
                 return NotFound();
@@ -49,6 +49,5 @@ namespace UI_MVC.Controllers
 
             return RedirectToAction("ThankYou");
         }
-        
     }
 }

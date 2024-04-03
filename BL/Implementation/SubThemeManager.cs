@@ -1,5 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -22,9 +23,40 @@ public class SubThemeManager : ISubThemeManager
         return _subThemeRepository.ReadAllSubThemes();
     }
 
-    public void AddSubTheme(Subtheme subTheme)
+    public Subtheme AddSubTheme(string description, string title, IEnumerable<Question> questions, Flow flow)
     {
-        _subThemeRepository.CreateSubTheme(subTheme);
+        var subTheme = new Subtheme { Title = title, Description = description, Questions = questions, Flow = flow };
+        return _subThemeRepository.CreateSubTheme(subTheme);
+    }
+    
+    public Subtheme AddSubTheme(string description, string title, Flow flow)
+    {
+        var subTheme = new Subtheme { Title = title, Description = description, Flow = flow };
+        return _subThemeRepository.CreateSubTheme(subTheme);
+    }
+    
+    public Subtheme AddSubTheme(string description, string title)
+    {
+        var subTheme = new Subtheme { Title = title, Description = description };
+        return _subThemeRepository.CreateSubTheme(subTheme);
+    }
+    
+    public Subtheme AddSubTheme(string title, IEnumerable<Question> questions, Flow flow)
+    {
+        var subTheme = new Subtheme { Title = title, Questions = questions, Flow = flow };
+        return _subThemeRepository.CreateSubTheme(subTheme);
+    }
+    
+    public Subtheme AddSubTheme(string title, Flow flow)
+    {
+        var subTheme = new Subtheme { Title = title, Flow = flow };
+        return _subThemeRepository.CreateSubTheme(subTheme);
+    }
+    
+    public Subtheme AddSubTheme(string title)
+    {
+        var subTheme = new Subtheme { Title = title };
+        return _subThemeRepository.CreateSubTheme(subTheme);
     }
 
     public void UpdateSubTheme(Subtheme subTheme)

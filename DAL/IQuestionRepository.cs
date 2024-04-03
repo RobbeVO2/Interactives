@@ -13,5 +13,5 @@ public interface IQuestionRepository
     public void UpdateQuestion(Question entity);
 
     public void DeleteQuestion(int id);
-    Question ReadQuestionWithSubTheme(int id);
+    Question ReadQuestionWithSubThemeAndFlow(int id);
 }

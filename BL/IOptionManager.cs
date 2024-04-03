@@ -10,9 +10,13 @@ public interface IOptionManager
 
     public IQueryable<Option> GetAllOptions();
 
-    public void AddOption(Option answer);
+    public void AddOption(string text);
 
-    public void UpdateOption(Option Option);
+    public void AddOption(string text, Question question);
+    
+    public void AddOption(string text, Question question, int nextQuestionId);
+
+    public void UpdateOption(Option option);
 
     public void DeleteOption(int id);
 

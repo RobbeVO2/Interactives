@@ -24,20 +24,37 @@ public class FlowRepository : IFlowRepository
 
     public Flow CreateFlow(Flow entity)
     {
-        throw new NotImplementedException();
+        var dbFlow = _context.Flows.Add(entity);
+        return dbFlow.Entity;
     }
 
     public void UpdateFlow(Flow entity)
     {
-        throw new NotImplementedException();
+        var existingFlow = ReadFlow(entity.Id);
+
+        if (existingFlow == null)
+        {
+            return;
+        }
+
+        var entityProperties = typeof(Flow).GetProperties();
+
+        foreach (var prop in entityProperties)
+        {
+            if (prop.Name == "Id") continue;
+            var updatedValue = prop.GetValue(entity);
+
+            prop.SetValue(existingFlow, updatedValue);
+        }
+        _context.SaveChanges();
     }
 
     public void DeleteFlow(int id)
     {
-        throw new NotImplementedException();
+        _context.Flows.Remove(ReadFlow(id));
     }
 
-    public Flow ReadFlowWithSubThemes(int id)
+    public Flow ReadFlowWithSubThemesAndQuestions(int id)
     {
         return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
     }

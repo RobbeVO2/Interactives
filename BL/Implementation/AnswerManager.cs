@@ -40,7 +40,7 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public void AddAnswerToQuestion(int questionId, string answerText)
+    public Answer AddAnswerToQuestion(int questionId, string answerText)
     {
        var question = _questionRepository.ReadQuestion(questionId);
        var  answer = new Answer()
@@ -50,8 +50,6 @@ public class AnswerManager : IAnswerManager
        };
        
        
-       _answerRepository.CreateAnswerToQuestion(answer);
+       return _answerRepository.CreateAnswerToQuestion(answer);
     }
-
-  
 }

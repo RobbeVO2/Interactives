@@ -8,31 +8,44 @@ public class OptionManager: IOptionManager
     private readonly IOptionRepository _repo;
     public OptionManager(IOptionRepository repo)
     {
-        
+        _repo = repo;
     }
 
     public Option GetOption(int id)
     {
-        throw new NotImplementedException();
+        return _repo.ReadOption(id);
     }
 
     public IQueryable<Option> GetAllOptions()
     {
-        throw new NotImplementedException();
+        return _repo.ReadAllOptions();
+    }
+    
+    public void AddOption(string text)
+    {
+        var option = new Option { Text = text };
+        _repo.CreateOption(option);
+    }
+    
+    public void AddOption(string text, Question question)
+    {
+        var option = new Option { Text = text, Question = question};
+        _repo.CreateOption(option);
+    }
+    
+    public void AddOption(string text, Question question, int nextQuestionId)
+    {
+        var option = new Option { Text = text, Question = question, NextQuestionId = nextQuestionId};
+        _repo.CreateOption(option);
     }
 
-    public void AddOption(Option answer)
+    public void UpdateOption(Option option)
     {
-        throw new NotImplementedException();
-    }
-
-    public void UpdateOption(Option Option)
-    {
-        throw new NotImplementedException();
+        _repo.UpdateOption(option);
     }
 
     public void DeleteOption(int id)
     {
-        throw new NotImplementedException();
+        _repo.DeleteOption(id);
     }
 }
