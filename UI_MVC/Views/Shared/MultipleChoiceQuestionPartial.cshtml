@@ -60,8 +60,8 @@ document.addEventListener('DOMContentLoaded', function() {
             return correspondingLabel.textContent;
         });
     
-        var answerText = answerTexts.join(', ');
-        document.getElementById('answerText').value = answerText;
+       document.getElementById('answerText').value = document.querySelector('input[name="questionId"]').value;
+
     
         // Submit het formulier als de tijd om is
         if (countdown <= 0) {

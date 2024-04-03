@@ -60,29 +60,13 @@ public class AnswerRepository : IAnswerRepository
         _context.Answers.Remove(ReadAnswer(id));
     }
     
-    public Answer CreateAnswerToOpenQuestion(int questionId, Answer answer)
+    public Answer CreateAnswerToQuestion(Answer answer)
     {
-        var question = _context.Questions.Find(questionId);
-
-        answer.Question = question;
-
-        answer = CreateAnswer(answer);
-
+        _context.Answers.Add(answer);
+        
         _context.SaveChanges();
 
         return answer;
     }
-
-    public Answer CreateAnswerToMultipleChoiceQuestion(int questionId, Answer answer)
-    {
-        var question = _context.Questions.Find(questionId);
-
-        answer.Question = question;
-
-        answer = CreateAnswer(answer);
-        
-        _context.SaveChanges();
-        
-        return answer;
-    }
+    
 }

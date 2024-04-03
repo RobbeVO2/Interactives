@@ -24,8 +24,6 @@ namespace UI_MVC.Controllers
             {
                 return NotFound();
             }
-
-            // Check if the question is of type RangeQuestion
             return View(question);
         }
 

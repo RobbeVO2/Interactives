@@ -7,10 +7,12 @@ namespace IA.BL.Implementation;
 public class AnswerManager : IAnswerManager
 {
     private readonly IAnswerRepository _answerRepository;
+    private readonly IQuestionRepository _questionRepository;
 
-    public AnswerManager(IAnswerRepository  answerRepository)
+    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository)
     {
         _answerRepository = answerRepository;
+        _questionRepository = questionRepository;
     }
     
     public Answer GetAnswer(int id)
@@ -22,13 +24,12 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.ReadAllAnswers();
     }
-    
-    public void AddAnswer(string answerText)
+
+    public void AddAnswer(Answer answer)
     {
-        var answer = new Answer { Content = answerText };
         _answerRepository.CreateAnswer(answer);
     }
-    
+
     public void UpdateAnswer(Answer answer)
     {
         _answerRepository.UpdateAnswer(answer);
@@ -41,17 +42,14 @@ public class AnswerManager : IAnswerManager
     
     public Answer AddAnswerToQuestion(int questionId, string answerText)
     {
-        var answer = new Answer
-        {
-            Content = answerText
-        };
-        return _answerRepository.CreateAnswerToOpenQuestion(questionId, answer);
-    }
-    
-    //waarom doen we hier alleen maar answerId?
-    public Answer AddAnswerToMultipleChoiceQuestion(int questionId, int answerId)
-    {
-        var answer = new Answer { Id = answerId };
-        return _answerRepository.CreateAnswerToMultipleChoiceQuestion(questionId, answer);
+       var question = _questionRepository.ReadQuestion(questionId);
+       var  answer = new Answer()
+       {
+           Question = question,
+           Content = answerText
+       };
+       
+       
+       return _answerRepository.CreateAnswerToQuestion(answer);
     }
 }
