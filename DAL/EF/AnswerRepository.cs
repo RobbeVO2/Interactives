@@ -36,27 +36,11 @@ public class AnswerRepository : IAnswerRepository
         throw new NotImplementedException();
     }
     
-    public void CreateAnswerToOpenQuestion(int questionId, string answerText)
+    public void CreateAnswerToQuestion(Answer answer)
     {
-        var question = _context.Questions.Find(questionId);
-        
-        _context.Answers.Add(new Answer()
-        {
-            Content = answerText,
-            Question = question
-        });
+        _context.Answers.Add(answer);
         
         _context.SaveChanges();
     }
-
-    public void CreateAnswerToMultipleChoiceQuestion(int questionId, int answerId)
-    {
-        var question = _context.Questions.Find(questionId);
-        _context.Answers.Add(new Answer()
-        {
-            Question = question,
-            Id = answerId
-        });
-        _context.SaveChanges();
-    }
+    
 }
