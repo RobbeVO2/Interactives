@@ -33,28 +33,6 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.Requ
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<IaDbContext>();
 
-builder.Services.ConfigureApplicationCookie(cfg =>
-{
-    cfg.Events.OnRedirectToLogin += ctx =>
-    {
-        if (ctx.Request.Path.StartsWithSegments("/api"))
-        {
-            ctx.Response.StatusCode = 401;
-        }
-
-        return Task.CompletedTask;
-    };
-
-    cfg.Events.OnRedirectToAccessDenied += ctx =>
-    {
-        if (ctx.Request.Path.StartsWithSegments("/api"))
-        {
-            ctx.Response.StatusCode = 403;
-        }
-
-        return Task.CompletedTask;
-    };
-});
 
 var app = builder.Build();
 
@@ -71,6 +49,9 @@ using (IServiceScope scope = app.Services.CreateScope())
         DataSeeder.Seed(dbContext);
     }
 }
+
+
+
 
 void SeedIdentity(UserManager<IdentityUser> userManager,
     RoleManager<IdentityRole> roleManager)
@@ -116,5 +97,6 @@ app.UseAuthorization();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
+app.MapRazorPages();
 
 app.Run();
