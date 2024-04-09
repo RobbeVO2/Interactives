@@ -45,5 +45,9 @@ public class HomeController : Controller
         return View();
     }
 
-   
+
+    public IActionResult Login()
+    {
+        return RedirectToPage("/Areas/Identity/Pages/Account/Login");
+    }
 }

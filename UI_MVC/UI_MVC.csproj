@@ -9,6 +9,8 @@
         <MpaRoot>ClientApp\</MpaRoot>
         <WWWRoot>wwwroot\</WWWRoot>
         <DefaultItemExcludes>$(DefaultItemExcludes);$(MpaRoot)node_modules\**</DefaultItemExcludes>
+        <AssemblyName>IA.UI_MVC</AssemblyName>
+        <RootNamespace>IA.UI_MVC</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -85,6 +87,14 @@
 
     <ItemGroup>
         <Folder Include="Controllers\Api"/>
+    </ItemGroup>
+
+    <ItemGroup>
+      <AdditionalFiles Include="Areas\Identity\Pages\Account\Logout.cshtml" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="Areastest\Identity\Pages\_ViewImports.cshtml" />
     </ItemGroup>
 
 </Project>

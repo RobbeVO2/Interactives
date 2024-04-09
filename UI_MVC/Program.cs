@@ -1,9 +1,12 @@
+using System.Security.Claims;
 using IA.BL;
 using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain;
 using IA.Domain.Question;
+using IA.UI_MVC;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +29,32 @@ builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddControllersWithViews();
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<IaDbContext>();
+
+builder.Services.ConfigureApplicationCookie(cfg =>
+{
+    cfg.Events.OnRedirectToLogin += ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api"))
+        {
+            ctx.Response.StatusCode = 401;
+        }
+
+        return Task.CompletedTask;
+    };
+
+    cfg.Events.OnRedirectToAccessDenied += ctx =>
+    {
+        if (ctx.Request.Path.StartsWithSegments("/api"))
+        {
+            ctx.Response.StatusCode = 403;
+        }
+
+        return Task.CompletedTask;
+    };
+});
 
 var app = builder.Build();
 
@@ -43,6 +72,31 @@ using (IServiceScope scope = app.Services.CreateScope())
     }
 }
 
+void SeedIdentity(UserManager<IdentityUser> userManager,
+    RoleManager<IdentityRole> roleManager)
+{
+    var userRole = new IdentityRole
+    {
+        Name = CustomIdentityConstants.UserRole
+    };
+    roleManager.CreateAsync(userRole).Wait();
+    var adminRole = new IdentityRole
+    {
+        Name = CustomIdentityConstants.AdminRole
+    };
+    roleManager.CreateAsync(adminRole).Wait();
+
+    var jens = new IdentityUser
+    {
+        Email = "jens.mertens.2@student.kdg.be",
+        UserName = "jens.mertens.2@student.kdg.be",
+        EmailConfirmed = true,
+    };
+    userManager.CreateAsync(jens, "Password1!").Wait();
+    userManager.AddToRoleAsync(jens, CustomIdentityConstants.AdminRole);
+    
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -56,6 +110,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(
