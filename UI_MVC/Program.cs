@@ -5,11 +5,21 @@ using IA.DAL.EF;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Common;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
-builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-    optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=Student_1234"));
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Development")
+{
+    builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+        optionsBuilder.UseSqlite("Data Source=LocalDB.sqlite"));
+}
+else
+{
+    builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+        optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGAN1"));
+}
+
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
