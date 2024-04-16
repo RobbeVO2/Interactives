@@ -8,6 +8,7 @@
 <table class="table">
     <tr>
         <th>Name</th>
+        <th>Description</th>
         <th></th>
         <th></th>
         <th></th>
@@ -16,12 +17,19 @@
     {
         <tr>
             <td>@subtheme.Title</td>
+            <td>@subtheme.Description</td>
             <td><field id="subthemeID" hidden="true">@subtheme.Id</field></td>
             <td><a asp-controller="Question" asp-action="Question" asp-route-Id=@subtheme.Questions.First().Id><button class="btn btn-outline-primary">Select</button></a></td>
             <td><button id="deleteSubthemeButton" class="btn btn-outline-danger">delete</button></td>
         </tr>
     }
 </table>
+
+<a asp-action="AddSubTheme" asp-controller="SubTheme" asp-route-flowId="@Model.Id">
+    <button class="btn btn-outline-success">
+        Add a new SubTheme
+    </button>
+</a>
 
 @section Scripts
 {

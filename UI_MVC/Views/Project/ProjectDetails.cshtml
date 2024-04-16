@@ -19,9 +19,9 @@
         <tr>
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
-            <td><field id="subthemeID" hidden="true">@flow.Id</field></td>
+            <td><field id="flowID" hidden="true">@flow.Id</field></td>
             <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
-            <td><button id="deleteSubthemeButton" class="btn btn-outline-danger">delete</button></td>
+            <td><button id="deleteFlowButton" class="btn btn-outline-danger">delete</button></td>
         </tr>
     }
 </table>

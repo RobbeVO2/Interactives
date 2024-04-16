@@ -26,6 +26,7 @@ public class SubThemeRepository : ISubThemeRepository
     public Subtheme CreateSubTheme(Subtheme entity)
     {
         var dbSubtheme = _context.Subthemes.Add(entity);
+        _context.SaveChanges();
         return dbSubtheme.Entity;
     }
 
