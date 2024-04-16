@@ -5,6 +5,8 @@ namespace IA.DAL;
 public interface IProjectRepository
 {
     public IQueryable<Project> ReadAllProjects();
+    
+    public Project ReadProjectWithFlows(int id);
 
     public Project ReadProject(int id);
 

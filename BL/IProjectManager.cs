@@ -8,6 +8,8 @@ public interface IProjectManager
     
     IQueryable<Project> GetAllProjects();
     
+    Project GetProjectWithFlows(int id);
+    
     Project AddProject(string name, DateOnly startDate);
     
     Project AddProject(string name, DateOnly startDate, string description);

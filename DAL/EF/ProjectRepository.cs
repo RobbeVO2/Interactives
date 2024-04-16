@@ -1,20 +1,35 @@
 ﻿using IA.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
 public class ProjectRepository : IProjectRepository
 {
-    
     private readonly IaDbContext _context;
-    
+
     public ProjectRepository(IaDbContext context)
     {
         _context = context;
     }
-    
+
     public IQueryable<Project> ReadAllProjects()
     {
         return _context.Projects;
+    }
+
+    public Project ReadProjectWithFlows(int id)
+    {
+        var project = _context.Projects
+            .Include(p => p.Flows)
+            .FirstOrDefault(p => p.Id == id);
+
+        if (project != null)
+        {
+            return project;
+        }
+
+
+        return null;
     }
 
     public Project ReadProject(int id)
@@ -25,6 +40,7 @@ public class ProjectRepository : IProjectRepository
     public Project CreateProject(Project entity)
     {
         var dbProject = _context.Projects.Add(entity);
+        _context.SaveChanges();
         return dbProject.Entity;
     }
 
@@ -46,6 +62,7 @@ public class ProjectRepository : IProjectRepository
 
             prop.SetValue(existingProject, updatedValue);
         }
+
         _context.SaveChanges();
     }
 

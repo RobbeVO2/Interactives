@@ -71,10 +71,6 @@
     </ItemGroup>
 
     <ItemGroup>
-        <Folder Include="Controllers\Api\"/>
-    </ItemGroup>
-
-    <ItemGroup>
         <ProjectReference Include="..\BL\BL.csproj"/>
         <ProjectReference Include="..\Domain\Domain.csproj"/>
     </ItemGroup>
