@@ -1,9 +1,6 @@
 async function RemoveFlowFromProject() {
     const flowIdField = document.getElementById("flowID");
     const flowId = parseInt(flowIdField.innerText);
-    const selectedFlow = {
-        flowId: flowId
-    }
 
     fetch(`/api/Flows/${flowId}`, {
         method: "DELETE",

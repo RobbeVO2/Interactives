@@ -1,4 +1,4 @@
-﻿async function RemoveFlowFromProject() {
+﻿async function RemoveSubthemeFromFlow() {
     const subthemeIdField = document.getElementById("subthemeID");
     const subthemeId = parseInt(subthemeIdField.innerText);
 
@@ -21,9 +21,9 @@
 }
 
 
-const deleteButton = document.getElementById('deleteFlowButton');
+const deleteButton = document.getElementById('deleteSubthemeButton');
 if (deleteButton) {
-    deleteButton.addEventListener("click", RemoveFlowFromProject)
+    deleteButton.addEventListener("click", RemoveSubthemeFromFlow)
 }
 
 function loadPage() {
