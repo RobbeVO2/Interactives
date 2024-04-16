@@ -1,0 +1,36 @@
+﻿@model IA.Domain.Project
+
+@{
+    ViewBag.Title = "Project Details";
+    Layout = "_Layout";
+}
+
+<h2>@Model.Name</h2>
+<br/>
+<br/>
+<h3>Flows</h3>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <th>Flow Type</th>
+        <th></th>
+        <th></th>
+        <th></th>
+    </tr>
+    @foreach (var flow in @Model.Flows )
+    {
+        <tr>
+            <td>@flow.Name</td>
+            <td>@flow.FlowType</td>
+            <td><field id="flowID" hidden="true">@flow.Id</field></td>
+            <td><button id="deleteFlowButton" class="btn btn-outline-danger">delete</button></td>
+            <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
+        </tr>
+    }
+</table>
+
+
+@section Scripts
+{
+    <script src="/js/Project/RemoveFlowFromProject.js" defer></script>
+}
