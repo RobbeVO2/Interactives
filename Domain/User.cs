@@ -1,4 +1,6 @@
-﻿namespace IA.Domain;
+﻿using Microsoft.AspNetCore.Identity;
+
+namespace IA.Domain;
 
 public class User
 {

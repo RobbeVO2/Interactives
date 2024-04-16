@@ -15,7 +15,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 // Add services to the container.
-builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+builder.Services.AddDbContext<IaDbContext>(optionsBuilder =>
     optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=Student_1234"));
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
@@ -32,9 +32,16 @@ builder.Services.AddScoped<IProjectManager, ProjectManager>();
 builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
+builder.Services.AddScoped<IRoleManager, RoleManager>();
 builder.Services.AddControllersWithViews();
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
-    .AddRoles<IdentityRole>()
+//builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
+//  .AddRoles<IdentityRole>()
+//.AddEntityFrameworkStores<IaDbContext>();
+builder.Services.AddDefaultIdentity<IdentityUser>(options =>
+    {
+        options.SignIn.RequireConfirmedAccount = false;
+        //options.SignIn.RequireConfirmedRole = true;
+    }).AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<IaDbContext>();
 
 
@@ -59,6 +66,11 @@ using (IServiceScope scope = app.Services.CreateScope())
     }
 }
 
+async Task SeedRoles(IRoleManager roleManager)
+{
+    await roleManager.CreateRolesAsync();
+}
+
 void SeedIdentity(UserManager<IdentityUser> userManager,
     RoleManager<IdentityRole> roleManager)
 {
@@ -81,7 +93,6 @@ void SeedIdentity(UserManager<IdentityUser> userManager,
     };
     userManager.CreateAsync(jens, "Password1!").Wait();
     userManager.AddToRoleAsync(jens, CustomIdentityConstants.AdminRole);
-    
 }
 
 // Configure the HTTP request pipeline.
