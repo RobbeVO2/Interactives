@@ -40,7 +40,7 @@ public class FlowManager : IFlowManager
         _flowRepository.UpdateFlow(flow);
     }
 
-    public void DeleteFlow(int id)
+    public void RemoveFlow(int id)
     {
         _flowRepository.DeleteFlow(id);
     }

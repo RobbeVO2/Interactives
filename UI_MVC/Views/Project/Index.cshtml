@@ -1,7 +1,7 @@
 ﻿@model IEnumerable<IA.Domain.Project>
 
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Projects";
     Layout = "_Layout";
 }
 
@@ -20,7 +20,7 @@
             <td>@project.IsActive</td>
             <td>@project.Description</td>
             <td>
-                <a asp-action="ChooseProject" asp-controller="Project" asp-route-Id="@project.Id">
+                <a asp-action="ProjectDetails" asp-controller="Project" asp-route-Id="@project.Id">
                     <button class="btn btn-outline-primary">
                         Select
                     </button>

@@ -15,7 +15,7 @@ public interface IFlowManager
     
     public void UpdateFlow(Flow flow);
     
-    public void DeleteFlow(int id);
+    public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
 
 
