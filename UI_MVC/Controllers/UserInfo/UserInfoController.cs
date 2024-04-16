@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UI_MVC.Models;
 
-namespace UI_MVC.Controllers.UserInfo;
+namespace IA.UI_MVC.Controllers.UserInfo;
 
 public class UserInfoController : Controller
 {

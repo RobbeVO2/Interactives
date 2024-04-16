@@ -10,6 +10,10 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Add services to the container.
+builder.Services.AddControllersWithViews();
+
 // Add services to the container.
 builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
     optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=Student_1234"));
@@ -29,7 +33,7 @@ builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddControllersWithViews();
-builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = true)
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedAccount = false)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<IaDbContext>();
 
@@ -44,14 +48,16 @@ using (IServiceScope scope = app.Services.CreateScope())
     IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
     dbContext.Database.EnsureDeleted();
     bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
+    var userManager = scope.ServiceProvider
+        .GetRequiredService<UserManager<IdentityUser>>();
+    var roleManager = scope.ServiceProvider
+        .GetRequiredService<RoleManager<IdentityRole>>();
+    SeedIdentity(userManager, roleManager);
     if (isCreated)
     {
         DataSeeder.Seed(dbContext);
     }
 }
-
-
-
 
 void SeedIdentity(UserManager<IdentityUser> userManager,
     RoleManager<IdentityRole> roleManager)

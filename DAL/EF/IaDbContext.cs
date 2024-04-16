@@ -2,12 +2,14 @@ using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace IA.DAL.EF;
 
-public class IaDbContext : DbContext
+public class IaDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<Question> Questions { get; set; }
     public DbSet<Answer> Answers { get; set; }
@@ -34,7 +36,7 @@ public class IaDbContext : DbContext
         
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGpSAN1");
+            optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=Student_1234");
             
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
