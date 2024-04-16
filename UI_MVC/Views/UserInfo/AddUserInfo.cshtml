@@ -1,5 +1,5 @@
 ﻿@using IA.Domain
-@model UserResponseViewModel
+@model UserInfo
 
 @{
     Layout = "_Layout";
@@ -22,7 +22,7 @@
     <link rel="stylesheet" href="/css/Response.css">
     <link rel="stylesheet" href="/css/site.css">
 </head>
-<form id="contactForm" asp-controller="UserInfo" asp-action="PostUserInfo" method="post">
+<form id="contactForm" asp-controller="UserInfo" asp-action="AddUserInfo" method="post">
 
     <div class="form-group">
         <label asp-for="Name">Naam</label>
@@ -42,9 +42,9 @@
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <div class="form-group">
-            <label asp-for="FlowId">Flow</label>
-            <select  asp-for="FlowId" asp-items="flows" class="form-control" ></select>
-            <span asp-validation-for="FlowId" class="text-danger"></span>
+            <label asp-for="Flow.Id">Flow</label>
+            <select  asp-for="Flow.Id" asp-items="flows" class="form-control" ></select>
+            <span asp-validation-for="Flow.Id" class="text-danger"></span>
         </div>
 
     <div class="form-group">

@@ -4,7 +4,7 @@ namespace IA.Domain.Question;
 
 public class Option
 {
-    [Required]
+    [Key]
     public int Id { get; set; }
     [Required]
     [StringLength(255)]

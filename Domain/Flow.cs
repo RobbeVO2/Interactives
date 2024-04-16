@@ -5,7 +5,7 @@ namespace IA.Domain;
 
 public class Flow : IValidatableObject
 {
-    [Required]
+    [Key]
     public int Id { get; set; }
     [Required]
     public string Name { get; set; }

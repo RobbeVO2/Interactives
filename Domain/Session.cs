@@ -5,7 +5,7 @@ namespace IA.Domain;
 
 public class Session : IValidatableObject
 {
-    [Required]
+    [Key]
     public int Id { get; set; }
     public DateTime StartTime { get; set; }
     public DateTime? EndTime { get; set; } //if null = ongoing or planned

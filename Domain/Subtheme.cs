@@ -4,7 +4,7 @@ namespace IA.Domain;
 
 public class Subtheme
 {
-    [Required]
+    [Key]
     public int Id { get; set; }
     public string Description { get; set; }
     [Required]

@@ -4,7 +4,7 @@ namespace IA.Domain;
 
 public class Answer
 {
-    [Required]
+    [Key]
     public int Id { get; set; }
     [Required]
     [StringLength(255)]
