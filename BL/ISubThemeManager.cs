@@ -23,6 +23,6 @@ public interface ISubThemeManager
     
     public void UpdateSubTheme(Subtheme subtheme);
     
-    public void DeleteSubTheme(int id);
+    public void RemoveSubTheme(int id);
     public Subtheme GetSubThemeWithQuestions(int id);
 }

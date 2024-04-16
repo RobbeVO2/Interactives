@@ -53,6 +53,7 @@ public class SubThemeRepository : ISubThemeRepository
     public void DeleteSubTheme(int id)
     {
         _context.Subthemes.Remove(ReadSubTheme(id));
+        _context.SaveChanges();
     }
 
     public Subtheme ReadSubThemeWithQuestions(int id)
