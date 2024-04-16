@@ -64,7 +64,7 @@ public class SubThemeManager : ISubThemeManager
         _subThemeRepository.UpdateSubTheme(subTheme);
     }
 
-    public void DeleteSubTheme(int id)
+    public void RemoveSubTheme(int id)
     {
         _subThemeRepository.DeleteSubTheme(id);
     }
