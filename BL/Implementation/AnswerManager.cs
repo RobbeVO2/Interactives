@@ -40,13 +40,16 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText)
+    public Answer AddAnswerToQuestion(int questionId, string answerText, string userId)
     {
+        
        var question = _questionRepository.ReadQuestion(questionId);
        var  answer = new Answer()
        {
            Question = question,
-           Content = answerText
+           Content = answerText,
+           UserId = userId
+           
        };
        
        

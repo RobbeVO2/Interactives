@@ -1,4 +1,6 @@
-﻿namespace IA.Domain.Question;
+﻿using IA.Domain;
+
+namespace IA.DAL;
 
 public interface IUserInfoRepository
 {
