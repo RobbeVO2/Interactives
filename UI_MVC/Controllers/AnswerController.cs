@@ -23,10 +23,11 @@ public class AnswerController : Controller
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
+        var question = _questionManager.GetQuestion(questionId);
         try
         {
             _answerManager.AddAnswerToQuestion(questionId, answerText);
-            var question = _questionManager.GetQuestion(questionId);
+            question = _questionManager.GetQuestion(questionId);
             if (question.NextQuestionId != 0)
             {
                 return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
@@ -37,6 +38,6 @@ public class AnswerController : Controller
             Console.WriteLine(e);
             RedirectToAction("Question", "Question", new { id = questionId });
         }
-        return RedirectToAction("ThankYou", "Question");
+        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.Subtheme.Flow.Name });
     }
 }

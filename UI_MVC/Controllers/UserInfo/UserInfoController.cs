@@ -10,6 +10,7 @@ public class UserInfoController : Controller
 {
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
+    
 
     public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager)
     {
@@ -18,7 +19,7 @@ public class UserInfoController : Controller
     }
 
     [HttpGet]
-    public IActionResult AddUserInfo()
+    public IActionResult AddUserInfo(string redirectedFlow)
     {
         var flows = _flowManager.GetAllFlows();
         if (flows == null || !flows.Any())
@@ -26,6 +27,7 @@ public class UserInfoController : Controller
             return NoContent();
         }
         ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
+        ViewBag.redirectedFlow = redirectedFlow;
         
         return View();
     }
@@ -42,7 +44,7 @@ public class UserInfoController : Controller
             Console.WriteLine(e);
             return View(userInfo);
         }
-        return RedirectToAction("ThankYou","Question");
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Flow.Name});
     }
 }
 

@@ -5,6 +5,7 @@
     Layout = "_Layout";
     ViewData["Title"] = "Dien je Reactie In";
     IList<SelectListItem> flows = new List<SelectListItem>(ViewBag.Flows);
+    string redirectedFlow = ViewBag.redirectedFlow;
 }
 
 <h2>Laat je gegevens achter</h2>
@@ -42,8 +43,13 @@
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <div class="form-group">
-            <label asp-for="Flow.Id">Flow</label>
-            <select  asp-for="Flow.Id" asp-items="flows" class="form-control" ></select>
+        <label asp-for="Flow.Id">Flow</label>
+        <select name="SelectedOption" asp-for="Flow.Id">
+            @foreach (var flow in flows)
+            {
+                <option value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
+            }
+        </select>
             <span asp-validation-for="Flow.Id" class="text-danger"></span>
         </div>
 

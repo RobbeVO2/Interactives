@@ -8,9 +8,10 @@ public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IUserInfoManager _userInfoManager;
-    public HomeController(ISubThemeManager mgr)
+    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager)
     {
         _mgr = mgr;
+        _userInfoManager = userInfoManager;
     }
 
     public IActionResult Index()
