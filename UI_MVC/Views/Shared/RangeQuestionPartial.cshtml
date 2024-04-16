@@ -24,7 +24,7 @@
     </ul>
 
     <button type="submit">Submit</button>
-    
+
 </form>
 @{
     if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
@@ -33,25 +33,48 @@
     }
 }
 
+<div id="TogglePauseButtonContainer" style="display: none;">
+    <button id="TogglePauseButton" type="button">Pauzeer</button>
+</div>
+
+
 <script>
 var flowType = "@Model.Subtheme.Flow.FlowType";
+var countdown = 30;
+var timerId;
 
+function startTimer() {
+    timerId = setInterval(function() {
+                countdown--;
+                document.getElementById('timer').innerText = countdown + " seconden over";
+    
+                if (countdown <= 0) {
+                    clearInterval(timerId);
+                    document.getElementById('QuestionForm').submit();
+                }
+            }, 1000);
+    }
    
     if (flowType === "Circular") {
-        var countdown = 30;
-        var timerId = setInterval(function() {
-            countdown--;
-            document.getElementById('timer').innerText = countdown + " seconden over";
-
-            if (countdown <= 0) {
-                clearInterval(timerId);
-                document.getElementById('QuestionForm').submit();
-            }
-        }, 1000);
-
         // Initieer de timer tekst
         document.getElementById('timer').innerText = "30 seconden over";
+        startTimer();
+        document.getElementById('TogglePauseButtonContainer').style.display = 'block';
     }
+    
+    //eventListener to pause the timer
+    document.getElementById('TogglePauseButton').addEventListener('click', function () {
+    // Check if the timer is currently running (not paused)
+    if (timerId) {
+        clearInterval(timerId); 
+        timerId = null;
+        this.classList.add("clicked");
+        } else {
+        startTimer();
+        this.classList.remove("clicked");
+        }
+    });
+    
     document.getElementById('QuestionForm').addEventListener('submit', function(event) {
         // Prevent the default form submission
         event.preventDefault();
