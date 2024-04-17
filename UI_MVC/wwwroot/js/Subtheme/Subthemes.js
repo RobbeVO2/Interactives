@@ -1,31 +1,31 @@
-﻿async function RemoveSubthemeFromFlow() {
-    const subthemeIdField = document.getElementById("subthemeID");
-    const subthemeId = parseInt(subthemeIdField.innerText);
+﻿document.addEventListener("DOMContentLoaded", function() {
+    const table = document.querySelector(".table");
 
-    fetch(`/api/Subthemes/${subthemeId}`, {
-        method: "DELETE",
-        body: subthemeId,
-        headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
+    table.addEventListener("click", function(event) {
+        if (event.target.classList.contains("deleteSubthemeButton")) {
+            const subthemeId = event.target.getAttribute('data-subtheme-id');
+            removeSubthemeFromFlow(subthemeId, event.target);
         }
-    })
-        .then(response => {
-            if (response.ok) return response.ok;
-            else console.log("Could not delete the flow from the project")
-        })
+    });
+});
 
-    await loadPage();
-    location.reload();
+async function removeSubthemeFromFlow(subthemeId, button) {
+    try {
+        const response = await fetch(`/api/Subthemes/${subthemeId}`, {
+            method: "DELETE",
+            headers: {
+                "Accept": "application/json",
+                "Content-Type": "application/json"
+            }
+        });
 
-}
-
-
-const deleteButton = document.getElementById('deleteSubthemeButton');
-if (deleteButton) {
-    deleteButton.addEventListener("click", RemoveSubthemeFromFlow)
-}
-
-function loadPage() {
-    return new Promise(resolve => setTimeout(resolve, 500));
+        if (response.ok) {
+            const row = button.closest("tr");
+            row.remove();
+        } else {
+            console.error("Failed to delete the subtheme");
+        }
+    } catch (error) {
+        console.error("Error deleting the subtheme:", error);
+    }
 }
