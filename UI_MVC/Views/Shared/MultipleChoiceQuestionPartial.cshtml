@@ -3,7 +3,7 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using IA.Domain
 @model IA.Domain.Question.Question
-<link rel="stylesheet" type="text/css" href="~/css/Multiplechoice.css" />
+<link rel="stylesheet" type="text/css" href="~/css/Multiplechoice.css"/>
 <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
     <input type="hidden" name="questionId" value="@Model.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
@@ -20,36 +20,57 @@
             <label for="@($"option{(int)option.Index}")">@option.Value</label>
         </div>
     }
-    <button type="submit">Submit</button>
+    <button type="submit" class="styled-button">Submit</button>
 </form>
 @{
     if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
+        <div id="pauseText"></div>
     }
 }
 
+<div id="TogglePauseButtonContainer" style="display: none">
+    <button id="TogglePauseButton" type="button">Pauzeer</button>
+</div>
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-   var flowType = "@Model.Subtheme.Flow.FlowType";
+var flowType = "@Model.Subtheme.Flow.FlowType";
+var countdown = 30;
+var timerId;
 
-   
+function startTimer() {
+    timerId = setInterval(function() {
+                countdown--;
+                document.getElementById('timer').innerText = countdown + " seconden over";
+    
+                if (countdown <= 0) {
+                    clearInterval(timerId);
+                    document.getElementById('MultipleChoiceForm').submit();
+                }
+            }, 1000);
+    }
+    
     if (flowType === "Circular") {
-        var countdown = 30;
-        var timerId = setInterval(function() {
-            countdown--;
-            document.getElementById('timer').innerText = countdown + " seconden over";
-
-            if (countdown <= 0) {
-                clearInterval(timerId);
-                document.getElementById('MultipleChoiceForm').submit();
-            }
-        }, 1000);
-
         // Initieer de timer tekst
         document.getElementById('timer').innerText = "30 seconden over";
+        startTimer();
+        document.getElementById('TogglePauseButtonContainer').style.display = '';
     }
+    
+    //eventListener to pause the timer
+    document.getElementById('TogglePauseButton').addEventListener('click', function () {
+        // Check if the timer is currently running (not paused)
+        if (timerId) {
+            clearInterval(timerId); 
+            timerId = null;
+            this.classList.add("clicked");
+        } else {
+            startTimer();
+            this.classList.remove("clicked");
+        }
+    });
 
     document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
         event.preventDefault();

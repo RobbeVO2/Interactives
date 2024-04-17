@@ -37,7 +37,12 @@ public class ProjectManager : IProjectManager
     {
         return _projectRepository.ReadAllProjects();
     }
-    
+
+    public Project GetProjectWithFlows(int id)
+    {
+        return _projectRepository.ReadProjectWithFlows(id);
+    }
+
     public Project AddProject(string name, DateOnly startDate)
     {
         var project = new Project { Name = name, StartDate = startDate, IsActive = false};

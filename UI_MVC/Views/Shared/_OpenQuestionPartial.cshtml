@@ -11,7 +11,7 @@
 <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id method="post">
     <h2>@Model.Content</h2>
     <div>
-        
+
         <textarea id="answerText" name="answerText"></textarea>
     </div>
     <button type="submit">Submit</button>
@@ -23,27 +23,47 @@
     }
 }
 
+<div id="TogglePauseButtonContainer" style="display: none;">
+    <button id="TogglePauseButton" type="button">Pauzeer</button>
+</div>
+
 
 <script>
-
 var flowType = "@Model.Subtheme.Flow.FlowType";
+var countdown = 30;
+var timerId;
 
-   
-    if (flowType === "Circular") {
-        var countdown = 30;
-        var timerId = setInterval(function() {
-            countdown--;
-            document.getElementById('timer').innerText = countdown + " seconden over";
-
-            if (countdown <= 0) {
-                clearInterval(timerId);
-                document.getElementById('openQuestionForm').submit();
+function startTimer() {
+    timerId = setInterval(function() {
+        countdown--;
+        document.getElementById('timer').innerText = countdown + " seconden over";
+        if (countdown <= 0) {            
+            clearInterval(timerId);
+            document.getElementById('openQuestionForm').submit();
             }
         }, 1000);
-
+    }
+   
+    if (flowType === "Circular") {
         // Initieer de timer tekst
         document.getElementById('timer').innerText = "30 seconden over";
+        startTimer();
+        document.getElementById('TogglePauseButtonContainer').style.display = 'block';
     }
+    
+   //eventListener to pause the timer
+       document.getElementById('TogglePauseButton').addEventListener('click', function () {
+           // Check if the timer is currently running (not paused)
+           if (timerId) {
+               clearInterval(timerId); 
+               timerId = null;
+               this.classList.add("clicked");
+           } else {
+               startTimer();
+               this.classList.remove("clicked");
+           }
+       });
+
     document.getElementById('openQuestionForm').addEventListener('submit', function(event) {
         // Prevent the default form submission
         event.preventDefault();

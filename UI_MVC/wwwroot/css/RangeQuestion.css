@@ -114,3 +114,28 @@ h2 {
 .range-labels li.selected::before {
     background: #37adbf;
 }
+
+#TogglePauseButton {
+
+    width: 100%;
+    padding: 10px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+#TogglePauseButton:hover {
+    background-color: #003d82;
+}
+
+
+#TogglePauseButtonContainer .clicked {
+    background-color: #66a3ff  ;
+}
+
+#TogglePauseButtonContainer .clicked:hover {
+    background-color: #003d82  ;
+}

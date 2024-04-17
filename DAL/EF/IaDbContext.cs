@@ -34,7 +34,7 @@ public class IaDbContext : DbContext
         
         if (!optionsBuilder.IsConfigured)
         {
-            optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGpSAN1");
+            optionsBuilder.UseNpgsql("Host=104.155.45.229; Database=Interactives; Username=postgres; Password=KdGpSAN1");
             
         }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
@@ -93,17 +93,20 @@ public class IaDbContext : DbContext
         modelBuilder.Entity<Answer>()
             .HasOne(a => a.Question)
             .WithMany(q => q.Answers)
-            .IsRequired(false);
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Question>()
             .HasOne(q => q.Subtheme)
             .WithMany(st => st.Questions)
-            .IsRequired();
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Option>()
             .HasOne(o => o.Question)
             .WithMany(q => q.Option)
-            .IsRequired(false);
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
         
         /*modelBuilder.Entity<Note>()
             .HasOne(n => n.Answer)
@@ -114,27 +117,32 @@ public class IaDbContext : DbContext
         {
             ui.HasOne(u => u.Flow)
                 .WithMany(f => f.UserInfo)
-                .IsRequired(false);
+                .IsRequired(false)
+                .OnDelete(DeleteBehavior.Cascade);
         });
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
-            .IsRequired();
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Session>()
             .HasOne(se => se.Flow)
             .WithMany(f => f.Sessions)
-            .IsRequired();
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Flow>()
             .HasMany(st => st.Subthemes)
             .WithOne(f => f.Flow)
-            .IsRequired(false);
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Flow>()
             .HasOne(f => f.Project)
             .WithMany(p => p.Flows)
-            .IsRequired(false);
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
     }
 
     public bool CreateDatabase(bool deleteDb)

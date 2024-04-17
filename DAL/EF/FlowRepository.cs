@@ -52,6 +52,7 @@ public class FlowRepository : IFlowRepository
     public void DeleteFlow(int id)
     {
         _context.Flows.Remove(ReadFlow(id));
+        _context.SaveChanges();
     }
 
     public Flow ReadFlowWithSubThemesAndQuestions(int id)
