@@ -1,8 +1,9 @@
 ﻿using IA.BL;
 using IA.Domain;
 using Microsoft.AspNetCore.Mvc;
+using UI_MVC.Models;
 
-namespace UI_MVC.Controllers.SubThemeViews;
+namespace UI_MVC.Controllers.SubTheme;
 
 public class SubThemeController : Controller
 {
@@ -14,14 +15,14 @@ public class SubThemeController : Controller
         _fmgr = flowManager;
     }
  
-    // GET
+    [HttpGet]
     public IActionResult ChooseSubTheme(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
         return View(flow);
     }
 
-    
+    [HttpGet]
     public IActionResult Details(int id)
     {
         Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);

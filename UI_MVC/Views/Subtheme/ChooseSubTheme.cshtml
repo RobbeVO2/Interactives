@@ -1,29 +1,39 @@
 ﻿@model IA.Domain.Flow
 
 @{
-    ViewBag.Title = "choose subtheme";
+    ViewBag.Title = "Choose Subtheme";
     Layout = "_Layout";
 }
 <h2>Subthemes of @Model.Name</h2>
 <table class="table">
     <tr>
         <th>Name</th>
-        <th></th>
+        <th>Description</th>
         <th></th>
         <th></th>
     </tr>
     @foreach (var subtheme in Model.Subthemes)
     {
-        <tr>
+        <tr data-subtheme-id="@subtheme.Id">
             <td>@subtheme.Title</td>
-            <td><field id="subthemeID" hidden="true">@subtheme.Id</field></td>
-            <td><a asp-controller="Question" asp-action="Question" asp-route-Id=@subtheme.Questions.First().Id><button class="btn btn-outline-primary">Select</button></a></td>
-            <td><button id="deleteSubthemeButton" class="btn btn-outline-danger">delete</button></td>
+            <td>@subtheme.Description</td>
+            @if (subtheme.Questions.Any())
+            {
+                <td>
+                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@subtheme.Questions.First().Id">
+                        <button class="btn btn-outline-primary">Select</button>
+                    </a>
+                </td>
+            }
+            else
+            {
+                <td>
+                    <button class="btn btn-outline-secondary" disabled>No Questions</button>
+                </td>
+            }
+            <td>
+                <button class="btn btn-outline-danger deleteSubthemeButton" data-subtheme-id="@subtheme.Id">Delete</button>
+            </td>
         </tr>
     }
 </table>
-
-@section Scripts
-{
-    <script src="/js/Subtheme/Subthemes.js" defer></script>
-}

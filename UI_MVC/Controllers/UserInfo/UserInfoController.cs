@@ -1,4 +1,5 @@
-﻿using IA.BL;
+﻿using System.ComponentModel.DataAnnotations;
+using IA.BL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UI_MVC.Models;
@@ -9,6 +10,7 @@ public class UserInfoController : Controller
 {
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
+    
 
     public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager)
     {
@@ -17,29 +19,32 @@ public class UserInfoController : Controller
     }
 
     [HttpGet]
-    
-    public IActionResult AddUserInfo()
+    public IActionResult AddUserInfo(string redirectedFlow)
     {
         var flows = _flowManager.GetAllFlows();
         if (flows == null || !flows.Any())
         {
-            // Handle the case when there are no flows
-            // This could be returning an error view, or adding a default flow
-            
+            return NoContent();
         }
-        else
-        {
-            ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
-        }
-
+        ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
+        ViewBag.redirectedFlow = redirectedFlow;
+        
         return View();
     }
+    
     [HttpPost]
-    public IActionResult PostUserInfo(UserInfoViewModel userInfo)
+    public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo)
     {
-        _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.FlowId);
-        
-        return RedirectToAction("ThankYou","Question");
+        try
+        {
+            _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.Flow.Id);
+        }
+        catch (ValidationException e)
+        {
+            Console.WriteLine(e);
+            return View(userInfo);
+        }
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Flow.Name});
     }
 }
 

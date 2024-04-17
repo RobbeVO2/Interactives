@@ -27,8 +27,9 @@ namespace UI_MVC.Controllers
             return View(question);
         }
 
-        public IActionResult ThankYou()
+        public IActionResult ThankYou(string redirectedFlow)
         {
+            ViewBag.redirectedFlow = redirectedFlow;
             return View();
         }
         public IActionResult SubmitAnswer(int id, string answers)
@@ -47,7 +48,7 @@ namespace UI_MVC.Controllers
             
             Console.WriteLine($"Question ID: {id}, Answers: {answers}");
 
-            return RedirectToAction("ThankYou");
+            return RedirectToAction("ThankYou", new { redirectedFlow = question.Subtheme.Flow.Name });
         }
     }
 }
