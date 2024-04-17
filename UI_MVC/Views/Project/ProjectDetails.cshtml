@@ -12,7 +12,6 @@
         <th>Flow Type</th>
         <th></th>
         <th></th>
-        <th></th>
     </tr>
     @foreach (var flow in @Model.Flows)
     {
@@ -24,8 +23,15 @@
         </tr>
     }
 </table>
+<a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
+    <button class="btn btn-outline-success">
+        Add a new Flow
+    </button>
+</a>
 
 @section Scripts
 {
     <script src="/js/Project/RemoveFlowFromProject.js" defer></script>
 }
+
+
