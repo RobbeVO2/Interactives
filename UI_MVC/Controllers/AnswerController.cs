@@ -20,24 +20,20 @@ public class AnswerController : Controller
         return View();
     }
     
+    
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
+        _answerManager.AddAnswerToQuestion(questionId, answerText);
         var question = _questionManager.GetQuestion(questionId);
-        try
+        if (question.NextQuestionId != 0)
         {
-            _answerManager.AddAnswerToQuestion(questionId, answerText);
-            question = _questionManager.GetQuestion(questionId);
-            if (question.NextQuestionId != 0)
-            {
-                return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
-            }
+            return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
         }
-        catch (Exception e)
-        {
-            Console.WriteLine(e);
-            RedirectToAction("Question", "Question", new { id = questionId });
-        }
-        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.Subtheme.Flow.Name });
+        
+        return RedirectToAction("ThankYou", "Question");
     }
+    
+  
+   
 }
