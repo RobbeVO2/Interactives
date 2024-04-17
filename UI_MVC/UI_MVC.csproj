@@ -80,14 +80,6 @@
         <ProjectReference Include="..\Domain\Domain.csproj"/>
     </ItemGroup>
 
-    <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\js\Project\RemoveFlowFromProject.js" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Models\Dto\" />
-    </ItemGroup>
-
 
 
 

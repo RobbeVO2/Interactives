@@ -1,6 +1,7 @@
 ﻿using IA.BL;
 using IA.Domain;
 using Microsoft.AspNetCore.Mvc;
+using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers.Api;
 

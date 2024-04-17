@@ -1,6 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.Text;
-using IA.Domain;
+﻿using IA.Domain;
 using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
@@ -16,27 +14,16 @@ public class UserInfoManager : IUserInfoManager
     }
     
 
-    public UserInfo AddUserInfo(string name, string email, string phoneNumber, int flowId)
+    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, int flowid)
     {
         UserInfo userInfo = new UserInfo
         {
-            Name = name,
-            Email = email,
-            PhoneNumber = phoneNumber,
-            Flow = _flowManager.GetFlow(flowId) 
+            Name = Name,
+            Email = Email,
+            PhoneNumber = Phonenumber,
+            Flow = _flowManager.GetFlow(flowid) 
         };
-        var errors = new List<ValidationResult>();
-        var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
-            validateAllProperties: true);
-        if (!isValid)
-        {
-            var sb = new StringBuilder();
-            foreach (var err in errors)
-            {
-                sb.Append("|" + err.ErrorMessage);
-            }
-            throw new ValidationException(sb.ToString());
-        }
         return _userInfoRepository.CreateUserInfo(userInfo);
+        
     }
 }

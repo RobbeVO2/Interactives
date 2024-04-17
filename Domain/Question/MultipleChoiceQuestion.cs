@@ -1,8 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿namespace IA.Domain.Question;
 
-namespace IA.Domain.Question;
-
-public class MultipleChoiceQuestion : Question, IValidatableObject
+public class MultipleChoiceQuestion : Question
 {
     public IEnumerable<Option> Choices { get; set; }
 
@@ -19,18 +17,5 @@ public class MultipleChoiceQuestion : Question, IValidatableObject
             Console.WriteLine($"- {choice}");
         }
         
-    }
-
-    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
-    {
-        List<ValidationResult> errors = new List<ValidationResult>();
-        if (Choices.Count() > 15)
-        {
-            ValidationResult error = new ValidationResult("No more then 15 options for a multiple choice " +
-                                                          "question are allowed!",
-                new string[] { nameof(Choices) });
-            errors.Add(error);
-        }
-        return errors;
     }
 }
