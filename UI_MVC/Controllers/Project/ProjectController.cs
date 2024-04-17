@@ -24,7 +24,7 @@ public class ProjectController : Controller
     }
     
     [HttpGet]
-    public IActionResult ChooseProject(int id)
+    public IActionResult ProjectDetails(int id)
     {
         var projects = _projectManager.GetProjectWithFlows(id);
         if (projects == null)
@@ -52,6 +52,6 @@ public class ProjectController : Controller
         
         var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description);
         
-        return RedirectToAction(nameof(ChooseProject), "Project", new { id = createdProject.Id });
+        return RedirectToAction(nameof(ProjectDetails), "Project", new { id = createdProject.Id });
     }
 }

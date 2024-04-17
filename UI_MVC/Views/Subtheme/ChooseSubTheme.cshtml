@@ -8,13 +8,22 @@
 <table class="table">
     <tr>
         <th>Name</th>
-        <th>select</th>
+        <th></th>
+        <th></th>
+        <th></th>
     </tr>
     @foreach (var subtheme in Model.Subthemes)
     {
         <tr>
             <td>@subtheme.Title</td>
-             <td><a asp-controller="Question" asp-action="Question" asp-route-Id=@subtheme.Questions.First().Id><button class="btn-primary">Select</button></a></td>
+            <td><field id="subthemeID" hidden="true">@subtheme.Id</field></td>
+            <td><a asp-controller="Question" asp-action="Question" asp-route-Id=@subtheme.Questions.First().Id><button class="btn btn-outline-primary">Select</button></a></td>
+            <td><button id="deleteSubthemeButton" class="btn btn-outline-danger">delete</button></td>
         </tr>
     }
 </table>
+
+@section Scripts
+{
+    <script src="/js/Subtheme/Subthemes.js" defer></script>
+}
