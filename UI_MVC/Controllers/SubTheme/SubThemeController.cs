@@ -3,7 +3,7 @@ using IA.Domain;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
-namespace UI_MVC.Controllers.SubThemeViews;
+namespace UI_MVC.Controllers.SubTheme;
 
 public class SubThemeController : Controller
 {
@@ -39,7 +39,7 @@ public class SubThemeController : Controller
     public IActionResult AddSubTheme(SubThemeViewModel subThemeViewModel, int flowId)
     {
         
-        //2 uur
+        
         
         if (!ModelState.IsValid)
         {
