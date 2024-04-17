@@ -9,10 +9,12 @@ public class ProjectController : Controller
 {
 
     private readonly IProjectManager _projectManager;
+    private readonly IFlowManager _flowManager;
     
-    public ProjectController(IProjectManager projectManager)
+    public ProjectController(IProjectManager projectManager, IFlowManager flowManager)
     {
         _projectManager = projectManager;
+        _flowManager = flowManager;
     }
     
     // GET
@@ -37,13 +39,13 @@ public class ProjectController : Controller
     
     [HttpGet]
     
-    public IActionResult Add()
+    public IActionResult AddProject()
     {
         return View();
     }
     
     [HttpPost]
-    public IActionResult Add(ProjectViewModel projectViewModel)
+    public IActionResult AddProject(ProjectViewModel projectViewModel)
     {
         if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel, new ValidationContext(projectViewModel), new List<ValidationResult>()))
         {
@@ -52,6 +54,31 @@ public class ProjectController : Controller
         
         var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description);
         
-        return RedirectToAction(nameof(ProjectDetails), "Project", new { id = createdProject.Id });
+        return RedirectToAction(nameof(Index), "Project");
+    }
+    
+    [HttpGet]
+    public IActionResult AddFlow(int projectId)
+    {
+        ViewBag.ProjectId = projectId;
+        return View();
+    }
+    
+    [HttpPost]
+    public IActionResult AddFlow(FlowViewModel flowViewModel, int projectId)
+    {
+        if (!ModelState.IsValid)
+        {
+            ViewBag.ProjectId = projectId;
+            return View();
+        }
+        
+        var project = _projectManager.GetProject(projectId);
+
+
+
+        var addedFlow = _flowManager.AddFlow(flowViewModel.Name, flowViewModel.FlowType, project);
+        
+        return RedirectToAction(nameof(ProjectDetails), "Project", new { id = addedFlow.Project.Id });
     }
 }

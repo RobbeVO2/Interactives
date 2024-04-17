@@ -14,8 +14,7 @@ wwwroot/dist/
 *.user
 *.userosscache
 *.sln.docstates
-*.sqlite
-*.sqlite-*
+*.sqlite*
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 *.sqlite

@@ -34,7 +34,7 @@ public class ProjectRepository : IProjectRepository
 
     public Project ReadProject(int id)
     {
-        return _context.Projects.Find(id);
+        return _context.Projects.SingleOrDefault(p => p.Id == id);
     }
 
     public Project CreateProject(Project entity)
