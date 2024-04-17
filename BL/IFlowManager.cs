@@ -10,6 +10,7 @@ public interface IFlowManager
     public IQueryable<Flow> GetAllFlows();
     
     public Flow AddFlow(string name, FlowType type);
+    public Flow AddFlow(string name, FlowType type, Project project);
 
     public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes);
     

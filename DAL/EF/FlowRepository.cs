@@ -25,8 +25,9 @@ public class FlowRepository : IFlowRepository
     public Flow CreateFlow(Flow entity)
     {
         var dbFlow = _context.Flows.Add(entity);
+        _context.SaveChanges();
         return dbFlow.Entity;
-    }
+    }    
 
     public void UpdateFlow(Flow entity)
     {
