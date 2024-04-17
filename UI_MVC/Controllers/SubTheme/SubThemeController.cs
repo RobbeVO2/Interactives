@@ -30,8 +30,9 @@ public class SubThemeController : Controller
     }
     
     [HttpGet]
-    public IActionResult AddSubTheme()
+    public IActionResult AddSubTheme(int flowId)
     {
+        ViewBag.FlowId = flowId;
         return View();
     }
     
@@ -43,6 +44,7 @@ public class SubThemeController : Controller
         
         if (!ModelState.IsValid)
         {
+            ViewBag.FlowId = flowId;
             return View();
         }
     

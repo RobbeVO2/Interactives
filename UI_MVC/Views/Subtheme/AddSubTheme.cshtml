@@ -1,8 +1,11 @@
 ﻿@model IA.Domain.Subtheme
+@Model IA.Domain.Flow
 
 @{
     ViewBag.Title = "Add SubTheme";
     Layout = "_Layout";
+    var flowId = ViewBag.FlowId;
+    
 }
 
 <h2>Add SubTheme</h2>
@@ -21,6 +24,8 @@
         <input asp-for="Description" class="form-control" placeholder="A very cool description!" />
         <span asp-validation-for="Description" class="text-danger"></span>
     </div>
+    
+    <input name="flowId" value="@flowId" type="hidden" />
     
 
     <button type="submit" class="btn btn-outline-success" >Add SubTheme</button>
