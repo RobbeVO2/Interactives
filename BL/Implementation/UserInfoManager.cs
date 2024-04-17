@@ -28,13 +28,15 @@ public class UserInfoManager : IUserInfoManager
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
             validateAllProperties: true);
-        if (isValid) return _userInfoRepository.CreateUserInfo(userInfo);
-        var sb = new StringBuilder();
-        foreach (var err in errors)
+        if (!isValid)
         {
-            sb.Append("|" + err.ErrorMessage);
+            var sb = new StringBuilder();
+            foreach (var err in errors)
+            {
+                sb.Append("|" + err.ErrorMessage);
+            }
+            throw new ValidationException(sb.ToString());
         }
-        throw new ValidationException(sb.ToString());
-
+        return _userInfoRepository.CreateUserInfo(userInfo);
     }
 }

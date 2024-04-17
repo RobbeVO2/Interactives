@@ -28,33 +28,4 @@ public class SubThemeController : Controller
         Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);
         return View(subtheme);
     }
-    
-    [HttpGet]
-    public IActionResult AddSubTheme(int flowId)
-    {
-        ViewBag.FlowId = flowId;
-        return View();
-    }
-    
-    [HttpPost]
-    public IActionResult AddSubTheme(SubThemeViewModel subThemeViewModel, int flowId)
-    {
-        
-        
-        
-        if (!ModelState.IsValid)
-        {
-            ViewBag.FlowId = flowId;
-            return View();
-        }
-    
-        var flow = _fmgr.GetFlow(flowId);
-
-        var createdSubtheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
-
-        return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
-    }
-
-    
-    
 }

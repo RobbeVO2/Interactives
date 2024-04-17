@@ -34,24 +34,4 @@ public class ProjectController : Controller
 
         return View(projects);
     }
-    
-    [HttpGet]
-    
-    public IActionResult Add()
-    {
-        return View();
-    }
-    
-    [HttpPost]
-    public IActionResult Add(ProjectViewModel projectViewModel)
-    {
-        if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel, new ValidationContext(projectViewModel), new List<ValidationResult>()))
-        {
-            return View();
-        }
-        
-        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description);
-        
-        return RedirectToAction(nameof(ProjectDetails), "Project", new { id = createdProject.Id });
-    }
 }
