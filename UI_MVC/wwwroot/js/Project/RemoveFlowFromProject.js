@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const table = document.querySelector('.table');
+    const table = document.querySelector('.table'); // Make sure this is a unique enough selector
 
     table.addEventListener('click', function (event) {
         if (event.target.classList.contains('deleteFlowButton')) {
