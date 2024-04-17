@@ -18,7 +18,9 @@ wwwroot/dist/
 *.sqlite-*
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
-
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
 # Build results
 [Dd]ebug/
 [Dd]ebugPublic/
