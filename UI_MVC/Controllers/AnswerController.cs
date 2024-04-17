@@ -1,4 +1,5 @@
-﻿using IA.BL;
+﻿using System.ComponentModel.DataAnnotations;
+using IA.BL;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -24,16 +25,23 @@ public class AnswerController : Controller
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
-        _answerManager.AddAnswerToQuestion(questionId, answerText);
         var question = _questionManager.GetQuestion(questionId);
-        if (question.NextQuestionId != 0)
+        try
         {
-            return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
+            _answerManager.AddAnswerToQuestion(questionId, answerText);
+            if (question.NextQuestionId != 0)
+            {
+                return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
+            }
         }
-        
-        return RedirectToAction("ThankYou", "Question");
+        catch (ValidationException e)
+        {
+            Console.WriteLine(e);
+            if (question.NextQuestionId != 0)
+            {
+                return RedirectToAction("Question","Question", new { id = question.Id });
+            }
+        }
+        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.Subtheme.Flow.Name });
     }
-    
-  
-   
 }
