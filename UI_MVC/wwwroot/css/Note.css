@@ -1,0 +1,10 @@
+﻿textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    height: 150px; /* Of meer afhankelijk van jouw behoefte */
+    font-size: 1rem;
+    color: #333;
+}

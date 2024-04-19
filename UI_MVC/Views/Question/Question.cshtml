@@ -1,5 +1,5 @@
 ﻿@using Type = IA.Domain.Question.Type
-@model IA.Domain.Question.Question
+@model Tuple<IA.Domain.Question.Question, IA.Domain.Note>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -12,20 +12,19 @@
 </head>
 <body>
 @{
-    switch (Model.Type)
+    switch (Model.Item1.Type)
     {
-       
         case Type.Range:
-            @Html.Partial("RangeQuestionPartial", Model)
+            @Html.Partial("RangeQuestionPartial", Model.Item1)
             break;
         case Type.MultipleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            @Html.Partial("MultipleChoiceQuestionPartial", Model.Item1)
             break;
         case Type.Open:
-            @Html.Partial("_OpenQuestionPartial", Model)
+            @Html.Partial("_OpenQuestionPartial", Model.Item1)
             break;
         case Type.SingleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            @Html.Partial("MultipleChoiceQuestionPartial", Model.Item1)
             break;
         default:
             <p>Onbekend vraagtype</p>
@@ -34,19 +33,28 @@
 }
 <details>
     <summary>
-        info about the subtheme: @Model.Subtheme.Title
+        info about the subtheme: @Model.Item1.Subtheme.Title
         <span class="icon">^</span>
     </summary>
-   
-     @if(Model.Subtheme.Description != null)
-     {
-         <p>@Model.Subtheme.Description</p>
-     }
-     else
-     {
-         <p>No description available</p>
-     }
+
+    @if (Model.Item1.Subtheme.Description != null)
+    {
+        <p>@Model.Item1.Subtheme.Description</p>
+    }
+    else
+    {
+        <p>No description available</p>
+    }
 </details>
+
+<textarea id="text" name="text" placeholder="Note" class="form-text"></textarea>
+@*<input type="hidden" asp-for="Item2.SuperVisorId" value="@ViewBag.begeleiderId"/>*@
+<input type="hidden" id="createdOn" name="createdOn" value="@DateTime.Now"/>
+<input type="hidden" id="questionId" name="questionId" value="@Model.Item1.Id"/>
+@*<input type="hidden" asp-for="Item2.Session" value="@ViewBag.Session"/>*@
+<button type="submit" id="submitNote">verzenden</button>
+
+<script src="/js/Note/Note.js"></script>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="/js/RangeQuestion.js"></script>
 </body >

@@ -1,4 +1,6 @@
-﻿using IA.BL;
+﻿using System.ComponentModel.DataAnnotations;
+using IA.BL;
+using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
@@ -10,11 +12,13 @@ namespace UI_MVC.Controllers
     {
         private readonly IQuestionManager _questionManager;
         private readonly ISubThemeManager _subThemeManager;
+        private readonly INoteManager _noteManager;
 
-        public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager)
+        public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager, INoteManager noteManager)
         {
             _questionManager = questionManager;
             _subThemeManager = subThemeManager;
+            _noteManager = noteManager;
         }
 
         public IActionResult Question(int id)
@@ -24,7 +28,8 @@ namespace UI_MVC.Controllers
             {
                 return NotFound();
             }
-            return View(question);
+            ViewBag.Question = question;
+            return View(new Tuple<Question, IA.Domain.Note>(question, new IA.Domain.Note()));
         }
 
         public IActionResult ThankYou(string redirectedFlow)

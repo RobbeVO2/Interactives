@@ -1,0 +1,25 @@
+﻿@using IA.Domain;
+@using IA.Domain.Question
+@model Note
+
+@{
+    int questionId = ViewBag.QuestionId;
+    Layout = "_Layout";
+}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Vraag</title>
+    <link rel="stylesheet" href="/css/Note.css">
+    <h2>Add Notes to this question</h2>
+</head>
+
+<form asp-action="AddNoteToQuestion" method="post">
+    <textarea placeholder="Note" class="form-text" asp-for="Text"></textarea>
+    @*<input type="hidden" asp-for="Item2.SuperVisorId" value="@ViewBag.begeleiderId"/>*@
+    <input type="hidden" asp-for="CreatedOn" value="@DateTime.Now"/>
+    <input type="hidden" asp-for="QuestionId" value="@questionId"/>
+    @*<input type="hidden" asp-for="Session" value="@ViewBag.Session"/>*@
+    <button type="submit">verzenden</button>
+</form>

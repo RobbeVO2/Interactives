@@ -14,7 +14,6 @@ public class IaDbContext : DbContext
     public DbSet<Flow> Flows { get; set; }
     public DbSet<Subtheme> Subthemes { get; set; }
     public DbSet<Project> Projects { get; set; }
-    
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
@@ -120,11 +119,11 @@ public class IaDbContext : DbContext
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Cascade);
         });
-        modelBuilder.Entity<Note>()
+        /*modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
             .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
+            .OnDelete(DeleteBehavior.Cascade);*/
         
         modelBuilder.Entity<Session>()
             .HasOne(se => se.Flow)

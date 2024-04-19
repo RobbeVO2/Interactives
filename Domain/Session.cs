@@ -11,6 +11,7 @@ public class Session
     public DateTime? EndTime { get; set; } //if null = ongoing or planned
     public IEnumerable<Note> Notes { get; set; }
     public IEnumerable<IdentityUser> Users { get; set; }
+    public IdentityUser Supervisor { get; set; }
     public Flow Flow { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
