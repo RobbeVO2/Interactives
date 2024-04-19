@@ -17,7 +17,7 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Developmen
 else
 {
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-        optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGAN1"));
+        optionsBuilder.UseNpgsql("Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database="+ Environment.GetEnvironmentVariable("DB_DB") +"; Username="+ Environment.GetEnvironmentVariable("DB_USER")+ "; Password="+Environment.GetEnvironmentVariable("DB_PASS")));
 }
 
 builder.Services.AddScoped<UnitOfWork>();
