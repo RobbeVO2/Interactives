@@ -1,4 +1,6 @@
-﻿namespace IA.Domain.Question;
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace IA.Domain.Question;
 
 public class SingleChoiceQuestion : Question
 {
@@ -16,6 +18,19 @@ public class SingleChoiceQuestion : Question
         {
             Console.WriteLine($"- {choice}");
         }
-        
     }
+    
+    public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+    {
+        List<ValidationResult> errors = new List<ValidationResult>();
+        if (Choices.Count() > 15)
+        {
+            ValidationResult error = new ValidationResult("No more then 15 options for a single choice " +
+                                                          "question are allowed",
+                new string[] { nameof(Choices) });
+            errors.Add(error);
+        }
+        return errors;
+    }
+
 }

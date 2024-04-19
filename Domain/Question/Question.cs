@@ -1,10 +1,14 @@
-﻿using Microsoft.Extensions.Options;
+﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.Extensions.Options;
 
 namespace IA.Domain.Question;
 
 public class Question
 {
+    [Key]
     public int Id { get; set; }
+    [Required]
+    [StringLength(255)]
     public string Content { get; set; }
     public Type Type { get; set; }
     //een question is toch niet afhankelijk van de session dus waarom zou je dit bijhouden?

@@ -1,12 +1,16 @@
 ﻿@model dynamic
 
+@{
+    string redirectedFlow = ViewBag.redirectedFlow;
+}
+
 <!DOCTYPE html>
 <html lang="nl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bedankt!</title>
-     <link rel="stylesheet" href="~/css/site.css">
+    <link rel="stylesheet" href="~/css/site.css">
     <link rel="stylesheet" href="~/css/ThankYou.css">
 </head>
 <body>
@@ -18,10 +22,9 @@
         </svg>
         <h1>Bedankt voor je deelname!</h1>
         <p>We waarderen de tijd die je hebt genomen om ons jouw feedback te geven. Jouw mening is voor ons erg belangrijk.</p>
-        <a asp-controller="Home" asp-action="Index"  class="thank-you-button">Terug naar de homepage</a>
-        <a asp-controller="UserInfo" asp-action="AddUserInfo" class="thank-you-button">Laat je contact gegevens achter</a>
+        <a asp-controller="Home" asp-action="Index" class="thank-you-button">Terug naar de homepage</a>
+        <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" class="thank-you-button">Laat je contact gegevens achter</a>
     </div>
 </div>
 </body>
 </html>
-
