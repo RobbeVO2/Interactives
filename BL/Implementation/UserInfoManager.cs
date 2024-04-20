@@ -23,7 +23,7 @@ public class UserInfoManager : IUserInfoManager
             Name = Name,
             Email = Email,
             PhoneNumber = Phonenumber,
-            Flow = _flowManager.GetFlow(flowid) 
+            FlowId = flowid
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,

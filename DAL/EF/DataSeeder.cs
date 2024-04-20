@@ -88,13 +88,6 @@ public static class DataSeeder
         var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
         var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
         
-        var Ui1 = new UserInfo { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" ,Flow = fl1};
-        var Ui2 = new UserInfo { Name = "Robbe Van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" ,Flow = fl1};
-        var Ui3 = new UserInfo { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" ,Flow = fl1};
-        var Ui4 = new UserInfo { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" ,Flow = fl2};
-        var Ui5 = new UserInfo { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027", Flow = fl1};
-        dbContext.UserInfo.AddRange(Ui1, Ui2, Ui3, Ui4, Ui5);
-
         var se1 = new Session
             { StartTime = new DateTime(2024, 3, 22, 11, 0, 0), EndTime = new DateTime(2024, 3, 22, 11, 10, 17) };
         var se2 = new Session { StartTime = new DateTime(2024, 6, 26, 14, 0, 0) };
@@ -188,6 +181,17 @@ public static class DataSeeder
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Flows.AddRange(fl1, fl2);
         dbContext.Sessions.AddRange(se1, se2);
+        
+        dbContext.SaveChanges();
+        
+        var Ui1 = new UserInfo { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" ,FlowId = fl1.Id};
+        var Ui2 = new UserInfo { Name = "Robbe Van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" ,FlowId = fl1.Id};
+        var Ui3 = new UserInfo { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" ,FlowId = fl1.Id};
+        var Ui4 = new UserInfo { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" ,FlowId = fl2.Id};
+        var Ui5 = new UserInfo { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027", FlowId = fl1.Id};
+
+        
+        dbContext.UserInfo.AddRange(Ui1, Ui2, Ui3, Ui4, Ui5);
 
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();

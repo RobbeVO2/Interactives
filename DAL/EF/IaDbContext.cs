@@ -114,8 +114,9 @@ public class IaDbContext : DbContext
 
         modelBuilder.Entity<UserInfo>(ui =>
         {
-            ui.HasOne(u => u.Flow)
+            ui.HasOne<Flow>() // Specify the navigation property type explicitly
                 .WithMany(f => f.UserInfo)
+                .HasForeignKey(u => u.FlowId) // Specify the foreign key property
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Cascade);
         });

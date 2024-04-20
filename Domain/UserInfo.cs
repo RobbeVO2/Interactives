@@ -12,5 +12,5 @@ public class UserInfo
     public string Email { get; set; }
     [Phone]
     public string PhoneNumber { get; set; }
-    public Flow Flow { get; set; }
+    public int FlowId { get; set; }
 }

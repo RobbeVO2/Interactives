@@ -43,15 +43,14 @@
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <div class="form-group">
-            <label asp-for="Flow.Id">Flow</label>
-                    <select name="SelectedOption" asp-for="Flow.Id">
+            <label asp-for="FlowId">Flow</label>
+                    <select asp-for="FlowId">
                         @foreach (var flow in flows)
                         {
-                            <option value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
+                            <option name="flowId" value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
                         }
                     </select>
-                        <span asp-validation-for="Flow.Id" class="text-danger"></span>
-
+                        <span asp-validation-for="FlowId" class="text-danger"></span>
         </div>
 
     <div class="form-group">

@@ -35,14 +35,14 @@ public class UserInfoController : Controller
     {
         try
         {
-            _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.Flow.Id);
+            _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.FlowId);
         }
         catch (ValidationException e)
         {
             Console.WriteLine(e);
             return View(userInfo);
         }
-        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Flow.Name});
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = _flowManager.GetFlow(userInfo.FlowId).Name});
 
     }
 }
