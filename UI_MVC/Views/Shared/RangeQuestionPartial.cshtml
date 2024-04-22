@@ -1,12 +1,13 @@
 ﻿@using IA.Domain.Question
+@using Microsoft.AspNetCore.Identity
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model IA.Domain.Question.Question
+@model Tuple<Question, string>
 
 <link rel="stylesheet" href="~/css/RangeQuestion.css">
-<h2>@Model.Content</h2>
-<form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
+<h2>@Model.Item1.Content</h2>
+<form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
 
-    <input type="hidden" name="questionId" value="@Model.Id"/>
+    <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
 
     <div class="range">
@@ -27,7 +28,7 @@
 
 </form>
 @{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
     }
@@ -39,7 +40,7 @@
 
 
 <script>
-var flowType = "@Model.Subtheme.Flow.FlowType";
+var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
 

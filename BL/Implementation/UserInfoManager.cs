@@ -1,7 +1,9 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text;
+using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.BL.Implementation;
 
@@ -16,7 +18,7 @@ public class UserInfoManager : IUserInfoManager
     }
     
 
-    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, int flowid)
+    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, int flowid, string userName)
     {
         UserInfo userInfo = new UserInfo
         {
@@ -38,7 +40,7 @@ public class UserInfoManager : IUserInfoManager
             throw new ValidationException(sb.ToString());
         }
 
-        return _userInfoRepository.CreateUserInfo(userInfo);
+        return _userInfoRepository.CreateUserInfo(userInfo, userName);
         
     }
 }

@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UI_MVC.Models;
@@ -18,31 +19,33 @@ public class UserInfoController : Controller
     }
 
     [HttpGet]
-    
-    public IActionResult AddUserInfo(string redirectedFlow)
+    public IActionResult AddUserInfo(string redirectedFlow, string user)
     {
         var flows = _flowManager.GetAllFlows();
         if (flows == null || !flows.Any())
         {
             return NoContent();
         }
+
+        ViewBag.User = user;
         ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
         ViewBag.redirectedFlow = redirectedFlow;
         return View();
     }
+    
     [HttpPost]
-    public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo)
+    public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo, string user)
     {
         try
         {
-            _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.Flow.Id);
+            _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.Flow.Id, user);
         }
         catch (ValidationException e)
         {
             Console.WriteLine(e);
             return View(userInfo);
         }
-        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Flow.Name});
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Flow.Name, user = user});
 
     }
 }

@@ -1,5 +1,6 @@
 ﻿using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.BL;
 
@@ -13,6 +14,6 @@ public interface IAnswerManager
     
     public void DeleteAnswer(int id);
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText);
+    public Answer AddAnswerToQuestion(int questionId, string answerText, IdentityUser user);
 
 }

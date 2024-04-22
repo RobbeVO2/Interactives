@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -8,14 +9,17 @@ public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IUserInfoManager _userInfoManager;
-    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager)
+    private readonly IUserManager _userManager;
+    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, IUserManager userManager)
     {
         _mgr = mgr;
         _userInfoManager = userInfoManager;
+        _userManager = userManager;
     }
 
-    public IActionResult Index()
+    public IActionResult Index(string dummyUser)
     {
+        _userManager.DeleteUser(_userManager.GetUserByName(dummyUser));
         return View();
     }
 

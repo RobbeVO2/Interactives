@@ -1,5 +1,7 @@
 ﻿using IA.BL;
 using IA.Domain;
+using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -9,16 +11,24 @@ public class SubThemeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IFlowManager _fmgr;
-    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager)
+    private readonly IUserManager _umgr;
+    
+    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, IUserManager umgr)
     {
         _mgr = manager;
         _fmgr = flowManager;
+        _umgr = umgr;
     }
  
     [HttpGet]
     public IActionResult ChooseSubTheme(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        if (flow.FlowType == FlowType.Linear)
+        {
+            var user = _umgr.AddDummyUser();
+            ViewBag.User = user;
+        }
         return View(flow);
     }
 

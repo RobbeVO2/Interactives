@@ -1,6 +1,7 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@model IA.Domain.Question.Question
+@using  Microsoft.AspNetCore.Identity
+@model Tuple<Question, string>
 
 <head>
     <meta charset="UTF-8">
@@ -8,16 +9,15 @@
     <title>Open Vraag</title>
     <link rel="stylesheet" href="/css/OpenQuestion.css">
 </head>
-<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id method="post">
-    <h2>@Model.Content</h2>
+<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-route-user="@Model.Item2" method="post">
+    <h2>@Model.Item1.Content</h2>
     <div>
-
         <textarea id="answerText" name="answerText" maxlength="255"></textarea>
     </div>
     <button type="submit">Submit</button>
 </form>
 @{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
     }
@@ -29,7 +29,7 @@
 
 
 <script>
-var flowType = "@Model.Subtheme.Flow.FlowType";
+var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
 

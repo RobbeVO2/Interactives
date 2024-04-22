@@ -3,6 +3,7 @@ using System.Text;
 using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.BL.Implementation;
 
@@ -10,11 +11,13 @@ public class AnswerManager : IAnswerManager
 {
     private readonly IAnswerRepository _answerRepository;
     private readonly IQuestionRepository _questionRepository;
+    private readonly IUserRepository _userRepository;
 
-    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository)
+    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository, IUserRepository userRepository)
     {
         _answerRepository = answerRepository;
         _questionRepository = questionRepository;
+        _userRepository = userRepository;
     }
     
     public Answer GetAnswer(int id)
@@ -42,13 +45,14 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText)
+    public Answer AddAnswerToQuestion(int questionId, string answerText, IdentityUser user)
     {
        var question = _questionRepository.ReadQuestion(questionId);
-       var  answer = new Answer()
+       var  answer = new Answer
        {
            Question = question,
-           Content = answerText
+           Content = answerText,
+           User = user
        };
        var errors = new List<ValidationResult>();
        var isValid = Validator.TryValidateObject(answer, new ValidationContext(answer), errors,

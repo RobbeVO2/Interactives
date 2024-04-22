@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="/css/Response.css">
     <link rel="stylesheet" href="/css/site.css">
 </head>
-<form id="contactForm" asp-controller="UserInfo" asp-action="AddUserInfo" method="post">
+<form id="contactForm" asp-controller="UserInfo" asp-route-user="@ViewBag.User" asp-action="AddUserInfo" method="post">
 
     <div class="form-group">
         <label asp-for="Name">Naam</label>
@@ -43,17 +43,19 @@
         <span asp-validation-for="PhoneNumber" class="text-danger"></span>
     </div>
     <div class="form-group">
-            <label asp-for="Flow.Id">Flow</label>
-                    <select name="SelectedOption" asp-for="Flow.Id">
-                        @foreach (var flow in flows)
-                        {
-                            <option value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
-                        }
-                    </select>
-                        <span asp-validation-for="Flow.Id" class="text-danger"></span>
+        <label asp-for="Flow.Id">Flow</label>
+        <select name="SelectedOption" asp-for="Flow.Id">
+            @foreach (var flow in flows)
+            {
+                <option value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
+            }
+        </select>
+        <span asp-validation-for="Flow.Id" class="text-danger"></span>
 
-        </div>
-
+    </div>
+    <div class="form-group" type="hidden">
+        <label name="userId" value="@User.Identity?.Name">@User.Identity?.Name</label>
+    </div>
     <div class="form-group">
         <input type="submit" value="Verzend" class="btn btn-primary" />
     </div>
