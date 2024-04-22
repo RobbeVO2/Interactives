@@ -22,8 +22,19 @@
                     <a class="nav-link" asp-controller="Project" asp-action="Index">choose Project</a>
                     <a class="nav-link" asp-controller="Flow" asp-action="Index">choose Flow</a>
                     <a class="nav-link" asp-controller="Question" asp-action="ThankYou">contactgegevens achterlaten</a>
-
-                    
+                </div>
+                <div class="m-lg-auto">
+                    <div class="row">
+                        <div class="col">
+                            @if (!User.Identity?.IsAuthenticated ?? false)
+                            {
+                                <partial name="_RegisterPartial"/>
+                            }
+                        </div>
+                        <div class="col">
+                            <partial name="_LoginPartial"/>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>

@@ -1,0 +1,11 @@
+﻿@if (User.Identity?.IsAuthenticated ?? false)
+{
+    <li>
+        <a href="/Identity/Account/Logout">Afmelden</a>
+        <p>(@User.Identity.Name)</p>
+    </li>
+}
+else
+{
+    <li class="nav-link"><a href="/Identity/Account/Login">Aanmelden</a></li>
+}
