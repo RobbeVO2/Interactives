@@ -1,5 +1,4 @@
 ﻿@using IA.Domain.Question
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @model IA.Domain.Question.Question
 
 <link rel="stylesheet" href="~/css/RangeQuestion.css">
@@ -10,17 +9,16 @@
     <input type="hidden" id="answerText" name="answerText"/>
 
     <div class="range">
-        <input type="range" min="1" max="7" steps="1" value="1">
+        <input type="range" min="1" max="@Model.Option.Count()" value="1">
     </div>
 
     <ul class="range-labels">
-        <li>Helemaal oneens</li>
-        <li>Oneens</li>
-        <li>Enigszins oneens</li>
-        <li class="active selected">Neutraal</li>
-        <li>Enigszins eens</li>
-        <li>Eens</li>
-        <li>Helemaal eens</li>
+        @foreach (var option in Model.Option)
+        {
+            <li>
+                @option.Text
+            </li>
+        }
     </ul>
 
     <button type="submit">Submit</button>
@@ -30,12 +28,11 @@
     if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
+        <div id="TogglePauseButtonContainer">
+            <button id="TogglePauseButton" type="button">Pauzeer</button>
+        </div>
     }
 }
-
-<div id="TogglePauseButtonContainer" style="display: none;">
-    <button id="TogglePauseButton" type="button">Pauzeer</button>
-</div>
 
 
 <script>
@@ -59,7 +56,7 @@ function startTimer() {
         // Initieer de timer tekst
         document.getElementById('timer').innerText = "30 seconden over";
         startTimer();
-        document.getElementById('TogglePauseButtonContainer').style.display = 'block';
+        // document.getElementById('TogglePauseButtonContainer').style.display = 'block';
     }
     
     //eventListener to pause the timer

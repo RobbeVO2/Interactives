@@ -33,6 +33,12 @@ public class OptionManager: IOptionManager
         _repo.CreateOption(option);
     }
     
+    public void AddOption(Option option, Question question)
+    {
+        var newOption = new Option { Text = option.Text, Question = question};
+        _repo.CreateOption(newOption);
+    }
+    
     public void AddOption(string text, Question question, int nextQuestionId)
     {
         var option = new Option { Text = text, Question = question, NextQuestionId = nextQuestionId};

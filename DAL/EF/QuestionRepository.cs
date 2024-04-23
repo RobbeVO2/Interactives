@@ -67,4 +67,16 @@ public class QuestionRepository : IQuestionRepository
             .ThenInclude(s => s.Flow)
             .FirstOrDefault(q => q.Id == id);
     }
+
+    public Question CreateQuestion(Question question)
+    {
+        var dbQuestion = _context.Questions.Add(question);
+        _context.SaveChanges();
+        return dbQuestion.Entity;
+    }
+    
+    public int? GetMaxQuestionOrderPlacement()
+    {
+        return _context.Questions.Max(q => (int?)q.QuestionOrderPlacement);
+    }
 }

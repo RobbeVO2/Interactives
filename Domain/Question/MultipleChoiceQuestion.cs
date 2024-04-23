@@ -4,7 +4,7 @@ namespace IA.Domain.Question;
 
 public class MultipleChoiceQuestion : Question
 {
-    public IEnumerable<Option> Choices { get; set; }
+    
 
     public MultipleChoiceQuestion() : base()
     {
@@ -14,10 +14,6 @@ public class MultipleChoiceQuestion : Question
     public void ShowQuestion()
     {
         Console.WriteLine($"Multiple Choice Question: {Content}");
-        foreach (var choice in Choices)
-        {
-            Console.WriteLine($"- {choice}");
-        }
         
     }
     

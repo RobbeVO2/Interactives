@@ -2,53 +2,111 @@
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.CodeAnalysis.Elfie.Serialization;
 using UI_MVC.Models;
+using Type = IA.Domain.Question.Type;
 
-namespace UI_MVC.Controllers
+namespace UI_MVC.Controllers;
+
+public class QuestionController : Controller
 {
-    public class QuestionController : Controller
+    private readonly IQuestionManager _questionManager;
+    private readonly ISubThemeManager _subThemeManager;
+    private readonly IOptionManager _optionManager;
+
+    public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager, IOptionManager optionManager)
     {
-        private readonly IQuestionManager _questionManager;
-        private readonly ISubThemeManager _subThemeManager;
+        _questionManager = questionManager;
+        _subThemeManager = subThemeManager;
+        _optionManager = optionManager;
+    }
 
-        public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager)
+    [HttpGet]
+    public IActionResult Question(int id)
+    {
+        Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
+        if (question == null)
         {
-            _questionManager = questionManager;
-            _subThemeManager = subThemeManager;
+            return NotFound();
         }
 
-        public IActionResult Question(int id)
-        {
-            Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
-            if (question == null)
-            {
-                return NotFound();
-            }
-            return View(question);
-        }
+        return View(question);
+    }
 
-        public IActionResult ThankYou(string redirectedFlow)
+    public IActionResult ThankYou()
+    {
+        return View();
+    }
+
+
+    [HttpGet]
+    public IActionResult AddOptionsToQuestion(int questionId)
+    {
+        ViewBag.QuestionId = questionId;
+        return View();
+    }
+    
+    
+    
+    
+    [HttpPost]
+    public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
+    {
+        if (!ModelState.IsValid)
         {
-            ViewBag.redirectedFlow = redirectedFlow;
+            ViewBag.QuestionId = questionId;
             return View();
         }
-        public IActionResult SubmitAnswer(int id, string answers)
+        
+        var question = _questionManager.GetQuestion(questionId);
+
+        var option = new Option()
         {
-            var question = _questionManager.GetQuestion(id);
-            if (question == null)
-            {
-                return NotFound();
-            }
+            Text = model.Text
+        };
+        
 
-            if (question.NextQuestionId != 0)
-            {
-                return RedirectToAction("Question", _questionManager.GetQuestion(question.NextQuestionId));
-            }
-           
-            
-            Console.WriteLine($"Question ID: {id}, Answers: {answers}");
-
-            return RedirectToAction("ThankYou", new { redirectedFlow = question.Subtheme.Flow.Name });
-        }
+        
+        _optionManager.AddOption(option, question);
+        
+        return RedirectToAction("Details", "SubTheme", new {id = question.Subtheme.Id});
     }
+    
+    
+    
+        
+    [HttpGet]
+    public IActionResult AddQuestion(int subThemeId)
+    {
+        ViewBag.SubThemeId = subThemeId;
+        return View();
+    }
+    
+    
+    
+    [HttpPost]
+    public IActionResult AddQuestion(AddQuestionViewModel model, int subThemeId)
+    {
+        if (!ModelState.IsValid )
+        {
+            ViewBag.SubThemeId = subThemeId;
+            return View();
+        }
+        
+        var subTheme = _subThemeManager.GetSubTheme(subThemeId);
+
+        var question = new Question
+        {
+            Content = model.Content,
+            Type = model.Type,
+            Option = model.Option
+        
+        };
+        var addedQuestion = _questionManager.AddQuestion(question, subTheme);
+        
+        return RedirectToAction("Details", "SubTheme", new {id = addedQuestion.Subtheme.Id});
+    
+    }
+    
+    
 }

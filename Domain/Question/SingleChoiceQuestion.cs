@@ -32,5 +32,4 @@ public class SingleChoiceQuestion : Question
         }
         return errors;
     }
-
 }

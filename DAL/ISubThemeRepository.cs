@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.DAL;
 
@@ -14,4 +15,9 @@ public interface ISubThemeRepository
 
     public void DeleteSubTheme(int id);
     public Subtheme ReadSubThemeWithQuestions(int id);
+
+    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId);
+    
+    void UpdateQuestionOrder(List<int> questionIds);
+
 }

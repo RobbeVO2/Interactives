@@ -1,12 +1,65 @@
-﻿@model IA.Domain.Subtheme
+﻿@using Type = IA.Domain.Question.Type
+@model IA.Domain.Subtheme
 
 @{
-    ViewBag.Title = "title";
+    ViewBag.Title = "Subtheme Details";
     Layout = "_Layout";
 }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Details</title>
+    <link rel="stylesheet" href="/css/Project/QuestionDetails.css">
+</head>
 
-<h2>@Model.Title</h2>
-@foreach (var question in Model.Questions)
+<h2>Questions in @Model.Title</h2>
+
+<div class="table-responsive">
+    <table class="table" id="questionsTable">
+        <thead>
+        <tr>
+            <th>QuestionId</th>
+            <th>Question</th>
+            <th>Type</th>
+            <th>Question Order</th>
+            <th></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody ondrop="drop(event)" ondragover="allowDrop(event)">
+        @foreach (var question in Model.Questions)
+        {
+            <tr class="handle" draggable="true" ondragstart="drag(event)" id="@("question-" + question.Id)">
+                <td>@question.Id</td>
+                <td>@question.Content</td>
+                <td>@question.Type</td>
+                <td>@question.QuestionOrderPlacement</td>
+                @if (question.Type == Type.Range || question.Type == Type.MultipleChoice || question.Type == Type.SingleChoice)
+                {
+                    <td>
+                        <a asp-controller="Question" asp-action="AddOptionsToQuestion" asp-route-questionId="@question.Id">
+                            <button class="btn btn-outline-success">Add Options</button>
+                        </a>
+                    </td>
+                }
+                else
+                {
+                    <td> </td>
+                }
+                <td class="handle">☰</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="AddQuestion" asp-controller="Question" asp-route-subThemeId="@Model.Id">
+    <button class="btn btn-outline-success">
+        Add a new Question
+    </button>
+</a>
+
+@section Scripts
 {
-    <q>@question.Content</q>
+    <script src="/js/Subtheme/QuestionsOrder.js" defer></script>
 }
