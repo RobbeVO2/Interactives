@@ -11,6 +11,7 @@
         <th>Description</th>
         <th></th>
         <th></th>
+        <th></th>
     </tr>
     @foreach (var subTheme in Model.SubThemes)
     {
@@ -19,8 +20,10 @@
             <td>@subTheme.Description</td>
             @if (subTheme.Questions.Any())
             {
+                var questionWithLowestOrder = subTheme.Questions.OrderBy(q => q.QuestionOrderPlacement).First();
                 <td>
                     <a asp-controller="Question" asp-action="Question" asp-route-Id="@subTheme.Questions.First().Id" asp-route-user="@ViewBag.User">
+                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id">
                         <button class="btn btn-outline-primary">Select</button>
                     </a>
                 </td>
@@ -31,6 +34,11 @@
                     <button class="btn btn-outline-secondary" disabled>No Questions</button>
                 </td>
             }
+            <td>
+                <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subTheme.Id" >
+                    <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subTheme.Id" >Edit</button>
+                </a>
+            </td>
             <td>
                 <button class="btn btn-outline-danger deleteSubThemeButton" data-sub-theme-id="@subTheme.Id">Delete</button>
             </td>

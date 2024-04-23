@@ -1,21 +1,25 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
+using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
-
+[Route("/Answer")]
 public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
     private readonly IUserManager _userManager;
+    private readonly ISubThemeManager _subThemeManager;
     
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, IUserManager userManager)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, IUserManager userManager)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
+        _subThemeManager = subThemeManager;
         _userManager = userManager;
     }
    
@@ -23,28 +27,54 @@ public class AnswerController : Controller
     {
         return View();
     }
+    [HttpGet("answerForm/{id}")]
+    public IActionResult AnswerForm(int id)
+    {
+       var question = _questionManager.GetQuestion(id);
+        return View(question);
+    }
     
     
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user)
     {
+        _answerManager.AddAnswerToQuestion(questionId, answerText,  _userManager.GetUserByName(user));
+        
         var question = _questionManager.GetQuestion(questionId);
-        try
+        if (question == null)
         {
-            _answerManager.AddAnswerToQuestion(questionId, answerText, _userManager.GetUserByName(user));
-            if (question.NextQuestionId != 0)
+            return NotFound();
+        }
+        
+
+        // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
+        var questionsInSubtheme = _subThemeManager.GetQuestionsBySubTheme(question.SubTheme.Id)
+            .OrderBy(q => q.QuestionOrderPlacement)
+            .ToList();
+
+        // Find the index of the current question
+        int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
+    
+        // Determine the next question based on the current index
+        Question nextQuestion = null;
+        if (currentIndex != -1)
+        {
+            int nextIndex = currentIndex + 1;
+            if (nextIndex < questionsInSubtheme.Count)
             {
-                return RedirectToAction("Question","Question", new { id = question.NextQuestionId, user = user});
+                nextQuestion = questionsInSubtheme[nextIndex];
+            }
+            else if (question.SubTheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            {
+                nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
             }
         }
-        catch (ValidationException e)
+
+        if (nextQuestion != null)
         {
-            Console.WriteLine(e);
-            if (question.NextQuestionId != 0)
-            {
-                return RedirectToAction("Question","Question", new { id = question.Id, user = user});
-            }
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
         }
-        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.SubTheme.Flow.Name, user = user });
+
+        return RedirectToAction("ThankYou", "Question");
     }
 }

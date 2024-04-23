@@ -26,4 +26,9 @@ public interface ISubThemeManager
     public void RemoveSubTheme(int id);
     public SubTheme GetSubThemeWithQuestions(int id);
     
+    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId);
+    
+    void ChangeQuestionOrder(List<int> questionIds);
+
+    
 }

@@ -14,4 +14,7 @@ public interface IQuestionRepository
 
     public void DeleteQuestion(int id);
     Question ReadQuestionWithSubThemeAndFlow(int id);
+    Question CreateQuestion(Question question);
+
+    int? GetMaxQuestionOrderPlacement();
 }

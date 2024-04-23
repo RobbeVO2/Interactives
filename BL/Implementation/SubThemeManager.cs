@@ -73,5 +73,14 @@ public class SubThemeManager : ISubThemeManager
     {
         return _subThemeRepository.ReadSubThemeWithQuestions(id);
     }
-    
+
+    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
+    {
+        return _subThemeRepository.GetQuestionsBySubtheme(subthemeId);
+    }
+
+    public void ChangeQuestionOrder(List<int> questionIds)
+    {
+        _subThemeRepository.UpdateQuestionOrder(questionIds);
+    }
 }

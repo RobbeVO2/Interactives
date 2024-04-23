@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
@@ -62,4 +63,30 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.SubThemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
+    
+    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
+    {
+        return _context.Questions
+            .Where(q => q.Subtheme.Id == subthemeId)
+            .AsEnumerable();
+    }
+    
+    public void UpdateQuestionOrder(List<int> questionIds)
+    {
+        // Fetch all questions that match the provided IDs
+        var questions = _context.Questions
+            .Where(q => questionIds.Contains(q.Id))
+            .ToList();
+
+        // Update the QuestionOrderPlacement based on the index in the questionIds list
+        foreach (var question in questions)
+        {
+            var newOrder = questionIds.IndexOf(question.Id) + 1;  // Ensure the order starts at 1
+            question.QuestionOrderPlacement = newOrder;
+        }
+
+        _context.SaveChanges();
+    }
+
+
 }

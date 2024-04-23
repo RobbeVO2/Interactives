@@ -27,55 +27,55 @@
     <button id="TogglePauseButton" type="button">Pauzeer</button>
 </div>
 
+<script src="/js/QrCode.js" defer></script>
 
+@* === Deze knop doet (zou moeten doen) wat de qrCode scannen doet, LATER DEZE DUS VERWIJDEREN === *@
+<button onclick="test()">press</button>
 <script>
 var flowType = "@Model.Item1.SubTheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
+    function test() {
+        window.location.href = "/Answer/AnswerForm/" + @Model.Item1.Id;
+    }
+</script>
 
-function startTimer() {
-    timerId = setInterval(function() {
-        countdown--;
-        document.getElementById('timer').innerText = countdown + " seconden over";
-        if (countdown <= 0) {            
-            clearInterval(timerId);
-            document.getElementById('openQuestionForm').submit();
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var flowType = "@Model.Item1.SubTheme.Flow.FlowType";
+        var countdown = 30;
+        var timerId;
+
+        function startTimer() {
+            timerId = setInterval(function() {
+                countdown--;
+                document.getElementById('timer').innerText = countdown + " seconden over";
+                if (countdown <= 0) {
+                    clearInterval(timerId);
+                    window.location.href = "/Question/NextQuestion?id=" + @Model.Item1.Id;
+                }
+            }, 1000);
+        }
+
+        if (flowType === "Circular") {
+            // Initieer de timer tekst
+            document.getElementById('timer').innerText = "30 seconden over";
+            startTimer();
+            document.getElementById('TogglePauseButtonContainer').style.display = 'block';
+        }
+
+        //eventListener to pause the timer
+        document.getElementById('TogglePauseButton').addEventListener('click', function () {
+            // Check if the timer is currently running (not paused)
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+                this.classList.add("clicked");
+            } else {
+                startTimer();
+                this.classList.remove("clicked");
             }
-        }, 1000);
-    }
-   
-    if (flowType === "Circular") {
-        // Initieer de timer tekst
-        document.getElementById('timer').innerText = "30 seconden over";
-        startTimer();
-        document.getElementById('TogglePauseButtonContainer').style.display = 'block';
-    }
-    
-   //eventListener to pause the timer
-       document.getElementById('TogglePauseButton').addEventListener('click', function () {
-           // Check if the timer is currently running (not paused)
-           if (timerId) {
-               clearInterval(timerId); 
-               timerId = null;
-               this.classList.add("clicked");
-           } else {
-               startTimer();
-               this.classList.remove("clicked");
-           }
-       });
-
-    document.getElementById('openQuestionForm').addEventListener('submit', function(event) {
-        // Prevent the default form submission
-        event.preventDefault();
-
-        // Get the value of the textarea
-        var answerText = document.getElementById('answerText').value;
-
-        // Set the value of asp-route-answerText attribute
-        document.getElementById('openQuestionForm').setAttribute('asp-route-answerText', answerText);
-
-        // Submit the form
-        this.submit();
-    });
-    
+        });
+    } )
 </script>
