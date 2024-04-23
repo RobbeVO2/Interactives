@@ -6,23 +6,23 @@ namespace UI_MVC.Controllers.Api;
 
 [ApiController]
 [Route("api/[controller]")]
-public class SubthemesController : ControllerBase
+public class SubThemesController : ControllerBase
 {
     private readonly ISubThemeManager _subThemeManager;
     
-    public SubthemesController(ISubThemeManager subThemeManager)
+    public SubThemesController(ISubThemeManager subThemeManager)
     {
         _subThemeManager = subThemeManager;
     }
     
     
-    [HttpDelete("{subthemeId}")]
-    public IActionResult DeleteSubTheme(int subthemeId)
+    [HttpDelete("{subThemeId}")]
+    public IActionResult DeleteSubTheme(int subThemeId)
     {
-        var subTheme = _subThemeManager.GetSubTheme(subthemeId);
+        var subTheme = _subThemeManager.GetSubTheme(subThemeId);
         if (subTheme == null) return NotFound();
         
-        _subThemeManager.RemoveSubTheme(subthemeId);
+        _subThemeManager.RemoveSubTheme(subThemeId);
         return Ok();
     }
 

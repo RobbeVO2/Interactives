@@ -11,7 +11,7 @@ public class Flow
     public string Name { get; set; }
     [Required]
     public FlowType FlowType { get; set; }
-    public IEnumerable<Subtheme> Subthemes { get; set;}
+    public IEnumerable<SubTheme> SubThemes { get; set;}
     public IEnumerable<Session> Sessions { get; set; }
     public Project Project { get; set; }
     public IEnumerable<UserInfo> UserInfo { get; set; }
@@ -19,10 +19,10 @@ public class Flow
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         List<ValidationResult> errors = new List<ValidationResult>();
-        if (Subthemes.Count() > 10)
+        if (SubThemes.Count() > 10)
         {
-            ValidationResult error = new ValidationResult("No more then 10 subthemes for a flow are allowed!",
-                new string[] { nameof(Subthemes) });
+            ValidationResult error = new ValidationResult("No more then 10 sub themes for a flow are allowed!",
+                new string[] { nameof(SubThemes) });
             errors.Add(error);
         }
         return errors;

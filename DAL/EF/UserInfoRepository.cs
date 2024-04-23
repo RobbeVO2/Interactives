@@ -1,6 +1,4 @@
 ﻿using IA.Domain;
-using IA.Domain.Question;
-using Microsoft.AspNetCore.Identity;
 
 namespace IA.DAL.EF;
 

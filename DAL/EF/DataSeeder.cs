@@ -24,11 +24,11 @@ public static class DataSeeder
         };
 
 
-        var su1 = new Subtheme { Title = "TestThema", Description = "Test thema voor devs" };
-        var su2 = new Subtheme
+        var su1 = new SubTheme { Title = "TestThema", Description = "Test thema voor devs" };
+        var su2 = new SubTheme
             { Title = "Milieu", Description = "Alle informatie van belang van milieubewustheid tot eigen input" };
-        var su3 = new Subtheme { Title = "Technologie" };
-        var su4 = new Subtheme { Title = "Verkiezingen" };
+        var su3 = new SubTheme { Title = "Technologie" };
+        var su4 = new SubTheme { Title = "Verkiezingen" };
         var q1 = new MultipleChoiceQuestion
         {
             Content = "Jij gaf aan dat je waarschijnlijk niet zal gaan stemmen. Om welke reden(en) komt dit?",
@@ -111,7 +111,7 @@ public static class DataSeeder
         };
 
         fl1.Project = pr1;
-        fl1.Subthemes = new List<Subtheme>
+        fl1.SubThemes = new List<SubTheme>
         {
             su1
         };
@@ -121,7 +121,7 @@ public static class DataSeeder
         };
 
         fl2.Project = pr2;
-        fl2.Subthemes = new List<Subtheme>
+        fl2.SubThemes = new List<SubTheme>
         {
             su2,
             su3, 
@@ -152,27 +152,27 @@ public static class DataSeeder
             q5
         };
 
-        q1.Subtheme = su1;
+        q1.SubTheme = su1;
         
 
-        q2.Subtheme = su1;
+        q2.SubTheme = su1;
 
-        q3.Subtheme = su1;
+        q3.SubTheme = su1;
 
-        q4.Subtheme = su2;
+        q4.SubTheme = su2;
         q4.Answers = new List<Answer>
         {
             an1,
             an2
         };
 
-        q5.Subtheme = su3;
-        q6.Subtheme = su4;
-        q7.Subtheme = su4;
-        q8.Subtheme = su4;
-        q9.Subtheme = su4;
-        q10.Subtheme = su4;
-        q11.Subtheme = su4;
+        q5.SubTheme = su3;
+        q6.SubTheme = su4;
+        q7.SubTheme = su4;
+        q8.SubTheme = su4;
+        q9.SubTheme = su4;
+        q10.SubTheme = su4;
+        q11.SubTheme = su4;
         
         an1.Question = q4;
         an2.Question = q4;
@@ -181,7 +181,7 @@ public static class DataSeeder
         se2.Flow = fl2;
 
         dbContext.Projects.AddRange(pr1, pr2);
-        dbContext.Subthemes.AddRange(su1, su2, su3, su4);
+        dbContext.SubThemes.AddRange(su1, su2, su3, su4);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
         dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11);
 

@@ -23,11 +23,9 @@ public class UserRepository : IUserRepository
 
     public void RemoveUser(IdentityUser user)
     {
-        if (user != null && user.UserName != null)
-        {
-            _context.Users.Remove(user);
-            _context.SaveChanges();
-        }
+        if (user?.UserName == null) return;
+        _context.Users.Remove(user);
+        _context.SaveChanges();
     }
 
     public IdentityUser CreateUser(IdentityUser user)
@@ -39,20 +37,18 @@ public class UserRepository : IUserRepository
 
     public void RemoveUserAndNullifyReferences(IdentityUser user)
     {
-        if (user != null)
+        if (user == null) return;
+        // Find all entities referencing the user
+        var entitiesToUpdate = _context.Answers.Where(e => e.User == user).ToList();
+
+        foreach (var answer in entitiesToUpdate)
         {
-            // Find all entities referencing the user
-            var entitiesToUpdate = _context.Answers.Where(e => e.User == user).ToList();
-
-            foreach (var answer in entitiesToUpdate)
-            {
-                // Nullify the foreign key reference
-                answer.User = null;
-            }
-
-            // Delete the user
-            _context.Users.Remove(user);
-            _context.SaveChanges();
+            // Nullify the foreign key reference
+            answer.User = null;
         }
+
+        // Delete the user
+        _context.Users.Remove(user);
+        _context.SaveChanges();
     }
 }

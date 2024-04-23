@@ -1,10 +1,10 @@
 ﻿@model IA.Domain.Flow
 
 @{
-    ViewBag.Title = "Choose Subtheme";
+    ViewBag.Title = "Choose Sub theme";
     Layout = "_Layout";
 }
-<h2>Subthemes of @Model.Name</h2>
+<h2>Sub themes of @Model.Name</h2>
 <table class="table">
     <tr>
         <th>Name</th>
@@ -12,15 +12,15 @@
         <th></th>
         <th></th>
     </tr>
-    @foreach (var subtheme in Model.Subthemes)
+    @foreach (var subTheme in Model.SubThemes)
     {
-        <tr data-subtheme-id="@subtheme.Id">
-            <td>@subtheme.Title</td>
-            <td>@subtheme.Description</td>
-            @if (subtheme.Questions.Any())
+        <tr data-sub-theme-id="@subTheme.Id">
+            <td>@subTheme.Title</td>
+            <td>@subTheme.Description</td>
+            @if (subTheme.Questions.Any())
             {
                 <td>
-                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@subtheme.Questions.First().Id" asp-route-user="@ViewBag.User">
+                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@subTheme.Questions.First().Id" asp-route-user="@ViewBag.User">
                         <button class="btn btn-outline-primary">Select</button>
                     </a>
                 </td>
@@ -32,7 +32,7 @@
                 </td>
             }
             <td>
-                <button class="btn btn-outline-danger deleteSubthemeButton" data-subtheme-id="@subtheme.Id">Delete</button>
+                <button class="btn btn-outline-danger deleteSubThemeButton" data-sub-theme-id="@subTheme.Id">Delete</button>
             </td>
         </tr>
     }
@@ -46,5 +46,5 @@
 
 @section Scripts
 {
-    <script src="/js/Subtheme/Subthemes.js" defer></script>
+    <script src="/js/SubTheme/SubThemes.js" defer></script>
 }

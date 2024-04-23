@@ -12,7 +12,7 @@ public interface IFlowManager
     public Flow AddFlow(string name, FlowType type);
     public Flow AddFlow(string name, FlowType type, Project project);
 
-    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes);
+    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<SubTheme> subThemes);
     
     public void UpdateFlow(Flow flow);
     

@@ -20,7 +20,7 @@ namespace UI_MVC.Controllers
 
         public IActionResult Question(int id, string user)
         {
-            Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
+            Question question = _questionManager.GetQuestionWithSubThemeAndFlow(id);
             if (question == null)
             {
                 return NotFound();
@@ -52,7 +52,7 @@ namespace UI_MVC.Controllers
             
             Console.WriteLine($"Question ID: {id}, Answers: {answers}");
 
-            return RedirectToAction("ThankYou", new { redirectedFlow = question.Subtheme.Flow.Name, user = user});
+            return RedirectToAction("ThankYou", new { redirectedFlow = question.SubTheme.Flow.Name, user = user});
         }
     }
 }

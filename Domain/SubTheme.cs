@@ -2,7 +2,7 @@
 
 namespace IA.Domain;
 
-public class Subtheme
+public class SubTheme
 {
     [Key]
     public int Id { get; set; }

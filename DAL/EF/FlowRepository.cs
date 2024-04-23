@@ -58,6 +58,6 @@ public class FlowRepository : IFlowRepository
 
     public Flow ReadFlowWithSubThemesAndQuestions(int id)
     {
-        return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
+        return _context.Flows.Include(f => f.SubThemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
     }
 }

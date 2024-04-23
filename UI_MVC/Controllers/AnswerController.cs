@@ -45,6 +45,6 @@ public class AnswerController : Controller
                 return RedirectToAction("Question","Question", new { id = question.Id, user = user});
             }
         }
-        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.Subtheme.Flow.Name, user = user });
+        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.SubTheme.Flow.Name, user = user });
     }
 }

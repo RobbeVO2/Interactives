@@ -23,7 +23,7 @@ public class QuestionRepository : IQuestionRepository
     public Question ReadQuestion(int id)
     {
         return _context.Questions.Include(q => q.Option)
-            .Include(q => q.Subtheme)
+            .Include(q => q.SubTheme)
             .ThenInclude(s => s.Flow)
             .FirstOrDefault(q => q.Id == id);
     }
@@ -63,7 +63,7 @@ public class QuestionRepository : IQuestionRepository
     public Question ReadQuestionWithSubThemeAndFlow(int id)
     {
         return _context.Questions.Include(q => q.Option)
-            .Include(q => q.Subtheme)
+            .Include(q => q.SubTheme)
             .ThenInclude(s => s.Flow)
             .FirstOrDefault(q => q.Id == id);
     }

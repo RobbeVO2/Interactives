@@ -2,10 +2,11 @@
 
 namespace IA.Domain;
 
+//splitsen in user met Id en flow + contactgegevens (participant: suggestie owned type)
 public class UserInfo
 {
     [Key]
-    public int Id { get; set; }
+    public Guid Id { get; set; }
     public string Name { get; set; }
     [Required]
     [EmailAddress]

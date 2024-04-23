@@ -35,8 +35,8 @@ public class SubThemeController : Controller
     [HttpGet]
     public IActionResult Details(int id)
     {
-        Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);
-        return View(subtheme);
+        IA.Domain.SubTheme subTheme = _mgr.GetSubThemeWithQuestions(id);
+        return View(subTheme);
     }
     
     [HttpGet]
@@ -58,9 +58,9 @@ public class SubThemeController : Controller
     
         var flow = _fmgr.GetFlow(flowId);
 
-        var createdSubtheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
+        var createdSubTheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
 
-        return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
+        return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubTheme.Flow.Id });
     }
 
     

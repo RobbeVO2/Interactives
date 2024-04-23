@@ -14,7 +14,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Question> Questions { get; set; }
     public DbSet<Answer> Answers { get; set; }
     public DbSet<Flow> Flows { get; set; }
-    public DbSet<Subtheme> Subthemes { get; set; }
+    public DbSet<SubTheme> SubThemes { get; set; }
     public DbSet<Project> Projects { get; set; }
     
     public DbSet<Note> Notes { get; set; }
@@ -81,9 +81,9 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             se.HasKey(session => session.Id);
         });
         
-        modelBuilder.Entity<Subtheme>(st =>
+        modelBuilder.Entity<SubTheme>(st =>
         {
-            st.HasKey(subthema => subthema.Id);
+            st.HasKey(subTheme => subTheme.Id);
         });
         modelBuilder.Entity<UserInfo>(ui =>
         {
@@ -99,7 +99,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Question>()
-            .HasOne(q => q.Subtheme)
+            .HasOne(q => q.SubTheme)
             .WithMany(st => st.Questions)
             .IsRequired()
             .OnDelete(DeleteBehavior.Cascade);
@@ -135,7 +135,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .OnDelete(DeleteBehavior.Cascade);
         
         modelBuilder.Entity<Flow>()
-            .HasMany(st => st.Subthemes)
+            .HasMany(st => st.SubThemes)
             .WithOne(f => f.Flow)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);

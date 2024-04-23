@@ -6,7 +6,8 @@ module.exports = {
         site: './src/js/site.js',
         bootstrap_js: './src/js/bootstrap_js',
         validation: './src/js/validation.js',
-        index: './src/js/index.js'
+        index: './src/js/index.js',
+        multipleChoiceCountdown: './src/js/'
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames

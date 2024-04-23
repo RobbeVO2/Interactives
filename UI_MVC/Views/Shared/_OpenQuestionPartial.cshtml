@@ -17,7 +17,7 @@
     <button type="submit">Submit</button>
 </form>
 @{
-    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.SubTheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
     }
@@ -29,7 +29,7 @@
 
 
 <script>
-var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
+var flowType = "@Model.Item1.SubTheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
 

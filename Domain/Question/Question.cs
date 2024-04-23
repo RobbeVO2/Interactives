@@ -16,7 +16,7 @@ public class Question
     public int NextQuestionId { get; set; }
     
     public IEnumerable<Answer> Answers { get; set; }
-    public Subtheme Subtheme { get; set; }
+    public SubTheme SubTheme { get; set; }
     
     //hoort bij range toch?
     public int MinValue { get; set; }

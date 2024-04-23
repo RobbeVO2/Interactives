@@ -13,53 +13,53 @@ public class SubThemeManager : ISubThemeManager
         _subThemeRepository = subThemeRepository;
     }
     
-    public Subtheme GetSubTheme(int id)
+    public SubTheme GetSubTheme(int id)
     {
         return _subThemeRepository.ReadSubTheme(id);
     }
 
-    public IEnumerable<Subtheme> GetAllSubThemes()
+    public IEnumerable<SubTheme> GetAllSubThemes()
     {
         return _subThemeRepository.ReadAllSubThemes();
     }
 
-    public Subtheme AddSubTheme(string description, string title, IEnumerable<Question> questions, Flow flow)
+    public SubTheme AddSubTheme(string description, string title, IEnumerable<Question> questions, Flow flow)
     {
-        var subTheme = new Subtheme { Title = title, Description = description, Questions = questions, Flow = flow };
+        var subTheme = new SubTheme { Title = title, Description = description, Questions = questions, Flow = flow };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
     
-    public Subtheme AddSubTheme(string description, string title, Flow flow)
+    public SubTheme AddSubTheme(string description, string title, Flow flow)
     {
-        var subTheme = new Subtheme { Title = title, Description = description, Flow = flow };
+        var subTheme = new SubTheme { Title = title, Description = description, Flow = flow };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
     
-    public Subtheme AddSubTheme(string description, string title)
+    public SubTheme AddSubTheme(string description, string title)
     {
-        var subTheme = new Subtheme { Title = title, Description = description };
+        var subTheme = new SubTheme { Title = title, Description = description };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
     
-    public Subtheme AddSubTheme(string title, IEnumerable<Question> questions, Flow flow)
+    public SubTheme AddSubTheme(string title, IEnumerable<Question> questions, Flow flow)
     {
-        var subTheme = new Subtheme { Title = title, Questions = questions, Flow = flow };
+        var subTheme = new SubTheme { Title = title, Questions = questions, Flow = flow };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
     
-    public Subtheme AddSubTheme(string title, Flow flow)
+    public SubTheme AddSubTheme(string title, Flow flow)
     {
-        var subTheme = new Subtheme { Title = title, Flow = flow };
+        var subTheme = new SubTheme { Title = title, Flow = flow };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
     
-    public Subtheme AddSubTheme(string title)
+    public SubTheme AddSubTheme(string title)
     {
-        var subTheme = new Subtheme { Title = title };
+        var subTheme = new SubTheme { Title = title };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
 
-    public void UpdateSubTheme(Subtheme subTheme)
+    public void UpdateSubTheme(SubTheme subTheme)
     {
         _subThemeRepository.UpdateSubTheme(subTheme);
     }
@@ -69,7 +69,7 @@ public class SubThemeManager : ISubThemeManager
         _subThemeRepository.DeleteSubTheme(id);
     }
 
-    public Subtheme GetSubThemeWithQuestions(int id)
+    public SubTheme GetSubThemeWithQuestions(int id)
     {
         return _subThemeRepository.ReadSubThemeWithQuestions(id);
     }

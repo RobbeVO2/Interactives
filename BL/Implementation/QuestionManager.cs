@@ -39,7 +39,7 @@ public class QuestionManager : IQuestionManager
         _questionRepository.CreateQuestions(rangeQuestion);
     }
 
-    public Question GetQuestionWithSubthemeAndFlow(int id)
+    public Question GetQuestionWithSubThemeAndFlow(int id)
     {
         return _questionRepository.ReadQuestionWithSubThemeAndFlow(id);
     }

@@ -19,5 +19,5 @@ public interface IQuestionManager
     
     void ProcessAnswer(int questionId, int answerId);
     void AddRangeQuestion(RangeQuestion rangeQuestion);
-    Question GetQuestionWithSubthemeAndFlow(int id);
+    Question GetQuestionWithSubThemeAndFlow(int id);
 }

@@ -11,13 +11,11 @@ public class AnswerManager : IAnswerManager
 {
     private readonly IAnswerRepository _answerRepository;
     private readonly IQuestionRepository _questionRepository;
-    private readonly IUserRepository _userRepository;
 
-    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository, IUserRepository userRepository)
+    public AnswerManager(IAnswerRepository  answerRepository, IQuestionRepository questionRepository)
     {
         _answerRepository = answerRepository;
         _questionRepository = questionRepository;
-        _userRepository = userRepository;
     }
     
     public Answer GetAnswer(int id)

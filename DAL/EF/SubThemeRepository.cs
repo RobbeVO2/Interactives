@@ -13,25 +13,25 @@ public class SubThemeRepository : ISubThemeRepository
     }
 
 
-    public IQueryable<Subtheme> ReadAllSubThemes()
+    public IQueryable<SubTheme> ReadAllSubThemes()
     {
-        return _context.Subthemes;
+        return _context.SubThemes;
     }
 
-    public Subtheme ReadSubTheme(int id)
+    public SubTheme ReadSubTheme(int id)
     {
-        return _context.Subthemes.Find(id);
+        return _context.SubThemes.Find(id);
     }
 
-    public Subtheme CreateSubTheme(Subtheme entity)
+    public SubTheme CreateSubTheme(SubTheme entity)
     {
         
-        var dbSubtheme = _context.Subthemes.Add(entity);
+        var dbSubTheme = _context.SubThemes.Add(entity);
         _context.SaveChanges();
-        return dbSubtheme.Entity;
+        return dbSubTheme.Entity;
     }
 
-    public void UpdateSubTheme(Subtheme entity)
+    public void UpdateSubTheme(SubTheme entity)
     {
         var existingSubTheme = ReadSubTheme(entity.Id);
 
@@ -40,7 +40,7 @@ public class SubThemeRepository : ISubThemeRepository
             return;
         }
 
-        var entityProperties = typeof(Subtheme).GetProperties();
+        var entityProperties = typeof(SubTheme).GetProperties();
 
         foreach (var prop in entityProperties)
         {
@@ -54,12 +54,12 @@ public class SubThemeRepository : ISubThemeRepository
 
     public void DeleteSubTheme(int id)
     {
-        _context.Subthemes.Remove(ReadSubTheme(id));
+        _context.SubThemes.Remove(ReadSubTheme(id));
         _context.SaveChanges();
     }
 
-    public Subtheme ReadSubThemeWithQuestions(int id)
+    public SubTheme ReadSubThemeWithQuestions(int id)
     {
-        return _context.Subthemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
+        return _context.SubThemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
 }

@@ -38,9 +38,9 @@ public class FlowManager : IFlowManager
         return _flowRepository.CreateFlow(flow);
     }
 
-    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes)
+    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<SubTheme> subThemes)
     {
-        var flow = new Flow {Name = name, FlowType = type, Subthemes = subthemes};
+        var flow = new Flow {Name = name, FlowType = type, SubThemes = subThemes};
         return _flowRepository.CreateFlow(flow);
     }
 

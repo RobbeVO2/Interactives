@@ -2,8 +2,6 @@
 using System.Text;
 using IA.DAL;
 using IA.Domain;
-using IA.Domain.Question;
-using Microsoft.AspNetCore.Identity;
 
 namespace IA.BL.Implementation;
 
@@ -18,14 +16,14 @@ public class UserInfoManager : IUserInfoManager
     }
     
 
-    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, int flowid, string userName)
+    public UserInfo AddUserInfo(string name, string email, string phoneNumber, int flowId, string userName)
     {
-        UserInfo userInfo = new UserInfo
+        var userInfo = new UserInfo
         {
-            Name = Name,
-            Email = Email,
-            PhoneNumber = Phonenumber,
-            Flow = _flowManager.GetFlow(flowid) 
+            Name = name,
+            Email = email,
+            PhoneNumber = phoneNumber,
+            Flow = _flowManager.GetFlow(flowId) 
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,

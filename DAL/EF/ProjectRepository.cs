@@ -22,19 +22,12 @@ public class ProjectRepository : IProjectRepository
         var project = _context.Projects
             .Include(p => p.Flows)
             .FirstOrDefault(p => p.Id == id);
-
-        if (project != null)
-        {
-            return project;
-        }
-
-
-        return null;
+        return project;
     }
 
     public Project ReadProject(int id)
     {
-        return _context.Projects.SingleOrDefault(p => p.Id == id);
+        return _context.Projects.Find(id);
     }
 
     public Project CreateProject(Project entity)

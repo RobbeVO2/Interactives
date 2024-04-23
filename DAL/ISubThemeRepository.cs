@@ -4,14 +4,14 @@ namespace IA.DAL;
 
 public interface ISubThemeRepository
 {
-    public IQueryable<Subtheme> ReadAllSubThemes();
+    public IQueryable<SubTheme> ReadAllSubThemes();
 
-    public Subtheme ReadSubTheme(int id);
+    public SubTheme ReadSubTheme(int id);
 
-    public Subtheme CreateSubTheme(Subtheme entity);
+    public SubTheme CreateSubTheme(SubTheme entity);
 
-    public void UpdateSubTheme(Subtheme entity);
+    public void UpdateSubTheme(SubTheme entity);
 
     public void DeleteSubTheme(int id);
-    public Subtheme ReadSubThemeWithQuestions(int id);
+    public SubTheme ReadSubThemeWithQuestions(int id);
 }
