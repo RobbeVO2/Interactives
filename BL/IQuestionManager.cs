@@ -10,7 +10,7 @@ public interface IQuestionManager
     IQueryable<Question> GetAllQuestions();
     
     void AddQuestion(Question question);
-    Question AddQuestion(Question question, Subtheme subtheme);
+    Question AddQuestion(Question question, SubTheme subtheme);
     
     void UpdateQuestion(Question question);
     

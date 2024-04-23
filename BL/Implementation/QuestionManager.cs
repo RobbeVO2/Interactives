@@ -65,7 +65,7 @@ public class QuestionManager : IQuestionManager
         _questionRepository.CreateQuestions(question);
     }
 
-    public Question AddQuestion(Question question, Subtheme subtheme)
+    public Question AddQuestion(Question question, SubTheme subTheme)
     {
         int maxOrder = _questionRepository.GetMaxQuestionOrderPlacement() ?? 0;
         
@@ -75,7 +75,7 @@ public class QuestionManager : IQuestionManager
             QuestionOrderPlacement = maxOrder + 1,
             Option = question.Option,
             Type = question.Type,
-            Subtheme = subtheme
+            SubTheme = subTheme
         };
 
         return _questionRepository.CreateQuestion(q);

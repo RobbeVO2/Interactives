@@ -64,10 +64,11 @@ public class SubThemeRepository : ISubThemeRepository
         return _context.SubThemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
     
-    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
+
+    public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
     {
         return _context.Questions
-            .Where(q => q.Subtheme.Id == subthemeId)
+            .Where(q => q.SubTheme.Id == subThemeId)
             .AsEnumerable();
     }
     

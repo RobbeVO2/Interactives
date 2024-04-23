@@ -22,8 +22,7 @@
             {
                 var questionWithLowestOrder = subTheme.Questions.OrderBy(q => q.QuestionOrderPlacement).First();
                 <td>
-                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@subTheme.Questions.First().Id" asp-route-user="@ViewBag.User">
-                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id">
+                    <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id" asp-route-user="@ViewBag.User">
                         <button class="btn btn-outline-primary">Select</button>
                     </a>
                 </td>
