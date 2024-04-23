@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
-    var flowType = document.getElementById("flowtype").value;
+    var htmlFlowType = document.getElementById("flowtype");
+    var flowType = htmlFlowType.value;
     var countdown = 30;
     var timerId;
 
