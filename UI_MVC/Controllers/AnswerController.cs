@@ -1,12 +1,12 @@
+using System.ComponentModel.DataAnnotations;
 using IA.BL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
-
-public class 
-    AnswerController : Controller
+[Route("/Answer")]
+public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
@@ -22,6 +22,12 @@ public class
     public IActionResult Index()
     {
         return View();
+    }
+    [HttpGet("answerForm/{id}")]
+    public IActionResult AnswerForm(int id)
+    {
+       var question = _questionManager.GetQuestion(id);
+        return View(question);
     }
     
     
@@ -67,7 +73,4 @@ public class
 
         return RedirectToAction("ThankYou", "Question");
     }
-    
-  
-   
 }
