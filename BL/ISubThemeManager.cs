@@ -22,6 +22,7 @@ public interface ISubThemeManager
     public Subtheme AddSubTheme(string title);
     
     public void UpdateSubTheme(Subtheme subtheme);
+    public void UpdateSubTheme(int subThemeId, Subtheme subtheme);
     
     public void RemoveSubTheme(int id);
     public Subtheme GetSubThemeWithQuestions(int id);

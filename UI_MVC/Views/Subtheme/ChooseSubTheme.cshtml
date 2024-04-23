@@ -12,6 +12,7 @@
         <th></th>
         <th></th>
         <th></th>
+        <th></th>
     </tr>
     @foreach (var subtheme in Model.Subthemes)
     {
@@ -34,8 +35,14 @@
                 </td>
             }
             <td>
-                <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subtheme.Id" >
-                    <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subtheme.Id" >Edit</button>
+                <a asp-controller="SubTheme" asp-action="EditSubtheme" asp-route-id="@subtheme.Id">
+                    <button class="btn btn-outline-warning EditSubThemeButton" data-subtheme-id="@subtheme.Id">Edit SubTheme</button>
+                </a>
+            </td>
+
+            <td>
+                <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subtheme.Id">
+                    <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subtheme.Id">Edit Questions</button>
                 </a>
             </td>
             <td>

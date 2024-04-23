@@ -12,4 +12,15 @@ public class Subtheme
     public string Title { get; set; }
     public IEnumerable<Question.Question> Questions { get; set; }
     public Flow Flow { get; set; }
+    
+    public Subtheme(string title, string description)
+    {
+        Title = title;
+        Description = description;
+    }
+
+    public Subtheme()
+    {
+        
+    }
 }

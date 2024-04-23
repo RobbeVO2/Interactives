@@ -1,3 +1,17 @@
+document.addEventListener('DOMContentLoaded', function () {
+    var table = document.querySelector('.table'); // Ensure your selector targets the specific table you want.
+    if (table) {
+        table.addEventListener('click', function (event) {
+            var target = event.target;
+            if (target.classList.contains('deleteQuestionButton') && target.tagName === 'BUTTON') {
+                var questionId = target.getAttribute('data-question-id');
+                if (questionId) {
+                    removeQuestionFromProject(parseInt(questionId), target);
+                }
+            }
+        });
+    }
+});
 // Allow drop by preventing the default handling of the event
 function allowDrop(ev) {
     ev.preventDefault();
@@ -48,5 +62,28 @@ function updateQuestionOrderOnServer() {
         console.log('Order updated', response);
     }).catch(function (error) {
         console.error('Error updating order', error);
+    });
+}
+function removeQuestionFromProject(questionId, button) {
+    fetch("/api/Questions/".concat(questionId), {
+        method: "DELETE",
+        headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        }
+    })
+        .then(function (response) {
+        if (response.ok) {
+            var row = button.closest('tr');
+            if (row) {
+                row.remove(); // Removes the row from the table on successful deletion
+            }
+        }
+        else {
+            console.error("Failed to delete the question from the project");
+        }
+    })
+        .catch(function (error) {
+        console.error("Error deleting the question:", error);
     });
 }

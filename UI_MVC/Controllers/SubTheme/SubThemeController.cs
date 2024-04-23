@@ -23,6 +23,13 @@ public class SubThemeController : Controller
     }
 
     [HttpGet]
+    public IActionResult EditSubTheme(int id)
+    {
+        Subtheme subtheme = _mgr.GetSubTheme(id);
+        return View(subtheme);
+    }
+
+    [HttpGet]
     public IActionResult Details(int id)
     {
         Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);

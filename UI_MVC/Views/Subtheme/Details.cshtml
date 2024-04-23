@@ -24,6 +24,7 @@
             <th>Question Order</th>
             <th></th>
             <th></th>
+            <th></th>
         </tr>
         </thead>
         <tbody ondrop="drop(event)" ondragover="allowDrop(event)">
@@ -46,6 +47,9 @@
                 {
                     <td> </td>
                 }
+              <td>
+                  <button class="btn btn-outline-danger deleteQuestionButton" data-question-id="@question.Id">Delete Question</button>
+              </td> 
                 <td class="handle">☰</td>
             </tr>
         }

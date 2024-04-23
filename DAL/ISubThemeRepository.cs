@@ -11,6 +11,8 @@ public interface ISubThemeRepository
 
     public Subtheme CreateSubTheme(Subtheme entity);
 
+    public void UpdateSubTheme(int subThemeId, Subtheme entity);
+    
     public void UpdateSubTheme(Subtheme entity);
 
     public void DeleteSubTheme(int id);
