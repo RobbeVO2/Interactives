@@ -8,7 +8,7 @@ public interface IOptionRepository
 
     public Option ReadOption(int id);
 
-    public Option CreateOption(Option option);
+    public void CreateOption(Option option);
 
     public void UpdateOption(Option option);
 

@@ -2,8 +2,7 @@
 
 public class RangeQuestion : Question
 {
-    public int Minimum { get; set; }
-    public int Maximum { get; set; }
+
 
     public RangeQuestion()
     {
@@ -12,7 +11,7 @@ public class RangeQuestion : Question
 
     public void ShowQuestion()
     {
-        Console.WriteLine($"Range Question: {Content} (choose between {Minimum} and {Maximum})");
+        Console.WriteLine($"Range Question: {Content}");
         // Logica om de vraag en het bereik te tonen
     }
 }

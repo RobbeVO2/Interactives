@@ -1,0 +1,64 @@
+﻿// Helper type to enhance the specificity of the element type
+type DraggableTableRow = HTMLTableRowElement & {
+    id: string;  // Ensuring 'id' is always expected as a string
+};
+
+// Allow drop by preventing the default handling of the event
+function allowDrop(ev: DragEvent): void {
+    ev.preventDefault();
+}
+
+// Initiate drag by setting the data type and the id of the dragged element
+function drag(ev: DragEvent): void {
+    if (ev.dataTransfer && ev.target) {
+        const target = ev.target as DraggableTableRow;  // Cast the target to the specific type
+        ev.dataTransfer.setData("text/plain", target.id);
+    }
+}
+
+// Handle the drop of the dragged element
+function drop(ev: DragEvent): void {
+    ev.preventDefault();
+    const data = ev.dataTransfer?.getData("text/plain");
+    if (!data) return;
+
+    const draggedElement = document.getElementById(data) as DraggableTableRow | null;
+    const dropTarget = ev.target ? (ev.target as Element).closest("tr") as DraggableTableRow | null : null;
+    const tableBody = document.getElementById("questionsTable")?.querySelector("tbody");
+
+    if (dropTarget && draggedElement && dropTarget !== draggedElement && tableBody) {
+        // Insert the dragged element before the drop target
+        tableBody.insertBefore(draggedElement, dropTarget);
+
+        // Optionally, you can handle reordering in the backend here
+        updateQuestionOrderOnServer();
+    }
+}
+console.log('QuestionsOrder.ts loaded');
+
+// Update the server with the new order of questions
+function updateQuestionOrderOnServer(): void {
+    const rows = Array.from(document.querySelectorAll<DraggableTableRow>("#questionsTable tr"));
+    const ids = rows.map(row => row.id.replace("question-", "")).filter(id => id.trim() !== "");
+
+    console.log("Filtered IDs before sending:", ids);
+
+    if (ids.length === 0) {
+        console.error("No valid IDs found, not updating the order.");
+        return;
+    }
+
+    // Send the new order to the server
+    fetch("/api/Subthemes/UpdateQuestionOrder", {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(ids)
+    }).then(response => {
+        // Handle response here
+        console.log('Order updated', response);
+    }).catch(error => {
+        console.error('Error updating order', error);
+    });
+}
