@@ -14,7 +14,7 @@ public class Flow
     public IEnumerable<SubTheme> SubThemes { get; set;}
     public IEnumerable<Session> Sessions { get; set; }
     public Project Project { get; set; }
-    public IEnumerable<UserInfo> UserInfo { get; set; }
+    public IEnumerable<Participant> Participants { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {

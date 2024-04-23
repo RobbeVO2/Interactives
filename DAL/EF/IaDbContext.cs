@@ -20,10 +20,8 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
-    public DbSet<UserInfo> UserInfo { get; set; }
-    
+    public DbSet<Participant> Participants { get; set; }
 
-   
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
         : base(options)
@@ -85,9 +83,9 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
         {
             st.HasKey(subTheme => subTheme.Id);
         });
-        modelBuilder.Entity<UserInfo>(ui =>
+        modelBuilder.Entity<Participant>(pa =>
         {
-            ui.HasKey(userInfo => userInfo.Id);
+            pa.HasKey(participant => participant.Id);
         });
         
         
@@ -115,13 +113,21 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .WithMany(a => a.Notes)
             .IsRequired(false);*/
 
-        modelBuilder.Entity<UserInfo>(ui =>
+        modelBuilder.Entity<Participant>(pa =>
         {
-            ui.HasOne(u => u.Flow)
-                .WithMany(f => f.UserInfo)
+            pa.HasOne<Flow>()
+                .WithMany(f => f.Participants)
+                .HasForeignKey(p => p.FlowId)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+
+        modelBuilder.Entity<Participant>(pa =>
+        {
+            pa.OwnsOne(p => p.UserInfo)
+                .WithOwner(ui => ui.Participant);
+        });
+        
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)

@@ -12,15 +12,15 @@ public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
-    private readonly IUserManager _userManager;
+    private readonly IParticipantManager _participantManager;
     private readonly ISubThemeManager _subThemeManager;
     
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, IUserManager userManager)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, IParticipantManager participantManager)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
-        _userManager = userManager;
+        _participantManager = participantManager;
     }
    
     public IActionResult Index()
@@ -38,7 +38,7 @@ public class AnswerController : Controller
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user)
     {
-        _answerManager.AddAnswerToQuestion(questionId, answerText,  _userManager.GetUserByName(user));
+        _answerManager.AddAnswerToQuestion(questionId, answerText, _participantManager.GetUserById(user));
         
         var question = _questionManager.GetQuestion(questionId);
         if (question == null)
@@ -72,9 +72,9 @@ public class AnswerController : Controller
 
         if (nextQuestion != null)
         {
-            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user = user });
         }
 
-        return RedirectToAction("ThankYou", "Question");
+        return RedirectToAction("ThankYou", "Question" , new { user = user });
     }
 }

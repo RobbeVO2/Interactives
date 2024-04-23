@@ -11,9 +11,9 @@ public class SubThemeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IFlowManager _fmgr;
-    private readonly IUserManager _umgr;
+    private readonly IParticipantManager _umgr;
     
-    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, IUserManager umgr)
+    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, IParticipantManager umgr)
     {
         _mgr = manager;
         _fmgr = flowManager;
@@ -26,8 +26,8 @@ public class SubThemeController : Controller
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
         if (flow.FlowType == FlowType.Linear)
         {
-            var user = _umgr.AddDummyUser();
-            ViewBag.User = user;
+            var user = _umgr.AddDummyUser(flow.Id);
+            ViewBag.User = user.Id.ToString();
         }
         return View(flow);
     }

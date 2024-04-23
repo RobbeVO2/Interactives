@@ -95,16 +95,22 @@ public static class DataSeeder
 
         var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
         var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
+        dbContext.Flows.AddRange(fl1, fl2);
+        dbContext.SaveChanges();
         
-        var Ui1 = new UserInfo { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" ,Flow = fl1};
-        var Ui2 = new UserInfo { Name = "Robbe Van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" ,Flow = fl1};
-        var Ui3 = new UserInfo { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" ,Flow = fl1};
-        var Ui4 = new UserInfo { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" ,Flow = fl2};
-        var Ui5 = new UserInfo { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027", Flow = fl1};
-        dbContext.UserInfo.AddRange(Ui1, Ui2, Ui3, Ui4, Ui5);
+        var Ui1 = new UserInfo { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408"};
+        var Ui2 = new UserInfo { Name = "Robbe van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774"};
+        var Ui3 = new UserInfo { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442"};
+        var Ui4 = new UserInfo { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515"};
+        var Ui5 = new UserInfo { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027"};
+        
+        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = Ui1};
+        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = Ui2};
+        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3};
+        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4};
+        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5};
 
-        var se1 = new Session
-            { StartTime = new DateTime(2024, 3, 22, 11, 0, 0), EndTime = new DateTime(2024, 3, 22, 11, 10, 17) };
+        var se1 = new Session { StartTime = new DateTime(2024, 3, 22, 11, 0, 0), EndTime = new DateTime(2024, 3, 22, 11, 10, 17) };
         var se2 = new Session { StartTime = new DateTime(2024, 6, 26, 14, 0, 0) };
 
 
@@ -194,7 +200,7 @@ public static class DataSeeder
         dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24);
 
         dbContext.Answers.AddRange(an1, an2);
-        dbContext.Flows.AddRange(fl1, fl2);
+        dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Sessions.AddRange(se1, se2);
 
         dbContext.SaveChanges();

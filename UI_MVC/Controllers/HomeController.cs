@@ -9,17 +9,16 @@ public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IUserInfoManager _userInfoManager;
-    private readonly IUserManager _userManager;
-    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, IUserManager userManager)
+    private readonly IParticipantManager _participantManager;
+    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, IParticipantManager participantManager)
     {
         _mgr = mgr;
         _userInfoManager = userInfoManager;
-        _userManager = userManager;
+        _participantManager = participantManager;
     }
 
-    public IActionResult Index(string dummyUser)
+    public IActionResult Index()
     {
-        _userManager.DeleteUser(_userManager.GetUserByName(dummyUser));
         return View();
     }
 

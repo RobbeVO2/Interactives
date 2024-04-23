@@ -43,7 +43,7 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText, IdentityUser user)
+    public Answer AddAnswerToQuestion(int questionId, string answerText, Participant user)
     {
        var question = _questionRepository.ReadQuestion(questionId);
        var  answer = new Answer

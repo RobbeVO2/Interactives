@@ -10,17 +10,14 @@ public class UserInfoRepository : IUserInfoRepository
         _context = context;
     }
 
-    public UserInfo CreateUserInfo(UserInfo userInfo, string userName)
+    public UserInfo CreateUserInfo(UserInfo userInfo, string userId)
     {
-        var user = _context.Users.SingleOrDefault(u => u.UserName == userName);
-        if (user != null && user.UserName != null)
+        if (Guid.TryParse(userId, out var guid))
         {
-            user.Email = userInfo.Email;
-            user.PhoneNumber = userInfo.PhoneNumber;
-            user.UserName = userInfo.Name.Replace(' ', '_');
+            var user = _context.Participants.Find(guid);
+            if (user != null) user.UserInfo = userInfo;
+            _context.SaveChanges();
         }
-        _context.UserInfo.Add(userInfo);
-        _context.SaveChanges();
         return userInfo;
     }
 }

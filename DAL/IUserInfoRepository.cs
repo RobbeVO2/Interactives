@@ -5,5 +5,5 @@ namespace IA.DAL;
 
 public interface IUserInfoRepository
 {
-    public UserInfo CreateUserInfo(UserInfo userInfo, string userName);
+    public UserInfo CreateUserInfo(UserInfo userInfo, string userId);
 }
