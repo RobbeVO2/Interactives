@@ -1,4 +1,5 @@
-﻿using IA.BL;
+﻿using System.Web;
+using IA.BL;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
@@ -108,5 +109,21 @@ public class QuestionController : Controller
     
     }
     
-    
+    /*public IActionResult NextQuestion(int id)
+    {
+        var question = _questionManager.GetQuestion(id);
+
+        if (question.NextQuestionId != 0)
+        {
+            return RedirectToAction("Question", _questionManager.GetQuestion(question.NextQuestionId));
+        }
+
+        return RedirectToAction("ThankYou", new { redirectedFlow = question.Subtheme.Flow.Name });
+    }
+
+    [HttpPost]
+    public IActionResult RedirectAction(string redirectedUrl)
+    {
+        return Redirect(HttpUtility.UrlDecode(redirectedUrl));
+    }*/
 }
