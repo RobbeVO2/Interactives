@@ -1,0 +1,38 @@
+﻿@model IA.Domain.SubTheme
+
+@{
+    ViewBag.Title = "Edit SubTheme";
+    Layout = "_Layout";
+}
+
+<h2>Edit SubTheme Details</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Title</th>
+        <th>Description</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td hidden id="subThemeId">@Model.Id</td>
+        <td>
+            <input id="titleInput" value="@Model.Title">
+        </td>
+        <td>
+            <input id="descriptionInput" value="@Model.Description">
+        </td>
+        <td>
+            <button class="btn btn-outline-warning">Update Data</button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+@section Scripts
+{
+    <script src="/js/Subtheme/UpdateSubtheme.js"></script>
+}

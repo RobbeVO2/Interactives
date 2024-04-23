@@ -1,4 +1,22 @@
-﻿// Helper type to enhance the specificity of the element type
+﻿document.addEventListener('DOMContentLoaded', () => {
+    const table = document.querySelector('.table'); // Ensure your selector targets the specific table you want.
+
+    if (table) {
+        table.addEventListener('click', event => {
+            const target = event.target as HTMLElement;
+            if (target.classList.contains('deleteQuestionButton') && target.tagName === 'BUTTON') {
+                const questionId = target.getAttribute('data-question-id');
+                if (questionId) {
+                    removeQuestionFromProject(parseInt(questionId), target);
+                }
+            }
+        });
+    }
+});
+
+
+
+// Helper type to enhance the specificity of the element type
 type DraggableTableRow = HTMLTableRowElement & {
     id: string;  // Ensuring 'id' is always expected as a string
 };
@@ -61,4 +79,29 @@ function updateQuestionOrderOnServer(): void {
     }).catch(error => {
         console.error('Error updating order', error);
     });
+}
+
+
+
+function removeQuestionFromProject(questionId: number, button: HTMLElement): void {
+    fetch(`/api/Questions/${questionId}`, {
+        method: "DELETE",
+        headers: {
+            "Accept": "application/json",
+            "Content-Type": "application/json"
+        }
+    })
+        .then(response => {
+            if (response.ok) {
+                const row = button.closest('tr');
+                if (row) {
+                    row.remove(); // Removes the row from the table on successful deletion
+                }
+            } else {
+                console.error("Failed to delete the question from the project");
+            }
+        })
+        .catch(error => {
+            console.error("Error deleting the question:", error);
+        });
 }

@@ -31,6 +31,17 @@ public class SubThemeRepository : ISubThemeRepository
         _context.SaveChanges();
         return dbSubTheme.Entity;
     }
+    
+    public void UpdateSubTheme(int subThemeId, SubTheme entity)
+    {
+        var existingSubTheme = _context.SubThemes.Find(subThemeId);
+
+        if (existingSubTheme != null)
+        {
+            existingSubTheme.Title = entity.Title;
+            existingSubTheme.Description = entity.Description;
+        }
+    }
 
     public void UpdateSubTheme(SubTheme entity)
     {

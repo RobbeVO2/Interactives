@@ -12,7 +12,9 @@ public interface ISubThemeRepository
     public SubTheme CreateSubTheme(SubTheme entity);
 
     public void UpdateSubTheme(SubTheme entity);
-
+    
+    public void UpdateSubTheme(int subThemeId, SubTheme entity);
+    
     public void DeleteSubTheme(int id);
     
     public SubTheme ReadSubThemeWithQuestions(int id);

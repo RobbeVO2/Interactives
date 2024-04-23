@@ -58,6 +58,7 @@ public class QuestionRepository : IQuestionRepository
     public void DeleteQuestion(int id)
     {
         _context.Questions.Remove(ReadQuestion(id));
+        _context.SaveChanges();
     }
 
     public Question ReadQuestionWithSubThemeAndFlow(int id)
