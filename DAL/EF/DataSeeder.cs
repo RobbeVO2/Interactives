@@ -52,9 +52,16 @@ public static class DataSeeder
         
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
+        q5.Option = new List<Option> { o20, o21, o22, o23, o24 };
         var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
         var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
         var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen." };
+        var o25 = new Option { Text = "Helemaal niet eens" };
+        var o26 = new Option { Text = "niet eens" };
+        var o27 = new Option { Text = "neutraal" };
+        var o28 = new Option { Text = "eens" };
+        var o29 = new Option { Text = "Helemaal eens" };
+        q8.Option = new List<Option> { o25, o26, o27, o28, o29};
         var q9 = new OpenQuestion
         {
             Content =
@@ -62,6 +69,8 @@ public static class DataSeeder
         };
         var q10 = new RangeQuestion
             { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd" };
+        q10.Option = new List<Option> { o25, o26, o27, o28, o29};
+        
         var q11 = new SingleChoiceQuestion
         {
             Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
