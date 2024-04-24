@@ -43,25 +43,30 @@ public static class DataSeeder
 
         var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?"};
         var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
-        var o20 = new Option { Text = "Helemaal niet belangrijk" };
-        var o21 = new Option { Text = "niet belangrijk" };
-        var o22 = new Option { Text = "gemiddeld" };
-        var o23 = new Option { Text = "wel belangrijk" };
-        var o24 = new Option { Text = "Heel belangrijk" };
-        q3.Option = new List<Option> { o20, o21, o22, o23, o24 };
+        var o12 = new Option { Text = "Helemaal niet belangrijk" };
+        var o13 = new Option { Text = "niet belangrijk" };
+        var o14 = new Option { Text = "gemiddeld" };
+        var o15 = new Option { Text = "wel belangrijk" };
+        var o16 = new Option { Text = "Heel belangrijk" };
+        q3.Option = new List<Option> { o12, o13, o14, o15, o16 };
         
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
-        q5.Option = new List<Option> { o20, o21, o22, o23, o24 };
+        var o17 = new Option { Text = "Helemaal niet belangrijk" };
+        var o18 = new Option { Text = "niet belangrijk" };
+        var o19 = new Option { Text = "gemiddeld" };
+        var o20 = new Option { Text = "wel belangrijk" };
+        var o21 = new Option { Text = "Heel belangrijk" };
+        q5.Option = new List<Option> { o17, o18, o19, o20, o21 };
         var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
         var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
         var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen." };
-        var o25 = new Option { Text = "Helemaal niet eens" };
-        var o26 = new Option { Text = "niet eens" };
-        var o27 = new Option { Text = "neutraal" };
-        var o28 = new Option { Text = "eens" };
-        var o29 = new Option { Text = "Helemaal eens" };
-        q8.Option = new List<Option> { o25, o26, o27, o28, o29};
+        var o22 = new Option { Text = "Helemaal niet eens" };
+        var o23 = new Option { Text = "niet eens" };
+        var o24 = new Option { Text = "neutraal" };
+        var o25 = new Option { Text = "eens" };
+        var o26 = new Option { Text = "Helemaal eens" };
+        q8.Option = new List<Option> { o22, o23, o24, o25, o26};
         var q9 = new OpenQuestion
         {
             Content =
@@ -69,7 +74,12 @@ public static class DataSeeder
         };
         var q10 = new RangeQuestion
             { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd" };
-        q10.Option = new List<Option> { o25, o26, o27, o28, o29};
+        var o27 = new Option { Text = "Helemaal niet eens" };
+        var o28 = new Option { Text = "niet eens" };
+        var o29 = new Option { Text = "neutraal" };
+        var o30 = new Option { Text = "eens" };
+        var o31 = new Option { Text = "Helemaal eens" };
+        q10.Option = new List<Option> { o27, o28, o29, o30, o31};
         
         var q11 = new SingleChoiceQuestion
         {
@@ -205,8 +215,8 @@ public static class DataSeeder
 
         dbContext.Projects.AddRange(pr1, pr2);
         dbContext.SubThemes.AddRange(su1, su2, su3, su4);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23, o24, o25, o26, o27, o28, o29, o30, o31);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24);
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
