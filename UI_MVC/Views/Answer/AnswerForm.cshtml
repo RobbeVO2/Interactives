@@ -9,7 +9,7 @@
     <title>Open Vraag</title>
 </head>
 <body>
-<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id method="post">
+<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id asp-route-user="@ViewBag.User" method="post">
     <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
     <h2>@Model.Content</h2>
     <div>

@@ -16,6 +16,7 @@ public class UserInfoRepository : IUserInfoRepository
         {
             var user = _context.Participants.Find(guid);
             if (user != null) user.UserInfo = userInfo;
+            userInfo.Participant = user;
             _context.SaveChanges();
         }
         return userInfo;

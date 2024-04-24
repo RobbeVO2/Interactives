@@ -27,10 +27,11 @@ public class AnswerController : Controller
     {
         return View();
     }
-    [HttpGet("answerForm/{id}")]
-    public IActionResult AnswerForm(int id)
+    [HttpGet("answerForm/{id:int}")]
+    public IActionResult AnswerForm(int id, string user)
     {
        var question = _questionManager.GetQuestion(id);
+       ViewBag.User = user;
         return View(question);
     }
     
@@ -75,6 +76,6 @@ public class AnswerController : Controller
             return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user = user });
         }
 
-        return RedirectToAction("ThankYou", "Question" , new { user = user });
+        return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.SubTheme.Flow.Name});
     }
 }
