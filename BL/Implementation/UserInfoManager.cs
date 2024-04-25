@@ -16,13 +16,13 @@ public class UserInfoManager : IUserInfoManager
     }
     
 
-    public UserInfo AddUserInfo(string name, string email, string phoneNumber, string userId)
+    public UserInfo AddUserInfo(string name, string email, string phoneNumber, string userId, int? flowId)
     {
         var userInfo = new UserInfo
         {
             Name = name,
             Email = email,
-            PhoneNumber = phoneNumber,
+            PhoneNumber = phoneNumber
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
@@ -37,7 +37,7 @@ public class UserInfoManager : IUserInfoManager
             throw new ValidationException(sb.ToString());
         }
 
-        return _userInfoRepository.CreateUserInfo(userInfo, userId);
+        return _userInfoRepository.CreateUserInfo(userInfo, userId, flowId);
         
     }
 }

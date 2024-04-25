@@ -11,11 +11,13 @@ public class UserInfoController : Controller
 {
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
+    private readonly IParticipantManager _participantManager;
 
-    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager)
+    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager)
     {
         _userInfoManager = userInfoManager;
         _flowManager = flowManager;
+        _participantManager = participantManager;
     }
 
     [HttpGet]
@@ -34,11 +36,11 @@ public class UserInfoController : Controller
     }
     
     [HttpPost]
-    public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo, string user)
+    public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo, int? flowId, string user)
     {
         try
         {
-            userInfo = _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, user);
+            userInfo = _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, user, flowId);
         }
         catch (ValidationException e)
         {
@@ -46,7 +48,13 @@ public class UserInfoController : Controller
             return View(userInfo);
         }
         return RedirectToAction("ThankYou","Question", new {redirectedFlow = _flowManager.GetFlow(userInfo.Participant.FlowId).Name, user = user});
-
+    }
+    
+    [HttpPost]
+    public IActionResult CreateDummyParticipantFromAnywhere()
+    {
+        var user = _participantManager.AddDummyUser();
+        return RedirectToAction("ThankYou", "Question", new { user = user.Id });
     }
 }
 

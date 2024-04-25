@@ -6,5 +6,5 @@ namespace IA.BL;
 
 public interface IUserInfoManager
 {
-    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, string userId);
+    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, string userId, int? flowId = null);
 }

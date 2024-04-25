@@ -22,7 +22,9 @@
                     <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
                     <a class="nav-link" asp-controller="Project" asp-action="Index">choose Project</a>
                     <a class="nav-link" asp-controller="Flow" asp-action="Index">choose Flow</a>
-                    <a class="nav-link" asp-controller="Question" asp-action="ThankYou">contactgegevens achterlaten</a>
+                    <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere">
+                        <button type="submit" class="nav-link">contactgegevens achterlaten</button>
+                    </form>
                 </div>
                 <div class="m-lg-auto">
                     <div class="row">

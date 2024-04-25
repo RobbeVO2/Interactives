@@ -27,8 +27,9 @@ public class ParticipantManager : IParticipantManager
         _participantRepository.RemoveUserAndNullifyReferences(user);
     }
 
-    public Participant AddDummyUser(int flowId)
+    public Participant AddDummyUser(int? flowId = null)
     {
+       
         var dummyUser = new Participant {FlowId = flowId};
         return _participantRepository.CreateUser(dummyUser);
     }

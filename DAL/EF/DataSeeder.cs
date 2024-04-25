@@ -2,8 +2,6 @@ using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 
-// Vervang met de werkelijke locatie van je entiteiten
-
 namespace IA.DAL.EF;
 
 public static class DataSeeder

@@ -5,7 +5,7 @@ namespace IA.BL;
 
 public interface IFlowManager
 {
-    public Flow GetFlow(int id);
+    public Flow GetFlow(int? id);
     
     public IQueryable<Flow> GetAllFlows();
     
