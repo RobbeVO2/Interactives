@@ -1,5 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.BL.Implementation;
 
@@ -43,29 +44,37 @@ public class ProjectManager : IProjectManager
         return _projectRepository.ReadProjectWithFlows(id);
     }
 
-    public Project AddProject(string name, DateOnly startDate)
+    public Project AddProject(string name, DateOnly startDate, string maintainerName = null)
     {
-        var project = new Project { Name = name, StartDate = startDate, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, startDate: startDate, maintainerName: maintainerName, endDate: default, description: default);
     }
     
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate)
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string maintainerName = null)
     {
-        var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, maintainerName: maintainerName, endDate: endDate, startDate: startDate,
+            description: default);
     }
     
-    public Project AddProject(string name, DateOnly startDate, string description)
+    public Project AddProject(string name, DateOnly startDate, string description, string maintainerName = null)
     {
-        var project = new Project { Name = name, StartDate = startDate, Description = description, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, maintainerName: maintainerName, endDate: default, description: description,
+            startDate: startDate);
     }
     
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description)
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string maintainerName = null)
     {
         var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, Description = description, 
-            IsActive = false};
+            IsActive = false, Maintainers = new List<IdentityUser>()};
+        if (maintainerName != null)
+        {
+            project = GrantAccessToProject(maintainerName, project);
+        }
         return _projectRepository.CreateProject(project);
+    }
+
+    public Project GrantAccessToProject(string maintainerName, Project project)
+    {
+        return _projectRepository.GrantAccessToProject(maintainerName, project);
     }
 
     public void UpdateProject(Project project)

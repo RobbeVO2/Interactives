@@ -10,13 +10,15 @@ public interface IProjectManager
     
     Project GetProjectWithFlows(int id);
     
-    Project AddProject(string name, DateOnly startDate);
+    Project AddProject(string name, DateOnly startDate, string maintainerName);
     
-    Project AddProject(string name, DateOnly startDate, string description);
+    Project AddProject(string name, DateOnly startDate, string description, string maintainerName);
     
-    Project AddProject(string name, DateOnly startDate, DateOnly endDate);
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string maintainerName);
     
-    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description);
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string maintainerName);
+
+    Project GrantAccessToProject(string maintainerName, Project project);
     
     void UpdateProject(Project project);
     

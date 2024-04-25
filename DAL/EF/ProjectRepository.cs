@@ -14,7 +14,7 @@ public class ProjectRepository : IProjectRepository
 
     public IQueryable<Project> ReadAllProjects()
     {
-        return _context.Projects;
+        return _context.Projects.Include(p => p.Maintainers);
     }
 
     public Project ReadProjectWithFlows(int id)
@@ -62,5 +62,12 @@ public class ProjectRepository : IProjectRepository
     public void DeleteProject(int id)
     {
         throw new NotImplementedException();
+    }
+
+    public Project GrantAccessToProject(string maintainerName, Project project)
+    {
+        var maintainer = _context.Users.SingleOrDefault(u => u.UserName == maintainerName);
+        project.Maintainers.Add(maintainer);
+        return project;
     }
 }

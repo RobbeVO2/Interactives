@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.Domain;
 
@@ -13,6 +15,7 @@ public class Project
     public DateOnly StartDate { get; set; }
     public DateOnly? EndDate { get; set; }
     public string Description { get; set; }
+    public ICollection<IdentityUser> Maintainers { get; set; }
     
     
     public ICollection<Flow> Flows { get; set; }

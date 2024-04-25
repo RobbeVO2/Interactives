@@ -7,7 +7,6 @@ namespace UI_MVC.Controllers.Project;
 
 public class ProjectController : Controller
 {
-
     private readonly IProjectManager _projectManager;
     private readonly IFlowManager _flowManager;
     
@@ -22,7 +21,18 @@ public class ProjectController : Controller
     public IActionResult Index()
     {
         var projects = _projectManager.GetAllProjects();
-        return View(projects);
+        var platformProjects = new List<IA.Domain.Project>();
+        foreach (var project in projects)
+        {
+            foreach (var maintainer in project.Maintainers)
+            {
+                if (maintainer.UserName == User.Identity?.Name)
+                {
+                    platformProjects.Add(project);
+                }
+            }
+        }
+        return View(platformProjects);
     }
     
     [HttpGet]
@@ -52,7 +62,7 @@ public class ProjectController : Controller
             return View();
         }
         
-        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description);
+        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description, User.Identity?.Name);
         
         return RedirectToAction(nameof(Index), "Project");
     }

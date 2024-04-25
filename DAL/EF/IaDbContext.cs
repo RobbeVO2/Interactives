@@ -151,6 +151,11 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .WithMany(p => p.Flows)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Project>()
+            .HasMany(p => p.Maintainers)
+            .WithMany()
+            .UsingEntity(j => j.ToTable("ProjectMaintainers"));
     }
 
     public bool CreateDatabase(bool deleteDb)
