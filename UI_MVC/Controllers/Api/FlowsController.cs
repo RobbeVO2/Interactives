@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 
 namespace UI_MVC.Controllers.Api;
@@ -9,10 +10,12 @@ namespace UI_MVC.Controllers.Api;
 public class FlowsController : ControllerBase
 {
     private readonly IFlowManager _mgr;
+    private readonly UnitOfWork _uow;
     
-    public FlowsController(IFlowManager manager)
+    public FlowsController(IFlowManager manager, UnitOfWork uow)
     {
         _mgr = manager;
+        _uow = uow;
     }
     
     [HttpDelete("{flowId}")]
@@ -21,7 +24,9 @@ public class FlowsController : ControllerBase
         var flow = _mgr.GetFlow(flowId);
         if (flow == null) return NotFound();
         
+        _uow.StartTransaction();
         _mgr.RemoveFlow(flowId);
+        _uow.Commit();
         return Ok();
     }
     

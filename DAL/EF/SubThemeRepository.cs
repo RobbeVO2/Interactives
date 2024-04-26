@@ -28,7 +28,7 @@ public class SubThemeRepository : ISubThemeRepository
     {
         
         var dbSubtheme = _context.Subthemes.Add(entity);
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
         return dbSubtheme.Entity;
     }
 
@@ -61,13 +61,13 @@ public class SubThemeRepository : ISubThemeRepository
 
             prop.SetValue(existingSubTheme, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteSubTheme(int id)
     {
         _context.Subthemes.Remove(ReadSubTheme(id));
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public Subtheme ReadSubThemeWithQuestions(int id)
