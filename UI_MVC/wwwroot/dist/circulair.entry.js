@@ -8,10 +8,10 @@
 /***/ (() => {
 
 ﻿document.addEventListener('DOMContentLoaded', () => {
-    let remainingTime = 30; // Starttijd in seconden
+    let remainingTime = 30;
     const timerElement = document.getElementById('timer');
     const pauseButton = document.getElementById('TogglePauseButton');
-    const submitButton = document.querySelector('#QuestionForm button[type="submit"]');
+    const questionForm = document.getElementById('QuestionForm');
     let isPaused = false;
 
     function updateTimer() {
@@ -21,7 +21,7 @@
 
             if (remainingTime <= 0) {
                 clearInterval(timerInterval);
-                submitButton.click(); // Trigger de click event van de submit-knop
+                questionForm.submit(); // Trigger de form submission
             }
         }
     }

@@ -64,7 +64,7 @@ public class AnswerRepository : IAnswerRepository
     {
         _context.Answers.Add(answer);
         
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
+        _context.SaveChanges();
 
         return answer;
     }
