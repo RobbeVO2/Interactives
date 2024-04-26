@@ -66,6 +66,18 @@ public class ProjectRepository : IProjectRepository
         _context.SaveChanges();
     }
 
+    public void UpdateProjectStatus(int projectId, bool status)
+    {
+        var project = ReadProject(projectId);
+
+        if (project == null)
+        {
+            return;
+        }
+
+        project.IsActive = status;
+    }
+
     public void DeleteProject(int id)
     {
         throw new NotImplementedException();
