@@ -1,5 +1,6 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ZXing.QrCode.Internal
 @model IA.Domain.Question.Question
 
 <head>
@@ -46,6 +47,7 @@
         var flowType = "@Model.Subtheme.Flow.FlowType";
         var countdown = 30;
         var timerId;
+        var questionId = @Model.Id;
 
         function startTimer() {
             timerId = setInterval(function() {
@@ -53,7 +55,7 @@
                 document.getElementById('timer').innerText = countdown + " seconden over";
                 if (countdown <= 0) {
                     clearInterval(timerId);
-                    window.location.href = "/Question/NextQuestion?id=" + @Model.Id;
+                        window.location.href = "/Answer/" + questionId;
                 }
             }, 1000);
         }
