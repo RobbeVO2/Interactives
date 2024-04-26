@@ -8,15 +8,13 @@
     --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-body {
-    font-family: Arial, sans-serif;
-    padding: 10px;
-    color: var(--text-color);
-}
 body, html {
+    height: 100%;
     margin: 0;
     padding: 0;
-    height: 100%;
+    font-family: Arial, sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
     display: flex;
     flex-direction: column;
 }
@@ -24,54 +22,32 @@ header, footer {
     flex-shrink: 0;
 }
 main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
+    flex-grow: 1;
+    padding: 10px;
 }
 #interactionContainer {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
     align-items: center;
-    padding: 20px;
+    justify-items: center;
+    margin: auto;
     max-width: 960px;
-    margin: 20px auto; /* Centreert de container en voegt marge toe aan de bovenkant en onderkant */
 }
 footer {
     width: 100%;
-    padding: 10px;
     background-color: #f8f9fa;
     text-align: center;
     border-top: 1px solid #ddd;
-    position: fixed; 
+    position: fixed;
     bottom: 0;
+    padding: 10px;
 }
 #timerContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    grid-column: 1;
 }
 #controlContainer {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-@media (max-width: 768px) {
-    #interactionContainer {
-        flex-direction: column;
-    }
-
-    #cameraContainer {
-        order: 2; /* Plaatst de camera tussen de timer en de knop op mobiele schermen */
-        width: 100%; /* Laat de camera de volledige breedte innemen */
-        margin: 10px 0;
-        position: relative;
-    }
-
-    #timerContainer, #controlContainer {
-        order: 1; /* Zorgt ervoor dat de timer boven de camera staat */
-        width: 100%;
-        margin: 10px 0;
-    }
+    grid-column: 3;
 }
 
 
@@ -111,6 +87,29 @@ h2 {
     font-size: 18px;
     margin-top: 50px;
     transition: background-color 0.3s ease;
+}
+@media (max-width: 768px) {
+    #interactionContainer {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+    #timerContainer, #cameraContainer, #controlContainer {
+        grid-column: 1;
+    }
+
+    #cameraContainer {
+        width: 100%;
+        order: 2;
+    }
+
+    #timerContainer {
+        order: 1;
+    }
+
+    #controlContainer {
+        order: 3;
+    }
 }
 
 #QuestionForm button:hover {
@@ -155,6 +154,7 @@ h2 {
 }
 
 .range-labels {
+    width: 100%;
     list-style: none;
     padding: 0;
     margin: 18px 0 0;
@@ -211,26 +211,24 @@ h2 {
     background-color: var(--hover-color);
 }
 #cameraContainer {
-    flex: 2;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-z-index: 1;
+    grid-column: 2;
+    max-width: 500px; 
     position: relative;
 }
-#cameraVideo {
-    max-width: 500px;
-    height: auto;
-}
+
 
 #cameraVideo, #canvas {
+    width: 100%;
+    height: auto;
+}
+#canvas {
+    z-index: 2; /* hoger dan de video */
     position: absolute;
     top: 0;
     left: 0;
-    width: 100%; /* Dit zal het uitrekken naar de volledige breedte van de container */
-    height: auto; /* Dit zal de hoogte aanpassen ter behoud van de aspectratio */
+    width: 100%; /* zorg dat het canvas zich uitstrekt tot de volledige breedte van de container */
+    height: 100%; /* en de volledige hoogte */
+    pointer-events: none; /* Zodat klikken op het canvas doorklikken naar de video */
 }
 
-#canvas {
-    z-index: 1; /* Dit zorgt ervoor dat het canvas boven de video ligt */
-}
+
