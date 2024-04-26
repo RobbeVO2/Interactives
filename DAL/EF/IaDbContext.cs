@@ -21,6 +21,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
     public DbSet<Participant> Participants { get; set; }
+    public DbSet<Employee> Employees { get; set; }
 
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
@@ -151,11 +152,12 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .WithMany(p => p.Flows)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
-
-        modelBuilder.Entity<Project>()
-            .HasMany(p => p.Maintainers)
-            .WithMany()
-            .UsingEntity(j => j.ToTable("ProjectMaintainers"));
+        
+        modelBuilder.Entity<Note>()
+            .HasOne(n => n.Session)
+            .WithMany(se => se.Notes)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
     }
 
     public bool CreateDatabase(bool deleteDb)

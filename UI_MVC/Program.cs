@@ -36,6 +36,7 @@ builder.Services.AddScoped<ISubThemeRepository, SubThemeRepository>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IUserInfoRepository, UserInfoRepository>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
+builder.Services.AddScoped<IEmployeeManager, EmployeeManager>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
 builder.Services.AddScoped<IAnswerManager, AnswerManager>();
@@ -44,6 +45,7 @@ builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
@@ -109,10 +111,10 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     userManager.CreateAsync(beheerder, "Beheerder1!").Wait();
     userManager.AddToRoleAsync(beheerder, beheerderRole).Wait();
     
-    var bob = new IdentityUser("bob.thebuilder@interactives.be")
+    var bob = new IdentityUser("bob.thebuilder@kdg.be")
     {
         Id = "bobId",
-        Email = "bob.thebuilder@interactives.be"
+        Email = "bob.thebuilder@kdg.be"
     };
     userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
     userManager.AddToRoleAsync(bob, beheerderRole).Wait();
@@ -124,6 +126,14 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(begeleider, "Begeleider1!").Wait();
     userManager.AddToRoleAsync(begeleider, begeleiderRole).Wait();
+    
+    var bert = new IdentityUser("bert.muppet@kdg.be")
+    {
+        Id = "bertId",
+        Email = "bert.muppet@kdg.be"
+    };
+    userManager.CreateAsync(bert, "Bert1!").Wait();
+    userManager.AddToRoleAsync(bert, begeleiderRole).Wait();
     
     var algBeheerder = new IdentityUser("algemeenBeheerder.phygital@interactives.be")
     {
@@ -140,6 +150,14 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(user, "User1!").Wait();
     userManager.AddToRoleAsync(user, userRole).Wait();
+    
+    var berent = new IdentityUser("berent.brokkepap@kdg.be")
+    {
+        Id = "berentId",
+        Email = "berent.brokkepap@kdg.be"
+    };
+    userManager.CreateAsync(berent, "Berent1!").Wait();
+    userManager.AddToRoleAsync(berent, userRole).Wait();
 }
 
 // Configure the HTTP request pipeline.

@@ -16,9 +16,9 @@ public interface IProjectManager
     
     Project AddProject(string name, DateOnly startDate, DateOnly endDate, string maintainerName);
     
-    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string maintainerName);
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string companyName);
 
-    Project GrantAccessToProject(string maintainerName, Project project);
+    IQueryable<Project> GetProjectsOfCompany(string company);
     
     void UpdateProject(Project project);
     

@@ -15,5 +15,5 @@ public interface IProjectRepository
     public void UpdateProject(Project entity);
 
     public void DeleteProject(int id);
-    Project GrantAccessToProject(string maintainerName, Project project);
+    IQueryable<Project> ReadProjectsOfCompany(string company);
 }

@@ -14,7 +14,7 @@ public class ProjectRepository : IProjectRepository
 
     public IQueryable<Project> ReadAllProjects()
     {
-        return _context.Projects.Include(p => p.Maintainers);
+        return _context.Projects;
     }
 
     public Project ReadProjectWithFlows(int id)
@@ -64,10 +64,8 @@ public class ProjectRepository : IProjectRepository
         throw new NotImplementedException();
     }
 
-    public Project GrantAccessToProject(string maintainerName, Project project)
+    public IQueryable<Project> ReadProjectsOfCompany(string company)
     {
-        var maintainer = _context.Users.SingleOrDefault(u => u.UserName == maintainerName);
-        project.Maintainers.Add(maintainer);
-        return project;
+        return _context.Projects.Where(p => p.OwnerCompany == company);
     }
 }

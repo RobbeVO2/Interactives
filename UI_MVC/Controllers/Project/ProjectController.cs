@@ -9,28 +9,28 @@ public class ProjectController : Controller
 {
     private readonly IProjectManager _projectManager;
     private readonly IFlowManager _flowManager;
+    private readonly IEmployeeManager _employeeManager;
     
-    public ProjectController(IProjectManager projectManager, IFlowManager flowManager)
+    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, IEmployeeManager employeeManager)
     {
         _projectManager = projectManager;
         _flowManager = flowManager;
+        _employeeManager = employeeManager;
     }
     
     // GET
     [HttpGet]
     public IActionResult Index()
     {
-        var projects = _projectManager.GetAllProjects();
-        var platformProjects = new List<IA.Domain.Project>();
-        foreach (var project in projects)
+        var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        IQueryable<IA.Domain.Project> platformProjects;
+        if (currentUserCompany == "all")
         {
-            foreach (var maintainer in project.Maintainers)
-            {
-                if (maintainer.UserName == User.Identity?.Name)
-                {
-                    platformProjects.Add(project);
-                }
-            }
+            platformProjects = _projectManager.GetAllProjects();
+        }
+        else
+        {
+            platformProjects = _projectManager.GetProjectsOfCompany(currentUserCompany);
         }
         return View(platformProjects);
     }

@@ -13,14 +13,14 @@ public static class DataSeeder
         var pr1 = new Project
         {
             Name = "TestProject", StartDate = new DateOnly(2024, 3, 22), EndDate = new DateOnly(2024, 6, 26),
-            Description = "Testproject for devs", Maintainers = new List<IdentityUser> {dbContext.Users.Find("beheerderId"), dbContext.Users.Find("bobId") }
+            Description = "Testproject for devs", OwnerCompany = "interactives"
         };
         var pr2 = new Project
         {
             Name = "Verkiezingen", StartDate = new DateOnly(2024, 6, 26),
             Description =
                 "Project bedoeld voor verzamelen informatie omtrend verkiezingsvoorkeuren jongeren op vlak van gemeentebestuur",
-            Maintainers = new List<IdentityUser> {dbContext.Users.Find("beheerderId")}
+            OwnerCompany = "Karel De Grote"
         };
 
 
@@ -132,7 +132,24 @@ public static class DataSeeder
         var se1 = new Session { StartTime = new DateTime(2024, 3, 22, 11, 0, 0), EndTime = new DateTime(2024, 3, 22, 11, 10, 17) };
         var se2 = new Session { StartTime = new DateTime(2024, 6, 26, 14, 0, 0) };
 
+        var algBeh = dbContext.Users.Find("algBeheerderId");
+        var beheerder = dbContext.Users.Find("beheerderId");
+        var begeleider = dbContext.Users.Find("begeleiderId");
+        var user = dbContext.Users.Find("userId");
+        var bob = dbContext.Users.Find("bobId");
+        var bert = dbContext.Users.Find("bertId");
+        var berent = dbContext.Users.Find("berentId");
+        var e1 = new Employee { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName};
+        var e2 = new Employee { Company = "interactives", Email = beheerder?.Email, PhoneNumber = beheerder?.Email, UserName = beheerder?.UserName};
+        var e3 = new Employee { Company = "interactives", Email = begeleider?.Email, PhoneNumber = begeleider?.Email, UserName = begeleider?.UserName};
+        var e4 = new Employee { Company = "interactives", Email = user?.Email, PhoneNumber = user?.Email, UserName = user?.UserName};
+        var e5 = new Employee { Company = "Karel De Grote", Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName};
+        var e6 = new Employee { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName};
+        var e7 = new Employee { Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName};
 
+
+
+        
         pr1.Flows = new List<Flow>
         {
             fl1
@@ -221,6 +238,7 @@ public static class DataSeeder
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Sessions.AddRange(se1, se2);
+        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7);
 
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();

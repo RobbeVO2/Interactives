@@ -46,35 +46,31 @@ public class ProjectManager : IProjectManager
 
     public Project AddProject(string name, DateOnly startDate, string maintainerName = null)
     {
-        return AddProject(name: name, startDate: startDate, maintainerName: maintainerName, endDate: default, description: default);
+        return AddProject(name: name, startDate: startDate, companyName: maintainerName, endDate: default, description: default);
     }
     
     public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string maintainerName = null)
     {
-        return AddProject(name: name, maintainerName: maintainerName, endDate: endDate, startDate: startDate,
+        return AddProject(name: name, companyName: maintainerName, endDate: endDate, startDate: startDate,
             description: default);
     }
     
     public Project AddProject(string name, DateOnly startDate, string description, string maintainerName = null)
     {
-        return AddProject(name: name, maintainerName: maintainerName, endDate: default, description: description,
+        return AddProject(name: name, companyName: maintainerName, endDate: default, description: description,
             startDate: startDate);
     }
     
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string maintainerName = null)
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string companyName = null)
     {
         var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, Description = description, 
-            IsActive = false, Maintainers = new List<IdentityUser>()};
-        if (maintainerName != null)
-        {
-            project = GrantAccessToProject(maintainerName, project);
-        }
+            IsActive = false, OwnerCompany = companyName};
         return _projectRepository.CreateProject(project);
     }
 
-    public Project GrantAccessToProject(string maintainerName, Project project)
+    public IQueryable<Project> GetProjectsOfCompany(string company)
     {
-        return _projectRepository.GrantAccessToProject(maintainerName, project);
+        return _projectRepository.ReadProjectsOfCompany(company);
     }
 
     public void UpdateProject(Project project)

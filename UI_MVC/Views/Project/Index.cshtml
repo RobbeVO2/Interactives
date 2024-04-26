@@ -39,8 +39,11 @@
     }
 </div>
 
-<a asp-action="AddProject" asp-controller="Project">
-    <button class="btn btn-outline-success">
-        Add a new Project <i class="bi bi-plus-circle"></i>
-    </button>
-</a>
+@if (User.IsInRole("beheerder"))
+{
+    <a asp-action="AddProject" asp-controller="Project">
+        <button class="btn btn-outline-success">
+            Add a new Project <i class="bi bi-plus-circle"></i>
+        </button>
+    </a>
+}
