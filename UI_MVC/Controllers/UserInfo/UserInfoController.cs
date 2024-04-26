@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using UI_MVC.Models;
@@ -10,11 +11,13 @@ public class UserInfoController : Controller
 {
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
+    private readonly UnitOfWork _uow;
 
-    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager)
+    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, UnitOfWork uow)
     {
         _userInfoManager = userInfoManager;
         _flowManager = flowManager;
+        _uow = uow;
     }
 
     [HttpGet]
@@ -35,7 +38,9 @@ public class UserInfoController : Controller
     {
         try
         {
+            _uow.StartTransaction();
             _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, userInfo.Flow.Id);
+            _uow.Commit();
         }
         catch (ValidationException e)
         {
