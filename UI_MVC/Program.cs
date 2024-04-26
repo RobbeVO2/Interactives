@@ -9,6 +9,7 @@ using Microsoft.EntityFrameworkCore;
 using NuGet.Common;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
 // Add services to the container.
 
 string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
@@ -181,5 +182,4 @@ app.MapRazorPages();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
-
 app.Run();
