@@ -6,7 +6,8 @@ module.exports = {
         site: './src/js/entrypoints/site.js',
         validation: './src/js/entrypoints/validation.js',
         index: './src/js/entrypoints/index.js',
-        analytics: './src/js/entrypoints/analytics.js'
+        analytics: './src/js/entrypoints/analytics.js',
+        artificieel: './src/js/entrypoints/artificieel.js'
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames

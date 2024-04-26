@@ -1,56 +1,127 @@
-﻿body {
-    font-family: Arial, sans-serif;
-    padding: 100px;
+﻿:root {
+    --primary-color: #0056b3;
+    --hover-color: #003d82;
+    --background-color: #f0f0f0;
+    --text-color: #333;
+    --button-radius: 5px;
+    --active-color: #37adbf;
+    --shadow-color: rgba(0, 0, 0, 0.1);
 }
 
-#QuestionForm {
+body {
     font-family: Arial, sans-serif;
+    padding: 10px;
+    color: var(--text-color);
+}
+body, html {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+header, footer {
+    flex-shrink: 0;
+}
+main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+#interactionContainer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    max-width: 960px;
+    margin: 20px auto; /* Centreert de container en voegt marge toe aan de bovenkant en onderkant */
+}
+footer {
+    width: 100%;
+    padding: 10px;
+    background-color: #f8f9fa;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    position: fixed; 
+    bottom: 0;
+}
+#timerContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#controlContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+@media (max-width: 768px) {
+    #interactionContainer {
+        flex-direction: column;
+    }
+
+    #cameraContainer {
+        order: 2; /* Plaatst de camera tussen de timer en de knop op mobiele schermen */
+        width: 100%; /* Laat de camera de volledige breedte innemen */
+        margin: 10px 0;
+        position: relative;
+    }
+
+    #timerContainer, #controlContainer {
+        order: 1; /* Zorgt ervoor dat de timer boven de camera staat */
+        width: 100%;
+        margin: 10px 0;
+    }
+}
+
+
+#QuestionForm {
     max-width: 600px;
     margin: 20px auto;
     padding: 20px;
-    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    box-shadow: 0 0 10px var(--shadow-color);
+    background-color: var(--background-color);
 }
 
 h2 {
-    color: #333;
+    color: var(--text-color);
 }
 
-#timer{
+#timer {
     margin: 20px 0;
     padding: 10px;
-    background-color: #f0f0f0;
-    color: #333;
+    background-color: var(--background-color);
+    color: var(--text-color);
     text-align: center;
     font-size: 20px;
     border-radius: 5px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 4px var(--shadow-color);
     transition: all 0.5s ease;
-}
-
-#QuestionForm button:hover {
-    background-color: #003d82;
 }
 
 #QuestionForm button {
     display: block;
     width: 100%;
     padding: 10px;
-    background-color: #0056b3;
+    background-color: var(--primary-color);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: var(--button-radius);
     cursor: pointer;
     font-size: 18px;
     margin-top: 50px;
+    transition: background-color 0.3s ease;
+}
+
+#QuestionForm button:hover {
+    background-color: var(--hover-color);
 }
 
 .range {
     position: relative;
-    -webkit-appearance: none;
-    width: calc(100% - (18px + 2px)); /* Compensate for thumb size and border */
-    margin-left: 9px;
-    max-width: 550px; /* Maximale breedte behouden */
+    width: 100%;
     height: 2px;
+    background: linear-gradient(to right, var(--active-color) 0%, var(--active-color) 25%, var(--background-color) 25%, var(--background-color) 100%);
 }
 
 .range input[type="range"] {
@@ -58,7 +129,6 @@ h2 {
     appearance: none;
     width: 100%;
     height: 0;
-    background: linear-gradient(to right, #37adbf 0%, #37adbf 0%, #f0f0f0 0%, #f0f0f0 100%);
     outline: none;
     position: absolute;
     top: 2px;
@@ -77,10 +147,11 @@ h2 {
     top: 50%;
     transform: translateY(-50%);
     visibility: visible;
+    transition: background-color 0.3s ease;
 }
 
 .range input[type="range"]:focus::-webkit-slider-thumb {
-    background: #003d82;
+    background: var(--hover-color);
 }
 
 .range-labels {
@@ -93,7 +164,7 @@ h2 {
 
 .range-labels li {
     font-size: 14px;
-    color: #000000;
+    color: var(--text-color);
     text-align: center;
     cursor: pointer;
     position: relative;
@@ -108,34 +179,58 @@ h2 {
     margin: 0 auto;
     width: 9px;
     height: 9px;
+    background: var(--active-color);
 }
 
 .range-labels li.active,
 .range-labels li.selected::before {
-    background: #37adbf;
+    background: var(--active-color);
 }
 
 #TogglePauseButton {
-
     width: 100%;
     padding: 10px;
-    background-color: #0056b3;
+    background-color: var(--primary-color);
     color: white;
     border: none;
-    border-radius: 5px;
+    border-radius: var(--button-radius);
     cursor: pointer;
     font-size: 18px;
+    transition: background-color 0.3s ease;
 }
 
 #TogglePauseButton:hover {
-    background-color: #003d82;
+    background-color: var(--hover-color);
 }
 
-
 #TogglePauseButtonContainer .clicked {
-    background-color: #66a3ff  ;
+    background-color: #66a3ff;
 }
 
 #TogglePauseButtonContainer .clicked:hover {
-    background-color: #003d82  ;
+    background-color: var(--hover-color);
+}
+#cameraContainer {
+    flex: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+z-index: 1;
+    position: relative;
+}
+#cameraVideo {
+    max-width: 500px;
+    height: auto;
+}
+
+#cameraVideo, #canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Dit zal het uitrekken naar de volledige breedte van de container */
+    height: auto; /* Dit zal de hoogte aanpassen ter behoud van de aspectratio */
+}
+
+#canvas {
+    z-index: 1; /* Dit zorgt ervoor dat het canvas boven de video ligt */
 }
