@@ -48,6 +48,21 @@ public static class DataSeeder
         var o22 = new Option { Text = "gemiddeld" };
         var o23 = new Option { Text = "wel belangrijk" };
         var o24 = new Option { Text = "Heel belangrijk" };
+        var o25 = new Option { Text = "Helemaal niet belangrijk" };
+        var o26 = new Option { Text = "niet belangrijk" };
+        var o27 = new Option { Text = "gemiddeld" };
+        var o28 = new Option { Text = "wel belangrijk" };
+        var o29 = new Option { Text = "Heel belangrijk" }; 
+        var o30 = new Option { Text = "Helemaal niet belangrijk" };
+        var o31 = new Option { Text = "niet belangrijk" };
+        var o32 = new Option { Text = "gemiddeld" };
+        var o33 = new Option { Text = "wel belangrijk" };
+        var o34 = new Option { Text = "Heel belangrijk" }; 
+        var o35 = new Option { Text = "Helemaal niet belangrijk" };
+        var o36 = new Option { Text = "niet belangrijk" };
+        var o37 = new Option { Text = "gemiddeld" };
+        var o38 = new Option { Text = "wel belangrijk" };
+        var o39 = new Option { Text = "Heel belangrijk" };
         q3.Option = new List<Option> { o20, o21, o22, o23, o24 };
         
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
@@ -73,6 +88,9 @@ public static class DataSeeder
         var o10 = new Option { Text = "Open VLD"};
         var o11 = new Option { Text = "PVDA"};
         q11.Option = new List<Option> { o6, o7, o8, o9, o10, o11 };
+        q5.Option = new List<Option> { o25, o26, o27, o28, o29};
+        q8.Option = new List<Option> { o30, o31, o32, o33, o34};
+        q10.Option = new List<Option> { o35, o36, o37, o38, o39};
         
         q1.QuestionOrderPlacement = 2;
         q2.QuestionOrderPlacement = 3;

@@ -3,10 +3,10 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 
 module.exports = {
     entry: {
-        site: './src/js/site.js',
-        bootstrap_js: './src/js/bootstrap_js',
-        validation: './src/js/validation.js',
-        index: './src/js/index.js'
+        site: './src/js/entrypoints/site.js',
+        validation: './src/js/entrypoints/validation.js',
+        index: './src/js/entrypoints/index.js',
+        analytics: './src/js/entrypoints/analytics.js'
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
