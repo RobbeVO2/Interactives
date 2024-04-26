@@ -34,35 +34,43 @@
                     <button class="btn btn-outline-secondary" disabled>No Questions</button>
                 </td>
             }
-            <td>
-                <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subTheme.Id" >
-                    <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subTheme.Id" >Edit</button>
-                </a>
+            @if (User.IsInRole("beheerder"))
+            {
+                <td>
+                    <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subTheme.Id" >
+                        <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subTheme.Id" >Edit</button>
+                    </a>
 
-                <a asp-controller="SubTheme" asp-action="EditSubtheme" asp-route-id="@subTheme.Id">
-                    <button class="btn btn-outline-warning EditSubThemeButton" data-subtheme-id="@subTheme.Id">Edit SubTheme</button>
-                </a>
-            </td>
-
-            <td>
-                <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subTheme.Id">
-                    <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subTheme.Id">Edit Questions</button>
-                </a>
-            </td>
-            <td>
-                <button class="btn btn-outline-danger deleteSubThemeButton" data-sub-theme-id="@subTheme.Id">Delete</button>
-            </td>
+                    <a asp-controller="SubTheme" asp-action="EditSubtheme" asp-route-id="@subTheme.Id">
+                        <button class="btn btn-outline-warning EditSubThemeButton" data-subtheme-id="@subTheme.Id">Edit SubTheme</button>
+                    </a>
+                </td>
+                <td>
+                    <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subTheme.Id">
+                        <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subTheme.Id">Edit Questions</button>
+                    </a>
+                </td>
+                <td>
+                    <button class="btn btn-outline-danger deleteSubThemeButton" data-sub-theme-id="@subTheme.Id">Delete</button>
+                </td>
+            }
         </tr>
     }
 </table>
 
-<a asp-action="AddSubTheme" asp-controller="SubTheme" asp-route-flowId="@Model.Id">
-    <button class="btn btn-outline-success">
-        Add a new SubTheme
-    </button>
-</a>
+@if (User.IsInRole("beheerder"))
+{
+    <a asp-action="AddSubTheme" asp-controller="SubTheme" asp-route-flowId="@Model.Id">
+        <button class="btn btn-outline-success">
+            Add a new SubTheme
+        </button>
+    </a>
+}
 
 @section Scripts
 {
-    <script src="/js/SubTheme/SubThemes.js" defer></script>
+    @if (User.IsInRole("beheerder"))
+    {
+        <script src="/js/SubTheme/SubThemes.js" defer></script>
+    }
 }

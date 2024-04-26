@@ -20,19 +20,28 @@
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
             <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
-            <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
+            @if (User.IsInRole("beheerder"))
+            {
+                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
+            }
         </tr>
     }
 </table>
-<a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
-    <button class="btn btn-outline-success">
-        Add a new Flow
-    </button>
-</a>
+@if(User.IsInRole("beheerder"))
+{
+    <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
+        <button class="btn btn-outline-success">
+            Add a new Flow
+        </button>
+    </a>
+}
 
 @section Scripts
 {
-    <script src="/js/Project/RemoveFlowFromProject.js" defer></script>
+    @if(User.IsInRole("beheerder"))
+    {
+        <script src="/js/Project/RemoveFlowFromProject.js" defer></script>
+    }
 }
 
 
