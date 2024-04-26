@@ -103,6 +103,7 @@ namespace UI_MVC.Areas.Identity.Pages.Account
             public string ConfirmPassword { get; set; }
             
             public string Company { get; set; }
+            public string Role { get; set; }
         }
 
 
@@ -123,7 +124,7 @@ namespace UI_MVC.Areas.Identity.Pages.Account
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
-                var result2 = await _userManager.AddToRoleAsync(user, "beheerder");
+                var result2 = await _userManager.AddToRoleAsync(user, Input.Role);
 
                 if (result.Succeeded)
                 {

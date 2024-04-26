@@ -35,6 +35,21 @@
                     <label asp-for="Input.Company">Company</label>
                     <span asp-validation-for="Input.Company" class="text-danger"></span>
                 </div>
+                <div class="form-floating mb-3">
+                    <input type="hidden" asp-for="Input.Role" class="form-control" value="beheerder"/>
+                </div>
+            }
+            else if (User.IsInRole("beheerder"))
+            {
+                <div class="form-floating mb-3">
+                    <select asp-for="Input.Role" class="form-control">
+                        <option selected="selected" value="">Choose Role</option>
+                        <option value="beheerder">Beheerder</option>
+                        <option value="begeleider">Begeleider</option>
+                        <option value="user">Medewerker (User)</option>
+                    </select>
+                    <span asp-validation-for="Input.Role" class="text-danger"></span>
+                </div>
             }
             <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
         </form>
