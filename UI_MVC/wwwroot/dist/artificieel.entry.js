@@ -134254,12 +134254,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFFF33', '#FF33FF'];
 
 
-    // Zorg ervoor dat deze correct wordt geïnitialiseerd
-    const optionIds = ['1', '2', '3', '4', '5']; // Voorbeeld IDs van je opties
+    const optionIds = Array.from(document.querySelectorAll('.range-labels li'))
+        .map(li => li.dataset.optionId);
+    console.log(optionIds);
 
     async function setupCamera() {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            const stream = await navigator.mediaDevices.getUserMedia({video: true});
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
@@ -134270,12 +134271,16 @@ document.addEventListener('DOMContentLoaded', async () => {
         throw new Error('Webcam not available');
     }
     function updateAnswerText(personIndex, section) {
-        const answerInput = document.getElementById(`answerText-${personIndex}`);
-        const selectedOptionId = optionIds[section - 1];
-        if (answerInput) {
-            answerInput.value = selectedOptionId;
+        // Ensure the section stays within the bounds of the array
+        if (section >= 1 && section <= optionIds.length) {
+            const answerInput = document.getElementById('answerText');
+            // Directly assign the value from the optionIds array
+            answerInput.value = optionIds[section - 1]; // Safe to access the array
+        } else {
+            console.error('Section index out of bounds:', section);
         }
     }
+
 
     async function runDetection() {
         const model = await _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_0__.load();
@@ -134293,9 +134298,29 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function handlePredictions(predictions, ctx, video) {
         const persons = predictions.filter(pred => pred.class === 'person');
-        updateSliders(persons, video);
-        renderPredictions(predictions, ctx, video);
+        const sectionWidth = video.videoWidth / optionIds.length;
+
+        persons.forEach((person, index) => {
+            const color = colors[index % colors.length];
+            const [x, y, width, height] = person.bbox;
+            const section = calculateSection(x, video.videoWidth);
+
+            updateAnswerText(index, section);
+            renderPerson(person, x, y, width, height, color, ctx);
+        });
     }
+    function renderPerson(person, x, y, width, height, color, ctx) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, y, width, height);
+        ctx.fillStyle = color;
+        ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
+    }
+    function calculateSection(x, videoWidth) {
+        const sectionWidth = videoWidth / optionIds.length;
+        return Math.floor(x / sectionWidth) + 1;
+    }
+    
 
     function updateSliders(persons, video) {
         const numOptions = optionIds.length;
@@ -134396,12 +134421,35 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateSliderThumb(x, width, video.videoWidth, color, index);
         });
     }
+    document.getElementById('QuestionForm').addEventListener('submit', (event) => {
+        // Loop door alle sliders
+        const sliders = document.querySelectorAll('.sliderContainer input[type="range"]');
+        sliders.forEach((slider, index) => {
+            // Update de verborgen inputvelden met de huidige waarde van de sliders
+            updateAnswerText(index, slider.value);
+        });
+    });
+    function submitFormWithAnswers() {
+        if (lastDetection) {
+            const answerInput = document.getElementById('answerText');
+            answerInput.value = lastDetection.map((person, index) => {
+                const section = calculateSection(person.bbox[0], video.videoWidth);
+                return optionIds[section - 1];
+            }).join(',');
+        }
 
+        document.getElementById('QuestionForm').submit();
+    }
+
+    window.onresize = () => {
+        canvas.width = video.clientWidth;
+        canvas.height = video.clientHeight;
+    };
 
     await setupCamera();
     video.play();
     await runDetection();
-});
+}); 
 
 /***/ }),
 

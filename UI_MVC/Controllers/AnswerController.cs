@@ -34,6 +34,7 @@ public class AnswerController : Controller
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
+        
         _answerManager.AddAnswerToQuestion(questionId, answerText);
         
         var question = _questionManager.GetQuestion(questionId);
