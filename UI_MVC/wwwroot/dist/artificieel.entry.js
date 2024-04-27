@@ -134250,65 +134250,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     const video = document.getElementById('cameraVideo');
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
-    const rangeInput = document.getElementById('rangeInput');
-    const labels = document.querySelectorAll('.range-labels li');
+    const slidersContainer = document.getElementById('slidersContainer');
+    const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFFF33', '#FF33FF'];
 
-    const optionElements = document.querySelectorAll('.range input[type="hidden"]');
-    const optionIds = Array.from(optionElements).map(el => el.value);
 
-    rangeInput.addEventListener('input', () => {
-       
-        const selectedOptionId = optionIds[rangeInput.value - 1];
-        document.getElementById('answerText').value = selectedOptionId;
-    });
-    // Update de waarde en het uiterlijk van de range labels
-    function updateRange(value) {
-        rangeInput.value = value;
-
-        labels.forEach((label, index) => {
-            if (index < value) {
-                label.style.color = 'var(--active-color)';
-            } else {
-                label.style.color = 'var(--text-color)';
-            }
-        });
-
-        // Trigger de input event om het verborgen veld bij te werken
-        rangeInput.dispatchEvent(new Event('input'));
-    }
-
-    function updateRangeInput(section) {
-        // Gebruik de array van IDs om de geselecteerde ID te krijgen
-        const selectedOptionId = optionIds[section - 1]; // -1 omdat indices in JavaScript 0-gebaseerd zijn
-        const answerInput = document.getElementById('answerText');
-
-        if (answerInput) { // Controleer of het element bestaat voordat je er waarde aan toewijst
-            answerInput.value = selectedOptionId; // Update de verborgen input
-        }
-
-        // Update de range input
-        const rangeInput = document.getElementById('rangeInput');
-        rangeInput.value = section; // Update de slider
-        // Trigger de 'input' event zodat de event listener dit kan oppakken
-        rangeInput.dispatchEvent(new Event('input'));
-    }
-
-    // Voeg een 'click' event toe aan de labels
-    labels.forEach((label, index) => {
-        label.addEventListener('click', () => {
-            updateRange(index + 1);
-        });
-    });
-
-    // Voeg een 'input' event toe aan de range input
-    rangeInput.addEventListener('input', () => {
-        const selectedOption = document.getElementById(`option${rangeInput.value}`);
-        document.getElementById('answerText').value = selectedOption.value;
-    });
+    // Zorg ervoor dat deze correct wordt geïnitialiseerd
+    const optionIds = ['1', '2', '3', '4', '5']; // Voorbeeld IDs van je opties
 
     async function setupCamera() {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const stream = await navigator.mediaDevices.getUserMedia({video: true});
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
@@ -134318,6 +134269,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
         throw new Error('Webcam not available');
     }
+    function updateAnswerText(personIndex, section) {
+        const answerInput = document.getElementById(`answerText-${personIndex}`);
+        const selectedOptionId = optionIds[section - 1];
+        if (answerInput) {
+            answerInput.value = selectedOptionId;
+        }
+    }
 
     async function runDetection() {
         const model = await _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_0__.load();
@@ -134326,47 +134284,124 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function detectFrame(video, model) {
         model.detect(video).then(predictions => {
-            renderPredictions(predictions, ctx, video);
+            handlePredictions(predictions, ctx, video);
             requestAnimationFrame(() => {
                 detectFrame(video, model);
             });
         });
     }
 
-    // Aangepaste versie van je functie renderPredictions
-    function renderPredictions(predictions, ctx, video) {
-        ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-        ctx.canvas.width = video.videoWidth;
-        ctx.canvas.height = video.videoHeight;
+    function handlePredictions(predictions, ctx, video) {
+        const persons = predictions.filter(pred => pred.class === 'person');
+        updateSliders(persons, video);
+        renderPredictions(predictions, ctx, video);
+    }
 
-        const numOptions = rangeInput.max; // Aantal opties
+    function updateSliders(persons, video) {
+        const numOptions = optionIds.length;
         const sectionWidth = video.videoWidth / numOptions;
 
-        predictions.forEach(prediction => {
-            if (prediction.class === 'person') {
-                const x = prediction.bbox[0];
-                const section = Math.floor(x / sectionWidth) + 1;
-
-                if (section > 0 && section <= numOptions) { // Zorg dat de sectie binnen geldige grenzen valt
-                    updateRangeInput(section);
-                }
-
-                ctx.strokeStyle = '#00FFFF';
-                ctx.lineWidth = 4;
-                ctx.strokeRect(prediction.bbox[0], prediction.bbox[1], prediction.bbox[2], prediction.bbox[3]);
-                ctx.fillStyle = '#00FFFF';
-                ctx.fillText(`${prediction.score.toFixed(3)} | ${prediction.class}`, prediction.bbox[0], prediction.bbox[1]);
+        persons.forEach((person, index) => {
+            let slider = document.getElementById(`rangeInput-${index}`);
+            if (!slider) {
+                createSliderForPerson(index);
+                slider = document.getElementById(`rangeInput-${index}`);
             }
+
+            // Bepaal sectie gebaseerd op de x positie van de persoon
+            const section = Math.floor(person.bbox[0] / sectionWidth) + 1;
+            slider.value = section;
+        });
+
+        // Verwijder overbodige sliders
+        while (slidersContainer.children.length > persons.length) {
+            slidersContainer.removeChild(slidersContainer.lastChild);
+        }
+    }
+
+    function createSliderForPerson(personIndex) {
+        const sliderContainer = document.createElement('div');
+        sliderContainer.classList.add('sliderContainer');
+
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = 1;
+        slider.max = optionIds.length;
+        slider.value = 1;
+        slider.id = `rangeInput-${personIndex}`;
+
+        const label = document.createElement('label');
+        label.innerHTML = `Person ${personIndex + 1}`;
+        label.htmlFor = slider.id;
+
+        sliderContainer.appendChild(label);
+        sliderContainer.appendChild(slider);
+        slidersContainer.appendChild(sliderContainer);
+
+        // Voeg event listeners toe voor deze slider
+        slider.addEventListener('input', () => {
+            updatePersonAnswer(personIndex, slider.value);
+            updateAnswerText(personIndex, slider.value);
         });
     }
 
+    function updateSliderThumb(x, width, videoWidth, color, index) {
+        const positionPercent = ((x + width / 2) / videoWidth) * 100;
+        const sliderThumb = document.getElementById(`thumb-${index}`);
+
+        if (!sliderThumb) {
+            const newThumb = document.createElement('div');
+            newThumb.id = `thumb-${index}`;
+            newThumb.style.position = 'absolute';
+            newThumb.style.left = `${positionPercent}%`;
+            newThumb.style.top = '50%';
+            newThumb.style.transform = 'translateX(-50%) translateY(-50%)';
+            newThumb.style.width = '20px';
+            newThumb.style.height = '20px';
+            newThumb.style.backgroundColor = color;
+            newThumb.style.borderRadius = '50%';
+            rangeInput.parentElement.appendChild(newThumb);
+        } else {
+            sliderThumb.style.left = `${positionPercent}%`;
+        }
+    }
+
+    function renderPredictions(predictions, ctx, video) {
+        const numOptions = rangeInput.max;
+        const sectionWidth = video.videoWidth / numOptions;
+        const people = predictions.filter(pred => pred.class === 'person');
+
+        // Update canvas dimensions to match video
+        if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+        }
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        people.forEach((person, index) => {
+            const [x, y, width, height] = person.bbox;
+            const color = colors[index % colors.length]; // Loop through colors
+
+            // Draw the bounding box
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 4;
+            ctx.strokeRect(x, y, width, height);
+
+            // Draw the label background
+            ctx.fillStyle = color;
+            ctx.fillText(`${person.score.toFixed(3)} | ${person.class}`, x, y);
+
+            // Update slider thumb for each person
+            updateSliderThumb(x, width, video.videoWidth, color, index);
+        });
+    }
 
 
     await setupCamera();
     video.play();
     await runDetection();
 });
-
 
 /***/ }),
 

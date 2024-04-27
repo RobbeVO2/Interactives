@@ -216,7 +216,6 @@ h2 {
     position: relative;
 }
 
-
 #cameraVideo, #canvas {
     width: 100%;
     height: auto;
@@ -230,5 +229,10 @@ h2 {
     height: 100%; /* en de volledige hoogte */
     pointer-events: none; /* Zodat klikken op het canvas doorklikken naar de video */
 }
+.sliderContainer {
+    position: relative;
+    height: 50px; /* Genoeg ruimte voor de thumbs */
+}
+
 
 
