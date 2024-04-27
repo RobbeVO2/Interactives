@@ -134264,6 +134264,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
+                    // Set the canvas dimensions to match the video
+                    canvas.width = video.videoWidth;
+                    canvas.height = video.videoHeight;
                     resolve(video);
                 };
             });
@@ -134289,6 +134292,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function detectFrame(video, model) {
         model.detect(video).then(predictions => {
+            // Wis de canvas voordat u nieuwe frames tekent
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
             handlePredictions(predictions, ctx, video);
             requestAnimationFrame(() => {
                 detectFrame(video, model);
@@ -134363,11 +134368,14 @@ document.addEventListener('DOMContentLoaded', async () => {
         sliderContainer.appendChild(slider);
         slidersContainer.appendChild(sliderContainer);
 
-        // Voeg event listeners toe voor deze slider
         slider.addEventListener('input', () => {
             updatePersonAnswer(personIndex, slider.value);
             updateAnswerText(personIndex, slider.value);
         });
+
+        // Zorg ervoor dat de sliderthumb zichtbaar is
+        slider.style.appearance = 'auto';
+        slider.style.webkitAppearance = 'slider-horizontal';
     }
 
     function updateSliderThumb(x, width, videoWidth, color, index) {
