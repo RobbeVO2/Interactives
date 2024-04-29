@@ -18,12 +18,12 @@ public class Option
         return Text;
     }
     
-    public Option(string text)
+    /*public Option(string text)
     {
         Text = text;
     }
     public Option()
     {
         
-    }
+    }*/
 }

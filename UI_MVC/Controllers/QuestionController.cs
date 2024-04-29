@@ -9,39 +9,41 @@ using Microsoft.CodeAnalysis.Elfie.Serialization;
 using UI_MVC.Models;
 using Type = IA.Domain.Question.Type;
 
-namespace UI_MVC.Controllers
+namespace UI_MVC.Controllers;
+
+public class QuestionController : Controller
 {
-    public class QuestionController : Controller
+    private readonly IQuestionManager _questionManager;
+    private readonly ISubThemeManager _subThemeManager;
+    private readonly INoteManager _noteManager;
+    private readonly IOptionManager _optionManager;
+
+    public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
+        INoteManager noteManager, IOptionManager optionManager)
     {
-        private readonly IQuestionManager _questionManager;
-        private readonly ISubThemeManager _subThemeManager;
-        private readonly INoteManager _noteManager;
-        private readonly IOptionManager _optionManager;
+        _questionManager = questionManager;
+        _subThemeManager = subThemeManager;
+        _noteManager = noteManager;
+        _optionManager = optionManager;
+    }
 
-        public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager, INoteManager noteManager, IOptionManager optionManager)
+    public IActionResult Question(int id)
+    {
+        Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
+        if (question == null)
         {
-            _questionManager = questionManager;
-            _subThemeManager = subThemeManager;
-            _noteManager = noteManager;
-            _optionManager = optionManager;
+            return NotFound();
         }
 
-        public IActionResult Question(int id)
-        {
-            Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
-            if (question == null)
-            {
-                return NotFound();
-            }
-            ViewBag.Question = question;
-            return View(new Tuple<Question, IA.Domain.Note>(question, new IA.Domain.Note()));
-        }
+        ViewBag.Question = question;
+        return View(new Tuple<Question, IA.Domain.Note>(question, new IA.Domain.Note()));
+    }
 
-        public IActionResult ThankYou(string redirectedFlow)
-        {
-            ViewBag.redirectedFlow = redirectedFlow;
-            return View();
-        }
+    public IActionResult ThankYou(string redirectedFlow)
+    {
+        ViewBag.redirectedFlow = redirectedFlow;
+        return View();
+    }
 
 
     [HttpGet]
@@ -50,10 +52,8 @@ namespace UI_MVC.Controllers
         ViewBag.QuestionId = questionId;
         return View();
     }
-    
-    
-    
-    
+
+
     [HttpPost]
     public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
     {
@@ -62,42 +62,38 @@ namespace UI_MVC.Controllers
             ViewBag.QuestionId = questionId;
             return View();
         }
-        
+
         var question = _questionManager.GetQuestion(questionId);
 
         var option = new Option()
         {
             Text = model.Text
         };
-        
 
-        
+
         _optionManager.AddOption(option, question);
-        
-        return RedirectToAction("Details", "SubTheme", new {id = question.Subtheme.Id});
+
+        return RedirectToAction("Details", "SubTheme", new { id = question.Subtheme.Id });
     }
-    
-    
-    
-        
+
+
     [HttpGet]
     public IActionResult AddQuestion(int subThemeId)
     {
         ViewBag.SubThemeId = subThemeId;
         return View();
     }
-    
-    
-    
+
+
     [HttpPost]
     public IActionResult AddQuestion(AddQuestionViewModel model, int subThemeId)
     {
-        if (!ModelState.IsValid )
+        if (!ModelState.IsValid)
         {
             ViewBag.SubThemeId = subThemeId;
             return View();
         }
-        
+
         var subTheme = _subThemeManager.GetSubTheme(subThemeId);
 
         var question = new Question
@@ -107,11 +103,10 @@ namespace UI_MVC.Controllers
             Option = model.Option
         };
         var addedQuestion = _questionManager.AddQuestion(question, subTheme);
-        
-        return RedirectToAction("Details", "SubTheme", new {id = addedQuestion.Subtheme.Id});
-    
+
+        return RedirectToAction("Details", "SubTheme", new { id = addedQuestion.Subtheme.Id });
     }
-    
+
     /*public IActionResult NextQuestion(int id)
     {
         var question = _questionManager.GetQuestion(id);
