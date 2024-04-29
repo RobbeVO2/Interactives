@@ -3,6 +3,8 @@ using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
+// Vervang met de werkelijke locatie van je entiteiten
+
 namespace IA.DAL.EF;
 
 public static class DataSeeder
@@ -43,30 +45,33 @@ public static class DataSeeder
 
         var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?"};
         var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
-        var o12 = new Option { Text = "Helemaal niet belangrijk" };
-        var o13 = new Option { Text = "niet belangrijk" };
-        var o14 = new Option { Text = "gemiddeld" };
-        var o15 = new Option { Text = "wel belangrijk" };
-        var o16 = new Option { Text = "Heel belangrijk" };
-        q3.Option = new List<Option> { o12, o13, o14, o15, o16 };
+        var o20 = new Option { Text = "Helemaal niet belangrijk" };
+        var o21 = new Option { Text = "niet belangrijk" };
+        var o22 = new Option { Text = "gemiddeld" };
+        var o23 = new Option { Text = "wel belangrijk" };
+        var o24 = new Option { Text = "Heel belangrijk" };
+        var o25 = new Option { Text = "Helemaal niet belangrijk" };
+        var o26 = new Option { Text = "niet belangrijk" };
+        var o27 = new Option { Text = "gemiddeld" };
+        var o28 = new Option { Text = "wel belangrijk" };
+        var o29 = new Option { Text = "Heel belangrijk" }; 
+        var o30 = new Option { Text = "Helemaal niet belangrijk" };
+        var o31 = new Option { Text = "niet belangrijk" };
+        var o32 = new Option { Text = "gemiddeld" };
+        var o33 = new Option { Text = "wel belangrijk" };
+        var o34 = new Option { Text = "Heel belangrijk" }; 
+        var o35 = new Option { Text = "Helemaal niet belangrijk" };
+        var o36 = new Option { Text = "niet belangrijk" };
+        var o37 = new Option { Text = "gemiddeld" };
+        var o38 = new Option { Text = "wel belangrijk" };
+        var o39 = new Option { Text = "Heel belangrijk" };
+        q3.Option = new List<Option> { o20, o21, o22, o23, o24 };
         
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
-        var o17 = new Option { Text = "Helemaal niet belangrijk" };
-        var o18 = new Option { Text = "niet belangrijk" };
-        var o19 = new Option { Text = "gemiddeld" };
-        var o20 = new Option { Text = "wel belangrijk" };
-        var o21 = new Option { Text = "Heel belangrijk" };
-        q5.Option = new List<Option> { o17, o18, o19, o20, o21 };
         var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
         var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
         var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen." };
-        var o22 = new Option { Text = "Helemaal niet eens" };
-        var o23 = new Option { Text = "niet eens" };
-        var o24 = new Option { Text = "neutraal" };
-        var o25 = new Option { Text = "eens" };
-        var o26 = new Option { Text = "Helemaal eens" };
-        q8.Option = new List<Option> { o22, o23, o24, o25, o26};
         var q9 = new OpenQuestion
         {
             Content =
@@ -74,13 +79,6 @@ public static class DataSeeder
         };
         var q10 = new RangeQuestion
             { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd" };
-        var o27 = new Option { Text = "Helemaal niet eens" };
-        var o28 = new Option { Text = "niet eens" };
-        var o29 = new Option { Text = "neutraal" };
-        var o30 = new Option { Text = "eens" };
-        var o31 = new Option { Text = "Helemaal eens" };
-        q10.Option = new List<Option> { o27, o28, o29, o30, o31};
-        
         var q11 = new SingleChoiceQuestion
         {
             Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
@@ -92,6 +90,9 @@ public static class DataSeeder
         var o10 = new Option { Text = "Open VLD"};
         var o11 = new Option { Text = "PVDA"};
         q11.Option = new List<Option> { o6, o7, o8, o9, o10, o11 };
+        q5.Option = new List<Option> { o25, o26, o27, o28, o29};
+        q8.Option = new List<Option> { o30, o31, o32, o33, o34};
+        q10.Option = new List<Option> { o35, o36, o37, o38, o39};
         
         q1.QuestionOrderPlacement = 2;
         q2.QuestionOrderPlacement = 3;
@@ -147,9 +148,6 @@ public static class DataSeeder
         var e6 = new Employee { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName};
         var e7 = new Employee { Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName};
 
-
-
-        
         pr1.Flows = new List<Flow>
         {
             fl1
@@ -232,8 +230,8 @@ public static class DataSeeder
         
         dbContext.Projects.AddRange(pr1, pr2);
         dbContext.SubThemes.AddRange(su1, su2, su3, su4);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o12, o13, o14, o15, o16, o17, o18, o19, o20, o21, o22, o23, o24, o25, o26, o27, o28, o29, o30, o31);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27, o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39);
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);

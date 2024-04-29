@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
@@ -11,13 +12,15 @@ public class SubThemeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IFlowManager _fmgr;
+    private readonly UnitOfWork _uow;
     private readonly IParticipantManager _umgr;
     
-    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, IParticipantManager umgr)
+    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, IParticipantManager umgr, UnitOfWork uow)
     {
         _mgr = manager;
         _fmgr = flowManager;
         _umgr = umgr;
+        _uow = uow;
     }
  
     [HttpGet]
@@ -65,7 +68,9 @@ public class SubThemeController : Controller
     
         var flow = _fmgr.GetFlow(flowId);
 
+        _uow.StartTransaction();
         var createdSubTheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
+        _uow.Commit();
 
         return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubTheme.Flow.Id });
     }

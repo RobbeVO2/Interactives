@@ -45,7 +45,7 @@ public class OptionRepository : IOptionRepository
 
             prop.SetValue(existingOption, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteOption(int id)

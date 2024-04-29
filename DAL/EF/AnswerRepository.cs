@@ -52,7 +52,7 @@ public class AnswerRepository : IAnswerRepository
             // Set the value of the corresponding property in the existing entity
             prop.SetValue(existingAnswer, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteAnswer(int id)
@@ -64,7 +64,7 @@ public class AnswerRepository : IAnswerRepository
     {
         _context.Answers.Add(answer);
         
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
 
         return answer;
     }

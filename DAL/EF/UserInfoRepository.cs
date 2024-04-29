@@ -25,7 +25,7 @@ public class UserInfoRepository : IUserInfoRepository
                 }
             }
             userInfo.Participant = user;
-            _context.SaveChanges();
+            //_context.SaveChanges();
         }
         return userInfo;
     }

@@ -21,6 +21,7 @@ public interface IProjectManager
     IQueryable<Project> GetProjectsOfCompany(string company);
     
     void UpdateProject(Project project);
+    void UpdateProjectStatus(int projectId);
     
     void DeleteProject(int id);
     

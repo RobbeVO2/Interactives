@@ -52,7 +52,7 @@ public class QuestionRepository : IQuestionRepository
 
             prop.SetValue(existingQuestion, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteQuestion(int id)

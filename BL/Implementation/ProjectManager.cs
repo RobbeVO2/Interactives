@@ -78,6 +78,12 @@ public class ProjectManager : IProjectManager
         _projectRepository.UpdateProject(project);
     }
 
+    public void UpdateProjectStatus(int projectId)
+    {
+        var status = _projectRepository.ReadProject(projectId).IsActive;
+        _projectRepository.UpdateProjectStatus(projectId, !status);
+    }
+
     public void DeleteProject(int id)
     {
         _projectRepository.DeleteProject(id);

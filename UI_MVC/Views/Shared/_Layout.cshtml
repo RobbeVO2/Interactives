@@ -7,7 +7,6 @@
     <script src="~/dist/site.entry.js" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css"/>
-     <script src="js/site.js" ></script>
 </head>
 <body>
 <header>
@@ -28,6 +27,10 @@
                     <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere">
                         <button type="submit" class="nav-link">contactgegevens achterlaten</button>
                     </form>
+                    @if (User.IsInRole("beheerder") || User.IsInRole("algemeenBeheerder"))
+                    {
+                        <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">Data Analysis</a>
+                    }
                 </div>
                 <div class="m-lg-auto">
                     <div class="row">

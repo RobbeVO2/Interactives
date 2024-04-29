@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -12,12 +13,14 @@ public class UserInfoController : Controller
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
     private readonly IParticipantManager _participantManager;
+    private readonly UnitOfWork _uow;
 
-    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager)
+    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager, UnitOfWork uow)
     {
         _userInfoManager = userInfoManager;
         _flowManager = flowManager;
         _participantManager = participantManager;
+        _uow = uow;
     }
 
     [HttpGet]
@@ -28,7 +31,6 @@ public class UserInfoController : Controller
         {
             return NoContent();
         }
-
         ViewBag.User = user;
         ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
         ViewBag.redirectedFlow = redirectedFlow;
@@ -40,7 +42,9 @@ public class UserInfoController : Controller
     {
         try
         {
+            _uow.StartTransaction();
             userInfo = _userInfoManager.AddUserInfo(userInfo.Name, userInfo.Email, userInfo.PhoneNumber, user, flowId);
+            _uow.Commit();
         }
         catch (ValidationException e)
         {

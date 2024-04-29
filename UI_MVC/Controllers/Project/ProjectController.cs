@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -10,14 +11,16 @@ public class ProjectController : Controller
     private readonly IProjectManager _projectManager;
     private readonly IFlowManager _flowManager;
     private readonly IEmployeeManager _employeeManager;
+    private readonly UnitOfWork _uow;
     
-    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, IEmployeeManager employeeManager)
+    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, IEmployeeManager employeeManager, UnitOfWork uow)
     {
         _projectManager = projectManager;
         _flowManager = flowManager;
         _employeeManager = employeeManager;
+        _uow = uow;
     }
-    
+
     // GET
     [HttpGet]
     public IActionResult Index()
@@ -34,7 +37,7 @@ public class ProjectController : Controller
         }
         return View(platformProjects);
     }
-    
+
     [HttpGet]
     public IActionResult ProjectDetails(int id)
     {
@@ -46,34 +49,37 @@ public class ProjectController : Controller
 
         return View(projects);
     }
-    
+
     [HttpGet]
-    
     public IActionResult AddProject()
     {
         return View();
     }
-    
+
     [HttpPost]
     public IActionResult AddProject(ProjectViewModel projectViewModel)
     {
-        if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel, new ValidationContext(projectViewModel), new List<ValidationResult>()))
+        if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel,
+                new ValidationContext(projectViewModel), new List<ValidationResult>()))
         {
             return View();
         }
-        
-        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate, projectViewModel.Description, User.Identity?.Name);
-        
+
+        _uow.StartTransaction();
+        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate,
+            projectViewModel.Description);
+        _uow.Commit();
+
         return RedirectToAction(nameof(Index), "Project");
     }
-    
+
     [HttpGet]
     public IActionResult AddFlow(int projectId)
     {
         ViewBag.ProjectId = projectId;
         return View();
     }
-    
+
     [HttpPost]
     public IActionResult AddFlow(FlowViewModel flowViewModel, int projectId)
     {
@@ -82,13 +88,13 @@ public class ProjectController : Controller
             ViewBag.ProjectId = projectId;
             return View();
         }
-        
+
         var project = _projectManager.GetProject(projectId);
 
-
-
+        _uow.StartTransaction();
         var addedFlow = _flowManager.AddFlow(flowViewModel.Name, flowViewModel.FlowType, project);
-        
+        _uow.Commit();
+
         return RedirectToAction(nameof(ProjectDetails), "Project", new { id = addedFlow.Project.Id });
     }
 }

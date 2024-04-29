@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.CodeAnalysis.Elfie.Serialization;
 using UI_MVC.Models;
@@ -10,9 +11,11 @@ public class FlowController : Controller
     // GET
     private readonly IFlowManager _mgr;
     private readonly IProjectManager _pmgr;
-    public FlowController(IFlowManager manager)
+    private readonly UnitOfWork _uow;
+    public FlowController(IFlowManager manager, UnitOfWork uow)
     {
         _mgr = manager;
+        _uow = uow;
     }
 
     public IActionResult Index()

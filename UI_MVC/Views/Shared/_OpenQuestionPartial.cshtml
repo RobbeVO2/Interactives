@@ -1,5 +1,6 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
+@using ZXing.QrCode.Internal
 @model Tuple<Question, string>
 
 <head>
@@ -51,6 +52,7 @@
         var flowType = "@Model.Item1.SubTheme.Flow.FlowType";
         var countdown = 30;
         var timerId;
+        var questionId = @Model.Item1.Id;
 
         function startTimer() {
             timerId = setInterval(function() {
@@ -58,7 +60,7 @@
                 document.getElementById('timer').innerText = countdown + " seconden over";
                 if (countdown <= 0) {
                     clearInterval(timerId);
-                    window.location.href = "/Question/NextQuestion?id=" + @Model.Item1.Id;
+                    window.location.href = "/Answer/" + questionId;
                 }
             }, 1000);
         }
@@ -84,86 +86,3 @@
         });
     } )
 </script>
-
-@*@using IA.Domain.Question
-@using Microsoft.AspNetCore.Mvc.TagHelpers
-@model IA.Domain.Question.Question
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open Vraag</title>
-    <link rel="stylesheet" href="/css/OpenQuestion.css">
-</head>
-
-<div class="h2container">
-    <h2>@Model.Content</h2>
-</div>
-
-<div class="qrContainer">
-    <p>Scan deze QR code</p>
-    <div class="imgContainer">
-        <img src="" alt="" id="qrImg" data-question-id="@Model.Id"/>
-    </div>
-</div>
-@{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
-    {
-        <div id="timer">30 seconden over</div>
-    }
-}
-
-<div id="TogglePauseButtonContainer" style="display: none;">
-    <button id="TogglePauseButton" type="submit">Pauzeer</button>
-</div>
-
-<script src="/js/QrCode.js" defer></script>
-
- === Deze knop doet (zou moeten doen) wat de qrCode scannen doet, LATER DEZE DUS VERWIJDEREN === 
-<button onclick="test()">press</button>
-<script>
-    function test() {
-        window.location.href = "/Answer/AnswerForm/" + @Model.Id;
-    }
-</script>
-
-
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var flowType = "@Model.Subtheme.Flow.FlowType";
-        var countdown = 30;
-        var timerId;
-
-        function startTimer() {
-            timerId = setInterval(function() {
-                countdown--;
-                document.getElementById('timer').innerText = countdown + " seconden over";
-                if (countdown <= 0) {
-                    clearInterval(timerId);
-                    window.location.href = "/Question/NextQuestion?id=" + @Model.Id;
-                }
-            }, 1000);
-        }
-
-        if (flowType === "Circular") {
-            // Initieer de timer tekst
-            document.getElementById('timer').innerText = "30 seconden over";
-            startTimer();
-            document.getElementById('TogglePauseButtonContainer').style.display = 'block';
-        }
-
-        //eventListener to pause the timer
-        document.getElementById('TogglePauseButton').addEventListener('click', function () {
-            // Check if the timer is currently running (not paused)
-            if (timerId) {
-                clearInterval(timerId);
-                timerId = null;
-                this.classList.add("clicked");
-            } else {
-                startTimer();
-                this.classList.remove("clicked");
-            }
-        });
-    } )
-</script>
-*@
