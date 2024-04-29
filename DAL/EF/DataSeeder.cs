@@ -42,19 +42,41 @@ public static class DataSeeder
         q1.Option = new List<Option> { o1, o2, o3, o4, o5 };
 
         var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?"};
-        var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
+        var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
+        var o20 = new Option { Text = "Helemaal niet belangrijk" };
+        var o21 = new Option { Text = "niet belangrijk" };
+        var o22 = new Option { Text = "gemiddeld" };
+        var o23 = new Option { Text = "wel belangrijk" };
+        var o24 = new Option { Text = "Heel belangrijk" };
+        var o25 = new Option { Text = "Helemaal niet belangrijk" };
+        var o26 = new Option { Text = "niet belangrijk" };
+        var o27 = new Option { Text = "gemiddeld" };
+        var o28 = new Option { Text = "wel belangrijk" };
+        var o29 = new Option { Text = "Heel belangrijk" }; 
+        var o30 = new Option { Text = "Helemaal niet belangrijk" };
+        var o31 = new Option { Text = "niet belangrijk" };
+        var o32 = new Option { Text = "gemiddeld" };
+        var o33 = new Option { Text = "wel belangrijk" };
+        var o34 = new Option { Text = "Heel belangrijk" }; 
+        var o35 = new Option { Text = "Helemaal niet belangrijk" };
+        var o36 = new Option { Text = "niet belangrijk" };
+        var o37 = new Option { Text = "gemiddeld" };
+        var o38 = new Option { Text = "wel belangrijk" };
+        var o39 = new Option { Text = "Heel belangrijk" };
+        q3.Option = new List<Option> { o20, o21, o22, o23, o24 };
+        
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
-        var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?", Minimum = 1, Maximum = 5 };
+        var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
         var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
         var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
-        var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen.", Minimum = 1, Maximum = 5 };
+        var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen." };
         var q9 = new OpenQuestion
         {
             Content =
                 "Als jij de begroting van je stad of gemeente zou opmaken, waar zou je dan in de komende jaren vooral op inzetten?"
         };
         var q10 = new RangeQuestion
-            { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd", Minimum = 1, Maximum = 5 };
+            { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd" };
         var q11 = new SingleChoiceQuestion
         {
             Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
@@ -66,18 +88,22 @@ public static class DataSeeder
         var o10 = new Option { Text = "Open VLD"};
         var o11 = new Option { Text = "PVDA"};
         q11.Option = new List<Option> { o6, o7, o8, o9, o10, o11 };
+        q5.Option = new List<Option> { o25, o26, o27, o28, o29};
+        q8.Option = new List<Option> { o30, o31, o32, o33, o34};
+        q10.Option = new List<Option> { o35, o36, o37, o38, o39};
         
-        q1.NextQuestionId = 2;
-        q2.NextQuestionId = 3;
-        q3.NextQuestionId = 1;
+        q1.QuestionOrderPlacement = 2;
+        q2.QuestionOrderPlacement = 3;
+        q3.QuestionOrderPlacement = 1;
         
-        q4.NextQuestionId = 5;
-        q5.NextQuestionId = 6;
-        q6.NextQuestionId = 7;
-        q7.NextQuestionId = 8;
-        q8.NextQuestionId = 9;
-        q9.NextQuestionId = 10;
-        q10.NextQuestionId = 11;
+        q4.QuestionOrderPlacement = 4;
+        q5.QuestionOrderPlacement = 5;
+        q6.QuestionOrderPlacement = 6;
+        q7.QuestionOrderPlacement = 7;
+        q8.QuestionOrderPlacement = 8;
+        q9.QuestionOrderPlacement = 9;
+        q10.QuestionOrderPlacement = 10;
+        q11.QuestionOrderPlacement = 11;
 
         
 
@@ -176,7 +202,7 @@ public static class DataSeeder
         dbContext.Projects.AddRange(pr1, pr2);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24);
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Flows.AddRange(fl1, fl2);

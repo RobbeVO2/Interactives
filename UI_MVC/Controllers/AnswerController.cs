@@ -1,47 +1,112 @@
-﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
-
+[Route("/Answer")]
 public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
+    private readonly ISubThemeManager _subThemeManager;
     
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
+        _subThemeManager = subThemeManager;
     }
    
     public IActionResult Index()
     {
         return View();
     }
+    [HttpGet("answerForm/{id}")]
+    public IActionResult AnswerForm(int id)
+    {
+       var question = _questionManager.GetQuestion(id);
+        return View(question);
+    }
     
     
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
+        _answerManager.AddAnswerToQuestion(questionId, answerText);
+        
         var question = _questionManager.GetQuestion(questionId);
-        try
+        if (question == null)
         {
-            _answerManager.AddAnswerToQuestion(questionId, answerText);
-            if (question.NextQuestionId != 0)
+            return NotFound();
+        }
+        
+
+        // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
+        var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
+            .OrderBy(q => q.QuestionOrderPlacement)
+            .ToList();
+
+        // Find the index of the current question
+        int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
+    
+        // Determine the next question based on the current index
+        Question nextQuestion = null;
+        if (currentIndex != -1)
+        {
+            int nextIndex = currentIndex + 1;
+            if (nextIndex < questionsInSubtheme.Count)
             {
-                return RedirectToAction("Question","Question", new { id = question.NextQuestionId });
+                nextQuestion = questionsInSubtheme[nextIndex];
+            }
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            {
+                nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
             }
         }
-        catch (ValidationException e)
+
+        if (nextQuestion != null)
         {
-            Console.WriteLine(e);
-            if (question.NextQuestionId != 0)
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
+        }
+
+        return RedirectToAction("ThankYou", "Question");
+    }
+
+    [HttpGet("{questionId:int}")]
+    public IActionResult NextQuestion(int questionId)
+    {
+        var question = _questionManager.GetQuestion(questionId);
+        
+        // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
+        var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
+            .OrderBy(q => q.QuestionOrderPlacement)
+            .ToList();
+
+        // Find the index of the current question
+        int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
+    
+        // Determine the next question based on the current index
+        Question nextQuestion = null;
+        if (currentIndex != -1)
+        {
+            int nextIndex = currentIndex + 1;
+            if (nextIndex < questionsInSubtheme.Count)
             {
-                return RedirectToAction("Question","Question", new { id = question.Id });
+                nextQuestion = questionsInSubtheme[nextIndex];
+            }
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            {
+                nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
             }
         }
-        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = question.Subtheme.Flow.Name });
+
+        if (nextQuestion != null)
+        {
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
+        }
+
+        return RedirectToAction("ThankYou", "Question");
     }
 }

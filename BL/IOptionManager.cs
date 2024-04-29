@@ -13,6 +13,7 @@ public interface IOptionManager
     public void AddOption(string text);
 
     public void AddOption(string text, Question question);
+    public void AddOption(Option option, Question question);
     
     public void AddOption(string text, Question question, int nextQuestionId);
 

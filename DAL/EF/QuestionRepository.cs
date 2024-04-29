@@ -52,12 +52,13 @@ public class QuestionRepository : IQuestionRepository
 
             prop.SetValue(existingQuestion, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteQuestion(int id)
     {
         _context.Questions.Remove(ReadQuestion(id));
+        _context.SaveChanges();
     }
 
     public Question ReadQuestionWithSubThemeAndFlow(int id)
@@ -66,5 +67,17 @@ public class QuestionRepository : IQuestionRepository
             .Include(q => q.Subtheme)
             .ThenInclude(s => s.Flow)
             .FirstOrDefault(q => q.Id == id);
+    }
+
+    public Question CreateQuestion(Question question)
+    {
+        var dbQuestion = _context.Questions.Add(question);
+        _context.SaveChanges();
+        return dbQuestion.Entity;
+    }
+    
+    public int? GetMaxQuestionOrderPlacement()
+    {
+        return _context.Questions.Max(q => (int?)q.QuestionOrderPlacement);
     }
 }

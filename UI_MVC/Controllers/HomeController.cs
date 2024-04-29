@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -8,10 +9,12 @@ public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
     private readonly IUserInfoManager _userInfoManager;
-    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager)
+    private readonly UnitOfWork _uow;
+    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, UnitOfWork uow)
     {
         _mgr = mgr;
         _userInfoManager = userInfoManager;
+        _uow = uow;
     }
 
     public IActionResult Index()

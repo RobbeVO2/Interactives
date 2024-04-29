@@ -9,6 +9,11 @@ using NuGet.Common;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
+
+string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
+                          Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
+                          Environment.GetEnvironmentVariable("DB_USER") + "; Password=" +
+                          Environment.GetEnvironmentVariable("DB_PASS");
 if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Development")
 {
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
@@ -16,8 +21,9 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Developmen
 }
 else
 {
+    Console.WriteLine(connectionstring);
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-        optionsBuilder.UseNpgsql("Host=localhost; Database=Interactives; Username=postgres; Password=KdGAN1"));
+        optionsBuilder.UseNpgsql(connectionstring));
 }
 
 builder.Services.AddScoped<UnitOfWork>();

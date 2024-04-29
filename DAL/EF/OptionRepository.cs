@@ -21,10 +21,10 @@ public class OptionRepository : IOptionRepository
         return _context.Options.Find(id);
     }
 
-    public Option CreateOption(Option option)
+    public void CreateOption(Option option)
     {
         var dbOption = _context.Options.Add(option);
-        return dbOption.Entity;
+        _context.SaveChanges();
     }
 
     public void UpdateOption(Option option)
@@ -45,7 +45,7 @@ public class OptionRepository : IOptionRepository
 
             prop.SetValue(existingOption, updatedValue);
         }
-        _context.SaveChanges();
+        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteOption(int id)

@@ -1,0 +1,30 @@
+/*!********************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./src/css/data.css ***!
+  \********************************************************************/
+.charts-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px; /* of elke andere waarde voor spacing tussen grafieken */
+    justify-content: center; /* of flex-start om links uit te lijnen, afhankelijk van voorkeur */
+    align-items: flex-start; /* zorgt ervoor dat items aan de bovenkant van de container uitlijnen */
+}
+
+.charts-container canvas {
+    flex: 0 1 100%; /* Flex basis is 100% van de container breedte voor kleine schermen */
+}
+
+/* Je kunt media queries gebruiken om te bepalen hoeveel grafieken je naast elkaar wilt hebben op grotere schermen */
+@media (min-width: 600px) { /* pas aan op basis van jouw ontwerp/breakpoints */
+    .charts-container canvas {
+        flex: 0 1 calc(50% - 16px); /* Voor twee kolommen, aftrekken van de gap */
+    }
+}
+
+@media (min-width: 900px) { /* pas aan op basis van jouw ontwerp/breakpoints */
+    .charts-container canvas {
+        flex: 0 1 calc(33.333% - 16px); /* Voor drie kolommen */
+    }
+}
+
+
+/*# sourceMappingURL=analytics.css.map*/

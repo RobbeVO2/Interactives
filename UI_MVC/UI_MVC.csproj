@@ -13,12 +13,15 @@
 
     <ItemGroup>
         <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3"/>
+        <PackageReference Include="QRCoder" Version="1.4.3" />
+        <PackageReference Include="ZXing.Net" Version="0.16.9" />
     </ItemGroup>
 
     <ItemGroup>
         <Content Remove="$(MpaRoot)**"/>
         <None Remove="$(MpaRoot)**"/>
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
+        <None Include="wwwroot\webpack.config.js" />
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
@@ -78,6 +81,13 @@
 
     <ItemGroup>
         <ProjectReference Include="..\Domain\Domain.csproj"/>
+
+    </ItemGroup>
+
+    <ItemGroup>
+      <Folder Include="ClientApp\src\js\modules\" />
+      <Folder Include="Controllers\QrCode\" />
+      <Folder Include="Views\Code\" />
     </ItemGroup>
 
 

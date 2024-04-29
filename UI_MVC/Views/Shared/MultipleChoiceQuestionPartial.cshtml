@@ -16,7 +16,7 @@
             @{
                 var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
             }
-            <input type="@inputType" name="Answers" value="@option.Index" id="@($"option{(int)option.Index}")"/>
+            <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
             <label for="@($"option{(int)option.Index}")">@option.Value</label>
         </div>
     }
@@ -74,16 +74,14 @@ function startTimer() {
 
     document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
         event.preventDefault();
-    
-        var selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked');
-        var answerTexts = Array.from(selectedCheckboxes).map(function(checkbox) {
-            var correspondingLabel = document.querySelector('label[for="' + checkbox.id + '"]');
-            return correspondingLabel.textContent;
-        });
-    
-       document.getElementById('answerText').value = document.querySelector('input[name="questionId"]').value;
 
-    
+        var selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked');
+        var answerIds = Array.from(selectedCheckboxes).map(function(checkbox) {
+            return checkbox.value;
+        });
+
+        document.getElementById('answerText').value = answerIds.join(',');
+
         // Submit het formulier als de tijd om is
         if (countdown <= 0) {
             this.submit();
