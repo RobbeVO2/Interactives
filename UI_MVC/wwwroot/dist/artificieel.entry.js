@@ -134417,6 +134417,11 @@ document.addEventListener('DOMContentLoaded', async () => {
         canvas.height = video.clientHeight;
     };
 
+    window.addEventListener('resize', () => {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+    });
+
     await setupCamera();
     video.play();
     await runDetection();
