@@ -78,8 +78,21 @@ public class ProjectRepository : IProjectRepository
         project.IsActive = status;
     }
 
+    public void UpdateProject(int projectId, Project entity)
+    {
+        var existingProject = _context.Projects.Find(projectId);
+
+        if (existingProject != null)
+        {
+            existingProject.Name = entity.Name;
+            existingProject.Description = entity.Description;
+            existingProject.EndDate = entity.EndDate;
+        }
+    }
+
     public void DeleteProject(int id)
     {
-        throw new NotImplementedException();
+        var project = ReadProject(id);
+        _context.Projects.Remove(project);
     }
 }

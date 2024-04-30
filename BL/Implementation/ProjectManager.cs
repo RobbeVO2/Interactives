@@ -78,8 +78,14 @@ public class ProjectManager : IProjectManager
         var status = _projectRepository.ReadProject(projectId).IsActive;
         _projectRepository.UpdateProjectStatus(projectId, !status);
     }
+    public void UpdateProject(int projectId, string name, string description, DateOnly? endDate)
+    {
+        var project = new Project { Name = name, Description = description, EndDate = endDate};
+        _projectRepository.UpdateProject(projectId, project);
+    }
 
-    public void DeleteProject(int id)
+
+    public void RemoveProject(int id)
     {
         _projectRepository.DeleteProject(id);
     }

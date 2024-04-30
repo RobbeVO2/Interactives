@@ -48,6 +48,12 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.UpdateFlow(flow);
     }
+    public void UpdateFlow(int flowId, string name, FlowType flowType)
+    {
+        var flow = new Flow {Name = name, FlowType = flowType};
+        _flowRepository.UpdateFlow(flowId, flow);
+    }
+
 
     public void RemoveFlow(int id)
     {

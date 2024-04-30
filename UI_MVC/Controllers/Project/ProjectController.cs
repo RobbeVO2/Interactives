@@ -86,4 +86,16 @@ public class ProjectController : Controller
 
         return RedirectToAction(nameof(ProjectDetails), "Project", new { id = addedFlow.Project.Id });
     }
+    
+    [HttpGet]
+    public IActionResult UpdateProject(int projectId)
+    {
+        var project = _projectManager.GetProject(projectId);
+        if (project == null)
+        {
+            return NotFound();
+        }
+        
+        return View(project);
+    }
 }
