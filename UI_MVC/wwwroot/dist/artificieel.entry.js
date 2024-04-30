@@ -134274,18 +134274,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         throw new Error('Webcam not available');
     }
 
-    function updateAnswerText(personIndex, section) {
-        // Ensure the section stays within the bounds of the array
-        if (section >= 1 && section <= optionIds.length) {
-            const answerInput = document.getElementById('answerText');
-            // Directly assign the value from the optionIds array
-            answerInput.value = optionIds[section - 1]; // Safe to access the array
-        } else {
-            console.error('Section index out of bounds:', section);
-        }
-    }
-
-
     async function runDetection() {
         const model = await _tensorflow_models_coco_ssd__WEBPACK_IMPORTED_MODULE_0__.load();
         detectFrame(video, model);
@@ -134342,42 +134330,37 @@ document.addEventListener('DOMContentLoaded', async () => {
     function calculateSection(x, videoWidth) {
         const sectionWidth = videoWidth / optionIds.length;
         const section = Math.floor(x / sectionWidth);
-        return Math.max(1, Math.min(section + 1, optionIds.length)); // Zorgt dat het binnen de grenzen blijft
+        return Math.max(1, Math.min(section + 1, optionIds.length)); 
     }
 
 
 
     function createSliderForPerson(personIndex) {
-        // Deze ID overeenkomt met de ID's die worden gebruikt in de updateSliderThumb functie
-        const sliderId = `rangeInput-${personIndex}`;
+        // Voegt een unieke slider toe voor elke persoon
+        const sliderContainer = document.createElement('div');
+        sliderContainer.classList.add('slider-container');
+        sliderContainer.id = `slider-container-${personIndex}`;
 
-        let sliderContainer = document.getElementById(`slider-container-${personIndex}`);
-        if (!sliderContainer) {
-            sliderContainer = document.createElement('div');
-            sliderContainer.id = `slider-container-${personIndex}`;
-            sliderContainer.classList.add('sliderContainer');
+        const slider = document.createElement('input');
+        slider.type = 'range';
+        slider.min = 1;
+        slider.max = optionIds.length;
+        slider.value = 1;
+        slider.id = `rangeInput-${personIndex}`;
 
-            const slider = document.createElement('input');
-            slider.type = 'range';
-            slider.min = 1;
-            slider.max = optionIds.length;
-            slider.value = 1;
-            slider.id = sliderId;
+        const label = document.createElement('label');
+        label.innerHTML = `Person ${personIndex + 1}`;
+        label.htmlFor = `rangeInput-${personIndex}`;
 
-            const label = document.createElement('label');
-            label.innerHTML = `Person ${personIndex + 1}`;
-            label.htmlFor = sliderId;
+        sliderContainer.appendChild(label);
+        sliderContainer.appendChild(slider);
+        slidersContainer.appendChild(sliderContainer);
 
-            sliderContainer.appendChild(label);
-            sliderContainer.appendChild(slider);
-            slidersContainer.appendChild(sliderContainer);
-
-            slider.addEventListener('input', () => {
-                updateAnswerText(personIndex, slider.value);
-            });
-        }
+        slider.addEventListener('input', () => {
+            const section = parseInt(slider.value, 10);
+            updateAnswerText(personIndex, section);
+        });
     }
-
 
     function updateSliderThumb(person, color, index) {
         let slider = document.getElementById(`rangeInput-${index}`);
@@ -134386,11 +134369,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             slider = document.getElementById(`rangeInput-${index}`);
         }
         const sliderRect = slider.getBoundingClientRect();
-        const sliderEndX = sliderRect.right + window.scrollX;
-
-        // Bereken de positie van de thumb ten opzichte van de slider
-        const thumbX = person.bbox[0] + (person.bbox[2] / 2);
-        const positionPercent = 100 - ((thumbX - sliderEndX) / sliderRect.width) * 100;
+        const positionPercent = ((person.bbox[0] + (person.bbox[2] / 2) - sliderRect.left) / sliderRect.width) * 100;
 
         let thumb = document.getElementById(`thumb-${index}`);
         if (!thumb) {
@@ -134399,18 +134378,30 @@ document.addEventListener('DOMContentLoaded', async () => {
             thumb.className = 'slider-thumb';
             thumb.style.position = 'absolute';
             thumb.style.left = `${positionPercent}%`;
-            thumb.style.top = '50%'; // Verplaats de thumb naar het midden van de slider
+            thumb.style.top = '50%';
             thumb.style.transform = 'translateX(-50%) translateY(-50%)';
             thumb.style.width = '20px';
             thumb.style.height = '20px';
             thumb.style.backgroundColor = color;
             thumb.style.borderRadius = '50%';
-            thumb.style.zIndex = '10'; // Zorg dat de thumb boven de slider staat
-            slider.parentElement.appendChild(thumb);
+            slider.appendChild(thumb);
         } else {
             thumb.style.left = `${positionPercent}%`;
         }
     }
+
+    function updateAnswerText(personIndex, section) {
+        const answerInput = document.getElementById('answerText');
+        let currentValue = answerInput.value ? answerInput.value.split(',') : [];
+        if (section >= 1 && section <= optionIds.length) {
+            currentValue[personIndex] = optionIds[section - 1];
+            answerInput.value = currentValue.join(',');
+        } else {
+            console.error('Section index out of bounds:', section);
+        }
+    }
+
+
 
     document.getElementById('QuestionForm').addEventListener('submit', (event) => {
         // Loop door alle sliders
