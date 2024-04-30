@@ -35,7 +35,7 @@
                 <div class="m-lg-auto">
                     <div class="row">
                         <div class="col">
-                            @if ((!User.Identity?.IsAuthenticated ?? true) || User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
+                            @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
                             {
                                 <partial name="_RegisterPartial"/>
                             }
