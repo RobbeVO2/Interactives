@@ -44,12 +44,15 @@
                             <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
                         </div>
                         <div class="d-flex justify-content-center button-container">
-                            <a class="btn btn-outline-danger button-padding">
-                                delete <i class="bi bi-trash"></i>
-                            </a>
-                            <a class="btn btn-outline-warning button-padding">
-                                edit <i class="bi bi-pencil-square"></i>
-                            </a>
+                            @if (User.IsInRole("beheerder"))
+                            {
+                                <a class="btn btn-outline-danger button-padding">
+                                    delete <i class="bi bi-trash"></i>
+                                </a>
+                                <a class="btn btn-outline-warning button-padding">
+                                    edit <i class="bi bi-pencil-square"></i>
+                                </a>
+                            }
                             <a asp-action="ProjectDetails" asp-controller="Project" asp-route-Id="@project.Id" class="btn btn-outline-primary select-button @(project.IsActive ? "" : "inactive")">
                                 select <i class="bi bi-check2-square"></i>
                             </a>
