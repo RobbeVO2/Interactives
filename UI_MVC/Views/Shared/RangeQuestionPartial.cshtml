@@ -7,22 +7,21 @@
 
     <input type="hidden" name="questionId" value="@Model.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
-    
-   <div class="range">
-       <input type="range" min="1" max="@Model.Option.Count()" value="1" id="rangeInput">
-       @foreach (var option in Model.Option)
-       {
-           <input type="hidden" id="option@option.Id" value="@option.Id"/>
-       }
 
-   </div>
-
+    <div class="range">
+        <input type="range" min="1" max="@Model.Option.Count()" value="1" id="rangeInput">
+        @foreach (var option in Model.Option)
+        {
+        <input type="hidden" id="option@option.Id" value="@option.Id"/>
+        }
+    </div>
     <ul class="range-labels">
         @foreach (var option in Model.Option)
         {
-            <li data-option-id="@option.Id">@option.Text</li>
+        <li data-option-id="@option.Id">@option.Text</li>
         }
     </ul>
+    <div id="slidersContainer"></div>
 
 
 
@@ -42,8 +41,6 @@
         <button id="TogglePauseButton" type="button">Pauzeer</button>
     </div>
 </div>
-
-<div id="slidersContainer"></div>
 
 
 <script src="~/dist/artificieel.entry.js" defer></script>

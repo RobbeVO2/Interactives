@@ -219,6 +219,7 @@ h2 {
 #cameraVideo, #canvas {
     width: 100%;
     height: auto;
+    transform: scaleX(-1);
 }
 #canvas {
     z-index: 2; /* hoger dan de video */
@@ -235,4 +236,7 @@ h2 {
 }
 
 
+.range-labels li.selected {
+    color: var(--active-color);
+}
 

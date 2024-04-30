@@ -134315,7 +134315,19 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
 
             updateAnswerText(index, section);
+            highlightSelectedOption(section);
             renderPerson(person, x, y, width, height, color, ctx);
+        });
+    }
+
+    function highlightSelectedOption(section) {
+        const options = document.querySelectorAll('.range-labels li');
+        options.forEach((option, index) => {
+            if (index === section - 1) {
+                option.classList.add('selected');
+            } else {
+                option.classList.remove('selected');
+            }
         });
     }
 
@@ -134334,28 +134346,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
 
-
-    function updateSliders(persons, video) {
-        const numOptions = optionIds.length;
-        const sectionWidth = video.videoWidth / numOptions;
-
-        persons.forEach((person, index) => {
-            let slider = document.getElementById(`rangeInput-${index}`);
-            if (!slider) {
-                createSliderForPerson(index);
-                slider = document.getElementById(`rangeInput-${index}`);
-            }
-
-            // Bepaal sectie gebaseerd op de x positie van de persoon
-            const section = Math.floor(person.bbox[0] / sectionWidth) + 1;
-            slider.value = section;
-        });
-
-        // Verwijder overbodige sliders
-        while (slidersContainer.children.length > persons.length) {
-            slidersContainer.removeChild(slidersContainer.lastChild);
-        }
-    }
 
     function createSliderForPerson(personIndex) {
         // Deze ID overeenkomt met de ID's die worden gebruikt in de updateSliderThumb functie
@@ -134395,64 +134385,31 @@ document.addEventListener('DOMContentLoaded', async () => {
             createSliderForPerson(index);
             slider = document.getElementById(`rangeInput-${index}`);
         }
-            const sliderRect = slider.getBoundingClientRect();
-            const sliderStartX = sliderRect.left + window.scrollX;
+        const sliderRect = slider.getBoundingClientRect();
+        const sliderEndX = sliderRect.right + window.scrollX;
 
-            // Bereken de positie van de thumb ten opzichte van de slider
-            const thumbX = person.bbox[0] + (person.bbox[2] / 2);
-            const positionPercent = ((thumbX - sliderStartX) / sliderRect.width) * 100;
+        // Bereken de positie van de thumb ten opzichte van de slider
+        const thumbX = person.bbox[0] + (person.bbox[2] / 2);
+        const positionPercent = 100 - ((thumbX - sliderEndX) / sliderRect.width) * 100;
 
-            let thumb = document.getElementById(`thumb-${index}`);
-            if (!thumb) {
-                thumb = document.createElement('div');
-                thumb.id = `thumb-${index}`;
-                thumb.className = 'slider-thumb';
-                thumb.style.position = 'absolute';
-                thumb.style.left = `${positionPercent}%`;
-                thumb.style.top = '50%'; // Verplaats de thumb naar het midden van de slider
-                thumb.style.transform = 'translateX(-50%) translateY(-50%)';
-                thumb.style.width = '20px';
-                thumb.style.height = '20px';
-                thumb.style.backgroundColor = color;
-                thumb.style.borderRadius = '50%';
-                thumb.style.zIndex = '10'; // Zorg dat de thumb boven de slider staat
-                slider.parentElement.appendChild(thumb);
-            } else {
-                thumb.style.left = `${positionPercent}%`;
-            }
-    }
-
-
-
-    function renderPredictions(predictions, ctx, video) {
-        const numOptions = rangeInput.max;
-        const sectionWidth = video.videoWidth / numOptions;
-        const people = predictions.filter(pred => pred.class === 'person');
-
-        // Update canvas dimensions to match video
-        if (canvas.width !== video.videoWidth || canvas.height !== video.videoHeight) {
-            canvas.width = video.videoWidth;
-            canvas.height = video.videoHeight;
+        let thumb = document.getElementById(`thumb-${index}`);
+        if (!thumb) {
+            thumb = document.createElement('div');
+            thumb.id = `thumb-${index}`;
+            thumb.className = 'slider-thumb';
+            thumb.style.position = 'absolute';
+            thumb.style.left = `${positionPercent}%`;
+            thumb.style.top = '50%'; // Verplaats de thumb naar het midden van de slider
+            thumb.style.transform = 'translateX(-50%) translateY(-50%)';
+            thumb.style.width = '20px';
+            thumb.style.height = '20px';
+            thumb.style.backgroundColor = color;
+            thumb.style.borderRadius = '50%';
+            thumb.style.zIndex = '10'; // Zorg dat de thumb boven de slider staat
+            slider.parentElement.appendChild(thumb);
+        } else {
+            thumb.style.left = `${positionPercent}%`;
         }
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        people.forEach((person, index) => {
-            const [x, y, width, height] = person.bbox;
-            const color = colors[index % colors.length]; // Loop through colors
-
-            // Draw the bounding box
-            ctx.strokeStyle = color;
-            ctx.lineWidth = 4;
-            ctx.strokeRect(x, y, width, height);
-
-            // Draw the label background
-            ctx.fillStyle = color;
-            ctx.fillText(`${person.score.toFixed(3)} | ${person.class}`, x, y);
-
-            // Update slider thumb for each person
-            updateSliderThumb(x, width, video.videoWidth, color, index);
-        });
     }
 
     document.getElementById('QuestionForm').addEventListener('submit', (event) => {
@@ -134463,18 +134420,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             updateAnswerText(index, slider.value);
         });
     });
-
-    function submitFormWithAnswers() {
-        if (lastDetection) {
-            const answerInput = document.getElementById('answerText');
-            answerInput.value = lastDetection.map((person, index) => {
-                const section = calculateSection(person.bbox[0], video.videoWidth);
-                return optionIds[section - 1];
-            }).join(',');
-        }
-
-        document.getElementById('QuestionForm').submit();
-    }
 
     window.onresize = () => {
         canvas.width = video.clientWidth;
