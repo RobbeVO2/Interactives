@@ -27,7 +27,7 @@ public class SubthemesController : ControllerBase
         if (subTheme == null) return NotFound();
 
         _subThemeManager.RemoveSubTheme(subthemeId);
-        _unitOfWork.Commit();
+        _uow.Commit();
         return Ok();
     }
 
