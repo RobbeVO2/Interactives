@@ -15,7 +15,7 @@
 </head>
 
 <h2>Projects</h2>
-<div class="row"></div>
+<div class="row">
     @foreach (var project in Model)
     {
 
@@ -49,6 +49,7 @@
                 </div>
             </div>
     }
+</div>
     <a asp-action="AddProject" asp-controller="Project">
             <button class="btn btn-outline-success">
                 Add a new Project
