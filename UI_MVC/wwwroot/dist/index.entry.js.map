@@ -1,1 +1,1 @@
-{"version":3,"file":"index.entry.js","mappings":";;;;;AAAA;AACA","sources":["webpack://UI_MVC/./src/js/entrypoints/index.js"],"sourcesContent":["﻿console.log('The \\'index\\' bundle has been loaded!');\r\n\r\n"],"names":[],"sourceRoot":""}
+{"version":3,"file":"index.entry.js","mappings":";;;;;AAAA","sources":["webpack://UI_MVC/./src/js/entrypoints/index.js"],"sourcesContent":["﻿console.log('The \\'index\\' bundle has been loaded!');\n\n"],"names":[],"sourceRoot":""}

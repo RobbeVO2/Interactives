@@ -1,0 +1,45 @@
+﻿@using Type = IA.Domain.Question.Type
+@using IA.Domain.Question
+@model IA.Domain.Flow
+
+@{
+    ViewBag.Title = "Update Flow";
+    Layout = "_Layout";
+}
+
+<h2>Update Flow</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Name</th>
+        <th>Type</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td hidden id="flowId">@Model.Id</td>
+        <td>
+            <input id="nameInput" value="@Model.Name">
+        </td>
+        <td>
+            <select id="typeInput">
+                @foreach (FlowType type in Enum.GetValues(typeof(FlowType)))
+                {
+                    <option value="@((int)type)">@type</option>
+                }
+            </select>
+
+        </td>
+        <td>
+            <button class="btn btn-outline-warning">Update Data</button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+@section Scripts
+{
+    <script src="/js/Flow/UpdateFlow.js"></script>
+}

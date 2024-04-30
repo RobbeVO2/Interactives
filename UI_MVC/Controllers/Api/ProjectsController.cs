@@ -11,22 +11,21 @@ namespace UI_MVC.Controllers.Api;
 public class ProjectsController : ControllerBase
 {
     private readonly IProjectManager _projectManager;
-    private readonly UnitOfWork _uow;
-
-    public ProjectsController(IProjectManager projectManager, UnitOfWork uow)
+    private readonly UnitOfWork _unitOfWork;
+    
+    public ProjectsController(IProjectManager projectManager, UnitOfWork unitOfWork)
     {
         _projectManager = projectManager;
-        _uow = uow;
+        _unitOfWork = unitOfWork;
     }
-
     [HttpPut("ToggleStatus/{projectId}")]
     public IActionResult ToggleStatus(int projectId)
     {
         try
         {
-            _uow.StartTransaction();
+            _unitOfWork.StartTransaction();
             _projectManager.UpdateProjectStatus(projectId);
-            _uow.Commit();
+            _unitOfWork.Commit();
         }
         catch (Exception e)
         {
@@ -35,16 +34,48 @@ public class ProjectsController : ControllerBase
 
         return Ok();
     }
+    
+    
+    [HttpDelete("{projectId}")]
+    public IActionResult DeleteProject(int projectId)
+    {
+        var project = _projectManager.GetProject(projectId);
+        if (project != null)
+        {
+            _unitOfWork.StartTransaction();
+            _projectManager.RemoveProject(projectId);
+            _unitOfWork.Commit();
+        }
+        else
+        {
+            return NotFound();
+        }
+        
+        return Ok();
+    }
+    
+    [HttpPut("{projectId}")]
+    public IActionResult UpdateProject(int projectId, UpdateProjectDto updateProjectDto)
+    {
+        if (updateProjectDto == null)
+        {
+            return BadRequest("Invalid payload.");
+        }
+        
+        try
+        {
+            _unitOfWork.StartTransaction();
+            _projectManager.UpdateProject(projectId, updateProjectDto.Name, updateProjectDto.Description, updateProjectDto.EndDate);
+            _unitOfWork.Commit();
+            return Ok();
+        }
+        catch (Exception ex)
+        {
+            return StatusCode(StatusCodes.Status500InternalServerError,
+                "An error occurred while updating the project.");
+        }
+    }
+    
 
 
-    // [HttpPost]
-    // public ActionResult AddProject(AddProjectDto project)
-    // {
-    //     var createdProject = _projectManager.AddProject(project.Name, project.StartDate, project.Description);
-    //     if (createdProject == null) return BadRequest("Project not created");
-    //     
-    //     return CreatedAtAction("GetProject",
-    //         new {projectId = createdProject.Id},
-    //         createdProject); 
-    // }
 }

@@ -11,6 +11,7 @@ public interface IFlowRepository
     public Flow CreateFlow(Flow entity);
 
     public void UpdateFlow(Flow entity);
+    public void UpdateFlow(int flowId, Flow entity);
 
     public void DeleteFlow(int id);
     public Flow ReadFlowWithSubThemesAndQuestions(int id);
