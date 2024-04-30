@@ -89,111 +89,23 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 
     function updateAnswerInput(answers) {
-        const selectedOptions = answers.map((colors, index) => colors.length > 0 ? optionIds[index] : null).filter(id => id != null);
+        const selectedOptions = answers.reduce((acc, colors, index) => {
+            colors.forEach(color => {
+                if (color) acc.push(optionIds[index]);
+            });
+            return acc;
+        }, []);
+
+        // Update het answerInput veld met de verzamelde IDs, gescheiden door komma's
         answerInput.value = selectedOptions.join(',');
     }
 
-    function renderPerson(person, x, y, width, height, color, ctx) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(x, y, width, height);
-        ctx.fillStyle = color;
-        ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
-    }
     function updateCanvas(person, x, y, width, height, color, ctx) {
         ctx.strokeStyle = color;
         ctx.lineWidth = 4;
         ctx.strokeRect(x, y, width, height);
         ctx.fillStyle = color;
         ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
-    }
-  
-
-    function highlightSelectedOption(section) {
-        const options = document.querySelectorAll('.range-labels li');
-        options.forEach((option, index) => {
-            if (index === section - 1) {
-                option.classList.add('selected');
-            } else {
-                option.classList.remove('selected');
-            }
-        });
-    }
-    
-
-    function calculateSection(x, videoWidth) {
-        const sectionWidth = videoWidth / optionIds.length;
-        const section = Math.floor(x / sectionWidth);
-        return Math.max(1, Math.min(section + 1, optionIds.length)); 
-    }
-
-    function resetLabelsColor() {
-        document.querySelectorAll('.range-labels li').forEach(label => {
-            label.style.backgroundColor = '';
-        });
-    }
-
-    function highlightLabel(section, color) {
-        const label = document.querySelector(`.range-labels li:nth-child(${section})`);
-        if (label) {
-            label.style.backgroundColor = color;
-            label.style.color = 'white';
-        }
-    }
-
-    function createSliderForPerson(personIndex) {
-        // Voegt een unieke slider toe voor elke persoon
-        const sliderContainer = document.createElement('div');
-        sliderContainer.classList.add('slider-container');
-        sliderContainer.id = `slider-container-${personIndex}`;
-
-        const slider = document.createElement('input');
-        slider.type = 'range';
-        slider.min = 1;
-        slider.max = optionIds.length;
-        slider.value = 1;
-        slider.id = `rangeInput-${personIndex}`;
-
-        const label = document.createElement('label');
-        label.innerHTML = `Person ${personIndex + 1}`;
-        label.htmlFor = `rangeInput-${personIndex}`;
-
-        sliderContainer.appendChild(label);
-        sliderContainer.appendChild(slider);
-        slidersContainer.appendChild(sliderContainer);
-
-        slider.addEventListener('input', () => {
-            const section = parseInt(slider.value, 10);
-            updateAnswerText(personIndex, section);
-        });
-    }
-
-    function updateSliderThumb(person, color, index) {
-        let slider = document.getElementById(`rangeInput-${index}`);
-        if (!slider) {
-            createSliderForPerson(index);
-            slider = document.getElementById(`rangeInput-${index}`);
-        }
-        const sliderRect = slider.getBoundingClientRect();
-        const positionPercent = ((person.bbox[0] + (person.bbox[2] / 2) - sliderRect.left) / sliderRect.width) * 100;
-
-        let thumb = document.getElementById(`thumb-${index}`);
-        if (!thumb) {
-            thumb = document.createElement('div');
-            thumb.id = `thumb-${index}`;
-            thumb.className = 'slider-thumb';
-            thumb.style.position = 'absolute';
-            thumb.style.left = `${positionPercent}%`;
-            thumb.style.top = '50%';
-            thumb.style.transform = 'translateX(-50%) translateY(-50%)';
-            thumb.style.width = '20px';
-            thumb.style.height = '20px';
-            thumb.style.backgroundColor = color;
-            thumb.style.borderRadius = '50%';
-            slider.appendChild(thumb);
-        } else {
-            thumb.style.left = `${positionPercent}%`;
-        }
     }
 
     function updateAnswerText(personIndex, section) {
@@ -207,8 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-
-
+    
     document.getElementById('QuestionForm').addEventListener('submit', (event) => {
         // Loop door alle sliders
         const sliders = document.querySelectorAll('.sliderContainer input[type="range"]');
