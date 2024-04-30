@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     const video = document.getElementById('cameraVideo');
     const canvas = document.getElementById('canvas');
     const ctx = canvas.getContext('2d');
+    const labelsContainer = document.querySelector('.range-labels');
+    const answerInput = document.getElementById('answerText');
     const slidersContainer = document.getElementById('slidersContainer');
     const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFFF33', '#FF33FF'];
 
@@ -36,7 +38,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function detectFrame(video, model) {
         model.detect(video).then(predictions => {
-            // Wis de canvas voordat u nieuwe frames tekent
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             handlePredictions(predictions, ctx, video);
             requestAnimationFrame(() => {
@@ -48,20 +49,65 @@ document.addEventListener('DOMContentLoaded', async () => {
     function handlePredictions(predictions, ctx, video) {
         const persons = predictions.filter(pred => pred.class === 'person');
         const sectionWidth = video.videoWidth / optionIds.length;
+        const answers = new Array(optionIds.length).fill(null).map(() => []);
 
         persons.forEach((person, index) => {
             const color = colors[index % colors.length];
             const [x, y, width, height] = person.bbox;
-            const section = calculateSection(x, video.videoWidth);
-            if (person.class === 'person') {
-                updateSliderThumb(person, colors[index % colors.length], index);
+            const centerOfPerson = x + width / 2;
+            const sectionIndex = Math.floor(centerOfPerson / sectionWidth);
+
+            if (sectionIndex >= 0 && sectionIndex < optionIds.length) {
+                answers[sectionIndex].push(color);
             }
 
-            updateAnswerText(index, section);
-            highlightSelectedOption(section);
-            renderPerson(person, x, y, width, height, color, ctx);
+            updateCanvas(person, x, y, width, height, color, ctx);
+        });
+
+        updateLabels(answers);
+        updateAnswerInput(answers);
+    }
+
+
+    function updateLabels(answers) {
+        labelsContainer.querySelectorAll('li').forEach((li, index) => {
+            const colors = answers[index] || [];
+            if (colors.length > 0) {
+                let gradient = colors.map((color, idx, arr) => {
+                    let size = 100 / arr.length;
+                    return `${color} ${size * idx}%, ${color} ${size * (idx + 1)}%`;
+                }).join(', ');
+
+                li.style.background = `linear-gradient(to right, ${gradient})`;
+            } else {
+                // Stel de achtergrondkleur in op transparant als er geen kleuren zijn
+                li.style.background = 'none';
+            }
         });
     }
+
+
+
+    function updateAnswerInput(answers) {
+        const selectedOptions = answers.map((colors, index) => colors.length > 0 ? optionIds[index] : null).filter(id => id != null);
+        answerInput.value = selectedOptions.join(',');
+    }
+
+    function renderPerson(person, x, y, width, height, color, ctx) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, y, width, height);
+        ctx.fillStyle = color;
+        ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
+    }
+    function updateCanvas(person, x, y, width, height, color, ctx) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(x, y, width, height);
+        ctx.fillStyle = color;
+        ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
+    }
+  
 
     function highlightSelectedOption(section) {
         const options = document.querySelectorAll('.range-labels li');
@@ -73,14 +119,7 @@ document.addEventListener('DOMContentLoaded', async () => {
             }
         });
     }
-
-    function renderPerson(person, x, y, width, height, color, ctx) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = 4;
-        ctx.strokeRect(x, y, width, height);
-        ctx.fillStyle = color;
-        ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
-    }
+    
 
     function calculateSection(x, videoWidth) {
         const sectionWidth = videoWidth / optionIds.length;
@@ -88,7 +127,19 @@ document.addEventListener('DOMContentLoaded', async () => {
         return Math.max(1, Math.min(section + 1, optionIds.length)); 
     }
 
+    function resetLabelsColor() {
+        document.querySelectorAll('.range-labels li').forEach(label => {
+            label.style.backgroundColor = '';
+        });
+    }
 
+    function highlightLabel(section, color) {
+        const label = document.querySelector(`.range-labels li:nth-child(${section})`);
+        if (label) {
+            label.style.backgroundColor = color;
+            label.style.color = 'white';
+        }
+    }
 
     function createSliderForPerson(personIndex) {
         // Voegt een unieke slider toe voor elke persoon
@@ -171,11 +222,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         canvas.width = video.clientWidth;
         canvas.height = video.clientHeight;
     };
-
-    window.addEventListener('resize', () => {
-        canvas.width = video.videoWidth;
-        canvas.height = video.videoHeight;
-    });
 
     await setupCamera();
     video.play();
