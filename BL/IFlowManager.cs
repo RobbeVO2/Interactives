@@ -15,6 +15,7 @@ public interface IFlowManager
     public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes);
     
     public void UpdateFlow(Flow flow);
+    public void UpdateFlow(int flowId , String name, FlowType type);
     
     public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
