@@ -85,7 +85,7 @@ public class AnswerController : Controller
         var question = _questionManager.GetQuestion(questionId);
         
         // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
-        var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
+        var questionsInSubtheme = _subThemeManager.GetQuestionsBySubTheme(question.SubTheme.Id)
             .OrderBy(q => q.QuestionOrderPlacement)
             .ToList();
 
@@ -101,7 +101,7 @@ public class AnswerController : Controller
             {
                 nextQuestion = questionsInSubtheme[nextIndex];
             }
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            else if (question.SubTheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
             {
                 nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
             }
