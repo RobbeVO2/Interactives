@@ -11,12 +11,12 @@ namespace UI_MVC.Controllers.Api;
 public class SubthemesController : ControllerBase
 {
     private readonly ISubThemeManager _subThemeManager;
-    private readonly UnitOfWork _unitOfWork;
+    private readonly UnitOfWork _uow;
 
     public SubthemesController(ISubThemeManager subThemeManager, UnitOfWork unitOfWork)
     {
         _subThemeManager = subThemeManager;
-        _unitOfWork = unitOfWork;
+        _uow = unitOfWork;
     }
     
     
@@ -67,9 +67,9 @@ public class SubthemesController : ControllerBase
 
         try
         {
-            _unitOfWork.StartTransaction();
+            _uow.StartTransaction();
             _subThemeManager.UpdateSubTheme(subThemeId, updatedSubTheme);
-            _unitOfWork.Commit();
+            _uow.Commit();
             return Ok();
         }
         catch (Exception ex)
