@@ -31,12 +31,15 @@
                         <div>
                             <h5 class="card-title text-center">@project.Name</h5>
                         </div>
-                        <div class="d-flex justify-content-end">
-                            <label class="switch">
-                                <input type="checkbox" @(project.IsActive ? "checked" : "")/>
-                                <span class="slider round"></span>
-                            </label>
-                        </div>
+                        @if (User.IsInRole("beheerder"))
+                        {
+                            <div class="d-flex justify-content-end">
+                                <label class="switch">
+                                    <input type="checkbox" @(project.IsActive ? "checked" : "")/>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        }
                         <div>
                             <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
                         </div>
