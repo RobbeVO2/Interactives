@@ -8,7 +8,7 @@ namespace UI_MVC.Controllers.Flow;
 
 public class FlowController : Controller
 {
-    // GET
+
     private readonly IFlowManager _mgr;
     private readonly IProjectManager _pmgr;
     private readonly UnitOfWork _uow;
@@ -18,10 +18,20 @@ public class FlowController : Controller
         _uow = uow;
     }
 
+    [HttpGet]
     public IActionResult Index()
     {
         var flows = _mgr.GetAllFlows();
         return View(flows);
     }
+
+    [HttpGet]
+    public IActionResult UpdateFlow(int flowId)
+    {
+        var flow = _mgr.GetFlow(flowId);
+        return View(flow);
+    }
+    
+    
     
 }

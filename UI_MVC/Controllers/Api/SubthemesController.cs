@@ -25,7 +25,8 @@ public class SubthemesController : ControllerBase
     {
         var subTheme = _subThemeManager.GetSubTheme(subthemeId);
         if (subTheme == null) return NotFound();
-
+        
+        _unitOfWork.StartTransaction();
         _subThemeManager.RemoveSubTheme(subthemeId);
         _unitOfWork.Commit();
         return Ok();
@@ -42,7 +43,9 @@ public class SubthemesController : ControllerBase
 
         try
         {
+            _unitOfWork.StartTransaction();
             _subThemeManager.ChangeQuestionOrder(updateOrderDto.QuestionIds);
+            _unitOfWork.Commit();
             return Ok();
         }
         catch (Exception ex)

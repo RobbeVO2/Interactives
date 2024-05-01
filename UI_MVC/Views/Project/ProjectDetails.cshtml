@@ -13,6 +13,7 @@
         <th>Flow Type</th>
         <th></th>
         <th></th>
+        <th></th>
     </tr>
     @foreach (var flow in @Model.Flows)
     {
@@ -20,6 +21,7 @@
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
             <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
+            <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">Edit</button></a></td>
             <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
         </tr>
     }
@@ -32,7 +34,7 @@
 
 @section Scripts
 {
-    <script src="/js/Project/RemoveFlowFromProject.js" defer></script>
+    <script src="/dist/flow.entry.js" defer></script>
 }
 
 

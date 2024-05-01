@@ -1,0 +1,41 @@
+﻿@model IA.Domain.Project
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Update Project Details</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>Project Name</th>
+        <th>End Date</th>
+        <th>Description</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td hidden id="projectId">@Model.Id</td>
+        <td>
+            <input id="nameInput" value="@Model.Name">
+        </td>
+        <td>
+            <input id="endDateInput" value="@Model.EndDate">
+        </td>
+        <td>
+            <input id="descriptionInput" value="@Model.Description">
+        </td>
+        <td>
+            <button class="btn btn-outline-warning">Update Data</button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+@section Scripts
+{
+    <script src="/dist/updateproject.entry.js" defer></script>
+}

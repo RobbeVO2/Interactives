@@ -3,7 +3,7 @@
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using IA.Domain
 @model IA.Domain.Question.Question
-<link rel="stylesheet" type="text/css" href="~/css/Multiplechoice.css"/>
+<link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
     <input type="hidden" name="questionId" value="@Model.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>

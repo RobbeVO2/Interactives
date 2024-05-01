@@ -1,0 +1,1 @@
+﻿import '../../css/ThankYou.css';

@@ -1,5 +1,6 @@
 ﻿using System.Web;
 using IA.BL;
+using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
@@ -14,9 +15,12 @@ public class QuestionController : Controller
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
     private readonly IOptionManager _optionManager;
+    private readonly UnitOfWork _unitOfWork;
 
-    public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager, IOptionManager optionManager)
+    public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
+        IOptionManager optionManager, UnitOfWork unitOfWork)
     {
+        _unitOfWork = unitOfWork;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
         _optionManager = optionManager;
@@ -46,10 +50,8 @@ public class QuestionController : Controller
         ViewBag.QuestionId = questionId;
         return View();
     }
-    
-    
-    
-    
+
+
     [HttpPost]
     public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
     {
@@ -58,42 +60,39 @@ public class QuestionController : Controller
             ViewBag.QuestionId = questionId;
             return View();
         }
-        
+
         var question = _questionManager.GetQuestion(questionId);
 
         var option = new Option()
         {
             Text = model.Text
         };
-        
 
-        
+
+        _unitOfWork.StartTransaction();
         _optionManager.AddOption(option, question);
-        
-        return RedirectToAction("Details", "SubTheme", new {id = question.Subtheme.Id});
+        _unitOfWork.Commit();
+        return RedirectToAction("Details", "SubTheme", new { id = question.Subtheme.Id });
     }
-    
-    
-    
-        
+
+
     [HttpGet]
     public IActionResult AddQuestion(int subThemeId)
     {
         ViewBag.SubThemeId = subThemeId;
         return View();
     }
-    
-    
-    
+
+
     [HttpPost]
     public IActionResult AddQuestion(AddQuestionViewModel model, int subThemeId)
     {
-        if (!ModelState.IsValid )
+        if (!ModelState.IsValid)
         {
             ViewBag.SubThemeId = subThemeId;
             return View();
         }
-        
+
         var subTheme = _subThemeManager.GetSubTheme(subThemeId);
 
         var question = new Question
@@ -101,14 +100,14 @@ public class QuestionController : Controller
             Content = model.Content,
             Type = model.Type,
             Option = model.Option
-        
         };
+        _unitOfWork.StartTransaction();
         var addedQuestion = _questionManager.AddQuestion(question, subTheme);
-        
-        return RedirectToAction("Details", "SubTheme", new {id = addedQuestion.Subtheme.Id});
-    
+        _unitOfWork.Commit();
+
+        return RedirectToAction("Details", "SubTheme", new { id = addedQuestion.Subtheme.Id });
     }
-    
+
     /*public IActionResult NextQuestion(int id)
     {
         var question = _questionManager.GetQuestion(id);

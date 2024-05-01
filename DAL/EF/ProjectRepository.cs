@@ -40,7 +40,6 @@ public class ProjectRepository : IProjectRepository
     public Project CreateProject(Project entity)
     {
         var dbProject = _context.Projects.Add(entity);
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
         return dbProject.Entity;
     }
 
@@ -62,8 +61,6 @@ public class ProjectRepository : IProjectRepository
 
             prop.SetValue(existingProject, updatedValue);
         }
-
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void UpdateProjectStatus(int projectId, bool status)
@@ -78,8 +75,21 @@ public class ProjectRepository : IProjectRepository
         project.IsActive = status;
     }
 
+    public void UpdateProject(int projectId, Project entity)
+    {
+        var existingProject = _context.Projects.Find(projectId);
+
+        if (existingProject != null)
+        {
+            existingProject.Name = entity.Name;
+            existingProject.Description = entity.Description;
+            existingProject.EndDate = entity.EndDate;
+        }
+    }
+
     public void DeleteProject(int id)
     {
-        throw new NotImplementedException();
+        var project = ReadProject(id);
+        _context.Projects.Remove(project);
     }
 }

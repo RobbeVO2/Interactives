@@ -14,7 +14,6 @@ public class UserInfoRepository : IUserInfoRepository
     public UserInfo CreateUserInfo(UserInfo userInfo)
     {
         _context.UserInfo.Add(userInfo);
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
         return userInfo;
     }
 }

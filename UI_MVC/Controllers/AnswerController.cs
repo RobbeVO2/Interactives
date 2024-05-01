@@ -1,5 +1,6 @@
 using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.DAL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
@@ -11,12 +12,15 @@ public class AnswerController : Controller
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
+    private readonly UnitOfWork _unitOfWork;
+
     
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork unitOfWork)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
+        _unitOfWork = unitOfWork;
     }
    
     public IActionResult Index()
@@ -34,8 +38,9 @@ public class AnswerController : Controller
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText)
     {
-        
+        _unitOfWork.StartTransaction();
         _answerManager.AddAnswerToQuestion(questionId, answerText);
+        _unitOfWork.Commit();
         
         var question = _questionManager.GetQuestion(questionId);
         if (question == null)

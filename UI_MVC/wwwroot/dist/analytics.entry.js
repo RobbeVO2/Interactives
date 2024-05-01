@@ -78,7 +78,7 @@ async function loadAndDisplaySummary(questionId) {
         const ctx = document.getElementById(canvasId).getContext('2d');
 
         if (charts[canvasId]) {
-            charts[canvasId].destroy(); // Dit zorgt ervoor dat eerdere instanties van de grafiek worden verwijderd.
+            charts[canvasId].destroy();
         }
 
         charts[canvasId] = new chart_js_auto__WEBPACK_IMPORTED_MODULE_0__["default"](ctx, {

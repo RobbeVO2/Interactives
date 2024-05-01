@@ -25,7 +25,7 @@ public class FlowRepository : IFlowRepository
     public Flow CreateFlow(Flow entity)
     {
         var dbFlow = _context.Flows.Add(entity);
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
+        
         return dbFlow.Entity;
     }    
 
@@ -47,13 +47,22 @@ public class FlowRepository : IFlowRepository
 
             prop.SetValue(existingFlow, updatedValue);
         }
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
+    }
+
+    public void UpdateFlow(int flowId, Flow entity)
+    {
+        var existingFlow = _context.Flows.Find(flowId);
+
+        if (existingFlow != null)
+        {
+            existingFlow.Name = entity.Name;
+            existingFlow.FlowType = entity.FlowType;
+        }
     }
 
     public void DeleteFlow(int id)
     {
         _context.Flows.Remove(ReadFlow(id));
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public Flow ReadFlowWithSubThemesAndQuestions(int id)

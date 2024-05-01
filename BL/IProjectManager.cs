@@ -19,9 +19,10 @@ public interface IProjectManager
     Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description);
     
     void UpdateProject(Project project);
+    void UpdateProject(int projectId, string name, string description, DateOnly? endDate);
     void UpdateProjectStatus(int projectId);
     
-    void DeleteProject(int id);
+    void RemoveProject(int id);
     
     void ActivateProject(int id);
     
