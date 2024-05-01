@@ -27,7 +27,7 @@
     }
 });
 
-async function updateProject(projectId, updateProjectDto) {
+async function updateProject(projectId: number, updateProjectDto: { Name: string; EndDate: string; Description: string; }) {
     try {
         const response = await fetch(`/api/Projects/${projectId}`, {
             method: "PUT",
@@ -49,7 +49,7 @@ async function updateProject(projectId, updateProjectDto) {
     }
 }
 
-function parseDate(dateString) {
+function parseDate(dateString: string) {
     // Split the input date string by '-', '/', or '.' to handle different formats
     const parts = dateString.split(/[-\/.]/);
     // Extract the year, month, and day

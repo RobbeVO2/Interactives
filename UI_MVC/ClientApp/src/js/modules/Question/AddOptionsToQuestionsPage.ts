@@ -10,7 +10,7 @@
         newOptionInput.name = `Options[${optionIndex}].Text`;
         newOptionInput.placeholder = 'Enter an option';
         newOptionInput.classList.add('form-control', 'mb-2');
-        dynamicOptions.appendChild(newOptionInput);
+        dynamicOptions!.appendChild(newOptionInput);
         optionIndex++;
     };
 
