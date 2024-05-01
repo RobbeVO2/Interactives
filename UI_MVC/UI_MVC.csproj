@@ -168,6 +168,49 @@
       <Folder Include="wwwroot\js\Question\" />
     </ItemGroup>
 
+    <ItemGroup>
+      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+    </ItemGroup>
+
 
 
 
