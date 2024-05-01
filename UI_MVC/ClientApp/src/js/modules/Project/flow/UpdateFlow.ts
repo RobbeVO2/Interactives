@@ -24,7 +24,9 @@
     }
 });
 
-async function updateFlow(flowId, updateFlowDto) {
+async function updateFlow(flowId: number, updateFlowDto: {
+        name: string; flowType: number; // Convert the value to integer
+    }) {
     try {
         const response = await fetch(`/api/Flows/${flowId}`, {
             method: "PUT",

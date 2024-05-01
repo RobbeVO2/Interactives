@@ -17,6 +17,7 @@ module.exports = {
         response: './src/js/entrypoints/Question/Response/response.js',
         flow: './src/js/entrypoints/Project/Flow/flow.js',
         updateproject: './src/js/entrypoints/Project/updateproject.js',
+        updateFlow: './src/js/entrypoints/Project/Flow/updateFlow.js',
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames

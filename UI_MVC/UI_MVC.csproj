@@ -21,7 +21,6 @@
         <Content Remove="$(MpaRoot)**"/>
         <None Remove="$(MpaRoot)**"/>
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
-        <None Include="wwwroot\webpack.config.js" />
         <Content Update="ClientApp\src\css\AnswerForm.css">
           <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -98,6 +97,14 @@
           <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
+        <Content Update="ClientApp\src\js\modules\Project\flow\UpdateFlow.ts">
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <Content Update="ClientApp\src\js\modules\Project\flow\UpdateFlow.js">
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
@@ -163,9 +170,6 @@
     <ItemGroup>
       <Folder Include="Controllers\QrCode\" />
       <Folder Include="Views\Code\" />
-      <Folder Include="wwwroot\css\Project\" />
-      <Folder Include="wwwroot\js\" />
-      <Folder Include="wwwroot\js\Question\" />
     </ItemGroup>
 
     <ItemGroup>
