@@ -1,13 +1,17 @@
 document.addEventListener('DOMContentLoaded', function () {
     const table = document.querySelector('.table'); // Make sure this is a unique enough selector
 
-    table.addEventListener('click', function (event) {
-        if (event.target.classList.contains('deleteFlowButton')) {
-            const button = event.target;
-            const flowId = button.getAttribute('data-flow-id');
-            removeFlowFromProject(flowId, button);
-        }
-    });
+    if (table) {
+        table.addEventListener('click', function (event) {
+            if (event.target.classList.contains('deleteFlowButton')) {
+                const button = event.target;
+                const flowId = button.getAttribute('data-flow-id');
+                removeFlowFromProject(flowId, button);
+            }
+        });
+    } else {
+        console.error("Table element not found");
+    }
 });
 
 async function removeFlowFromProject(flowId, button) {
