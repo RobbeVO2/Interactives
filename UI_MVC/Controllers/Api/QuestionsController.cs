@@ -1,4 +1,5 @@
 ﻿using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 
 
@@ -9,10 +10,12 @@ namespace UI_MVC.Controllers.Api;
 public class QuestionsController : ControllerBase
 {
     private readonly IQuestionManager _questionManager;
+    private readonly UnitOfWork _unitOfWork;
 
-    public QuestionsController(IQuestionManager questionManager)
+    public QuestionsController(IQuestionManager questionManager, UnitOfWork unitOfWork)
     {
         _questionManager = questionManager;
+        _unitOfWork = unitOfWork;
     }
     
     [HttpDelete("{questionId}")]
@@ -20,8 +23,9 @@ public class QuestionsController : ControllerBase
     {
         var question = _questionManager.GetQuestion(questionId);
         if (question == null) return NotFound();
-        
+        _unitOfWork.StartTransaction();
         _questionManager.DeleteQuestion(questionId);
+        _unitOfWork.Commit();
         return Ok();
     }
     

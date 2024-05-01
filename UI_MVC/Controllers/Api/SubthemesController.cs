@@ -11,12 +11,12 @@ namespace UI_MVC.Controllers.Api;
 public class SubthemesController : ControllerBase
 {
     private readonly ISubThemeManager _subThemeManager;
-    private readonly UnitOfWork _uow;
+    private readonly UnitOfWork _unitOfWork;
 
     public SubthemesController(ISubThemeManager subThemeManager, UnitOfWork unitOfWork)
     {
         _subThemeManager = subThemeManager;
-        _uow = unitOfWork;
+        _unitOfWork = unitOfWork;
     }
     
     
@@ -26,9 +26,9 @@ public class SubthemesController : ControllerBase
         var subTheme = _subThemeManager.GetSubTheme(subthemeId);
         if (subTheme == null) return NotFound();
         
-        _uow.StartTransaction();
+        _unitOfWork.StartTransaction();
         _subThemeManager.RemoveSubTheme(subthemeId);
-        _uow.Commit();
+        _unitOfWork.Commit();
         return Ok();
     }
 
@@ -43,7 +43,9 @@ public class SubthemesController : ControllerBase
 
         try
         {
+            _unitOfWork.StartTransaction();
             _subThemeManager.ChangeQuestionOrder(updateOrderDto.QuestionIds);
+            _unitOfWork.Commit();
             return Ok();
         }
         catch (Exception ex)
@@ -68,9 +70,9 @@ public class SubthemesController : ControllerBase
 
         try
         {
-            _uow.StartTransaction();
+            _unitOfWork.StartTransaction();
             _subThemeManager.UpdateSubTheme(subThemeId, updatedSubTheme);
-            _uow.Commit();
+            _unitOfWork.Commit();
             return Ok();
         }
         catch (Exception ex)

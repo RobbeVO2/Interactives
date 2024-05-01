@@ -28,7 +28,6 @@ public class SubThemeRepository : ISubThemeRepository
     {
         
         var dbSubtheme = _context.Subthemes.Add(entity);
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
         return dbSubtheme.Entity;
     }
 
@@ -61,13 +60,11 @@ public class SubThemeRepository : ISubThemeRepository
 
             prop.SetValue(existingSubTheme, updatedValue);
         }
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteSubTheme(int id)
     {
         _context.Subthemes.Remove(ReadSubTheme(id));
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public Subtheme ReadSubThemeWithQuestions(int id)
@@ -95,8 +92,6 @@ public class SubThemeRepository : ISubThemeRepository
             var newOrder = questionIds.IndexOf(question.Id) + 1;  // Ensure the order starts at 1
             question.QuestionOrderPlacement = newOrder;
         }
-
-        _context.SaveChanges();
     }
 
 
