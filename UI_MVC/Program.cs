@@ -2,10 +2,8 @@ using IA.BL;
 using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
-using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
-using NuGet.Common;
 
 var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
