@@ -1,0 +1,73 @@
+/*!************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./src/css/ThankYou.css ***!
+  \************************************************************************/
+body, html {
+    height: 100%;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.thank-you-container {
+    text-align: center;
+    padding: 20px;
+}
+
+.thank-you-card {
+    background: white;
+    padding: 40px 60px;
+    border-radius: 8px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.thank-you-icon {
+    height: 100px;
+    margin-bottom: 20px;
+}
+
+.checkmark {
+    stroke-dasharray: 70;
+    stroke-dashoffset: 70;
+    animation: stroke 0.5s ease-in-out 0.4s forwards;
+}
+
+@keyframes stroke {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+.thank-you-button {
+    display: inline-block;
+    padding: 10px 30px;
+    margin-top: 20px;
+    border-radius: 20px;
+    background-color: #37adbf;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.thank-you-button:hover {
+    background-color: #2a8c9e;
+}
+
+h1 {
+    color: #333;
+    font-size: 24px;
+}
+
+p {
+    color: #666;
+    margin: 10px 0 20px;
+}
+
+.navbar{
+    display: none;
+}
+
+/*# sourceMappingURL=thankyou.css.map*/
