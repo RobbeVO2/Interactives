@@ -13,6 +13,5 @@ public interface IAnswerManager
     
     public void DeleteAnswer(int id);
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText);
-
+    public Answer AddAnswerToQuestion(int questionId, string answerText, Participant user);
 }
