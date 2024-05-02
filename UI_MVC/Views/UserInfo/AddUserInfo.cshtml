@@ -22,7 +22,7 @@
     <title>HOME</title>
     <link rel="stylesheet" href="/dist/questions.css">
 </head>
-<form id="contactForm" asp-controller="UserInfo" asp-action="AddUserInfo" method="post">
+<form id="contactForm" asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-user="@ViewBag.User" method="post">
 
     <div class="form-group">
         <label asp-for="Name">Naam</label>

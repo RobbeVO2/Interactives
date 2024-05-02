@@ -27,19 +27,20 @@ public class QuestionController : Controller
     }
 
     [HttpGet]
-    public IActionResult Question(int id)
+    public IActionResult Question(int id, string user)
     {
         Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
         if (question == null)
         {
             return NotFound();
         }
-
+        ViewBag.User = user;
         return View(question);
     }
 
-    public IActionResult ThankYou()
+    public IActionResult ThankYou(string user)
     {
+        ViewBag.User = user;
         return View();
     }
 

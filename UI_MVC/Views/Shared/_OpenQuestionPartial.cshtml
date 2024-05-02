@@ -36,9 +36,15 @@
 @* === Deze knop doet (zou moeten doen) wat de qrCode scannen doet, LATER DEZE DUS VERWIJDEREN === *@
 <button onclick="test()">press</button>
 <script>
-    function test() {
-        window.location.href = "/Answer/AnswerForm/" + @Model.Item1.Id;
-    }
+    var itemId = "@Model.Item1.Id";
+        var userId = "@Model.Item2";
+            
+        function test() {
+            var baseUrl = "/Answer/AnswerForm/";
+            var queryParams = "?user=" + encodeURIComponent(userId);
+            window.location.href = baseUrl + encodeURIComponent(itemId) + queryParams;
+        }
+
 </script>
 
 
