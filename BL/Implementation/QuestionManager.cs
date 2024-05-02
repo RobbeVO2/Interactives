@@ -39,9 +39,9 @@ public class QuestionManager : IQuestionManager
         _questionRepository.CreateQuestions(rangeQuestion);
     }
 
-    public Question GetQuestionWithSubthemeAndFlow(int id)
+    public Question GetQuestionWithSubThemeAndFlowAndSession(int id)
     {
-        return _questionRepository.ReadQuestionWithSubThemeAndFlow(id);
+        return _questionRepository.ReadQuestionWithSubThemeAndFlowAndSession(id);
     }
 
     //waarom hier? wat is het nut? En naamgeving is verwarrend
