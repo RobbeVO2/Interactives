@@ -42,42 +42,4 @@
 </script>
 
 
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var flowType = "@Model.Subtheme.Flow.FlowType";
-        var countdown = 30;
-        var timerId;
-        var questionId = @Model.Id;
-
-        function startTimer() {
-            timerId = setInterval(function() {
-                countdown--;
-                document.getElementById('timer').innerText = countdown + " seconden over";
-                if (countdown <= 0) {
-                    clearInterval(timerId);
-                        window.location.href = "/Answer/" + questionId;
-                }
-            }, 1000);
-        }
-
-        if (flowType === "Circular") {
-            // Initieer de timer tekst
-            document.getElementById('timer').innerText = "30 seconden over";
-            startTimer();
-            document.getElementById('TogglePauseButtonContainer').style.display = 'block';
-        }
-
-        //eventListener to pause the timer
-        document.getElementById('TogglePauseButton').addEventListener('click', function () {
-            // Check if the timer is currently running (not paused)
-            if (timerId) {
-                clearInterval(timerId);
-                timerId = null;
-                this.classList.add("clicked");
-            } else {
-                startTimer();
-                this.classList.remove("clicked");
-            }
-        });
-    } )
-</script>
+<script src="~/dist/circulair.entry.js" defer></script>

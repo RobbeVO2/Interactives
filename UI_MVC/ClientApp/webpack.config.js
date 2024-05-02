@@ -19,6 +19,8 @@ module.exports = {
         updateproject: './src/js/entrypoints/Project/updateproject.js',
         updateFlow: './src/js/entrypoints/Project/Flow/updateFlow.js',
         assistanceHub: './src/js/entrypoints/Assistancehub.ts',
+        artificieel: './src/js/entrypoints/artificieel.js',
+        circulair: './src/js/entrypoints/circulair.js',
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
