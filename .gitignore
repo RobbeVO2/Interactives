@@ -7,7 +7,7 @@
 
 UI_MVC/ClientApp/package-lock.json
 #front-end
-wwwroot/dist/
+UI_MVC/wwwroot/dist/*
 
 # User-specific files
 *.suo
