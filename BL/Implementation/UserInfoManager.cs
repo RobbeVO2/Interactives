@@ -14,16 +14,15 @@ public class UserInfoManager : IUserInfoManager
         _userInfoRepository = userInfoRepository;
         _flowManager = flowManager;
     }
-    
 
-    public UserInfo AddUserInfo(string Name, string Email, string Phonenumber, int flowid)
+
+    public UserInfo AddUserInfo(string name, string email, string phoneNumber, string userId, int? flowId)
     {
-        UserInfo userInfo = new UserInfo
+        var userInfo = new UserInfo
         {
-            Name = Name,
-            Email = Email,
-            PhoneNumber = Phonenumber,
-            Flow = _flowManager.GetFlow(flowid) 
+            Name = name,
+            Email = email,
+            PhoneNumber = phoneNumber
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
@@ -35,10 +34,10 @@ public class UserInfoManager : IUserInfoManager
             {
                 sb.Append("|" + err.ErrorMessage);
             }
+
             throw new ValidationException(sb.ToString());
         }
 
-        return _userInfoRepository.CreateUserInfo(userInfo);
-        
+        return _userInfoRepository.CreateUserInfo(userInfo, userId, flowId);
     }
 }

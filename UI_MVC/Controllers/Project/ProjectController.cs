@@ -90,7 +90,9 @@ public class ProjectController : Controller
     [HttpGet]
     public IActionResult UpdateProject(int projectId)
     {
+        _uow.StartTransaction();
         var project = _projectManager.GetProject(projectId);
+        _uow.Commit();
         if (project == null)
         {
             return NotFound();

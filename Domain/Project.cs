@@ -13,6 +13,7 @@ public class Project
     public DateOnly StartDate { get; set; }
     public DateOnly? EndDate { get; set; }
     public string Description { get; set; }
+    public string OwnerCompany { get; set; }
     
     
     public ICollection<Flow> Flows { get; set; }
