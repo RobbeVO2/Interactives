@@ -64,7 +64,10 @@ public class SubThemeController : Controller
 
         return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
     }
-
-    
-    
+    [HttpGet]
+    public IActionResult QuestionsOfSubTheme(int id)
+    {
+        Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);
+        return View(subtheme);
+    }
 }
