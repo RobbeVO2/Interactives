@@ -1,4 +1,5 @@
 ﻿@using Type = IA.Domain.Question.Type
+@using IA.Domain.Question
 @model IA.Domain.Question.Question
 
 <!DOCTYPE html>
@@ -15,21 +16,23 @@
     {
        
         case Type.Range:
-            @Html.Partial("RangeQuestionPartial", Model)
+            @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
         case Type.MultipleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
         case Type.Open:
-            @Html.Partial("_OpenQuestionPartial", Model)
+            @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
         case Type.SingleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", Model)
+            @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
         default:
             <p>Onbekend vraagtype</p>
             break;
     }
+
+
 }
 <details>
     <summary>

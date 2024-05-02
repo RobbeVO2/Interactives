@@ -1,22 +1,22 @@
 ﻿@using IA.Domain.Question
-@model IA.Domain.Question.Question
+@model Tuple<Question, string>
 
 <link rel="stylesheet" href="~/dist/questions.css">
-<h2>@Model.Content</h2>
+<h2>@Model.Item1.Content</h2>
 <form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
 
-    <input type="hidden" name="questionId" value="@Model.Id"/>
+    <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
 
     <div class="range">
-        <input type="range" min="1" max="@Model.Option.Count()" value="1" id="rangeInput">
-        @foreach (var option in Model.Option)
+        <input type="range" min="1" max="@Model.Item1.Option.Count()" value="1" id="rangeInput">
+        @foreach (var option in Model.Item1.Option)
         {
         <input type="hidden" id="option@option.Id" value="@option.Id"/>
         }
     </div>
     <ul class="range-labels">
-        @foreach (var option in Model.Option)
+        @foreach (var option in Model.Item1.Option)
         {
         <li data-option-id="@option.Id">@option.Text</li>
         }

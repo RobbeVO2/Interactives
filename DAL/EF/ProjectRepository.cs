@@ -82,7 +82,8 @@ public class ProjectRepository : IProjectRepository
 
     public void DeleteProject(int id)
     {
-        throw new NotImplementedException();
+        var project = ReadProject(id);
+        _context.Projects.Remove(project);
     }
 
     public IQueryable<Project> ReadProjectsOfCompany(string company)

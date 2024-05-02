@@ -1,7 +1,7 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using ZXing.QrCode.Internal
-@model IA.Domain.Question.Question
+@model Tuple<Question, string>
 
 <head>
     <meta charset="UTF-8">
@@ -11,17 +11,17 @@
 </head>
 
 <div class="h2container">
-    <h2>@Model.Content</h2>
+    <h2>@Model.Item1.Content</h2>
 </div>
 
 <div class="qrContainer">
     <p>Scan deze QR code</p>
     <div class="imgContainer">
-        <img src="" alt="" id="qrImg" data-question-id="@Model.Id"/>
+        <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
     </div>
 </div>
 @{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
     }
@@ -37,17 +37,17 @@
 <button onclick="test()">press</button>
 <script>
     function test() {
-        window.location.href = "/Answer/AnswerForm/" + @Model.Id;
+        window.location.href = "/Answer/AnswerForm/" + @Model.Item1.Id;
     }
 </script>
 
 
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        var flowType = "@Model.Subtheme.Flow.FlowType";
+        var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
         var countdown = 30;
         var timerId;
-        var questionId = @Model.Id;
+        var questionId = @Model.Item1.Id;
 
         function startTimer() {
             timerId = setInterval(function() {
