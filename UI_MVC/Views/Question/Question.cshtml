@@ -9,7 +9,7 @@
     <title>Question</title>
     <link rel="stylesheet" href="/dist/questions.css">
 </head>
-<body>
+<body class="question-page">
 @{
     switch (Model.Type)
     {
@@ -31,6 +31,9 @@
             break;
     }
 }
+
+<p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
+
 <details>
     <summary>
         info about the subtheme: @Model.Subtheme.Title
@@ -48,5 +51,6 @@
 </details>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="/dist/rangeQuestion.entry.js"></script>
+<script src="/dist/assistanceHub.entry.js"></script>
 </body >
 </html >

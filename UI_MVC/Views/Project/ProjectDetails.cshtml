@@ -20,7 +20,7 @@
         <tr data-flow-id="@flow.Id">
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
-            <td><a asp-action="ChooseSubTheme" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
+            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
             <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">Edit</button></a></td>
             <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
         </tr>

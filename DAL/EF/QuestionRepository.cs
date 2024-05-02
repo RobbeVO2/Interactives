@@ -60,11 +60,12 @@ public class QuestionRepository : IQuestionRepository
         
     }
 
-    public Question ReadQuestionWithSubThemeAndFlow(int id)
+    public Question ReadQuestionWithSubThemeAndFlowAndSession(int id)
     {
         return _context.Questions.Include(q => q.Option)
             .Include(q => q.Subtheme)
             .ThenInclude(s => s.Flow)
+            .ThenInclude(f => f.Sessions)
             .FirstOrDefault(q => q.Id == id);
     }
 

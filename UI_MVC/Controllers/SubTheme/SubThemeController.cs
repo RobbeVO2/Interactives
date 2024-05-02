@@ -11,15 +11,29 @@ public class SubThemeController : Controller
     private readonly ISubThemeManager _mgr;
     private readonly IFlowManager _fmgr;
     private readonly UnitOfWork _uow;
-    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow)
+    private readonly ISessionManager _sessionManager;
+    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, ISessionManager sessionManager)
     {
         _mgr = manager;
         _fmgr = flowManager;
         _uow = uow;
+        _sessionManager = sessionManager;
     }
+
  
     [HttpGet]
-    public IActionResult ChooseSubTheme(int flowId)
+    public IActionResult ChooseFlowAndStartSessionAndDisplaySubThemes(int flowId)
+    {
+        var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        _uow.StartTransaction();
+        _sessionManager.AddSession(flowId);
+        _uow.Commit();
+        return View(flow);
+
+    }
+    
+    [HttpGet]
+    public IActionResult SubThemesOfFlow(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
         return View(flow);
@@ -62,7 +76,7 @@ public class SubThemeController : Controller
         var createdSubtheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
         _uow.Commit();
 
-        return RedirectToAction(nameof(ChooseSubTheme), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
+        return RedirectToAction(nameof(ChooseFlowAndStartSessionAndDisplaySubThemes), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
     }
 
     
