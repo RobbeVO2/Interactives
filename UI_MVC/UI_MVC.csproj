@@ -213,6 +213,10 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
     </ItemGroup>
 
 

@@ -1,1 +1,1 @@
-import '../modules/Ai/RangeQuestion.js'
+import '../modules/AI/RangeQuestion.js'
