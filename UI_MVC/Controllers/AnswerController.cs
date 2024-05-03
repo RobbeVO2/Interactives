@@ -1,10 +1,10 @@
 using System.ComponentModel.DataAnnotations;
-using System.Formats.Asn1;
 using IA.BL;
 using IA.DAL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
+
 
 namespace UI_MVC.Controllers;
 [Route("/Answer")]
@@ -30,6 +30,7 @@ public class AnswerController : Controller
     {
         return View();
     }
+
     [HttpGet("answerForm/{id}")]
     [HttpGet("answerForm/{id:int}")]
     public IActionResult AnswerForm(int id, string user)
@@ -38,8 +39,8 @@ public class AnswerController : Controller
         ViewBag.User = user;
         return View(question);
     }
-    
-    
+
+
     [HttpPost]
     public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user)
     {
@@ -85,7 +86,8 @@ public class AnswerController : Controller
         return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.Subtheme.Flow.Name});
     }
 
-    [HttpPost("{questionId:int}")]
+
+    [HttpGet("{questionId:int}")]
     public IActionResult NextQuestion(int questionId)
     {
         var question = _questionManager.GetQuestion(questionId);
@@ -113,6 +115,11 @@ public class AnswerController : Controller
             }
         }
 
-        return nextQuestion != null ? RedirectToAction("Question", "Question", new { id = nextQuestion.Id }) : RedirectToAction("ThankYou", "Question");
+        if (nextQuestion != null)
+        {
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
+        }
+
+        return RedirectToAction("ThankYou", "Question");
     }
 }
