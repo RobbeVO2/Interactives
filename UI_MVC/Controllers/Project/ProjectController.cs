@@ -27,7 +27,7 @@ public class ProjectController : Controller
     {
         var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
         IQueryable<IA.Domain.Project> platformProjects;
-        if (currentUserCompany == "all")
+        if (User.IsInRole("algemeenBeheerder"))
         {
             platformProjects = _projectManager.GetAllProjects();
         }

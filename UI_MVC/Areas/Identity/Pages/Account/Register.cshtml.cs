@@ -124,10 +124,10 @@ namespace UI_MVC.Areas.Identity.Pages.Account
                 await _userStore.SetUserNameAsync(user, Input.Email, CancellationToken.None);
                 await _emailStore.SetEmailAsync(user, Input.Email, CancellationToken.None);
                 var result = await _userManager.CreateAsync(user, Input.Password);
-                var result2 = await _userManager.AddToRoleAsync(user, Input.Role);
 
                 if (result.Succeeded)
                 {
+                    var result2 = await _userManager.AddToRoleAsync(user, Input.Role);
                     if (result2.Succeeded)
                     {
                         if (Input.Company == null)
@@ -163,7 +163,6 @@ namespace UI_MVC.Areas.Identity.Pages.Account
                     }
                     else
                     {
-                        await _signInManager.SignInAsync(user, isPersistent: false);
                         return LocalRedirect(returnUrl);
                     }
                 }

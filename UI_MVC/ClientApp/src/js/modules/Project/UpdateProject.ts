@@ -14,8 +14,10 @@
             }
 
             const projectId = parseInt(projectIdElement.innerText.trim());
-            const endDate = parseDate(endDateInput.value);
-
+            var endDate = "";
+            if (endDateInput.value != null && endDateInput.value != "") {
+                endDate = parseDate(endDateInput.value);
+            }
             const updateProjectDto = {
                 Name: nameInput.value,
                 EndDate: endDate,
