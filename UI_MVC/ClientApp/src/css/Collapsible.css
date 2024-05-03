@@ -34,3 +34,20 @@ summary {
 summary::-webkit-details-marker {
     display: none;
 }
+
+.button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 0.5em;
+    background-color: #0056b3;
+    color: white !important;
+    border: none !important;
+    border-radius: 5px !important;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+
+.button:hover {
+    background-color: #003d82;
+}
