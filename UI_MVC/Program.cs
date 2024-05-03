@@ -144,7 +144,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Id = "algBeheerderId",
         Email = "algemeenBeheerder.phygital@interactives.be"
     };
-    userManager.CreateAsync(algBeheerder, "AlgBeheerder1!").Wait();
+    userManager.CreateAsync(algBeheerder, "  ").Wait();
     userManager.AddToRoleAsync(algBeheerder, algBeheerderRole).Wait();
     
     var user = new IdentityUser("user.phygital@interactives.be")
