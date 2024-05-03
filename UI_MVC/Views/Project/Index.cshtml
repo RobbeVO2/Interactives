@@ -1,10 +1,11 @@
-﻿@model IEnumerable<IA.Domain.Project>
+﻿@using IA.Domain
+@model IEnumerable<IA.Domain.Project>
 
 @{
     Layout = "_Layout";
     var groupedProjects = Model.GroupBy(p => p.OwnerCompany)
         .OrderBy(g => g.Key);
-
+    string company = ViewBag.Company;
 }
 
 <head>
@@ -66,7 +67,7 @@
 }
 @if (User.IsInRole("beheerder"))
 {
-    <a asp-action="AddProject" asp-controller="Project">
+    <a asp-action="AddProject" asp-controller="Project" asp-route-ownerCompany="@company">
         <button class="btn btn-outline-success">
             Add a new Project
             <i class="bi bi-plus-circle"></i>

@@ -35,6 +35,7 @@ public class ProjectController : Controller
         {
             platformProjects = _projectManager.GetProjectsOfCompany(currentUserCompany);
         }
+        ViewBag.Company = currentUserCompany;
         return View(platformProjects);
 
     }
@@ -52,13 +53,14 @@ public class ProjectController : Controller
     }
 
     [HttpGet]
-    public IActionResult AddProject()
+    public IActionResult AddProject(string ownerCompany)
     {
+        ViewBag.OwnerCompany = ownerCompany;
         return View();
     }
 
     [HttpPost]
-    public IActionResult AddProject(ProjectViewModel projectViewModel)
+    public IActionResult AddProject(ProjectViewModel projectViewModel, string ownerCompany)
     {
         if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel,
                 new ValidationContext(projectViewModel), new List<ValidationResult>()))
@@ -68,7 +70,7 @@ public class ProjectController : Controller
 
         _uow.StartTransaction();
         var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate,
-            projectViewModel.Description);
+            projectViewModel.Description, ownerCompany);
         _uow.Commit();
 
         return RedirectToAction(nameof(Index), "Project");

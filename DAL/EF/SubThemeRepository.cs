@@ -78,12 +78,12 @@ public class SubThemeRepository : ISubThemeRepository
         return _context.Subthemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
     
-    public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
+    /*public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
     {
         return _context.Questions
             .Where(q => q.Subtheme.Id == subThemeId)
             .AsEnumerable();
-    }
+    }*/
     
     public void UpdateQuestionOrder(List<int> questionIds)
     {
