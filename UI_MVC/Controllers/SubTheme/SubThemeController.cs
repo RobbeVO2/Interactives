@@ -29,14 +29,14 @@ public class SubThemeController : Controller
     public IActionResult ChooseFlowAndStartSessionAndDisplaySubThemes(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        _uow.StartTransaction();
+        _sessionManager.AddSession(flowId);_sessionManager.AddSession(flowId);
         if (flow.FlowType == FlowType.Linear)
         {
-            _uow.StartTransaction();
             var user = _umgr.AddDummyUser(flow.Id);
-            _sessionManager.AddSession(flowId);
-            _uow.Commit();
             ViewBag.User = user.Id.ToString();
         }
+        _uow.Commit();
         return View(flow);
     }
 
