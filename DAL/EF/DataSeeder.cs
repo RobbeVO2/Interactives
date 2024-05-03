@@ -21,6 +21,23 @@ public static class DataSeeder
             Name = "Verkiezingen", StartDate = new DateOnly(2024, 6, 26),
             Description =
                 "Project bedoeld voor verzamelen informatie omtrend verkiezingsvoorkeuren jongeren op vlak van gemeentebestuur",
+            OwnerCompany = "interactives"
+        };
+        var pr3 = new Project
+        {
+            Name = "Kantine hervorming", StartDate = new DateOnly(2024, 5, 3), EndDate = new DateOnly(2024, 7, 1),
+            Description = "het menu word herwerkt en we willen  weten wat jullie interesse trekt", OwnerCompany = "KVMechelen"
+        };
+        var pr4 = new Project
+        {
+            Name = "Campus Meir", StartDate = new DateOnly(2024, 12, 25), EndDate = new DateOnly(2026, 9, 20),
+            Description = "prioriteiten voor het aangenaam maken voor de studenten", OwnerCompany = "Karel De Grote"
+        };
+        var pr5 = new Project
+        {
+            Name = "Collaboratie met de lijn", StartDate = new DateOnly(2024, 12, 25), EndDate = new DateOnly(2026, 9, 20),
+            Description = "we willen het transport tussen de campussen vergemakkelijken voor de studenten. Dit project is met het doel te weten te" +
+                          " komen welke connecties voorrang krijgen en welke transportmogelijkheden de voorkeur horen te krijgen.",
             OwnerCompany = "Karel De Grote"
         };
 
@@ -30,6 +47,18 @@ public static class DataSeeder
             { Title = "Milieu", Description = "Alle informatie van belang van milieubewustheid tot eigen input" };
         var su3 = new Subtheme { Title = "Technologie" };
         var su4 = new Subtheme { Title = "Verkiezingen" };
+        var su5 = new Subtheme
+            { Title = "Biermerken", Description = "Wat verkoopt en wat geeft de meeste return" };
+        var su6 = new Subtheme
+            { Title = "Snacks", Description = "croques, hotdogs, burgers? Snickers, kauwgom, etc.?" };
+        var su7 = new Subtheme
+            { Title = "Cafetaria", Description = "welke drankjes en etensvoorzieningen moeten we voorzien?" };
+        var su8 = new Subtheme
+            { Title = "Chill ruimtes" };
+        var su9 = new Subtheme
+            { Title = "Groenplaats connecties", Description = "welke campussen hebben het drukste onderlinge verkeer" };
+        var su10 = new Subtheme
+            { Title = "Groenplaats transportmogelijkheden", Description = "Bus, tram, metro?" };
 
         var q1 = new MultipleChoiceQuestion
         {
@@ -84,6 +113,38 @@ public static class DataSeeder
         var q11 = new SingleChoiceQuestion
         {
             Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
+        
+        var q12 = new MultipleChoiceQuestion()
+        {
+            Content = "Welke merken willen jullie?"} ;
+        var q13 = new OpenQuestion()
+        {
+            Content = "Waren er nog andere suggesties van Bier die niet in de vorige lijst stonden?"};
+        var q14 = new OpenQuestion()
+        {
+            Content = "Welke Warme snacks willen jullie hebben?"};
+        var q15 = new OpenQuestion()
+        {
+            Content = "Welke energy bars willen jullie hebben?"};
+        var q16 = new MultipleChoiceQuestion()
+        {
+            Content = "Welke koffies willen jullie hebben?"};
+        var q17 = new OpenQuestion()
+        {
+            Content = "welke warme maaltijden willen jullie hebben"};
+        var q18 = new RangeQuestion()
+        {
+            Content = "Hoe belangrijk is het dat er een aparte ruimte voorzien moet worden om tot rust te komen"};
+        var q19 = new SingleChoiceQuestion()
+        {
+            Content = "Willen jullie een mooi uitzicht hebben in de chill ruimte"};
+        var q20 = new SingleChoiceQuestion()
+        {
+            Content = "Naar welke campus moet jij het vaakst transporteren vanuit de Groenplaats"};
+        var q21 = new SingleChoiceQuestion()
+        {
+            Content = "Welke service van de lijn lijkt jouw het makkelijkst"};
+        
         
         var o6 = new Option { Text = "CD&V" };
         var o7 = new Option { Text = "N-VA" };
