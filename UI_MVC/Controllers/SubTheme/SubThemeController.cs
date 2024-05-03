@@ -1,6 +1,7 @@
 ﻿using IA.BL;
 using IA.DAL;
 using IA.Domain;
+using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -11,31 +12,31 @@ public class SubThemeController : Controller
     private readonly ISubThemeManager _mgr;
     private readonly IFlowManager _fmgr;
     private readonly UnitOfWork _uow;
+    private readonly IParticipantManager _umgr;
     private readonly ISessionManager _sessionManager;
-    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, ISessionManager sessionManager)
+
+    
+    public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, IParticipantManager umgr, ISessionManager sessionManager)
     {
         _mgr = manager;
         _fmgr = flowManager;
         _uow = uow;
+        _umgr = umgr;
         _sessionManager = sessionManager;
     }
-
  
     [HttpGet]
     public IActionResult ChooseFlowAndStartSessionAndDisplaySubThemes(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
-        _uow.StartTransaction();
-        _sessionManager.AddSession(flowId);
-        _uow.Commit();
-        return View(flow);
-
-    }
-    
-    [HttpGet]
-    public IActionResult SubThemesOfFlow(int flowId)
-    {
-        var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        if (flow.FlowType == FlowType.Linear)
+        {
+            _uow.StartTransaction();
+            var user = _umgr.AddDummyUser(flow.Id);
+            _sessionManager.AddSession(flowId);
+            _uow.Commit();
+            ViewBag.User = user.Id.ToString();
+        }
         return View(flow);
     }
 

@@ -1,7 +1,7 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using ZXing.QrCode.Internal
-@model IA.Domain.Question.Question
+@model Tuple<Question, string>
 
 <head>
     <meta charset="UTF-8">
@@ -11,17 +11,17 @@
 </head>
 
 <div class="h2container">
-    <h2>@Model.Content</h2>
+    <h2>@Model.Item1.Content</h2>
 </div>
 
 <div class="qrContainer">
     <p>Scan deze QR code</p>
     <div class="imgContainer">
-        <img src="" alt="" id="qrImg" data-question-id="@Model.Id"/>
+        <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
     </div>
 </div>
 @{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
     }
@@ -36,10 +36,15 @@
 @* === Deze knop doet (zou moeten doen) wat de qrCode scannen doet, LATER DEZE DUS VERWIJDEREN === *@
 <button onclick="test()">press</button>
 <script>
-    function test() {
-        window.location.href = "/Answer/AnswerForm/" + @Model.Id;
-    }
-</script>
+    var itemId = "@Model.Item1.Id";
+        var userId = "@Model.Item2";
+            
+        function test() {
+            var baseUrl = "/Answer/AnswerForm/";
+            var queryParams = "?user=" + encodeURIComponent(userId);
+            window.location.href = baseUrl + encodeURIComponent(itemId) + queryParams;
+        }
 
+</script>
 
 <script src="~/dist/circulair.entry.js" defer></script>

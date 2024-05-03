@@ -10,21 +10,33 @@ public class ProjectController : Controller
 {
     private readonly IProjectManager _projectManager;
     private readonly IFlowManager _flowManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _uow;
 
-    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, UnitOfWork uow)
+    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, UnitOfWork uow, IEmployeeManager employeeManager)
     {
         _projectManager = projectManager;
         _flowManager = flowManager;
         _uow = uow;
+        _employeeManager = employeeManager;
     }
 
     // GET
     [HttpGet]
     public IActionResult Index()
     {
-        var projects = _projectManager.GetAllProjects();
-        return View(projects);
+        var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        IQueryable<IA.Domain.Project> platformProjects;
+        if (currentUserCompany == "all")
+        {
+            platformProjects = _projectManager.GetAllProjects();
+        }
+        else
+        {
+            platformProjects = _projectManager.GetProjectsOfCompany(currentUserCompany);
+        }
+        return View(platformProjects);
+
     }
 
     [HttpGet]
@@ -90,7 +102,9 @@ public class ProjectController : Controller
     [HttpGet]
     public IActionResult UpdateProject(int projectId)
     {
+        _uow.StartTransaction();
         var project = _projectManager.GetProject(projectId);
+        _uow.Commit();
         if (project == null)
         {
             return NotFound();
