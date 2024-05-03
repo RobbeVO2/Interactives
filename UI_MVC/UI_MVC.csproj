@@ -173,7 +173,6 @@
     <ItemGroup>
       <Folder Include="Controllers\QrCode\" />
       <Folder Include="Views\Code\" />
-      <Folder Include="wwwroot\dist\" />
     </ItemGroup>
 
     <ItemGroup>
