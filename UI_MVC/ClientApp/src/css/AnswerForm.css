@@ -34,19 +34,20 @@ textarea {
     width: 100%;
     padding: 10px;
     margin-bottom: 20px;
-    border-radius: 10px; 
+    border-radius: 10px; /* Round corners */
     border: 1px solid #ccc;
-    height: 200px; 
-    font-size: 16px; 
+    height: 200px; /* Increase height */
+    font-size: 16px; /* Adjust font size */
     color: #333;
-    resize: vertical; 
-    box-sizing: border-box; 
+    resize: vertical; /* Allow vertical resizing */
+    box-sizing: border-box; /* Include padding and border in the element's total width and height */
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
+/* Optional: Style the textarea when focused */
 textarea:focus {
-    border-color: #007bff; 
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); 
-    outline: none; 
+    border-color: #007bff; /* Change border color when focused */
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5); /* Add shadow when focused */
+    outline: none; /* Remove default focus outline */
 }
 

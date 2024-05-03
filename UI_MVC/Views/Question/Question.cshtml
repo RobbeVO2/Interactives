@@ -31,10 +31,9 @@
             <p>Onbekend vraagtype</p>
             break;
     }
+
+
 }
-<form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" method="post">
-    <button class="button" type="submit">Overslaan</button>
-</form>
 
 <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
 
@@ -43,20 +42,18 @@
         info about the subtheme: @Model.Subtheme.Title
         <span class="icon">^</span>
     </summary>
-
-    @if (Model.Subtheme.Description != null)
-    {
-        <p>@Model.Subtheme.Description</p>
-    }
-    else
-    {
-        <p>No description available</p>
-    }
+   
+     @if(Model.Subtheme.Description != null)
+     {
+         <p>@Model.Subtheme.Description</p>
+     }
+     else
+     {
+         <p>No description available</p>
+     }
 </details>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="/dist/rangeQuestion.entry.js"></script>
 <script src="/dist/assistanceHub.entry.js"></script>
-<script src="/js/RangeQuestion.js"></script>
-<script src="/js/Question/NextQuestion.js"></script>
 </body >
 </html >

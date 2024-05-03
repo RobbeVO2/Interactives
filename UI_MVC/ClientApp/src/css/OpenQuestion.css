@@ -48,7 +48,12 @@ textarea {
 }
 
 .qrContainer {
-    text-align: center;
+    margin-top: 100px;
+}
+
+.qrContainer {
+    text-align: center; /* Center the content */
+    margin-top: 75px; /* Adjust top margin as needed */
 }
 
 .qrContainer p {
@@ -79,74 +84,5 @@ h2 {
     padding: 10px 20px;
     border-radius: 5px;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-.mainContainer {
-    display: flex;
-    justify-content: space-between;
-    align-items: stretch;
-}
-
-.qrContainer {
-    flex: 0 0 15%;
-    padding: 10px;
-    margin: 140px auto 20px
-}
-
-.formContainer {
-    flex: 0 0 80%;
-    padding: 10px;
-    margin-top: auto;
-    text-align: center;
-}
-
-.formContainer {
-    font-family: Arial, sans-serif;
-    margin: 100px auto 20px;
-    padding: 20px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-.formContainer h2 {
-    color: #333;
-    text-align: center;
-    margin-top: auto;
-}
-
-.formContainer button {
-    display: block;
-    width: 100%;
-    padding: 10px;
-    background-color: #0056b3;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 18px;
-}
-
-.formContainer button:hover {
-    background-color: #003d82;
-}
-
-
-textarea {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 20px;
-    border-radius: 10px;
-    border: 1px solid #ccc;
-    height: 200px;
-    font-size: 16px;
-    color: #333;
-    resize: vertical;
-    box-sizing: border-box;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-textarea:focus {
-    border-color: #007bff;
-    box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
-    outline: none;
 }
 
