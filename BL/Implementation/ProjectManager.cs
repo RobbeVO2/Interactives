@@ -43,29 +43,36 @@ public class ProjectManager : IProjectManager
         return _projectRepository.ReadProjectWithFlows(id);
     }
 
-    public Project AddProject(string name, DateOnly startDate)
+    public Project AddProject(string name, DateOnly startDate, string ownerCompany)
     {
-        var project = new Project { Name = name, StartDate = startDate, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, startDate: startDate, ownerCompany: ownerCompany, endDate: default, 
+            description: default);
     }
     
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate)
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string ownerCompany)
     {
-        var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, ownerCompany: ownerCompany, endDate: endDate, startDate: startDate, 
+            description: default);
+
     }
     
-    public Project AddProject(string name, DateOnly startDate, string description)
+    public Project AddProject(string name, DateOnly startDate, string description, string ownerCompany)
     {
-        var project = new Project { Name = name, StartDate = startDate, Description = description, IsActive = false};
-        return _projectRepository.CreateProject(project);
+        return AddProject(name: name, ownerCompany: ownerCompany, endDate: default, description: description,
+            startDate: startDate);
+
     }
     
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description)
+    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string ownerCompany)
     {
         var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, Description = description, 
-            IsActive = false};
+            IsActive = false, OwnerCompany = ownerCompany};
         return _projectRepository.CreateProject(project);
+    }
+
+    public IQueryable<Project> GetProjectsOfCompany(string company)
+    {
+        return _projectRepository.ReadProjectsOfCompany(company);
     }
 
     public void UpdateProject(Project project)
@@ -83,8 +90,7 @@ public class ProjectManager : IProjectManager
         var project = new Project { Name = name, Description = description, EndDate = endDate};
         _projectRepository.UpdateProject(projectId, project);
     }
-
-
+    
     public void RemoveProject(int id)
     {
         _projectRepository.DeleteProject(id);

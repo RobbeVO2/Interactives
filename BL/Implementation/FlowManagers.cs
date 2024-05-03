@@ -13,9 +13,15 @@ public class FlowManager : IFlowManager
         _flowRepository = flowRepository;
     }
 
-    public Flow GetFlow(int id)
+    public Flow GetFlow(int? id)
     {
-        return _flowRepository.ReadFlow(id);
+        if (id != null)
+        {
+            var flowId = (int)id;
+            return _flowRepository.ReadFlow(flowId);
+        }
+        return null;
+
     }
 
     public IQueryable<Flow> GetAllFlows()

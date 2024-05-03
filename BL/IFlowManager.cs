@@ -5,7 +5,7 @@ namespace IA.BL;
 
 public interface IFlowManager
 {
-    public Flow GetFlow(int id);
+    public Flow GetFlow(int? id);
     
     public IQueryable<Flow> GetAllFlows();
     
@@ -19,6 +19,4 @@ public interface IFlowManager
     
     public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
-
-
 }

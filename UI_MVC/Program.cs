@@ -3,10 +3,12 @@ using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
+var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
 // Add services to the container.
 
 string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
@@ -33,7 +35,9 @@ builder.Services.AddScoped<IProjectRepository, ProjectRepository>();
 builder.Services.AddScoped<ISubThemeRepository, SubThemeRepository>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IUserInfoRepository, UserInfoRepository>();
+builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
+builder.Services.AddScoped<IEmployeeManager, EmployeeManager>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
 builder.Services.AddScoped<IAnswerManager, AnswerManager>();
@@ -42,9 +46,36 @@ builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
+builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
+builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddSignalR();
+
+builder.Services.AddDefaultIdentity<IdentityUser>()
+    .AddRoles<IdentityRole>()
+    .AddEntityFrameworkStores<IaDbContext>();
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Events.OnRedirectToLogin += context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = 401;
+        }
+
+        return Task.CompletedTask;
+    };
+    options.Events.OnRedirectToAccessDenied += context =>
+    {
+        if (context.Request.Path.StartsWithSegments("/api"))
+        {
+            context.Response.StatusCode = 403;
+        }
+        return Task.CompletedTask;
+    };
+});
 
 var app = builder.Build();
 
@@ -58,9 +89,81 @@ using (IServiceScope scope = app.Services.CreateScope())
     bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
     if (isCreated)
     {
+        UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+        RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        IdentitySeeding(userManager, roleManager);
         DataSeeder.Seed(dbContext);
     }
 }
+
+void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
+{
+    var beheerderRole = "beheerder";
+    var begeleiderRole = "begeleider";
+    var algBeheerderRole = "algemeenBeheerder";
+    var userRole = "user";
+    roleManager.CreateAsync(new IdentityRole(beheerderRole));
+    roleManager.CreateAsync(new IdentityRole(begeleiderRole));
+    roleManager.CreateAsync(new IdentityRole(algBeheerderRole));
+    roleManager.CreateAsync(new IdentityRole(userRole));
+
+    var beheerder = new IdentityUser("beheerder.phygital@interactives.be")
+    {
+        Id = "beheerderId",
+        Email = "beheerder.phygital@interactives.be"
+    };
+    userManager.CreateAsync(beheerder, "Beheerder1!").Wait();
+    userManager.AddToRoleAsync(beheerder, beheerderRole).Wait();
+    
+    var bob = new IdentityUser("bob.thebuilder@kdg.be")
+    {
+        Id = "bobId",
+        Email = "bob.thebuilder@kdg.be"
+    };
+    userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
+    userManager.AddToRoleAsync(bob, beheerderRole).Wait();
+    
+    var begeleider = new IdentityUser("begeleider.phygital@interactives.be")
+    {
+        Id = "begeleiderId",
+        Email = "begeleider.phygital@interactives.be"
+    };
+    userManager.CreateAsync(begeleider, "Begeleider1!").Wait();
+    userManager.AddToRoleAsync(begeleider, begeleiderRole).Wait();
+    
+    var bert = new IdentityUser("bert.muppet@kdg.be")
+    {
+        Id = "bertId",
+        Email = "bert.muppet@kdg.be"
+    };
+    userManager.CreateAsync(bert, "Bert1!").Wait();
+    userManager.AddToRoleAsync(bert, begeleiderRole).Wait();
+    
+    var algBeheerder = new IdentityUser("algemeenBeheerder.phygital@interactives.be")
+    {
+        Id = "algBeheerderId",
+        Email = "algemeenBeheerder.phygital@interactives.be"
+    };
+    userManager.CreateAsync(algBeheerder, "AlgBeheerder1!").Wait();
+    userManager.AddToRoleAsync(algBeheerder, algBeheerderRole).Wait();
+    
+    var user = new IdentityUser("user.phygital@interactives.be")
+    {
+        Id = "userId",
+        Email = "user.phygital@interactives.be"
+    };
+    userManager.CreateAsync(user, "User1!").Wait();
+    userManager.AddToRoleAsync(user, userRole).Wait();
+    
+    var berent = new IdentityUser("berent.brokkepap@kdg.be")
+    {
+        Id = "berentId",
+        Email = "berent.brokkepap@kdg.be"
+    };
+    userManager.CreateAsync(berent, "Berent1!").Wait();
+    userManager.AddToRoleAsync(berent, userRole).Wait();
+}
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
@@ -75,7 +178,10 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseAuthentication();
 app.UseAuthorization();
+
+app.MapRazorPages();
 
 app.MapHub<AssistanceHub>("/assistanceHub");
 

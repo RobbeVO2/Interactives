@@ -17,4 +17,5 @@ public interface IProjectRepository
     public void UpdateProjectStatus(int projectId, bool status);
 
     public void DeleteProject(int id);
+    IQueryable<Project> ReadProjectsOfCompany(string company);
 }

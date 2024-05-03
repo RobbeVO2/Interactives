@@ -2,19 +2,19 @@
 @using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using IA.Domain
-@model IA.Domain.Question.Question
+@model Tuple<Question, string>
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
-<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
-    <input type="hidden" name="questionId" value="@Model.Id"/>
+<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
+    <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
 
 
-    <h2>@Model.Content</h2>
-    @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
+    <h2>@Model.Item1.Content</h2>
+    @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
     {
         <div>
             @{
-                var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
+                var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
             }
             <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
             <label for="@($"option{(int)option.Index}")">@option.Value</label>
@@ -23,7 +23,7 @@
     <button type="submit" class="styled-button">Submit</button>
 </form>
 @{
-    if (@Model.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timer">30 seconden over</div>
         <div id="pauseText"></div>
@@ -36,7 +36,7 @@
 
 <script>
 document.addEventListener('DOMContentLoaded', function() {
-var flowType = "@Model.Subtheme.Flow.FlowType";
+var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
 

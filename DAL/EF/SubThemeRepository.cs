@@ -13,6 +13,19 @@ public class SubThemeRepository : ISubThemeRepository
         _context = context;
     }
 
+    public Subtheme CreateSubTheme(Subtheme entity)
+    {
+        
+        var dbSubtheme = _context.Subthemes.Add(entity);
+        return dbSubtheme.Entity;
+    }
+    
+    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
+    {
+        return _context.Questions
+            .Where(q => q.Subtheme.Id == subthemeId)
+            .AsEnumerable();
+    }
 
     public IQueryable<Subtheme> ReadAllSubThemes()
     {
@@ -23,14 +36,7 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.Subthemes.Find(id);
     }
-
-    public Subtheme CreateSubTheme(Subtheme entity)
-    {
-        
-        var dbSubtheme = _context.Subthemes.Add(entity);
-        return dbSubtheme.Entity;
-    }
-
+    
     public void UpdateSubTheme(int subThemeId, Subtheme entity)
     {
         var existingSubTheme = _context.Subthemes.Find(subThemeId);
@@ -72,10 +78,10 @@ public class SubThemeRepository : ISubThemeRepository
         return _context.Subthemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
     }
     
-    public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
+    public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
     {
         return _context.Questions
-            .Where(q => q.Subtheme.Id == subthemeId)
+            .Where(q => q.Subtheme.Id == subThemeId)
             .AsEnumerable();
     }
     
@@ -93,6 +99,4 @@ public class SubThemeRepository : ISubThemeRepository
             question.QuestionOrderPlacement = newOrder;
         }
     }
-
-
 }
