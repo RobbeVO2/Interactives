@@ -144,6 +144,17 @@ public static class DataSeeder
         var q21 = new SingleChoiceQuestion()
         {
             Content = "Welke service van de lijn lijkt jouw het makkelijkst"};
+        var o40 = new Option { Text = "Maes" };
+        var o41 = new Option { Text = "Jupiler" };
+        var o42 = new Option { Text = "Stella" };
+        var o43 = new Option { Text = "Heineken" };
+        var o44 = new Option { Text = "Duvel" };
+        var o45 = new Option { Text = "Hoegaarden" };
+        
+        var o46 = new Option { Text = "Burgers" };
+        var o47 = new Option { Text = "Hot Dogs" };
+        var o48 = new Option { Text = "Croques" };
+        var o49 = new Option { Text = "Spaghetti" };
         
         
         var o6 = new Option { Text = "CD&V" };
