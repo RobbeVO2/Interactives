@@ -13,7 +13,7 @@ public interface IQuestionRepository
     public void UpdateQuestion(Question entity);
 
     public void DeleteQuestion(int id);
-    Question ReadQuestionWithSubThemeAndFlow(int id);
+    Question ReadQuestionWithSubThemeAndFlowAndSession(int id);
     Question CreateQuestion(Question question);
 
     int? GetMaxQuestionOrderPlacement();

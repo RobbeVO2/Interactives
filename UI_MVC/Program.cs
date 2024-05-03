@@ -5,6 +5,7 @@ using IA.DAL.EF;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
@@ -35,6 +36,7 @@ builder.Services.AddScoped<ISubThemeRepository, SubThemeRepository>();
 builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IUserInfoRepository, UserInfoRepository>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
+builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped<IEmployeeManager, EmployeeManager>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
@@ -43,9 +45,12 @@ builder.Services.AddScoped<IProjectManager, ProjectManager>();
 builder.Services.AddScoped<ISubThemeManager, SubThemeManager>();
 builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
+builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddSignalR();
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
     .AddRoles<IdentityRole>()
@@ -177,6 +182,8 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapRazorPages();
+
+app.MapHub<AssistanceHub>("/assistanceHub");
 
 app.MapControllerRoute(
     name: "default",

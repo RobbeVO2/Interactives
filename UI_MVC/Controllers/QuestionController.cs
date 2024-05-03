@@ -29,7 +29,7 @@ public class QuestionController : Controller
     [HttpGet]
     public IActionResult Question(int id, string user)
     {
-        Question question = _questionManager.GetQuestionWithSubthemeAndFlow(id);
+        Question question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
         if (question == null)
         {
             return NotFound();

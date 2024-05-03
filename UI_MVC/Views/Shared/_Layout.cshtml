@@ -31,6 +31,10 @@
                     {
                         <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">Data Analysis</a>
                     }
+                    @if (User.IsInRole("begeleider"))
+                    {
+                        <a class="nav-link" asp-controller="Session" asp-action="AllSessions">Session Dashboard</a>
+                    }
                 </div>
                 <div class="m-lg-auto">
                     <div class="row">
