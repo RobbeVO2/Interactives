@@ -18,7 +18,7 @@ module.exports = {
         flow: './src/js/entrypoints/Project/Flow/flow.js',
         updateproject: './src/js/entrypoints/Project/updateproject.js',
         updateFlow: './src/js/entrypoints/Project/Flow/updateFlow.js',
-        assistanceHub: './src/js/entrypoints/Assistancehub.ts',
+        assistanceHub: './src/js/entrypoints/assistancehub.js',
         artificieel: './src/js/entrypoints/artificieel.js',
         circulair: './src/js/entrypoints/circulair.js',
     },
