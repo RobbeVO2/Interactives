@@ -1,0 +1,47 @@
+﻿@using IA.Domain.Question
+@model IA.Domain.Question.Question
+
+<link rel="stylesheet" href="~/dist/questions.css">
+<h2>@Model.Content</h2>
+<form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" method="post">
+
+    <input type="hidden" name="questionId" value="@Model.Id"/>
+    <input type="hidden" id="answerText" name="answerText"/>
+
+    <div class="range">
+        <input type="range" min="1" max="@Model.Option.Count()" value="1" id="rangeInput">
+        @foreach (var option in Model.Option)
+        {
+        <input type="hidden" id="option@option.Id" value="@option.Id"/>
+        }
+    </div>
+    <ul class="range-labels">
+        @foreach (var option in Model.Option)
+        {
+        <li data-option-id="@option.Id">@option.Text</li>
+        }
+    </ul>
+    <div id="slidersContainer"></div>
+
+
+
+
+    <button type="submit">Submit</button>
+
+</form>
+<div id="interactionContainer">
+    <div id="timerContainer">
+        <div id="timer">30 seconden over</div>
+    </div>
+    <div id="cameraContainer">
+        <video id="cameraVideo" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+    </div>
+    <div id="controlContainer">
+        <button id="TogglePauseButton" type="button">Pauzeer</button>
+    </div>
+</div>
+
+
+<script src="~/dist/artificieel.entry.js" defer></script>
+<script src="~/dist/circulair.entry.js" defer></script>

@@ -1,0 +1,24 @@
+using IA.DAL;
+using IA.Domain.Question;
+
+namespace IA.BL;
+
+public interface IOptionManager
+{
+
+    public Option GetOption(int id);
+
+    public IQueryable<Option> GetAllOptions();
+
+    public void AddOption(string text);
+
+    public void AddOption(string text, Question question);
+    public void AddOption(Option option, Question question);
+    
+    public void AddOption(string text, Question question, int nextQuestionId);
+
+    public void UpdateOption(Option option);
+
+    public void DeleteOption(int id);
+
+}
