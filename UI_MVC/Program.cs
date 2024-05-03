@@ -123,14 +123,6 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
     userManager.AddToRoleAsync(bob, beheerderRole).Wait();
     
-    var jens = new IdentityUser("jens@kdg.be")
-    {
-        Id = "jensId",
-        Email = "jens@kdg.be"
-    };
-    userManager.CreateAsync(jens, "Jens1!").Wait();
-    userManager.AddToRoleAsync(jens, beheerderRole).Wait();
-    
     var begeleider = new IdentityUser("begeleider.phygital@interactives.be")
     {
         Id = "begeleiderId",

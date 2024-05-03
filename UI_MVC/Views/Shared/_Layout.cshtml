@@ -31,7 +31,7 @@
                     {
                         <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">Data Analysis</a>
                     }
-                    @if (User.IsInRole("begeleider") || User.IsInRole("beheerder"))
+                    @if (User.IsInRole("begeleider"))
                     {
                         <a class="nav-link" asp-controller="Session" asp-action="AllSessions">Session Dashboard</a>
                     }
