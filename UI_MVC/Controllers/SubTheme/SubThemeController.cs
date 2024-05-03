@@ -39,6 +39,14 @@ public class SubThemeController : Controller
         _uow.Commit();
         return View(flow);
     }
+    
+    [HttpGet]
+    public IActionResult SubThemesOfFlow(int flowId)
+    {
+        var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        return View(flow);
+    }
+
 
     [HttpGet]
     public IActionResult EditSubTheme(int id)
