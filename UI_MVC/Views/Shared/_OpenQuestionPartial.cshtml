@@ -14,23 +14,10 @@
     <h2>@Model.Item1.Content</h2>
 </div>
 
-<div class="mainContainer">
-    <div class="qrContainer">
-        <p>Scan deze QR code</p>
-        <div class="imgContainer">
-            <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
-        </div>
-    </div>
-
-    <div class="formContainer">
-        <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id method="post">
-            <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
-            <h2>@Model.Item1.Content</h2>
-            <div>
-                <textarea id="answerText" name="answerText" maxlength="255"></textarea>
-            </div>
-            <button type="submit">Submit</button>
-        </form>
+<div class="qrContainer">
+    <p>Scan deze QR code</p>
+    <div class="imgContainer">
+        <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
     </div>
 </div>
 @{
