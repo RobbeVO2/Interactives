@@ -12,4 +12,7 @@ public class Answer
     //public User User { get; set; }
     public Question.Question Question { get; set; }
     //public IEnumerable<Note> Notes { get; set; }
+    
+    public Participant User { get; set; }
+
 }

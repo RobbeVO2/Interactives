@@ -11,6 +11,16 @@ public class FlowRepository : IFlowRepository
     {
         _context = context;
     }
+    public void UpdateFlow(int flowId, Flow entity)
+    {
+        var existingFlow = _context.Flows.Find(flowId);
+
+        if (existingFlow != null)
+        {
+            existingFlow.Name = entity.Name;
+            existingFlow.FlowType = entity.FlowType;
+        }
+    }
 
     public IQueryable<Flow> ReadAllFlows()
     {
@@ -25,7 +35,6 @@ public class FlowRepository : IFlowRepository
     public Flow CreateFlow(Flow entity)
     {
         var dbFlow = _context.Flows.Add(entity);
-        
         return dbFlow.Entity;
     }    
 
@@ -46,17 +55,6 @@ public class FlowRepository : IFlowRepository
             var updatedValue = prop.GetValue(entity);
 
             prop.SetValue(existingFlow, updatedValue);
-        }
-    }
-
-    public void UpdateFlow(int flowId, Flow entity)
-    {
-        var existingFlow = _context.Flows.Find(flowId);
-
-        if (existingFlow != null)
-        {
-            existingFlow.Name = entity.Name;
-            existingFlow.FlowType = entity.FlowType;
         }
     }
 

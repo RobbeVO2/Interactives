@@ -42,26 +42,27 @@ public class AnswerManager : IAnswerManager
         _answerRepository.DeleteAnswer(id);
     }
     
-    public Answer AddAnswerToQuestion(int questionId, string answerText)
+    public Answer AddAnswerToQuestion(int questionId, string answerText, Participant user)
     {
-       var question = _questionRepository.ReadQuestion(questionId);
-       var  answer = new Answer()
-       {
-           Question = question,
-           Content = answerText
-       };
-       var errors = new List<ValidationResult>();
-       var isValid = Validator.TryValidateObject(answer, new ValidationContext(answer), errors,
-           validateAllProperties: true);
-       if (!isValid)
-       {
-           var sb = new StringBuilder();
-           foreach (var err in errors)
-           {
-               sb.Append("|" + err.ErrorMessage);
-           }
-           throw new ValidationException(sb.ToString());
-       }
-       return _answerRepository.CreateAnswerToQuestion(answer);
+        var question = _questionRepository.ReadQuestion(questionId);
+        var  answer = new Answer
+        {
+            Question = question,
+            Content = answerText,
+            User = user
+        };
+        var errors = new List<ValidationResult>();
+        var isValid = Validator.TryValidateObject(answer, new ValidationContext(answer), errors,
+            validateAllProperties: true);
+        if (!isValid)
+        {
+            var sb = new StringBuilder();
+            foreach (var err in errors)
+            {
+                sb.Append("|" + err.ErrorMessage);
+            }
+            throw new ValidationException(sb.ToString());
+        }
+        return _answerRepository.CreateAnswerToQuestion(answer);
     }
 }

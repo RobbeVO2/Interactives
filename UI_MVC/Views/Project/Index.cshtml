@@ -1,7 +1,11 @@
-﻿@model IEnumerable<IA.Domain.Project>
+﻿@using IA.Domain
+@model IEnumerable<IA.Domain.Project>
 
 @{
     Layout = "_Layout";
+    var groupedProjects = Model.GroupBy(p => p.OwnerCompany)
+        .OrderBy(g => g.Key);
+    string company = ViewBag.Company;
 }
 
 <head>
@@ -13,47 +17,60 @@
 </head>
 
 <h2>Projects</h2>
-<div class="row">
-    @foreach (var project in Model)
+@foreach (var group in groupedProjects)
+{
+    if (User.IsInRole("algemeenBeheerder"))
     {
+        <h3>@group.Key</h3>
+    }
 
-        <div class="project-container col-md-4">
-            <div class="card mb-4 shadow-sm @(project.IsActive ? "" : "inactive")" data-project-data="@project.Id">
-                <div class="card-body d-flex flex-column">
-                    <div>
-                        <h5 class="card-title text-center">@project.Name</h5>
-                    </div>
-                    <div class="d-flex justify-content-end">
-                        <label class="switch">
-                            <input class="select-button" type="checkbox" @(project.IsActive ? "checked" : "")/>
-                            <span class="slider round"></span>
-                        </label>
-                    </div>
-                    <div>
-                        <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
-                    </div>
-                    <div class="d-flex justify-content-center">
-                        <a class="btn btn-outline-danger button-padding" data-project-id="@project.Id">
-                            delete <i class="bi bi-trash"></i>
-                        </a>
-                        <a asp-action="UpdateProject" asp-controller="Project" asp-route-projectId="@project.Id" class="btn btn-outline-warning button-padding">
-                            edit <i class="bi bi-pencil-square"></i>
-                        </a>
-                        <a asp-action="ProjectDetails" asp-controller="Project" asp-route-Id="@project.Id" class="btn btn-outline-primary">
-                            select <i class="bi bi-check2-square"></i>
-                        </a>
-                    </div>
+    <div class="row">
+        @foreach (var project in group.OrderBy(p => p.OwnerCompany))
+        {
+            <div class="project-container col-md-4">
+                <div class="card mb-4 shadow-sm @(project.IsActive ? "" : "inactive")" data-project-data="@project.Id">
+                    <div class="card-body d-flex flex-column">
+                        <div>
+                            <h5 class="card-title text-center">@project.Name</h5>
+                        </div>
+                        @if (User.IsInRole("beheerder"))
+                        {
+                            <div class="d-flex justify-content-end">
+                                <label class="switch">
+                                    <input class="select-button" type="checkbox" @(project.IsActive ? "checked" : "")/>
+                                    <span class="slider round"></span>
+                                </label>
+                            </div>
+                        }
+                        <div>
+                            <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
+                        </div>
+                        <div class="d-flex justify-content-center">
+                            @if (User.IsInRole("beheerder"))
+                            {
+                                <a class="btn btn-outline-danger button-padding" data-project-id="@project.Id">
+                                    delete <i class="bi bi-trash"></i>
+                                </a>
+                                <a asp-action="UpdateProject" asp-controller="Project" asp-route-projectId="@project.Id" class="btn btn-outline-warning button-padding">
+                                edit <i class="bi bi-pencil-square"></i>
+                                </a>
+                            }
+                            <a asp-action="ProjectDetails" asp-controller="Project" asp-route-Id="@project.Id" class="btn btn-outline-primary">
+                                select <i class="bi bi-check2-square"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-    }
-</div>
-    <a asp-action="AddProject" asp-controller="Project">
-            <button class="btn btn-outline-success">
-                Add a new Project
-                <i class="bi bi-plus-circle"></i>
-            </button>
-        </a>
-        
-
-    
+        }
+    </div>
+}
+@if (User.IsInRole("beheerder"))
+{
+    <a asp-action="AddProject" asp-controller="Project" asp-route-ownerCompany="@company">
+        <button class="btn btn-outline-success">
+            Add a new Project
+            <i class="bi bi-plus-circle"></i>
+        </button>
+    </a>
+}
