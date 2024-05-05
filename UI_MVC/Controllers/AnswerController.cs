@@ -5,41 +5,47 @@ using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
+
 namespace UI_MVC.Controllers;
 [Route("/Answer")]
 public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IQuestionManager _questionManager;
+    private readonly IParticipantManager _participantManager;
     private readonly ISubThemeManager _subThemeManager;
     private readonly UnitOfWork _unitOfWork;
 
     
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork unitOfWork)
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork unitOfWork, IParticipantManager participantManager)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
         _unitOfWork = unitOfWork;
+        _participantManager = participantManager;
     }
    
     public IActionResult Index()
     {
         return View();
     }
+
     [HttpGet("answerForm/{id}")]
-    public IActionResult AnswerForm(int id)
+    [HttpGet("answerForm/{id:int}")]
+    public IActionResult AnswerForm(int id, string user)
     {
-       var question = _questionManager.GetQuestion(id);
+        var question = _questionManager.GetQuestion(id);
+        ViewBag.User = user;
         return View(question);
     }
-    
-    
+
+
     [HttpPost]
-    public IActionResult AddAnswerToQuestion(int questionId, string answerText)
+    public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user)
     {
         _unitOfWork.StartTransaction();
-        _answerManager.AddAnswerToQuestion(questionId, answerText);
+        _answerManager.AddAnswerToQuestion(questionId, answerText, _participantManager.GetUserById(user));
         _unitOfWork.Commit();
         
         var question = _questionManager.GetQuestion(questionId);
@@ -74,11 +80,12 @@ public class AnswerController : Controller
 
         if (nextQuestion != null)
         {
-            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user = user });
         }
 
-        return RedirectToAction("ThankYou", "Question");
+        return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.Subtheme.Flow.Name});
     }
+
 
     [HttpGet("{questionId:int}")]
     public IActionResult NextQuestion(int questionId)

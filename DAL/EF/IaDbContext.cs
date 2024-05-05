@@ -2,12 +2,14 @@ using System.Diagnostics;
 using System.Diagnostics.Contracts;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
 namespace IA.DAL.EF;
 
-public class IaDbContext : DbContext
+public class IaDbContext : IdentityDbContext<IdentityUser>
 {
     public DbSet<Question> Questions { get; set; }
     public DbSet<Answer> Answers { get; set; }
@@ -18,9 +20,8 @@ public class IaDbContext : DbContext
     public DbSet<Note> Notes { get; set; }
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
-    public DbSet<UserInfo> UserInfo { get; set; }
-    
-
+    public DbSet<Participant> Participants { get; set; }
+    public DbSet<Employee> Employees { get; set; }
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
@@ -81,11 +82,11 @@ public class IaDbContext : DbContext
         
         modelBuilder.Entity<Subtheme>(st =>
         {
-            st.HasKey(subthema => subthema.Id);
+            st.HasKey(subTheme => subTheme.Id);
         });
-        modelBuilder.Entity<UserInfo>(ui =>
+        modelBuilder.Entity<Participant>(pa =>
         {
-            ui.HasKey(userInfo => userInfo.Id);
+            pa.HasKey(participant => participant.Id);
         });
         
         
@@ -113,13 +114,21 @@ public class IaDbContext : DbContext
             .WithMany(a => a.Notes)
             .IsRequired(false);*/
 
-        modelBuilder.Entity<UserInfo>(ui =>
+        modelBuilder.Entity<Participant>(pa =>
         {
-            ui.HasOne(u => u.Flow)
-                .WithMany(f => f.UserInfo)
+            pa.HasOne<Flow>()
+                .WithMany(f => f.Participants)
+                .HasForeignKey(p => p.FlowId)
                 .IsRequired(false)
                 .OnDelete(DeleteBehavior.Cascade);
         });
+
+        modelBuilder.Entity<Participant>(pa =>
+        {
+            pa.OwnsOne(p => p.UserInfo)
+                .WithOwner(ui => ui.Participant);
+        });
+        
         modelBuilder.Entity<Note>()
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
@@ -143,7 +152,14 @@ public class IaDbContext : DbContext
             .WithMany(p => p.Flows)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
+        
+        modelBuilder.Entity<Note>()
+            .HasOne(n => n.Session)
+            .WithMany(se => se.Notes)
+            .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
     }
+
 
     public bool CreateDatabase(bool deleteDb)
     {

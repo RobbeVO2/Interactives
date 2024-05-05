@@ -23,8 +23,10 @@
             <input id="nameInput" value="@Model.Name">
         </td>
         <td>
-            <input id="endDateInput" value="@Model.EndDate">
+            <input id="endDateInput" type="date" value="@(Model.EndDate.HasValue ? Model.EndDate.Value.ToString("yyyy-MM-dd") : string.Empty)">
         </td>
+
+
         <td>
             <input id="descriptionInput" value="@Model.Description">
         </td>

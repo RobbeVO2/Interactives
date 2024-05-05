@@ -10,13 +10,15 @@ public interface IProjectManager
     
     Project GetProjectWithFlows(int id);
     
-    Project AddProject(string name, DateOnly startDate);
+    Project AddProject(string name, DateOnly startDate, string ownerCompany);
     
-    Project AddProject(string name, DateOnly startDate, string description);
+    Project AddProject(string name, DateOnly startDate, string description, string ownerCompany);
     
-    Project AddProject(string name, DateOnly startDate, DateOnly endDate);
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string ownerCompany);
     
-    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description);
+    Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string ownerCompany);
+
+    IQueryable<Project> GetProjectsOfCompany(string company);
     
     void UpdateProject(Project project);
     void UpdateProject(int projectId, string name, string description, DateOnly? endDate);

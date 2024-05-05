@@ -12,6 +12,18 @@ public class ProjectRepository : IProjectRepository
         _context = context;
     }
 
+    public void UpdateProject(int projectId, Project entity)
+    {
+        var existingProject = _context.Projects.Find(projectId);
+
+        if (existingProject != null)
+        {
+            existingProject.Name = entity.Name;
+            existingProject.Description = entity.Description;
+            existingProject.EndDate = entity.EndDate;
+        }
+    }
+    
     public IQueryable<Project> ReadAllProjects()
     {
         return _context.Projects;
@@ -22,19 +34,12 @@ public class ProjectRepository : IProjectRepository
         var project = _context.Projects
             .Include(p => p.Flows)
             .FirstOrDefault(p => p.Id == id);
-
-        if (project != null)
-        {
-            return project;
-        }
-
-
-        return null;
+        return project;
     }
 
     public Project ReadProject(int id)
     {
-        return _context.Projects.SingleOrDefault(p => p.Id == id);
+        return _context.Projects.Find(id);
     }
 
     public Project CreateProject(Project entity)
@@ -75,21 +80,15 @@ public class ProjectRepository : IProjectRepository
         project.IsActive = status;
     }
 
-    public void UpdateProject(int projectId, Project entity)
-    {
-        var existingProject = _context.Projects.Find(projectId);
-
-        if (existingProject != null)
-        {
-            existingProject.Name = entity.Name;
-            existingProject.Description = entity.Description;
-            existingProject.EndDate = entity.EndDate;
-        }
-    }
-
     public void DeleteProject(int id)
     {
         var project = ReadProject(id);
         _context.Projects.Remove(project);
     }
+
+    public IQueryable<Project> ReadProjectsOfCompany(string company)
+    {
+        return _context.Projects.Where(p => p.OwnerCompany == company);
+    }
+
 }

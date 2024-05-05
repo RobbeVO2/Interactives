@@ -10,21 +10,34 @@ public class ProjectController : Controller
 {
     private readonly IProjectManager _projectManager;
     private readonly IFlowManager _flowManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _uow;
 
-    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, UnitOfWork uow)
+    public ProjectController(IProjectManager projectManager, IFlowManager flowManager, UnitOfWork uow, IEmployeeManager employeeManager)
     {
         _projectManager = projectManager;
         _flowManager = flowManager;
         _uow = uow;
+        _employeeManager = employeeManager;
     }
 
     // GET
     [HttpGet]
     public IActionResult Index()
     {
-        var projects = _projectManager.GetAllProjects();
-        return View(projects);
+        var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        IQueryable<IA.Domain.Project> platformProjects;
+        if (User.IsInRole("algemeenBeheerder"))
+        {
+            platformProjects = _projectManager.GetAllProjects();
+        }
+        else
+        {
+            platformProjects = _projectManager.GetProjectsOfCompany(currentUserCompany);
+        }
+        ViewBag.Company = currentUserCompany;
+        return View(platformProjects);
+
     }
 
     [HttpGet]
@@ -40,13 +53,14 @@ public class ProjectController : Controller
     }
 
     [HttpGet]
-    public IActionResult AddProject()
+    public IActionResult AddProject(string ownerCompany)
     {
+        ViewBag.OwnerCompany = ownerCompany;
         return View();
     }
 
     [HttpPost]
-    public IActionResult AddProject(ProjectViewModel projectViewModel)
+    public IActionResult AddProject(ProjectViewModel projectViewModel, string ownerCompany)
     {
         if (!ModelState.IsValid || !Validator.TryValidateObject(projectViewModel,
                 new ValidationContext(projectViewModel), new List<ValidationResult>()))
@@ -56,7 +70,7 @@ public class ProjectController : Controller
 
         _uow.StartTransaction();
         var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate,
-            projectViewModel.Description);
+            projectViewModel.Description, ownerCompany);
         _uow.Commit();
 
         return RedirectToAction(nameof(Index), "Project");
@@ -90,7 +104,9 @@ public class ProjectController : Controller
     [HttpGet]
     public IActionResult UpdateProject(int projectId)
     {
+        _uow.StartTransaction();
         var project = _projectManager.GetProject(projectId);
+        _uow.Commit();
         if (project == null)
         {
             return NotFound();

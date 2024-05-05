@@ -3,10 +3,10 @@
 
     if (updateButton) {
         updateButton.addEventListener('click', async () => {
-            const projectIdElement = document.querySelector('#projectId') as HTMLElement;
-            const nameInput = document.querySelector('#nameInput') as HTMLInputElement;
-            const endDateInput = document.querySelector('#endDateInput') as HTMLInputElement;
-            const descriptionInput = document.querySelector('#descriptionInput') as HTMLInputElement;
+            const projectIdElement = document.getElementById('projectId') as HTMLElement;
+            const nameInput = document.getElementById('nameInput') as HTMLInputElement;
+            const endDateInput = document.getElementById('endDateInput') as HTMLInputElement;
+            const descriptionInput = document.getElementById('descriptionInput') as HTMLInputElement;
 
             if (!projectIdElement) {
                 console.error("Project ID element not found");
@@ -14,11 +14,9 @@
             }
 
             const projectId = parseInt(projectIdElement.innerText.trim());
-            const endDate = parseDate(endDateInput.value);
-
             const updateProjectDto = {
                 Name: nameInput.value,
-                EndDate: endDate,
+                EndDate: endDateInput.value || null,  
                 Description: descriptionInput.value
             };
 
@@ -27,7 +25,7 @@
     }
 });
 
-async function updateProject(projectId: number, updateProjectDto: { Name: string; EndDate: string; Description: string; }) {
+async function updateProject(projectId: number, updateProjectDto: { Name: string; EndDate: string | null; Description: string; }) {
     try {
         const response = await fetch(`/api/Projects/${projectId}`, {
             method: "PUT",
@@ -43,19 +41,10 @@ async function updateProject(projectId: number, updateProjectDto: { Name: string
             window.location.reload();
         } else {
             console.error("Failed to update project");
+            const errorData = await response.json();
+            console.error("Error details:", errorData);
         }
-    } catch (error) {
+    } catch ( error) {
         console.error("Error updating project:", error);
     }
-}
-
-function parseDate(dateString: string) {
-    // Split the input date string by '-', '/', or '.' to handle different formats
-    const parts = dateString.split(/[-\/.]/);
-    // Extract the year, month, and day
-    const year = parts[2];
-    const month = parts[1];
-    const day = parts[0];
-    // Format the date as 'yyyy-mm-dd' to ensure consistency
-    return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`;
 }
