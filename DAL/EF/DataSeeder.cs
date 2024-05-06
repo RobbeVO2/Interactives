@@ -120,13 +120,13 @@ public static class DataSeeder
         var q13 = new OpenQuestion()
         {
             Content = "Waren er nog andere suggesties van Bier die niet in de vorige lijst stonden?"};
-        var q14 = new OpenQuestion()
+        var q14 = new MultipleChoiceQuestion()
         {
             Content = "Welke Warme snacks willen jullie hebben?"};
         var q15 = new OpenQuestion()
         {
             Content = "Welke energy bars willen jullie hebben?"};
-        var q16 = new MultipleChoiceQuestion()
+        var q16 = new OpenQuestion()
         {
             Content = "Welke koffies willen jullie hebben?"};
         var q17 = new OpenQuestion()
@@ -135,7 +135,7 @@ public static class DataSeeder
         var q18 = new RangeQuestion()
         {
             Content = "Hoe belangrijk is het dat er een aparte ruimte voorzien moet worden om tot rust te komen"};
-        var q19 = new SingleChoiceQuestion()
+        var q19 = new RangeQuestion()
         {
             Content = "Willen jullie een mooi uitzicht hebben in de chill ruimte"};
         var q20 = new SingleChoiceQuestion()
@@ -143,19 +143,47 @@ public static class DataSeeder
             Content = "Naar welke campus moet jij het vaakst transporteren vanuit de Groenplaats"};
         var q21 = new SingleChoiceQuestion()
         {
-            Content = "Welke service van de lijn lijkt jouw het makkelijkst"};
+            Content = "Welke service van de lijn lijkt jouw het makkelijkst? (vaste lijnen voorzien voor enkel studenten)"};
+        
         var o40 = new Option { Text = "Maes" };
         var o41 = new Option { Text = "Jupiler" };
         var o42 = new Option { Text = "Stella" };
         var o43 = new Option { Text = "Heineken" };
         var o44 = new Option { Text = "Duvel" };
         var o45 = new Option { Text = "Hoegaarden" };
+        q12.Option = new[] { o40, o41, o42, o43, o44, o45 };
         
         var o46 = new Option { Text = "Burgers" };
         var o47 = new Option { Text = "Hot Dogs" };
         var o48 = new Option { Text = "Croques" };
         var o49 = new Option { Text = "Spaghetti" };
+        q14.Option = new[] { o46, o47, o48, o49 };
         
+        var o50 = new Option { Text = "Helemaal niet belangrijk" };
+        var o51 = new Option { Text = "niet belangrijk" };
+        var o52 = new Option { Text = "gemiddeld" };
+        var o53 = new Option { Text = "wel belangrijk" };
+        var o54 = new Option { Text = "Heel belangrijk" };
+        q18.Option = new[] { o50, o51, o52, o53, o54 };
+
+        var o55 = new Option { Text = "Ja" };
+        var o56 = new Option { Text = "Geen prioriteit, maar zou fijn zijn" };
+        var o57 = new Option { Text = "Hoeft niet" };
+        q19.Option = new[] { o55, o56, o57 };
+        
+        var o58 = new Option { Text = "Hoboken"};
+        var o59 = new Option { Text = "Niel"};
+        var o60 = new Option { Text = "Pothoek"};
+        var o61 = new Option { Text = "Sint-Jozef"};
+        var o62 = new Option { Text = "Stadswaag (+ Sint Lucas)"};
+        var o63 = new Option { Text = "Zuid"};
+        q20.Option = new[] { o58, o59, o60, o61, o62, o63 };
+        
+        var o64 = new Option { Text = "Bus"};
+        var o65 = new Option { Text = "Tram"};
+        var o66 = new Option { Text = "Shuttlebus"};
+        var o67 = new Option { Text = "(pre-)metro"};
+        q21.Option = new[] { o64, o65, o66, o67 };
         
         var o6 = new Option { Text = "CD&V" };
         var o7 = new Option { Text = "N-VA" };
@@ -180,7 +208,16 @@ public static class DataSeeder
         q9.QuestionOrderPlacement = 9;
         q10.QuestionOrderPlacement = 10;
         q11.QuestionOrderPlacement = 11;
-
+        q12.QuestionOrderPlacement = 12;
+        q13.QuestionOrderPlacement = 13;
+        q14.QuestionOrderPlacement = 14;
+        q15.QuestionOrderPlacement = 15;
+        q16.QuestionOrderPlacement = 16;
+        q17.QuestionOrderPlacement = 17;
+        q18.QuestionOrderPlacement = 18;
+        q19.QuestionOrderPlacement = 19;
+        q20.QuestionOrderPlacement = 20;
+        q21.QuestionOrderPlacement = 21;
         
 
         var an1 = new Answer { Content = "Goed" };
@@ -189,7 +226,10 @@ public static class DataSeeder
 
         var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
         var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
-        dbContext.Flows.AddRange(fl1, fl2);
+        var fl3 = new Flow { Name = "Menu", FlowType = FlowType.Circular };
+        var fl4 = new Flow { Name = "Studentenwensen", FlowType = FlowType.Linear };
+        var fl5 = new Flow { Name = "connecties en transport mogelijkheden", FlowType = FlowType.Linear };
+        dbContext.Flows.AddRange(fl1, fl2, fl3, fl4, fl5);
         dbContext.SaveChanges();
 
         
@@ -235,6 +275,21 @@ public static class DataSeeder
         {
             fl2
         };
+        
+        pr3.Flows = new List<Flow>
+        {
+            fl3
+        };
+
+        pr4.Flows = new List<Flow>
+        {
+            fl4
+        };
+        
+        pr5.Flows = new List<Flow>
+        {
+            fl5
+        };
 
         fl1.Project = pr1;
         fl1.Subthemes = new List<Subtheme>
@@ -257,6 +312,27 @@ public static class DataSeeder
         {
             se2
         };
+        
+        fl3.Project = pr3;
+        fl3.Subthemes = new List<Subtheme>
+        {
+            su5,
+            su6
+        };
+
+        fl4.Project = pr4;
+        fl4.Subthemes = new List<Subtheme>
+        {
+            su7,
+            su8
+        };
+
+        fl5.Project = pr5;
+        fl5.Subthemes = new List<Subtheme>
+        {
+            su9,
+            su10
+        };
 
         su1.Flow = fl1;
         su1.Questions = new List<Question>
@@ -276,6 +352,13 @@ public static class DataSeeder
         su3.Questions = new List<Question>
         {
             q5
+        };
+        
+        su5.Flow = fl5;
+        su5.Questions = new List<Question>
+        {
+            q12,
+            q13
         };
 
         q1.Subtheme = su1;
@@ -306,10 +389,10 @@ public static class DataSeeder
         se1.Flow = fl1;
         se2.Flow = fl2;
         
-        dbContext.Projects.AddRange(pr1, pr2);
-        dbContext.Subthemes.AddRange(su1, su2, su3, su4);
-        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27, o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39);
+        dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
+        dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
+        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27, o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48, o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67);
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
