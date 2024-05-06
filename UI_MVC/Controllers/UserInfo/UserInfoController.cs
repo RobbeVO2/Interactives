@@ -37,6 +37,10 @@ public class UserInfoController : Controller
         {
             flows = _flowManager.GetAllFlows();
         }
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            flows = _flowManager.GetAllFlows();
+        }
         if (flows == null || !flows.Any())
         {
             return NoContent();
