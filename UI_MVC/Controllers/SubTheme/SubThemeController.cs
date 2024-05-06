@@ -14,7 +14,7 @@ public class SubThemeController : Controller
     private readonly UnitOfWork _uow;
     private readonly IParticipantManager _umgr;
     private readonly ISessionManager _sessionManager;
-
+//test123
     
     public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, IParticipantManager umgr, ISessionManager sessionManager)
     {
@@ -29,16 +29,24 @@ public class SubThemeController : Controller
     public IActionResult ChooseFlowAndStartSessionAndDisplaySubThemes(int flowId)
     {
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        _uow.StartTransaction();
+        _sessionManager.AddSession(flowId);
         if (flow.FlowType == FlowType.Linear)
         {
-            _uow.StartTransaction();
             var user = _umgr.AddDummyUser(flow.Id);
-            _sessionManager.AddSession(flowId);
-            _uow.Commit();
             ViewBag.User = user.Id.ToString();
         }
+        _uow.Commit();
         return View(flow);
     }
+    
+    [HttpGet]
+    public IActionResult SubThemesOfFlow(int flowId)
+    {
+        var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
+        return View(flow);
+    }
+
 
     [HttpGet]
     public IActionResult EditSubTheme(int id)

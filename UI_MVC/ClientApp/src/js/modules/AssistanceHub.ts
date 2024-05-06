@@ -47,8 +47,9 @@ document.addEventListener("DOMContentLoaded", function() {
                 const changeFlowBtn = document.getElementById("changeFlowBtn");
                 if (changeFlowBtn) {
                     changeFlowBtn.addEventListener("click", async function() {
-                        const flowId = document.getElementById("flowId")?.textContent || "defaultFlowId";
-                        const url = `/Project/ProjectDetails/${flowId}`;
+                        const projectIdElement = document.querySelector("p[data-project-id]");
+                        const projectId = projectIdElement ? projectIdElement.getAttribute("data-project-id") : null;
+                        const url = `/Project/ProjectDetails/${projectId}`;
                         await connection.invoke("RequestRedirectToFlowIndex", sessionId, url);
                         location.reload();
                     });
@@ -56,11 +57,9 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 const goToProjectIndexBtn = document.getElementById("goToProjectIndexBtn");
                 if (goToProjectIndexBtn) {
-                    goToProjectIndexBtn.addEventListener("click", function() {
-                        const projectIdElement = document.querySelector("p[data-project-id]");
-                        const projectId = projectIdElement ? projectIdElement.getAttribute("data-project-id") : null;
+                    goToProjectIndexBtn.addEventListener("click", async function () {
                         const url = `/Project/index`;
-                        connection.invoke("RequestRedirectToProjectIndex", sessionId, url);
+                        await connection.invoke("RequestRedirectToProjectIndex", sessionId, url);
                         location.reload();
                     });
                 }

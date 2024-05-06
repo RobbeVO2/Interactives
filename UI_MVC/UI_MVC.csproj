@@ -174,7 +174,6 @@
     <ItemGroup>
       <Folder Include="Controllers\QrCode\" />
       <Folder Include="Views\Code\" />
-      <Folder Include="wwwroot\dist\" />
     </ItemGroup>
 
     <ItemGroup>
@@ -222,6 +221,8 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js.map" />
     </ItemGroup>
 
 

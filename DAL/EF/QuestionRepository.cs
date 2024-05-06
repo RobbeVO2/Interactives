@@ -73,7 +73,6 @@ public class QuestionRepository : IQuestionRepository
     public Question CreateQuestion(Question question)
     {
         var dbQuestion = _context.Questions.Add(question);
-        _context.SaveChanges();
         return dbQuestion.Entity;
     }
     
