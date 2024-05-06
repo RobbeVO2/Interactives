@@ -21,7 +21,7 @@ module.exports = {
         artificieel: './src/js/entrypoints/artificieel.js',
         circulair: './src/js/entrypoints/circulair.js',
         assistanceHub: './src/js/entrypoints/assistancehub.js',
-        
+        nextQuestion: './src/js/entrypoints/Answer/nextQuestion.js',
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames

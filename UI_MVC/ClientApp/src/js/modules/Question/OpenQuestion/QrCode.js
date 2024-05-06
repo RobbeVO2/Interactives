@@ -1,8 +1,8 @@
 ﻿document.addEventListener("DOMContentLoaded", function () {
     const img = document.getElementById("qrImg");
     const questionId = img.dataset.questionId;
-    GenerateCode(questionId); 
-    
+    GenerateCode(questionId);
+
     function GenerateCode(questionId) {
         let initialLocation = window.location.href;
         const parts = initialLocation.split('/');
@@ -16,3 +16,4 @@
         })
     }
 })
+

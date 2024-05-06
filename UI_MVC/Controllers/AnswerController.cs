@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Formats.Asn1;
 using IA.BL;
 using IA.DAL;
 using IA.Domain.Question;
@@ -115,11 +116,6 @@ public class AnswerController : Controller
             }
         }
 
-        if (nextQuestion != null)
-        {
-            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id });
-        }
-
-        return RedirectToAction("ThankYou", "Question");
+        return nextQuestion != null ? RedirectToAction("Question", "Question", new { id = nextQuestion.Id }) : RedirectToAction("ThankYou", "Question");
     }
 }
