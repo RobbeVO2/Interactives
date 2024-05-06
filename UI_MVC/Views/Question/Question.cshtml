@@ -14,7 +14,6 @@
 @{
     switch (Model.Type)
     {
-       
         case Type.Range:
             @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
@@ -34,6 +33,9 @@
 
 
 }
+<form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" asp-route-user="@ViewBag.User" method="post">
+    <button class="button" type="submit">Overslaan</button>
+</form>
 
 <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
 
@@ -42,15 +44,15 @@
         info about the subtheme: @Model.Subtheme.Title
         <span class="icon">^</span>
     </summary>
-   
-     @if(Model.Subtheme.Description != null)
-     {
-         <p>@Model.Subtheme.Description</p>
-     }
-     else
-     {
-         <p>No description available</p>
-     }
+
+    @if (Model.Subtheme.Description != null)
+    {
+        <p>@Model.Subtheme.Description</p>
+    }
+    else
+    {
+        <p>No description available</p>
+    }
 </details>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
 <script src="/dist/rangeQuestion.entry.js"></script>
