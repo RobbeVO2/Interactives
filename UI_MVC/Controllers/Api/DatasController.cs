@@ -2,7 +2,7 @@
 using System.Linq;
 using Microsoft.EntityFrameworkCore;
 using IA.DAL.EF;
-using Type = IA.Domain.Question.Type; // Zorg dat dit het correcte pad naar je DbContext is
+using Type = IA.Domain.Question.Type; 
 
 namespace UI_MVC.Controllers.Api;
 
@@ -19,10 +19,8 @@ public class DataController : ControllerBase
     [HttpGet("questions")]
     public IActionResult GetQuestions()
     {
-       // var questions = _context.Questions.ToList();
-      
        var questions = _context.Questions
-            .Where(q => q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice)
+            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
             .ToList();
 
         if (!questions.Any()) {
