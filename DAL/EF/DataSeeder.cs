@@ -218,10 +218,6 @@ public static class DataSeeder
         q19.QuestionOrderPlacement = 19;
         q20.QuestionOrderPlacement = 20;
         q21.QuestionOrderPlacement = 21;
-        
-
-        var an1 = new Answer { Content = "Goed" };
-        var an2 = new Answer { Content = "Slecht" };
 
 
         var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
@@ -303,19 +299,14 @@ public static class DataSeeder
         q20.Subtheme = su9;
         q21.Subtheme = su10;
         
-        an1.Question = q4;
-        an2.Question = q4;
-        
         dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21);
         dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27, o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48, o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67);
 
-        dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9);
-
-
+        
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();
     }
