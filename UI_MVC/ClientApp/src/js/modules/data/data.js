@@ -2,8 +2,8 @@
 
 let charts = {};
 
-async function loadAndDisplaySummary(questionId) {
-    const canvasId = createCanvasElement(questionId);
+async function loadAndDisplaySummary(questionId, questionText) {
+    const canvasId = createCanvasElement(questionId, questionText);
 
     try {
         const response = await fetch(`/api/Data/${questionId}`);
@@ -17,25 +17,9 @@ async function loadAndDisplaySummary(questionId) {
             return;
         }
 
-        // De logica voor het verwerken van de data is goed zoals het is.
         let counts = {};
-        // Binnen loadAndDisplaySummary:
         summaryData.forEach(item => {
-            // Eerst controleren we of de response niet null is
-            if (!item.response) {
-                console.log(`Skipping item with questionId ${questionId} due to null response.`);
-                return; // Sla dit item over en ga verder met de volgende
-            }
-
-            let responses;
-            if (item.response.includes(',')) {
-                // Als er een komma is, splits de string in een array van antwoorden
-                responses = item.response.split(',');
-            } else {
-                // Anders, maak een array met het enkele antwoord
-                responses = [item.response];
-            }
-
+            let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
                 counts[response] = (counts[response] || 0) + 1;
             });
@@ -44,12 +28,7 @@ async function loadAndDisplaySummary(questionId) {
         const labels = Object.keys(counts);
         const data = Object.values(counts);
 
-        // Nu hebben we onze labels en data voor de grafiek.
-        console.log('Labels:', labels);
-        console.log('Data:', data);
-
         const ctx = document.getElementById(canvasId).getContext('2d');
-
         if (charts[canvasId]) {
             charts[canvasId].destroy();
         }
@@ -95,6 +74,8 @@ async function loadAndDisplaySummary(questionId) {
     }
 }
 
+let loadedQuestions = new Set();
+
 export async function loadAndDisplayAllQuestions() {
     try {
         const response = await fetch(`/api/Data/questions`);
@@ -104,15 +85,10 @@ export async function loadAndDisplayAllQuestions() {
         const questions = await response.json();
 
         questions.forEach(question => {
-            console.log('Question:', question);
-            if (question.type === 0 || question.type === 2 || question.type === 3) {
-                
-                const canvasId = `answersChart-${question.id}`;
-                const canvasElement = document.createElement('canvas');
-                
-                canvasElement.id = canvasId;
-                document.body.appendChild(canvasElement);
-                loadAndDisplaySummary(question.id, canvasId);
+            if (!loadedQuestions.has(question.id) && (question.type === 0 || question.type === 2 || question.type === 3)) {
+                loadedQuestions.add(question.id);
+                console.log('Loading question:', question.id, question.content);
+                loadAndDisplaySummary(question.id, question.content);
             }
         });
     } catch (error) {
@@ -120,18 +96,36 @@ export async function loadAndDisplayAllQuestions() {
     }
 }
 
-function createCanvasElement(questionId) {
+
+function createCanvasElement(questionId, questionText) {
     const canvasId = `answersChart-${questionId}`;
-    const canvasElement = document.createElement('canvas');
-    canvasElement.id = canvasId;
-    canvasElement.width = 400;
-    canvasElement.height = 400;
-    
-    const columnnDiv = document.createElement('div');
-    columnnDiv.className = 'col';
-    columnnDiv.appendChild(canvasElement);
-    document.getElementById('chartsContainer').querySelector('.row').appendChild(columnnDiv);
+
+    // Create the column div to hold the canvas and the question text
+    const columnDiv = document.createElement('div');
+    columnDiv.className = 'col';
+
+    // Create the canvas element for the chart
+    const canvas = document.createElement('canvas');
+    canvas.id = canvasId;
+    canvas.width = 400;
+    canvas.height = 400;
+    columnDiv.appendChild(canvas);
+
+    // Create a paragraph element to hold the question text
+    const questionParagraph = document.createElement('p');
+    questionParagraph.textContent = questionText;
+    columnDiv.appendChild(questionParagraph);
+
+    // Append the column div to the charts container
+    const chartsContainer = document.getElementById('chartsContainer');
+    if (chartsContainer) {
+        chartsContainer.appendChild(columnDiv);
+    } else {
+        console.error('chartsContainer not found');
+    }
+
     return canvasId;
 }
+
 
 document.addEventListener('DOMContentLoaded', loadAndDisplayAllQuestions);
