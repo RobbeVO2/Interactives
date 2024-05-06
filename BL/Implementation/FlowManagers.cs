@@ -70,4 +70,9 @@ public class FlowManager : IFlowManager
     {
         return _flowRepository.ReadFlowWithSubThemesAndQuestions(id);
     }
+
+    public IQueryable<Flow> GetFlowsOfCompany(string company)
+    {
+        return _flowRepository.ReadFlowsOfCompany(company);
+    }
 }

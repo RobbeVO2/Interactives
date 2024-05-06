@@ -19,4 +19,5 @@ public interface IFlowManager
     
     public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
+    public IQueryable<Flow> GetFlowsOfCompany(string company);
 }

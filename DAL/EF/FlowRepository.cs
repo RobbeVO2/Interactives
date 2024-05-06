@@ -67,4 +67,10 @@ public class FlowRepository : IFlowRepository
     {
         return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
     }
+
+    public IQueryable<Flow> ReadFlowsOfCompany(string company)
+    {
+        return _context.Flows
+            .Where(f => f.Project.OwnerCompany == company);
+    }
 }
