@@ -17,7 +17,12 @@ public class DataController : Controller
 
     public IActionResult DataAnalysis()
     {
-        var data = _context.Answers.Include(a => a.Question).ToList();
-        return View(data); // Dit gebruikt de View methode van de Controller klasse
+        // Ensuring that the subtheme data is eagerly loaded with questions
+        var data = _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme) // Assuming Subtheme is a navigation property in Question
+            .ToList();
+        return View(data);
     }
+
 }

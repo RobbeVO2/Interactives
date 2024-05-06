@@ -1,4 +1,5 @@
-﻿@model System.Collections.Generic.List<IA.Domain.Answer>
+﻿@using IA.Domain
+@model System.Collections.Generic.List<IA.Domain.Answer>
 
 @{
     ViewBag.Title = "Data Analysis";
@@ -12,6 +13,7 @@
     <tr>
         <th>Question</th>
         <th>Answer</th>
+        <th>Subthemes</th>
     </tr>
     </thead>
     <tbody>
@@ -20,6 +22,7 @@
         <tr>
             <td>@answer.Question.Content</td>
             <td>@answer.Content</td>
+            <td>@answer.Question.Subtheme.Title</td>
         </tr>
     }
     </tbody>
