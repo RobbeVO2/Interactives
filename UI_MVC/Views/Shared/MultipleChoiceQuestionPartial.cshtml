@@ -27,27 +27,27 @@
     {
         <div id="timer">30 seconden over</div>
         <div id="pauseText"></div>
+        <div id="TogglePauseButtonContainer">
+            <button id="TogglePauseButton" type="button">Pauzeer</button>
+        </div>
     }
 }
 
-<div id="TogglePauseButtonContainer" style="display: none">
-    <button id="TogglePauseButton" type="button">Pauzeer</button>
-</div>
-
+<script src="~/dist/circulair.entry.js" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
 var countdown = 30;
 var timerId;
 
-function startTimer() {
+/*function startTimer() {
     timerId = setInterval(function() {
                 countdown--;
                 document.getElementById('timer').innerText = countdown + " seconden over";
     
                 if (countdown <= 0) {
                     clearInterval(timerId);
-                    document.getElementById('MultipleChoiceForm').submit();
+                    NextQuestion(@Model.Item1.Id);
                 }
             }, 1000);
     }
@@ -70,7 +70,7 @@ function startTimer() {
             startTimer();
             this.classList.remove("clicked");
         }
-    });
+    });*/
 
     document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
         event.preventDefault();

@@ -1,8 +1,12 @@
-﻿document.addEventListener('DOMContentLoaded', () => {
+﻿import {NextQuestion} from "../Answer/NextQuestion";
+
+document.addEventListener('DOMContentLoaded', () => {
     let remainingTime = 30;
     const timerElement = document.getElementById('timer');
     const pauseButton = document.getElementById('TogglePauseButton');
     const questionForm = document.getElementById('QuestionForm');
+    const questionIdInput = document.querySelector('input[name="questionId"]'); // Get the hidden input with name "questionId"
+    const questionId = questionIdInput.value;
     let isPaused = false;
 
     function updateTimer() {
@@ -12,7 +16,7 @@
 
             if (remainingTime <= 0) {
                 clearInterval(timerInterval);
-                questionForm.submit(); // Trigger de form submission
+                NextQuestion(questionId); // Trigger de form submission
             }
         }
     }
