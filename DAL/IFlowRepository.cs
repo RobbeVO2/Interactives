@@ -15,4 +15,5 @@ public interface IFlowRepository
 
     public void DeleteFlow(int id);
     public Flow ReadFlowWithSubThemesAndQuestions(int id);
+    IQueryable<Flow> ReadFlowsOfCompany(string company);
 }

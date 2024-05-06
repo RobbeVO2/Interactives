@@ -244,12 +244,7 @@ public static class DataSeeder
         var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3};
         var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4};
         var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5};
-
-
-        var se1 = new Session
-            { StartTime = new DateTime(2024, 3, 22, 11, 0, 0), EndTime = new DateTime(2024, 3, 22, 11, 10, 17) };
-        var se2 = new Session { StartTime = new DateTime(2024, 6, 26, 14, 0, 0) };
-
+        
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
         var begeleider = dbContext.Users.Find("begeleiderId");
@@ -257,6 +252,8 @@ public static class DataSeeder
         var bob = dbContext.Users.Find("bobId");
         var bert = dbContext.Users.Find("bertId");
         var berent = dbContext.Users.Find("berentId");
+        var robbe = dbContext.Users.Find("robbeId");
+        var jens = dbContext.Users.Find("jensId");
         var e1 = new Employee { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName};
         var e2 = new Employee { Company = "interactives", Email = beheerder?.Email, PhoneNumber = beheerder?.Email, UserName = beheerder?.UserName};
         var e3 = new Employee { Company = "interactives", Email = begeleider?.Email, PhoneNumber = begeleider?.Email, UserName = begeleider?.UserName};
@@ -264,117 +261,30 @@ public static class DataSeeder
         var e5 = new Employee { Company = "Karel De Grote", Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName};
         var e6 = new Employee { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName};
         var e7 = new Employee { Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName};
-
-
-        pr1.Flows = new List<Flow>
-        {
-            fl1
-        };
-
-        pr2.Flows = new List<Flow>
-        {
-            fl2
-        };
-        
-        pr3.Flows = new List<Flow>
-        {
-            fl3
-        };
-
-        pr4.Flows = new List<Flow>
-        {
-            fl4
-        };
-        
-        pr5.Flows = new List<Flow>
-        {
-            fl5
-        };
+        var e8 = new Employee { Company = "KVMechelen", Email = robbe?.Email, PhoneNumber = robbe?.PhoneNumber, UserName = robbe?.UserName};
+        var e9 = new Employee { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName};
 
         fl1.Project = pr1;
-        fl1.Subthemes = new List<Subtheme>
-        {
-            su1
-        };
-        fl1.Sessions = new List<Session>
-        {
-            se1
-        };
-
         fl2.Project = pr2;
-        fl2.Subthemes = new List<Subtheme>
-        {
-            su2,
-            su3, 
-            su4
-        };
-        fl2.Sessions = new List<Session>
-        {
-            se2
-        };
-        
         fl3.Project = pr3;
-        fl3.Subthemes = new List<Subtheme>
-        {
-            su5,
-            su6
-        };
-
         fl4.Project = pr4;
-        fl4.Subthemes = new List<Subtheme>
-        {
-            su7,
-            su8
-        };
-
         fl5.Project = pr5;
-        fl5.Subthemes = new List<Subtheme>
-        {
-            su9,
-            su10
-        };
 
         su1.Flow = fl1;
-        su1.Questions = new List<Question>
-        {
-            q1,
-            q2,
-            q3
-        };
-
         su2.Flow = fl2;
-        su2.Questions = new List<Question>
-        {
-            q4
-        };
-
         su3.Flow = fl2;
-        su3.Questions = new List<Question>
-        {
-            q5
-        };
+        su4.Flow = fl2;
+        su5.Flow = fl3;
+        su6.Flow = fl3;
+        su7.Flow = fl4;
+        su8.Flow = fl4;
+        su9.Flow = fl5;
+        su10.Flow = fl5;
         
-        su5.Flow = fl5;
-        su5.Questions = new List<Question>
-        {
-            q12,
-            q13
-        };
-
         q1.Subtheme = su1;
-        
-
         q2.Subtheme = su1;
-
         q3.Subtheme = su1;
-
         q4.Subtheme = su2;
-        q4.Answers = new List<Answer>
-        {
-            an1,
-            an2
-        };
-
         q5.Subtheme = su3;
         q6.Subtheme = su4;
         q7.Subtheme = su4;
@@ -382,12 +292,19 @@ public static class DataSeeder
         q9.Subtheme = su4;
         q10.Subtheme = su4;
         q11.Subtheme = su4;
+        q12.Subtheme = su5;
+        q13.Subtheme = su5;
+        q14.Subtheme = su6;
+        q15.Subtheme = su6;
+        q16.Subtheme = su7;
+        q17.Subtheme = su7;
+        q18.Subtheme = su8;
+        q19.Subtheme = su8;
+        q20.Subtheme = su9;
+        q21.Subtheme = su10;
         
         an1.Question = q4;
         an2.Question = q4;
-
-        se1.Flow = fl1;
-        se2.Flow = fl2;
         
         dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
@@ -396,8 +313,7 @@ public static class DataSeeder
 
         dbContext.Answers.AddRange(an1, an2);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
-        dbContext.Sessions.AddRange(se1, se2);
-        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7);
+        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9);
 
 
         dbContext.SaveChanges();

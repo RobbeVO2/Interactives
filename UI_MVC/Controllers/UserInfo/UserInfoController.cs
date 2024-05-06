@@ -13,20 +13,30 @@ public class UserInfoController : Controller
     private readonly IUserInfoManager _userInfoManager;
     private readonly IFlowManager _flowManager;
     private readonly IParticipantManager _participantManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _uow;
 
-    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager, UnitOfWork uow)
+    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager, UnitOfWork uow, IEmployeeManager employeeManager)
     {
         _userInfoManager = userInfoManager;
         _flowManager = flowManager;
         _participantManager = participantManager;
         _uow = uow;
+        _employeeManager = employeeManager;
     }
 
     [HttpGet]
     public IActionResult AddUserInfo(string redirectedFlow, string user)
     {
-        var flows = _flowManager.GetAllFlows();
+        IQueryable<IA.Domain.Flow> flows;
+        if (User.Identity?.IsAuthenticated ?? false)
+        {
+            flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name).Company);
+        }
+        else
+        {
+            flows = _flowManager.GetAllFlows();
+        }
         if (flows == null || !flows.Any())
         {
             return NoContent();

@@ -162,6 +162,22 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(berent, "Berent1!").Wait();
     userManager.AddToRoleAsync(berent, userRole).Wait();
+    
+    var robbe = new IdentityUser("Robbe@KVMechelen.be")
+    {
+        Id = "robbeId",
+        Email = "Robbe@KVMechelen.be"
+    };
+    userManager.CreateAsync(robbe, "Robbe1!").Wait();
+    userManager.AddToRoleAsync(robbe, begeleiderRole).Wait();
+    
+    var jens = new IdentityUser("Jens@KVMechelen.be")
+    {
+        Id = "jensId",
+        Email = "Jens@KVMechelen.be"
+    };
+    userManager.CreateAsync(jens, "Jens1!").Wait();
+    userManager.AddToRoleAsync(jens, beheerderRole).Wait();
 }
 
 

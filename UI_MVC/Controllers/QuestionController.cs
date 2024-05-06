@@ -38,9 +38,10 @@ public class QuestionController : Controller
         return View(question);
     }
 
-    public IActionResult ThankYou(string user)
+    public IActionResult ThankYou(string user, string redirectedFlow)
     {
         ViewBag.User = user;
+        ViewBag.redirectedFlow = redirectedFlow;
         return View();
     }
 
