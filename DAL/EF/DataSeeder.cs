@@ -42,7 +42,7 @@ public static class DataSeeder
         };
 
 
-        var su1 = new Subtheme { Title = "TestThema", Description = "Test thema voor devs" };
+        var su1 = new Subtheme { Title = "Technologie en stemmen", Description = "geef je mening over technologie en je mening voor je stem tijdens de verkiezingen."};
         var su2 = new Subtheme
             { Title = "Milieu", Description = "Alle informatie van belang van milieubewustheid tot eigen input" };
         var su3 = new Subtheme { Title = "Technologie" };
