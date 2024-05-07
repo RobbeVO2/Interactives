@@ -3,6 +3,7 @@ using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using UI_MVC;
@@ -26,6 +27,7 @@ else
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
         optionsBuilder.UseNpgsql(connectionstring));
 }
+builder.Services.AddDataProtection().PersistKeysToDbContext<IaDbContext>();
 
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
