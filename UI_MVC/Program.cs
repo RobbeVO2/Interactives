@@ -22,9 +22,11 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Developmen
 }
 else
 {
-    Console.WriteLine(connectionstring);
+    // Console.WriteLine(connectionstring);
+    // builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+    //     optionsBuilder.UseNpgsql(connectionstring));
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-        optionsBuilder.UseNpgsql(connectionstring));
+        optionsBuilder.UseSqlite("Data Source=LocalDB.sqlite"));
 }
 
 builder.Services.AddScoped<UnitOfWork>();
@@ -85,7 +87,10 @@ AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 using (IServiceScope scope = app.Services.CreateScope())
 {
     IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
-    dbContext.Database.EnsureDeleted();
+    if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+    {
+        dbContext.Database.EnsureDeleted();
+    }
     bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
     if (isCreated)
     {
