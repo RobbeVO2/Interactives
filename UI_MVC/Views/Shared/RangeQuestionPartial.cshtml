@@ -7,6 +7,7 @@
 
     <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
+    <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
     <div class="range">
         <input type="range" min="1" max="@Model.Item1.Option.Count()" value="1" id="rangeInput">

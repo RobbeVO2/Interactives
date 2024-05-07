@@ -6,6 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const pauseButton = document.getElementById('TogglePauseButton');
     const questionForm = document.getElementById('QuestionForm');
     const questionIdInput = document.querySelector('input[name="questionId"]'); // Get the hidden input with name "questionId"
+    const questionType = document.getElementById('questionType')
     const questionId = questionIdInput.value;
     let isPaused = false;
 
@@ -16,7 +17,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (remainingTime <= 0) {
                 clearInterval(timerInterval);
+                if (questionType.value === 'Range'){
+                    questionForm.submit(questionId); // Trigger de form submission
+                }
                 NextQuestion(questionId); // Trigger de form submission
+                
             }
         }
     }
