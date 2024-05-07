@@ -22,11 +22,9 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Developmen
 }
 else
 {
-    // Console.WriteLine(connectionstring);
-    // builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-    //     optionsBuilder.UseNpgsql(connectionstring));
+    Console.WriteLine(connectionstring);
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
-        optionsBuilder.UseSqlite("Data Source=LocalDB.sqlite"));
+        optionsBuilder.UseNpgsql(connectionstring));
 }
 
 builder.Services.AddScoped<UnitOfWork>();
