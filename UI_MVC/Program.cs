@@ -27,8 +27,6 @@ else
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
         optionsBuilder.UseNpgsql(connectionstring));
 }
-builder.Services.AddDataProtection().PersistKeysToDbContext<IaDbContext>();
-
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
@@ -50,6 +48,7 @@ builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddDataProtection().PersistKeysToDbContext<IaDbContext>();
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddSignalR();
