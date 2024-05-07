@@ -7,6 +7,7 @@
 <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
     <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
+    <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
 
     <h2>@Model.Item1.Content</h2>

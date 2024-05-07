@@ -19,8 +19,10 @@ document.addEventListener('DOMContentLoaded', () => {
                 clearInterval(timerInterval);
                 if (questionType.value === 'Range'){
                     questionForm.submit(questionId); // Trigger de form submission
+                } else{
+                    NextQuestion(questionId); // Trigger de form submission
+
                 }
-                NextQuestion(questionId); // Trigger de form submission
                 
             }
         }
