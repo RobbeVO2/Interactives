@@ -4,8 +4,11 @@ using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.DataProtection;
+using Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption;
+using Microsoft.AspNetCore.DataProtection.AuthenticatedEncryption.ConfigurationModel;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -27,6 +30,20 @@ else
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
         optionsBuilder.UseNpgsql(connectionstring));
 }
+
+builder.Services.AddDataProtection().PersistKeysToStackExchangeRedis(
+    ConnectionMultiplexer.Connect(builder.Configuration.GetConnectionString("IaRedisConnection"))
+);
+
+/*builder.Services.AddDataProtection()
+    .PersistKeysToFileSystem(new DirectoryInfo(@"./dataprotectionkeys"))
+    .SetApplicationName("YourApplicationName")
+    .UseCryptographicAlgorithms(new AuthenticatedEncryptorConfiguration()
+    {
+        EncryptionAlgorithm = EncryptionAlgorithm.AES_256_CBC,
+        ValidationAlgorithm = ValidationAlgorithm.HMACSHA256
+    });*/
+
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
@@ -48,7 +65,7 @@ builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-builder.Services.AddDataProtection().PersistKeysToDbContext<IaDbContext>();
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddSignalR();

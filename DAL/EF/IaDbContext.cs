@@ -1,7 +1,7 @@
 using System.Diagnostics;
+using System.Diagnostics.Contracts;
 using IA.Domain;
 using IA.Domain.Question;
-using Microsoft.AspNetCore.DataProtection.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -9,9 +9,8 @@ using Microsoft.Extensions.Logging;
 
 namespace IA.DAL.EF;
 
-public class IaDbContext : IdentityDbContext<IdentityUser>, IDataProtectionKeyContext
+public class IaDbContext : IdentityDbContext<IdentityUser>
 {
-    public DbSet<DataProtectionKey> DataProtectionKeys { get; set; }
     public DbSet<Question> Questions { get; set; }
     public DbSet<Answer> Answers { get; set; }
     public DbSet<Flow> Flows { get; set; }
