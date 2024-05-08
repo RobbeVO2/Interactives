@@ -105,10 +105,10 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var begeleiderRole = "begeleider";
     var algBeheerderRole = "algemeenBeheerder";
     var userRole = "user";
-    roleManager.CreateAsync(new IdentityRole(beheerderRole));
-    roleManager.CreateAsync(new IdentityRole(begeleiderRole));
-    roleManager.CreateAsync(new IdentityRole(algBeheerderRole));
-    roleManager.CreateAsync(new IdentityRole(userRole));
+    roleManager.CreateAsync(new IdentityRole(beheerderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(begeleiderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(algBeheerderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(userRole)).Wait();
 
     var beheerder = new IdentityUser("beheerder.phygital@interactives.be")
     {
