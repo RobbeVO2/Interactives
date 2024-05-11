@@ -114,7 +114,11 @@ button.accept-policy {
     white-space: nowrap;
     line-height: 60px;
 }
-
+.stop-application-button {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+}
 
 
 
