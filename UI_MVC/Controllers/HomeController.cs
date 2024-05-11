@@ -1,5 +1,6 @@
 ﻿using IA.BL;
 using IA.DAL;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
@@ -49,5 +50,19 @@ public class HomeController : Controller
         return View();
     }
 
-   
+    [Authorize(Roles = "begeleider")]
+    public IActionResult StopApplication()
+    {
+        // Controleer of de huidige gebruiker de rol 'begeleider' heeft
+        if (User.IsInRole("begeleider"))
+        {
+            // Stop de applicatie
+            Environment.Exit(0);
+            return Ok("Applicatie is gestopt.");
+        }
+        else
+        {
+            return Unauthorized("Alleen een begeleider kan de applicatie stoppen.");
+        }
+    }
 }
