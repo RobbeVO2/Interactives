@@ -101,14 +101,9 @@ using (IServiceScope scope = app.Services.CreateScope())
 
 void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 {
-    var beheerderRole = "beheerder";
-    var begeleiderRole = "begeleider";
-    var algBeheerderRole = "algemeenBeheerder";
-    var userRole = "user";
-    roleManager.CreateAsync(new IdentityRole(beheerderRole)).Wait();
-    roleManager.CreateAsync(new IdentityRole(begeleiderRole)).Wait();
-    roleManager.CreateAsync(new IdentityRole(algBeheerderRole)).Wait();
-    roleManager.CreateAsync(new IdentityRole(userRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(Constants.BeheerderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(Constants.BegeleiderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(Constants.AlgBeheerderRole)).Wait();
 
     var beheerder = new IdentityUser("beheerder.phygital@interactives.be")
     {
@@ -116,7 +111,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "beheerder.phygital@interactives.be"
     };
     userManager.CreateAsync(beheerder, "Beheerder1!").Wait();
-    userManager.AddToRoleAsync(beheerder, beheerderRole).Wait();
+    userManager.AddToRoleAsync(beheerder, Constants.BeheerderRole).Wait();
     
     var bob = new IdentityUser("bob.thebuilder@kdg.be")
     {
@@ -124,7 +119,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "bob.thebuilder@kdg.be"
     };
     userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
-    userManager.AddToRoleAsync(bob, beheerderRole).Wait();
+    userManager.AddToRoleAsync(bob, Constants.BeheerderRole).Wait();
     
     var begeleider = new IdentityUser("begeleider.phygital@interactives.be")
     {
@@ -132,7 +127,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "begeleider.phygital@interactives.be"
     };
     userManager.CreateAsync(begeleider, "Begeleider1!").Wait();
-    userManager.AddToRoleAsync(begeleider, begeleiderRole).Wait();
+    userManager.AddToRoleAsync(begeleider, Constants.BegeleiderRole).Wait();
     
     var bert = new IdentityUser("bert.muppet@kdg.be")
     {
@@ -140,7 +135,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "bert.muppet@kdg.be"
     };
     userManager.CreateAsync(bert, "Bert1!").Wait();
-    userManager.AddToRoleAsync(bert, begeleiderRole).Wait();
+    userManager.AddToRoleAsync(bert, Constants.BegeleiderRole).Wait();
     
     var algBeheerder = new IdentityUser("algemeenBeheerder.phygital@interactives.be")
     {
@@ -148,23 +143,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "algemeenBeheerder.phygital@interactives.be"
     };
     userManager.CreateAsync(algBeheerder, "AlgBeheerder1!").Wait();
-    userManager.AddToRoleAsync(algBeheerder, algBeheerderRole).Wait();
-    
-    var user = new IdentityUser("user.phygital@interactives.be")
-    {
-        Id = "userId",
-        Email = "user.phygital@interactives.be"
-    };
-    userManager.CreateAsync(user, "User1!").Wait();
-    userManager.AddToRoleAsync(user, userRole).Wait();
-    
-    var berent = new IdentityUser("berent.brokkepap@kdg.be")
-    {
-        Id = "berentId",
-        Email = "berent.brokkepap@kdg.be"
-    };
-    userManager.CreateAsync(berent, "Berent1!").Wait();
-    userManager.AddToRoleAsync(berent, userRole).Wait();
+    userManager.AddToRoleAsync(algBeheerder, Constants.AlgBeheerderRole).Wait();
     
     var robbe = new IdentityUser("Robbe@KVMechelen.be")
     {
@@ -172,7 +151,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "Robbe@KVMechelen.be"
     };
     userManager.CreateAsync(robbe, "Robbe1!").Wait();
-    userManager.AddToRoleAsync(robbe, begeleiderRole).Wait();
+    userManager.AddToRoleAsync(robbe, Constants.BegeleiderRole).Wait();
     
     var jens = new IdentityUser("Jens@KVMechelen.be")
     {
@@ -180,7 +159,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
         Email = "Jens@KVMechelen.be"
     };
     userManager.CreateAsync(jens, "Jens1!").Wait();
-    userManager.AddToRoleAsync(jens, beheerderRole).Wait();
+    userManager.AddToRoleAsync(jens, Constants.BeheerderRole).Wait();
 }
 
 
