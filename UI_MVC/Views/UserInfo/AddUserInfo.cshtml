@@ -5,7 +5,7 @@
     Layout = "_Layout";
     ViewData["Title"] = "Dien je Reactie In";
     IList<SelectListItem> flows = new List<SelectListItem>(ViewBag.Flows);
-    string redirectedFlow = ViewBag.redirectedFlow;
+    int redirectedFlow = ViewBag.redirectedFlow;
 }
 
 <h2>Laat je gegevens achter</h2>
@@ -46,7 +46,7 @@
                     <select name="flowId" asp-for="Participant.FlowId">
                         @foreach (var flow in flows)
                         {
-                            <option value="@flow.Value" selected="@Equals(flow.Text, redirectedFlow)">@flow.Text</option>
+                            <option value="@flow.Value" selected="@Equals(flow.Value, redirectedFlow.ToString())">@flow.Text</option>
                         }
                     </select>
                         <span class="text-danger"></span>

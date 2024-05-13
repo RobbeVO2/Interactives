@@ -1,7 +1,12 @@
-﻿@model dynamic
+﻿@using IA.Domain.Question
+@model IA.Domain.Flow
 
 @{
-    string redirectedFlow = ViewBag.redirectedFlow;
+    int? redirectedFlow = null;
+    if (Model != null)
+    {
+        redirectedFlow = Model.Id;
+    }
 }
 
 <!DOCTYPE html>
@@ -22,7 +27,16 @@
         <h1>Bedankt voor je deelname!</h1>
         <p>We waarderen de tijd die je hebt genomen om ons jouw feedback te geven. Jouw mening is voor ons erg belangrijk.</p>
         <a asp-controller="Home" asp-action="Index" class="thank-you-button">Terug naar de homepage</a>
-        <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
+        @if (Model != null && Model.FlowType == FlowType.Circular)
+        {
+            <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere" asp-route-comesFromThankYou="true">
+                <button type="submit" class="thank-you-button">laat je contactgegevens achter</button>
+            </form>
+        }
+        else
+        {
+            <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
+        }
     </div>
 </div>
 </body>
