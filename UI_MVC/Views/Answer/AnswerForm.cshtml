@@ -1,4 +1,5 @@
-﻿@model IA.Domain.Question.Question
+﻿@using Type = IA.Domain.Question.Type
+@model IA.Domain.Question.Question
 
 <!DOCTYPE html>
 
@@ -9,14 +10,39 @@
     <title>Open Vraag</title>
 </head>
 <body>
-<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Id asp-route-user="@ViewBag.User" method="post">
-    <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
-    <h2>@Model.Content</h2>
-    <div>
-        <textarea id="answerText" name="answerText" maxlength="255"></textarea>
-    </div>
-    <button type="submit">Submit</button>
-</form>
+@if (Model.Type == Type.Open)
+{
+    <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-cameFromQr="true" asp-route-questionId=@Model.Id asp-route-user="@ViewBag.User" method="post">
+        <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
+        <h2>@Model.Content</h2>
+        <div>
+            <textarea id="answerText" name="answerText" maxlength="255"></textarea>
+        </div>
+        <button type="submit">Submit</button>
+    </form>
+} else if (Model.Type == Type.MultipleChoice || Model.Type == Type.SingleChoice)
+{
+    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@ViewBag.User" asp-controller="Answer" asp-route-cameFromQr="true" method="post">
+        <input type="hidden" name="questionId" value="@Model.Id"/>
+        <input type="hidden" id="answerText" name="answerText"/>
+        <input type="hidden" id="questionType" value="@Model.Type"/>
+
+
+        <h2>@Model.Content</h2>
+        @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
+        {
+            <div>
+                @{
+                    var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
+                }
+                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
+                <label for="@($"option{(int)option.Index}")">@option.Value</label>
+            </div>
+        }
+        <button type="submit" class="styled-button">Submit</button>
+    </form>
+}
+
 </body>
 <script>
     document.getElementById('openQuestionForm').addEventListener('submit', function(event) {
@@ -31,5 +57,31 @@
 
     // Submit the form
     this.submit();
+    });
+</script>
+<script>
+    document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
+        // Prevent the default form submission
+        event.preventDefault();
+    
+        // Get all elements with name "Answers"
+        var answerInputs = document.querySelectorAll('input[name="Answers"]');
+    
+        // Initialize an array to store selected values
+        var selectedValues = [];
+    
+        // Loop through each input and check if it's checked
+        answerInputs.forEach(function(input) {
+            if (input.checked) {
+                selectedValues.push(input.value); // Add the value to the array if checked
+            }
+        });
+        
+        var answerText = selectedValues.join(',');
+        
+        document.getElementById('MultipleChoiceForm').setAttribute('asp-route-answerText', answerText);
+        
+        // Submit the form
+        this.submit();
     });
 </script>
