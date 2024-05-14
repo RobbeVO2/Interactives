@@ -7,7 +7,6 @@
 
 <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
-
 <div class="mainContainer">
     <div class="qrContainer">
         <p>Scan deze QR code</p>
@@ -20,17 +19,16 @@
         <input type="hidden" id="answerText" name="answerText"/>
         <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
-
         <h2>@Model.Item1.Content</h2>
         @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
         {
-            <div>
-                @{
-                    var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
-                }
-                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
-                <label for="@($"option{(int)option.Index}")">@option.Value</label>
-            </div>
+        <div>
+            @{
+            var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
+            }
+            <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
+            <label for="@($"option{(int)option.Index}")">@option.Value</label>
+        </div>
         }
         <button type="submit" class="styled-button">Submit</button>
     </form>
@@ -38,80 +36,13 @@
 
 @if (Model.Item1.Subtheme.Flow.FlowType == FlowType.Circular)
 {
-    <div id="timer">30 seconden over</div>
-    <div id="pauseText"></div>
-    <div id="TogglePauseButtonContainer">
-        <button id="TogglePauseButton" type="button">Pauzeer</button>
-    </div>
+<div id="timer">30 seconden over</div>
+<div id="pauseText"></div>
+<div id="TogglePauseButtonContainer">
+    <button id="TogglePauseButton" type="button">Pauzeer</button>
+</div>
 }
 
 <script src="~/dist/circulair.entry.js" defer></script>
 <script src="/dist/openQuestion.entry.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
-var countdown = 30;
-var timerId;
-
-@*function startTimer() {
-    timerId = setInterval(function() {
-                countdown--;
-                document.getElementById('timer').innerText = countdown + " seconden over";
-    
-                if (countdown <= 0) {
-                    clearInterval(timerId);
-                    NextQuestion(@Model.Item1.Id);
-                }
-            }, 1000);
-    }
-    
-    if (flowType === "Circular") {
-        // Initieer de timer tekst
-        document.getElementById('timer').innerText = "30 seconden over";
-        startTimer();
-        document.getElementById('TogglePauseButtonContainer').style.display = '';
-    }
-    
-    //eventListener to pause the timer
-    document.getElementById('TogglePauseButton').addEventListener('click', function () {
-        // Check if the timer is currently running (not paused)
-        if (timerId) {
-            clearInterval(timerId); 
-            timerId = null;
-            this.classList.add("clicked");
-        } else {
-            startTimer();
-            this.classList.remove("clicked");
-        }
-    });*@
-
-    document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        var selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked');
-        var answerIds = Array.from(selectedCheckboxes).map(function(checkbox) {
-            return checkbox.value;
-        });
-
-        document.getElementById('answerText').value = answerIds.join(',');
-
-        if (countdown <= 0) {
-            this.submit();
-        }
-        this.submit();
-    });
-});
-</script>
-
-<button onclick="test()">press</button>
-<script>
-    var itemId = "@Model.Item1.Id";
-        var userId = "@Model.Item2";
-            
-        function test() {
-            var baseUrl = "/Answer/AnswerForm/";
-            var queryParams = "?user=" + encodeURIComponent(userId);
-            window.location.href = baseUrl + encodeURIComponent(itemId) + queryParams;
-        }
-
-</script>
+<script src="~/dist/multiplechoide.entry.js" defer></script>
