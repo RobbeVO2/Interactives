@@ -3,6 +3,7 @@ using System.Text;
 using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
+using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace IA.BL.Implementation;
 
@@ -22,19 +23,35 @@ public class AnswerManager : IAnswerManager
         return _answerRepository.ReadAnswer(id);
     }
 
-    public IQueryable<Answer> GetAllAnswers()
+    public  IEnumerable<Answer> GetAllAnswers()
     {
         return _answerRepository.ReadAllAnswers();
     }
 
-    public void AddAnswer(Answer answer)
+    public Answer AddAnswer(Answer answer)
     {
-        _answerRepository.CreateAnswer(answer);
+        var errors = new List<ValidationResult>();
+        var isValid = Validator.TryValidateObject(answer, new ValidationContext(answer), errors,
+            validateAllProperties: true);
+        if (!isValid)
+        {
+            var sb = new StringBuilder();
+            foreach (var err in errors)
+            {
+                sb.Append("|" + err.ErrorMessage);
+            }
+
+            throw new ValidationException(sb.ToString());
+        }
+
+        return _answerRepository.CreateAnswer(answer);
+
     }
 
-    public void UpdateAnswer(Answer answer)
+
+    public Answer UpdateAnswer(Answer answer)
     {
-        _answerRepository.UpdateAnswer(answer);
+      return   _answerRepository.UpdateAnswer(answer);
     }
 
     public void DeleteAnswer(int id)
@@ -64,5 +81,10 @@ public class AnswerManager : IAnswerManager
             throw new ValidationException(sb.ToString());
         }
         return _answerRepository.CreateAnswerToQuestion(answer);
+    }
+
+    public IEnumerable<AnswerSummary> GetAnswersSummary(int questionId)
+    {
+        return _answerRepository.ReadAnswersSummary(questionId);
     }
 }

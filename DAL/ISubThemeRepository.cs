@@ -5,7 +5,7 @@ namespace IA.DAL;
 
 public interface ISubThemeRepository
 {
-    public IQueryable<Subtheme> ReadAllSubThemes();
+    public  IEnumerable<Subtheme> ReadAllSubThemes();
 
     public Subtheme ReadSubTheme(int id);
 

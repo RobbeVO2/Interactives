@@ -5,7 +5,7 @@ namespace IA.DAL;
 
 public interface IAnswerRepository
 {
-    public IQueryable<Answer> ReadAllAnswers();
+    public  IEnumerable<Answer> ReadAllAnswers();
 
 
     public Answer ReadAnswer(int id);
@@ -13,9 +13,10 @@ public interface IAnswerRepository
 
     public Answer CreateAnswer(Answer entity);
 
-    public void UpdateAnswer(Answer entity);
+    public Answer UpdateAnswer(Answer entity);
 
     public void DeleteAnswer(int id);
     
     public Answer CreateAnswerToQuestion(Answer answer);
+    IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
 }

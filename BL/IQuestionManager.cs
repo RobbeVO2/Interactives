@@ -7,7 +7,7 @@ public interface IQuestionManager
 {
     Question GetQuestion(int id);
     
-    IQueryable<Question> GetAllQuestions();
+    IEnumerable<Question> GetAllQuestions();
     
     void AddQuestion(Question question);
     Question AddQuestion(Question question, Subtheme subtheme);
@@ -21,4 +21,5 @@ public interface IQuestionManager
     void ProcessAnswer(int questionId, int answerId);
     void AddRangeQuestion(RangeQuestion rangeQuestion);
     Question GetQuestionWithSubThemeAndFlowAndSession(int id);
+    IEnumerable<Question> GetDataQuestions();
 }

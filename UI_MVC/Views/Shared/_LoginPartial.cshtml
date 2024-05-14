@@ -1,10 +1,14 @@
-﻿@if (User.Identity?.IsAuthenticated ?? false)
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@inject IStringLocalizer<TranslationController> Localizer
+
+@if (User.Identity?.IsAuthenticated ?? false)
 {
     <li class="nav-link">
-        <a href="/Identity/Account/Logout">Afmelden</a>
+        <a href="/Identity/Account/Logout">@Localizer["Logout"]</a>
     </li>
 }
 else
 {
-    <li class="nav-link"><a href="/Identity/Account/Login">Aanmelden</a></li>
+    <li class="nav-link"><a href="/Identity/Account/Login">@Localizer["Login"]</a></li>
 }

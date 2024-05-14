@@ -26,7 +26,7 @@ public class ProjectController : Controller
     public IActionResult Index()
     {
         var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        IQueryable<IA.Domain.Project> platformProjects;
+        IEnumerable<IA.Domain.Project> platformProjects;
         if (User.IsInRole("algemeenBeheerder"))
         {
             platformProjects = _projectManager.GetAllProjects();

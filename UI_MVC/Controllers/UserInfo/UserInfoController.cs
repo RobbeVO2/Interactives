@@ -26,9 +26,9 @@ public class UserInfoController : Controller
     }
 
     [HttpGet]
-    public IActionResult AddUserInfo(string redirectedFlow, string user)
+    public IActionResult AddUserInfo(int redirectedFlow, string user)
     {
-        IQueryable<IA.Domain.Flow> flows;
+        IEnumerable<IA.Domain.Flow> flows;
         if (User.Identity?.IsAuthenticated ?? false)
         {
             flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name).Company);
@@ -65,13 +65,17 @@ public class UserInfoController : Controller
             Console.WriteLine(e);
             return View(userInfo);
         }
-        return RedirectToAction("ThankYou","Question", new {redirectedFlow = _flowManager.GetFlow(userInfo.Participant.FlowId).Name, user = user});
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Participant.FlowId, user = user});
     }
     
     [HttpPost]
-    public IActionResult CreateDummyParticipantFromAnywhere()
+    public IActionResult CreateDummyParticipantFromAnywhere(bool comesFromThankYou)
     {
         var user = _participantManager.AddDummyUser();
+        if (comesFromThankYou)
+        {
+            return RedirectToAction("AddUserInfo", new { user = user.Id });
+        }
         return RedirectToAction("ThankYou", "Question", new { user = user.Id });
     }
 }

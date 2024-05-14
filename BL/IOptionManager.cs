@@ -8,7 +8,7 @@ public interface IOptionManager
 
     public Option GetOption(int id);
 
-    public IQueryable<Option> GetAllOptions();
+    public IEnumerable<Option> GetAllOptions();
 
     public void AddOption(string text);
 

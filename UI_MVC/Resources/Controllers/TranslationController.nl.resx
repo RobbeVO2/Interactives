@@ -1,0 +1,352 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="Title" xml:space="preserve">
+        <value>Titel</value>
+    </data>
+    <data name="ChooseProject" xml:space="preserve">
+        <value>Kies een Project</value>
+    </data>
+    <data name="Submit" xml:space="preserve">
+        <value>Dien in</value>
+    </data>
+    <data name="Pause" xml:space="preserve">
+        <value>Pauzeer</value>
+    </data>
+    <data name="SecondsLeft" xml:space="preserve">
+        <value> seconden over</value>
+    </data>
+    <data name="ScanQr" xml:space="preserve">
+        <value>Scan deze QR-code</value>
+    </data>
+    <data name="ChooseFlow" xml:space="preserve">
+        <value>Kies een Flow</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>Home Pagina</value>
+    </data>
+    <data name="ContactDetails" xml:space="preserve">
+        <value>Contactgegevens</value>
+    </data>
+    <data name="DataAnalysis" xml:space="preserve">
+        <value>Data Analyse</value>
+    </data>
+    <data name="Welcome" xml:space="preserve">
+        <value>Welkom bij Interactives</value>
+    </data>
+    <data name="PlatformInvolvingYoungPeople" xml:space="preserve">
+        <value>Het platform dat jongeren betrekt bij lokale besluitvorming.</value>
+    </data>
+    <data name="AboutProject" xml:space="preserve">
+        <value>Over het Project</value>
+    </data>
+    <data name="Collaboration" xml:space="preserve">
+        <value>In samenwerking met overheden en organisaties biedt Interactives een digitale brug naar actieve jongerenparticipatie.</value>
+    </data>
+    <data name="StartParticipating" xml:space="preserve">
+        <value>Begin met Participeren</value>
+    </data>
+    <data name="ShareIdeas" xml:space="preserve">
+        <value>Deel uw ideeën en gedachten over lokale projecten en beleidsinitiatieven.</value>
+    </data>
+    <data name="ContactInformation" xml:space="preserve">
+        <value>Contact Informatie</value>
+    </data>
+    <data name="ContactUs" xml:space="preserve">
+        <value>Heeft u vragen of wilt u meer informatie? Neem gerust contact met ons op.</value>
+    </data>
+    <data name="HowItWorks" xml:space="preserve">
+        <value>Hoe het werkt</value>
+    </data>
+    <data name="InvitingExperience" xml:space="preserve">
+        <value>Interactives combineert fysieke en digitale tools om een uitnodigende ervaring te creëren voor jongeren om deel te nemen aan beleidsvorming.</value>
+    </data>
+    <data name="Footer" xml:space="preserve">
+        <value> 2024 Interactives. Alle rechten voorbehouden.</value>
+    </data>
+    <data name="ProjectsTitle" xml:space="preserve">
+        <value>Projecten</value>
+    </data>
+    <data name="Inactive" xml:space="preserve">
+        <value>Inactief</value>
+    </data>
+    <data name="Active" xml:space="preserve">
+        <value>Actief</value>
+    </data>
+    <data name="AddNewProject" xml:space="preserve">
+        <value>Voeg een nieuw project toe</value>
+    </data>
+    <data name="FlowName" xml:space="preserve">
+        <value>Flow naam</value>
+    </data>
+    <data name="FlowType" xml:space="preserve">
+        <value>Flow type</value>
+    </data>
+    <data name="AddFlow" xml:space="preserve">
+        <value>Voeg flow toe</value>
+    </data>
+    <data name="ProjectName" xml:space="preserve">
+        <value>Project naam</value>
+    </data>
+    <data name="StartDate" xml:space="preserve">
+        <value>Startdatum</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Beschrijving</value>
+    </data>
+    <data name="AddProject" xml:space="preserve">
+        <value>Voeg project toe</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Naam</value>
+    </data>
+    <data name="Delete" xml:space="preserve">
+        <value>Verwijder</value>
+    </data>
+    <data name="AddNewFlow" xml:space="preserve">
+        <value>Voeg een nieuwe flow toe</value>
+    </data>
+    <data name="Select" xml:space="preserve">
+        <value>Selecteer</value>
+    </data>
+    <data name="Edit" xml:space="preserve">
+        <value>Bewerk</value>
+    </data>
+    <data name="UpdateProjectDetails" xml:space="preserve">
+        <value>Projectdetails bijwerken</value>
+    </data>
+    <data name="EndDate" xml:space="preserve">
+        <value>Einddatum</value>
+    </data>
+    <data name="UpdateData" xml:space="preserve">
+        <value>Gegevens bijwerken</value>
+    </data>
+    <data name="Question" xml:space="preserve">
+        <value>Vraag</value>
+    </data>
+    <data name="Answer" xml:space="preserve">
+        <value>Antwoord</value>
+    </data>
+    <data name="Flows" xml:space="preserve">
+        <value>Flows</value>
+    </data>
+    <data name="UpdateFlow" xml:space="preserve">
+        <value>Flow bijwerken</value>
+    </data>
+    <data name="AddOptionsToQuestion" xml:space="preserve">
+        <value>Voeg opties toe aan een vraag</value>
+    </data>
+    <data name="OptionsText" xml:space="preserve">
+        <value>Opties tekst</value>
+    </data>
+    <data name="AddOptions" xml:space="preserve">
+        <value>Voeg opties toe</value>
+    </data>
+    <data name="AddQuestion" xml:space="preserve">
+        <value>Voeg vraag toe</value>
+    </data>
+    <data name="QuestionTitle" xml:space="preserve">
+        <value>Vraag titel</value>
+    </data>
+    <data name="QuestionType" xml:space="preserve">
+        <value>Vraag type</value>
+    </data>
+    <data name="UnknownQuestionType" xml:space="preserve">
+        <value>Onbekend vraagtype</value>
+    </data>
+    <data name="InfoAboutSubtheme" xml:space="preserve">
+        <value>Info over het subthema</value>
+    </data>
+    <data name="NoDescriptionAvailable" xml:space="preserve">
+        <value>Geen beschrijving beschikbaar</value>
+    </data>
+    <data name="ThankYou" xml:space="preserve">
+        <value>Bedankt</value>
+    </data>
+    <data name="ThanksForYourParticipation" xml:space="preserve">
+        <value>Bedankt voor uw deelname</value>
+    </data>
+    <data name="WeAppreciateYou" xml:space="preserve">
+        <value>We waarderen de tijd die je hebt genomen om ons jouw feedback te geven. Jouw mening is voor ons erg belangrijk.</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>Terug naar de Homepagina</value>
+    </data>
+    <data name="LeaveYourContactDetails" xml:space="preserve">
+        <value>Laat je  contactgegevens achter</value>
+    </data>
+    <data name="AddSubtheme" xml:space="preserve">
+        <value>Voeg subthema toe</value>
+    </data>
+    <data name="SubthemeName" xml:space="preserve">
+        <value>Subthema naam</value>
+    </data>
+    <data name="SubthemeDescription" xml:space="preserve">
+        <value>Subthema beschrijving</value>
+    </data>
+    <data name="SubthemesOf" xml:space="preserve">
+        <value>Subthema's van</value>
+    </data>
+    <data name="Subtheme" xml:space="preserve">
+        <value>Subthema</value>
+    </data>
+    <data name="Questions" xml:space="preserve">
+        <value>Vragen</value>
+    </data>
+    <data name="NoQuestions" xml:space="preserve">
+        <value>Geen vragen</value>
+    </data>
+    <data name="QuestionDetails" xml:space="preserve">
+        <value>Vraag details</value>
+    </data>
+    <data name="Type" xml:space="preserve">
+        <value>Type</value>
+    </data>
+    <data name="QuestionOrder" xml:space="preserve">
+        <value>Vraag volgorde</value>
+    </data>
+    <data name="AddNewQuestion" xml:space="preserve">
+        <value>Voeg een nieuwe vraag toe</value>
+    </data>
+    <data name="EditSubthemDetails" xml:space="preserve">
+        <value>Subthema details bijwerken</value>
+    </data>
+    <data name="Email" xml:space="preserve">
+        <value>Email</value>
+    </data>
+    <data name="PhoneNumber" xml:space="preserve">
+        <value>Telefoonnummer</value>
+    </data>
+    <data name="ThankYouForMessage" xml:space="preserve">
+        <value>Bedankt voor uw bericht</value>
+    </data>
+    <data name="WeWillContactYou" xml:space="preserve">
+        <value>Wij hebben uw bericht ontvangen en nemen zo snel mogelijk contact met u op</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Taal</value>
+    </data>
+    <data name="Status" xml:space="preserve">
+        <value>Status</value>
+    </data>
+    <data name="FlowsOf" xml:space="preserve">
+        <value>Flows van </value>
+    </data>
+    <data name="AddNewSubtheme" xml:space="preserve">
+        <value>Voeg een nieuw subthema toe</value>
+    </data>
+    <data name="SessionDashboard" xml:space="preserve">
+        <value>Sessiedashboard</value>
+    </data>
+    <data name="Login" xml:space="preserve">
+        <value>Inloggen</value>
+    </data>
+    <data name="Logout" xml:space="preserve">
+        <value>Uitloggen</value>
+    </data>
+    <data name="CreateNewAcc" xml:space="preserve">
+        <value>Creëer een nieuw account
+</value>
+    </data>
+    <data name="Password" xml:space="preserve">
+        <value>Wachtwoord</value>
+    </data>
+    <data name="RememberMe" xml:space="preserve">
+        <value>Onthoud me</value>
+    </data>
+    <data name="ForgotPassword" xml:space="preserve">
+        <value>Wachtwoord vergeten</value>
+    </data>
+    <data name="ResendEmail" xml:space="preserve">
+        <value>E-mailbevestiging opnieuw verzenden
+</value>
+    </data>
+    <data name="ClickToLogout" xml:space="preserve">
+        <value>Klik hier om uit te loggen
+</value>
+    </data>
+    <data name="Confirm" xml:space="preserve">
+        <value>Bevestig</value>
+    </data>
+    <data name="Company" xml:space="preserve">
+        <value>Bedrijf</value>
+    </data>
+    <data name="GeneralManager" xml:space="preserve">
+        <value>Algemeen beheerder</value>
+    </data>
+    <data name="Manager" xml:space="preserve">
+        <value>Beheerder</value>
+    </data>
+    <data name="ChooseRole" xml:space="preserve">
+        <value>Kies een rol</value>
+    </data>
+    <data name="Attendant" xml:space="preserve">
+        <value>Begeleider</value>
+    </data>
+    <data name="User" xml:space="preserve">
+        <value>Gebruiker</value>
+    </data>
+    <data name="Register" xml:space="preserve">
+        <value>Registreer</value>
+    </data>
+    <data name="UseLocalAcc" xml:space="preserve">
+        <value>Gebruik een lokaal account om in te loggen
+</value>
+    </data>
+    <data name="UseAnotherService" xml:space="preserve">
+        <value>Gebruik een andere dienst om in te loggen
+</value>
+    </data>
+    <data name="AllSessions" xml:space="preserve">
+        <value>Alle Sessies</value>
+    </data>
+    <data name="Ended" xml:space="preserve">
+        <value>Beëindigd</value>
+    </data>
+    <data name="Started" xml:space="preserve">
+        <value>Begonnen</value>
+    </data>
+    <data name="StartTime" xml:space="preserve">
+        <value>Starttijd
+</value>
+    </data>
+    <data name="Session" xml:space="preserve">
+        <value>Sessie</value>
+    </data>
+    <data name="Overview" xml:space="preserve">
+        <value>Overzicht</value>
+    </data>
+    <data name="EndTime" xml:space="preserve">
+        <value>Eindtijd</value>
+    </data>
+    <data name="Flow" xml:space="preserve">
+        <value>Flow</value>
+    </data>
+    <data name="GoProjectIndex" xml:space="preserve">
+        <value>Ga naar de projectindex
+</value>
+    </data>
+    <data name="Skip" xml:space="preserve">
+        <value>Overslaan</value>
+    </data>
+    <data name="Resume" xml:space="preserve">
+        <value>Hervat</value>
+    </data>
+</root>

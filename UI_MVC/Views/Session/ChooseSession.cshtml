@@ -1,29 +1,33 @@
-﻿@model Tuple<IA.Domain.Session, UI_MVC.Models.Dto.AddNoteDto>
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Session
+@model Tuple<IA.Domain.Session, UI_MVC.Models.Dto.AddNoteDto>
 
+@inject IStringLocalizer<TranslationController> Localizer
 @{
     ViewBag.Title = "Session Dashboard";
     Layout = "_Layout";
 }
 
 <body class="admin-dashboard">
-<h2>Session Dashboard</h2>
-<table class="table">
-    <tr>
-        <th>Session StartTime</th>
-        <th>Session EndTime</th>
-    </tr>
-    <tr>
-        <td>@Model.Item1.StartTime</td>
-        <td>@(Model.Item1.EndTime == null ? "Session Running Currently" : Model.Item1.EndTime)</td>
-    </tr>
-</table>
-<p hidden="hidden" id="flowId">@Model.Item1.Flow.Id</p>
-<p hidden="hidden" data-session-id="@Model.Item1.Id"></p>
-<p hidden="hidden" data-project-id="@Model.Item1.Flow.Project.Id"></p>
+    <h2>@Localizer["SessionDashboard"]</h2>
+    <table class="table">
+        <tr>
+            <th>@Localizer["Session"] @Localizer["StartTime"]</th>
+            <th>@Localizer["Session"] @Localizer["EndTime"]</th>
+        </tr>
+        <tr>
+            <td>@Model.StartTime</td>
+            <td>@(Model.EndTime == null ? "Session Running Currently" : Model.EndTime)</td>
+        </tr>
+    </table>
+   <p hidden="hidden" id="flowId">@Model.Item1.Flow.Id</p>
+   <p hidden="hidden" data-session-id="@Model.Item1.Id"></p>
+   <p hidden="hidden" data-project-id="@Model.Item1.Flow.Project.Id"></p>
 
-<button id="changeSubThemeBtn" class="btn btn-primary">SubTheme Overview</button>
-<button id="changeFlowBtn" class="btn btn-primary">Flow Overview</button>
-<button id="goToProjectIndexBtn" class="btn btn-primary">Go to Project Index</button>
+    <button id="changeSubThemeBtn" class="btn btn-primary">@Localizer["Subtheme"] @Localizer["Overview"]</button>
+    <button id="changeFlowBtn" class="btn btn-primary">@Localizer["Flow"] @Localizer["Overview"]</button>
+    <button id="goToProjectIndexBtn" class="btn btn-primary">@Localizer["GoProjectIndex"]</button>
 
 <br/>
 <br/>

@@ -44,6 +44,11 @@ public class QuestionManager : IQuestionManager
         return _questionRepository.ReadQuestionWithSubThemeAndFlowAndSession(id);
     }
 
+    public IEnumerable<Question> GetDataQuestions()
+    {
+        return _questionRepository.ReadDataQuestions();
+    }
+
     //waarom hier? wat is het nut? En naamgeving is verwarrend
     public void SaveMultipleChoice(Answer answer)
     {
@@ -55,7 +60,7 @@ public class QuestionManager : IQuestionManager
         return _questionRepository.ReadQuestion(id);
     }
 
-    public IQueryable<Question> GetAllQuestions()
+    public IEnumerable<Question> GetAllQuestions()
     {
         return _questionRepository.ReadAllQuestions();
     }
@@ -93,11 +98,9 @@ public class QuestionManager : IQuestionManager
 
     public Task<Question> GetNextQuestion()
     {
-        // Retrieve all questions
         var allQuestions = _questionRepository.ReadAllQuestions();
-
-        // Find the first question that hasn't been answered yet
-        var nextQuestion = allQuestions.FirstOrDefault(q => !q.IsAnswered);
+        
+        var nextQuestion = allQuestions.SingleOrDefault(q => !q.IsAnswered);
 
         return Task.FromResult(nextQuestion);
     }

@@ -1,4 +1,8 @@
-﻿@model IA.Domain.Question.Option
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Question.Option
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Add Options";
@@ -6,11 +10,11 @@
     var questionId = ViewBag.QuestionId;
 }
 
-<h2>Add Options To Question</h2>
+<h2>@Localizer["AddOptionsToQuestion"]</h2>
 <form asp-controller="Question" asp-action="AddOptionsToQuestion" method="post">
         
         <div class="form-group">
-            <label asp-for="Text">Options Text</label>
+            <label asp-for="Text">@Localizer["OptionsText"]</label>
             <input asp-for="Text" type="text" class="form-control mb-2" placeholder="Enter an option"/>
             <span asp-validation-for="Text" class="text-danger"></span>
         </div>
@@ -29,7 +33,7 @@
     <br/>
     <br/>
     <br/>
-    <button type="submit" class="btn btn-outline-success">Add Options</button>
+    <button type="submit" class="btn btn-outline-success">@Localizer["AddOptions"]</button>
 </form>
 
 

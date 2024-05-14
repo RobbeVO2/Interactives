@@ -1,15 +1,36 @@
+using System.Globalization;
 using IA.BL;
 using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Common;
 using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
 // Add services to the container.
+var supportedCultures = new[]
+{
+    new CultureInfo("nl"),
+    new CultureInfo("en"),
+    new CultureInfo("fr"),
+};
+
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("nl");
+    options.SupportedUICultures = supportedCultures;
+    options.SupportedCultures = supportedCultures;
+    options.FallBackToParentCultures = true;
+    options.FallBackToParentUICultures = true;
+});
 
 string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
                           Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
@@ -37,7 +58,6 @@ builder.Services.AddScoped<IOptionRepository, OptionRepository>();
 builder.Services.AddScoped<IUserInfoRepository, UserInfoRepository>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
-builder.Services.AddScoped<INoteRepository, NoteRepository>();
 builder.Services.AddScoped<IEmployeeManager, EmployeeManager>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
@@ -49,6 +69,10 @@ builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services
+    .AddControllersWithViews()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
 builder.Services.AddScoped<INoteManager, NoteManager>();
 builder.Services.AddControllersWithViews();
 
@@ -87,7 +111,10 @@ AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 using (IServiceScope scope = app.Services.CreateScope())
 {
     IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
-    dbContext.Database.EnsureDeleted();
+    if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+    {
+        dbContext.Database.EnsureDeleted();
+    }
     bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
     if (isCreated)
     {
@@ -104,10 +131,10 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var begeleiderRole = "begeleider";
     var algBeheerderRole = "algemeenBeheerder";
     var userRole = "user";
-    roleManager.CreateAsync(new IdentityRole(beheerderRole));
-    roleManager.CreateAsync(new IdentityRole(begeleiderRole));
-    roleManager.CreateAsync(new IdentityRole(algBeheerderRole));
-    roleManager.CreateAsync(new IdentityRole(userRole));
+    roleManager.CreateAsync(new IdentityRole(beheerderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(begeleiderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(algBeheerderRole)).Wait();
+    roleManager.CreateAsync(new IdentityRole(userRole)).Wait();
 
     var beheerder = new IdentityUser("beheerder.phygital@interactives.be")
     {
@@ -199,6 +226,14 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+var requestLocalizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("nl"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+};
+
+app.UseRequestLocalization(requestLocalizationOptions);
 app.MapRazorPages();
 
 app.MapHub<AssistanceHub>("/assistanceHub");

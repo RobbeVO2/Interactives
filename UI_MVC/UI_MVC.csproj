@@ -172,6 +172,7 @@
 
     <ItemGroup>
       <Folder Include="Controllers\QrCode\" />
+      <Folder Include="wwwroot\dist\" />
     </ItemGroup>
 
     <ItemGroup>
@@ -221,16 +222,43 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js.map" />
-      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Question\Flow.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
+
+      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js.map" />
+
       <_ContentIncludedByDefault Remove="Pages\Answer\Index.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\Note\AddNote.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\Note\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Question\Flow.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
+
     </ItemGroup>
 
+    
 
-
-
+    <ItemGroup>
+      <Compile Update="Resources\Controllers\TranslationController.en.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>TranslationController.en.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Controllers\TranslationController.nl.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>TranslationController.nl.resx</DependentUpon>
+      </Compile>
+      <Compile Update="Resources\Controllers\TranslationController.fr.Designer.cs">
+        <DesignTime>True</DesignTime>
+        <AutoGen>True</AutoGen>
+        <DependentUpon>TranslationController.fr.resx</DependentUpon>
+      </Compile>
+    </ItemGroup>
 </Project>

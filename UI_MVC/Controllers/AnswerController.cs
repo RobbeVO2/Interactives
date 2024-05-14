@@ -39,7 +39,7 @@ public class AnswerController : Controller
 
 
     [HttpPost]
-    public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user)
+    public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user, bool cameFromQr)
     {
         _unitOfWork.StartTransaction();
         _answerManager.AddAnswerToQuestion(questionId, answerText, _participantManager.GetUserById(user));
@@ -75,12 +75,12 @@ public class AnswerController : Controller
             }
         }
 
-        if (nextQuestion != null)
+        if (nextQuestion != null && !cameFromQr)
         {
             return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user = user });
         }
-
-        return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.Subtheme.Flow.Name});
+        
+        return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.Subtheme.Flow.Id});
     }
 
 

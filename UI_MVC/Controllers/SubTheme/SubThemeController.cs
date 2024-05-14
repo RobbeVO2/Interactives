@@ -72,7 +72,6 @@ public class SubThemeController : Controller
     [HttpPost]
     public IActionResult AddSubTheme(SubThemeViewModel subThemeViewModel, int flowId)
     {
-        
         if (!ModelState.IsValid)
         {
             ViewBag.FlowId = flowId;
@@ -87,7 +86,4 @@ public class SubThemeController : Controller
 
         return RedirectToAction(nameof(ChooseFlowAndStartSessionAndDisplaySubThemes), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
     }
-
-    
-    
 }

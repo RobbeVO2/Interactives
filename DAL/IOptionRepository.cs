@@ -4,7 +4,7 @@ namespace IA.DAL;
 
 public interface IOptionRepository
 {
-    public IQueryable<Option> ReadAllOptions();
+    public  IEnumerable<Option> ReadAllOptions();
 
     public Option ReadOption(int id);
 

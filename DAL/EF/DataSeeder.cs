@@ -8,7 +8,6 @@ namespace IA.DAL.EF;
 
 public static class DataSeeder
 {
-    
     public static void Seed(IaDbContext dbContext)
     {
         var pr1 = new Project
@@ -26,7 +25,8 @@ public static class DataSeeder
         var pr3 = new Project
         {
             Name = "Kantine hervorming", StartDate = new DateOnly(2024, 5, 3), EndDate = new DateOnly(2024, 7, 1),
-            Description = "het menu word herwerkt en we willen  weten wat jullie interesse trekt", OwnerCompany = "KVMechelen"
+            Description = "het menu word herwerkt en we willen  weten wat jullie interesse trekt",
+            OwnerCompany = "KVMechelen"
         };
         var pr4 = new Project
         {
@@ -35,30 +35,30 @@ public static class DataSeeder
         };
         var pr5 = new Project
         {
-            Name = "Collaboratie met de lijn", StartDate = new DateOnly(2024, 12, 25), EndDate = new DateOnly(2026, 9, 20),
-            Description = "we willen het transport tussen de campussen vergemakkelijken voor de studenten. Dit project is met het doel te weten te" +
-                          " komen welke connecties voorrang krijgen en welke transportmogelijkheden de voorkeur horen te krijgen.",
+            Name = "Collaboratie met de lijn", StartDate = new DateOnly(2024, 12, 25),
+            EndDate = new DateOnly(2026, 9, 20),
+            Description =
+                "we willen het transport tussen de campussen vergemakkelijken voor de studenten. Dit project is met het doel te weten te" +
+                " komen welke connecties voorrang krijgen en welke transportmogelijkheden de voorkeur horen te krijgen.",
             OwnerCompany = "Karel De Grote"
         };
 
 
-        var su1 = new Subtheme { Title = "Technologie en stemmen", Description = "geef je mening over technologie en je mening voor je stem tijdens de verkiezingen."};
+        var su1 = new Subtheme
+        {
+            Title = "Technologie en stemmen",
+            Description = "geef je mening over technologie en je mening voor je stem tijdens de verkiezingen."
+        };
         var su2 = new Subtheme
             { Title = "Milieu", Description = "Alle informatie van belang van milieubewustheid tot eigen input" };
         var su3 = new Subtheme { Title = "Technologie" };
         var su4 = new Subtheme { Title = "Verkiezingen" };
-        var su5 = new Subtheme
-            { Title = "Biermerken", Description = "Wat verkoopt en wat geeft de meeste return" };
-        var su6 = new Subtheme
-            { Title = "Snacks", Description = "croques, hotdogs, burgers? Snickers, kauwgom, etc.?" };
-        var su7 = new Subtheme
-            { Title = "Cafetaria", Description = "welke drankjes en etensvoorzieningen moeten we voorzien?" };
-        var su8 = new Subtheme
-            { Title = "Chill ruimtes" };
-        var su9 = new Subtheme
-            { Title = "Groenplaats connecties", Description = "welke campussen hebben het drukste onderlinge verkeer" };
-        var su10 = new Subtheme
-            { Title = "Groenplaats transportmogelijkheden", Description = "Bus, tram, metro?" };
+        var su5 = new Subtheme { Title = "Biermerken", Description = "Wat verkoopt en wat geeft de meeste return" };
+        var su6 = new Subtheme { Title = "Snacks", Description = "croques, hotdogs, burgers? Snickers, kauwgom, etc.?" };
+        var su7 = new Subtheme { Title = "Cafetaria", Description = "welke drankjes en etensvoorzieningen moeten we voorzien?" };
+        var su8 = new Subtheme { Title = "Chill ruimtes", Description = "wat moet er voorzien worden in de chill ruimtes"};
+        var su9 = new Subtheme { Title = "Groenplaats connecties", Description = "welke campussen hebben het drukste onderlinge verkeer" };
+        var su10 = new Subtheme { Title = "Groenplaats transportmogelijkheden", Description = "Bus, tram, metro?" };
 
         var q1 = new MultipleChoiceQuestion
         {
@@ -67,13 +67,13 @@ public static class DataSeeder
 
         var o1 = new Option { Text = "Geen interesse" };
         var o2 = new Option { Text = "Geen tijd om te gaan stemmen" };
-        var o3 = new Option { Text = "Stemkantoor niet beschikbaar"};
-        var o4 = new Option { Text = "Mijn stem maakt geen verschil"};
-        var o5 = new Option { Text = "Geen idee voor wie ik moet stemmen"};
+        var o3 = new Option { Text = "Stemkantoor niet beschikbaar" };
+        var o4 = new Option { Text = "Mijn stem maakt geen verschil" };
+        var o5 = new Option { Text = "Geen idee voor wie ik moet stemmen" };
         q1.Option = new List<Option> { o1, o2, o3, o4, o5 };
 
 
-        var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?"};
+        var q2 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q3 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
         var o20 = new Option { Text = "Helemaal niet belangrijk" };
         var o21 = new Option { Text = "niet belangrijk" };
@@ -84,12 +84,12 @@ public static class DataSeeder
         var o26 = new Option { Text = "niet belangrijk" };
         var o27 = new Option { Text = "gemiddeld" };
         var o28 = new Option { Text = "wel belangrijk" };
-        var o29 = new Option { Text = "Heel belangrijk" }; 
+        var o29 = new Option { Text = "Heel belangrijk" };
         var o30 = new Option { Text = "Helemaal niet belangrijk" };
         var o31 = new Option { Text = "niet belangrijk" };
         var o32 = new Option { Text = "gemiddeld" };
         var o33 = new Option { Text = "wel belangrijk" };
-        var o34 = new Option { Text = "Heel belangrijk" }; 
+        var o34 = new Option { Text = "Heel belangrijk" };
         var o35 = new Option { Text = "Helemaal niet belangrijk" };
         var o36 = new Option { Text = "niet belangrijk" };
         var o37 = new Option { Text = "gemiddeld" };
@@ -97,10 +97,14 @@ public static class DataSeeder
         var o39 = new Option { Text = "Heel belangrijk" };
         q3.Option = new List<Option> { o20, o21, o22, o23, o24 };
 
-        
+
         var q4 = new OpenQuestion { Content = "Wat vind je van milieuverandering?" };
         var q5 = new RangeQuestion { Content = "Hoe belangrijk is technologie voor jou?" };
-        var q6 = new OpenQuestion { Content = "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"};
+        var q6 = new OpenQuestion
+        {
+            Content =
+                "Op welke manier zou de gemeente jongeren kunnen betrekken bij het maken bij relevante beleidskeuzes?"
+        };
         var q7 = new OpenQuestion { Content = "Welke politieke partij spreekt jou het meeste aan en waarom?" };
         var q8 = new RangeQuestion { Content = "Iedereen zou moeten stemmen." };
         var q9 = new OpenQuestion
@@ -112,39 +116,51 @@ public static class DataSeeder
             { Content = "Mijn gemeente heeft voldoende aandacht voor de jeugd" };
         var q11 = new SingleChoiceQuestion
         {
-            Content = "Welke politieke partij is volgends jou nu aan de macht?"} ;
-        
+            Content = "Welke politieke partij is volgends jou nu aan de macht?"
+        };
+
         var q12 = new MultipleChoiceQuestion()
         {
-            Content = "Welke merken willen jullie?"} ;
+            Content = "Welke merken willen jullie?"
+        };
         var q13 = new OpenQuestion()
         {
-            Content = "Waren er nog andere suggesties van Bier die niet in de vorige lijst stonden?"};
+            Content = "Waren er nog andere suggesties van Bier die niet in de vorige lijst stonden?"
+        };
         var q14 = new MultipleChoiceQuestion()
         {
-            Content = "Welke Warme snacks willen jullie hebben?"};
+            Content = "Welke Warme snacks willen jullie hebben?"
+        };
         var q15 = new OpenQuestion()
         {
-            Content = "Welke energy bars willen jullie hebben?"};
+            Content = "Welke energy bars willen jullie hebben?"
+        };
         var q16 = new OpenQuestion()
         {
-            Content = "Welke koffies willen jullie hebben?"};
+            Content = "Welke koffies willen jullie hebben?"
+        };
         var q17 = new OpenQuestion()
         {
-            Content = "welke warme maaltijden willen jullie hebben"};
+            Content = "welke warme maaltijden willen jullie hebben"
+        };
         var q18 = new RangeQuestion()
         {
-            Content = "Hoe belangrijk is het dat er een aparte ruimte voorzien moet worden om tot rust te komen"};
+            Content = "Hoe belangrijk is het dat er een aparte ruimte voorzien moet worden om tot rust te komen"
+        };
         var q19 = new RangeQuestion()
         {
-            Content = "Willen jullie een mooi uitzicht hebben in de chill ruimte"};
+            Content = "Willen jullie een mooi uitzicht hebben in de chill ruimte"
+        };
         var q20 = new SingleChoiceQuestion()
         {
-            Content = "Naar welke campus moet jij het vaakst transporteren vanuit de Groenplaats"};
+            Content = "Naar welke campus moet jij het vaakst transporteren vanuit de Groenplaats"
+        };
         var q21 = new SingleChoiceQuestion()
         {
-            Content = "Welke service van de lijn lijkt jouw het makkelijkst? (vaste lijnen voorzien voor enkel studenten)"};
-        
+            Content =
+                "Welke service van de lijn lijkt jouw het makkelijkst? (vaste lijnen voorzien voor enkel studenten)"
+        };
+
         var o40 = new Option { Text = "Maes" };
         var o41 = new Option { Text = "Jupiler" };
         var o42 = new Option { Text = "Stella" };
@@ -152,13 +168,13 @@ public static class DataSeeder
         var o44 = new Option { Text = "Duvel" };
         var o45 = new Option { Text = "Hoegaarden" };
         q12.Option = new[] { o40, o41, o42, o43, o44, o45 };
-        
+
         var o46 = new Option { Text = "Burgers" };
         var o47 = new Option { Text = "Hot Dogs" };
         var o48 = new Option { Text = "Croques" };
         var o49 = new Option { Text = "Spaghetti" };
         q14.Option = new[] { o46, o47, o48, o49 };
-        
+
         var o50 = new Option { Text = "Helemaal niet belangrijk" };
         var o51 = new Option { Text = "niet belangrijk" };
         var o52 = new Option { Text = "gemiddeld" };
@@ -170,36 +186,139 @@ public static class DataSeeder
         var o56 = new Option { Text = "Geen prioriteit, maar zou fijn zijn" };
         var o57 = new Option { Text = "Hoeft niet" };
         q19.Option = new[] { o55, o56, o57 };
-        
-        var o58 = new Option { Text = "Hoboken"};
-        var o59 = new Option { Text = "Niel"};
-        var o60 = new Option { Text = "Pothoek"};
-        var o61 = new Option { Text = "Sint-Jozef"};
-        var o62 = new Option { Text = "Stadswaag (+ Sint Lucas)"};
-        var o63 = new Option { Text = "Zuid"};
+
+        var o58 = new Option { Text = "Hoboken" };
+        var o59 = new Option { Text = "Niel" };
+        var o60 = new Option { Text = "Pothoek" };
+        var o61 = new Option { Text = "Sint-Jozef" };
+        var o62 = new Option { Text = "Stadswaag (+ Sint Lucas)" };
+        var o63 = new Option { Text = "Zuid" };
         q20.Option = new[] { o58, o59, o60, o61, o62, o63 };
-        
-        var o64 = new Option { Text = "Bus"};
-        var o65 = new Option { Text = "Tram"};
-        var o66 = new Option { Text = "Shuttlebus"};
-        var o67 = new Option { Text = "(pre-)metro"};
+
+        var o64 = new Option { Text = "Bus" };
+        var o65 = new Option { Text = "Tram" };
+        var o66 = new Option { Text = "Shuttlebus" };
+        var o67 = new Option { Text = "(pre-)metro" };
         q21.Option = new[] { o64, o65, o66, o67 };
-        
+
         var o6 = new Option { Text = "CD&V" };
         var o7 = new Option { Text = "N-VA" };
-        var o8 = new Option { Text = "Vlaams Belang"};
-        var o9 = new Option { Text = "Groen"};
-        var o10 = new Option { Text = "Open VLD"};
-        var o11 = new Option { Text = "PVDA"};
+        var o8 = new Option { Text = "Vlaams Belang" };
+        var o9 = new Option { Text = "Groen" };
+        var o10 = new Option { Text = "Open VLD" };
+        var o11 = new Option { Text = "PVDA" };
         q11.Option = new List<Option> { o6, o7, o8, o9, o10, o11 };
-        q5.Option = new List<Option> { o25, o26, o27, o28, o29};
-        q8.Option = new List<Option> { o30, o31, o32, o33, o34};
-        q10.Option = new List<Option> { o35, o36, o37, o38, o39};
+        q5.Option = new List<Option> { o25, o26, o27, o28, o29 };
+        q8.Option = new List<Option> { o30, o31, o32, o33, o34 };
+        q10.Option = new List<Option> { o35, o36, o37, o38, o39 };
+
+        var q22 = new RangeQuestion { Content = "Hoe beoordeel je de kwaliteit van de wifi-dekking op de campus?" };
+
+        var o68 = new Option { Text = "Zeer slecht" };
+        var o69 = new Option { Text = "Slecht" };
+        var o70 = new Option { Text = "Acceptabel" };
+        var o71 = new Option { Text = "Goed" };
+        var o72 =  new Option { Text = "Uitstekend"} ;
+
+        q22.Option = new List<Option> { o68, o69, o70, o71, o72 };
+        
+        var q23 = new RangeQuestion { Content = "Hoe effectief vind je de studieadviesdiensten?" };
+
+        var o73 = new Option { Text = "Zeer ineffectief" };
+        var o74 = new Option { Text = "Ineffectief" };
+        var o75 = new Option { Text = "Neutraal" };
+        var o76 = new Option { Text = "Effectief" };
+        var o77 = new Option { Text = "Zeer effectief" };
+
+        q23.Option = new List<Option> { o73, o74, o75, o76, o77 };
+        
+        var q24 = new RangeQuestion { Content = "Hoe tevreden ben je met de parkeervoorzieningen voor studenten?" };
+
+        var o78 = new Option { Text = "Zeer ontevreden" };
+        var o79 = new Option { Text = "Ontevreden" };
+        var o80 = new Option { Text = "Neutraal" };
+        var o81 = new Option { Text = "Tevreden" };
+        var o82 =   new Option { Text = "Zeer tevreden"} ;
+
+        q24.Option = new List<Option> { o78, o79, o80, o81, o82 };
+
+        var q25 = new RangeQuestion { Content = "Hoe beoordeel je de toegankelijkheid van gebouwen voor mindervaliden?" };
+
+        var o83 = new Option { Text = "Zeer slecht" };
+        var o84 =   new Option { Text = "Slecht" };
+        var o85 =   new Option { Text = "Gemiddeld" };
+        var o86 =   new Option { Text = "Goed" };
+        var o87 =  new Option { Text = "Uitstekend" };
+
+        q25.Option = new List<Option> { o83, o84, o85, o86, o87 };
+        
+        var q26 = new RangeQuestion { Content = "Hoe tevreden ben je met de sportfaciliteiten?" };
+
+        var o88 = new Option { Text = "Zeer ontevreden" };
+        var o89 =   new Option { Text = "Ontevreden" };
+        var o90 =   new Option { Text = "Neutraal" };
+        var o91 =  new Option { Text = "Tevreden" };
+        var o92 =   new Option { Text = "Zeer tevreden" };
+  
+        q26.Option = new List<Option> { o88, o89, o90, o91, o92 };
+
+        var q27 = new RangeQuestion { Content = "Hoe vaak gebruik je de openbare studieruimtes?" };
+
+        var o93 = new Option { Text = "Nooit" };
+        var o94 =   new Option { Text = "Zelden" };
+        var o95 =   new Option { Text = "Soms" };
+        var o96 =    new Option { Text = "Vaak" };
+        var o97 =   new Option { Text = "Altijd" };
+        
+        q27.Option = new List<Option> { o93, o94, o95, o96, o97 };
+
+        var q28 = new RangeQuestion { Content = "Hoe tevreden ben je met de culturele activiteiten die de universiteit biedt?" };
+
+        var o98 =   new Option { Text = "Zeer ontevreden" };
+        var o99 =   new Option { Text = "Ontevreden" };
+        var o100 =   new Option { Text = "Neutraal" };
+        var o101 =   new Option { Text = "Tevreden" };
+        var o102 =   new Option { Text = "Zeer tevreden" };
+
+        q28.Option = new List<Option> { o98, o99, o100, o101, o102 };
+
+        var q29 = new RangeQuestion { Content = "Hoe vaak neem je deel aan studentenorganisaties of -clubs?" };
+
+        var o103 = new Option { Text = "Nooit" };
+        var o104 = new Option { Text = "Zelden" };
+        var o105 =   new Option { Text = "Soms" };
+        var o106 =  new Option { Text = "Vaak" };
+        var o107 =  new Option { Text = "Altijd" };
+        
+        q29.Option = new List<Option> { o103, o104, o105, o106, o107 };
+
+
+        var q30 = new RangeQuestion { Content = "Hoe adequaat zijn de veiligheidsmaatregelen op de campus?" };
+
+        var o108 = new Option { Text = "Zeer onvoldoende" };
+        var o109 = new Option { Text = "Onvoldoende" };
+        var o110 = new Option { Text = "Voldoende" };
+        var o111 = new Option { Text = "Goed" };
+        var o112 = new Option { Text = "Uitstekend" };
+        
+        q30.Option = new List<Option> { o108, o109, o110, o111, o112 };
+        
+
+
+        var q31 = new RangeQuestion { Content = "Hoe goed zijn de mentorschapsprogramma's voor nieuwe studenten?" };
+
+        var o113 = new Option { Text = "Zeer slecht" };
+        var o114 = new Option { Text = "Slecht" };
+        var o115 = new Option { Text = "Gemiddeld" };
+        var o116 = new Option { Text = "Goed" };
+        var o117 = new Option { Text = "Uitstekend" };
+        
+        q31.Option = new List<Option> { o113, o114, o115, o116, o117 };
+        
         
         q1.QuestionOrderPlacement = 2;
         q2.QuestionOrderPlacement = 3;
         q3.QuestionOrderPlacement = 1;
-        
         q4.QuestionOrderPlacement = 4;
         q5.QuestionOrderPlacement = 5;
         q6.QuestionOrderPlacement = 6;
@@ -218,9 +337,20 @@ public static class DataSeeder
         q19.QuestionOrderPlacement = 19;
         q20.QuestionOrderPlacement = 20;
         q21.QuestionOrderPlacement = 21;
-
-
-        var fl1 = new Flow { Name = "TestFlow", FlowType = FlowType.Circular };
+        q22.QuestionOrderPlacement = 22;
+        q23.QuestionOrderPlacement = 23;
+        q24.QuestionOrderPlacement = 24;
+        q25.QuestionOrderPlacement = 25;
+        q26.QuestionOrderPlacement = 26;
+        q27.QuestionOrderPlacement = 27;
+        q28.QuestionOrderPlacement = 28;
+        q29.QuestionOrderPlacement = 29;
+        q30.QuestionOrderPlacement = 30;
+        q31.QuestionOrderPlacement = 31;
+        var fl1 = new Flow
+        {
+            Name = "TestFlow", FlowType = FlowType.Circular
+        };
         var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
         var fl3 = new Flow { Name = "Menu", FlowType = FlowType.Circular };
         var fl4 = new Flow { Name = "Studentenwensen", FlowType = FlowType.Linear };
@@ -228,19 +358,24 @@ public static class DataSeeder
         dbContext.Flows.AddRange(fl1, fl2, fl3, fl4, fl5);
         dbContext.SaveChanges();
 
-        
-        var Ui1 = new UserInfo { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408"};
-        var Ui2 = new UserInfo { Name = "Robbe van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774"};
-        var Ui3 = new UserInfo { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442"};
-        var Ui4 = new UserInfo { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515"};
-        var Ui5 = new UserInfo { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027"};
-        
-        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = Ui1};
-        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = Ui2};
-        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3};
-        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4};
-        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5};
-        
+
+        var Ui1 = new UserInfo
+            { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" };
+        var Ui2 = new UserInfo
+            { Name = "Robbe van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" };
+        var Ui3 = new UserInfo
+            { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" };
+        var Ui4 = new UserInfo
+            { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" };
+        var Ui5 = new UserInfo
+            { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027" };
+
+        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = Ui1 };
+        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = Ui2 };
+        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3 };
+        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4 };
+        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5 };
+
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
         var begeleider = dbContext.Users.Find("begeleiderId");
@@ -250,15 +385,34 @@ public static class DataSeeder
         var berent = dbContext.Users.Find("berentId");
         var robbe = dbContext.Users.Find("robbeId");
         var jens = dbContext.Users.Find("jensId");
-        var e1 = new Employee { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName};
-        var e2 = new Employee { Company = "interactives", Email = beheerder?.Email, PhoneNumber = beheerder?.Email, UserName = beheerder?.UserName};
-        var e3 = new Employee { Company = "interactives", Email = begeleider?.Email, PhoneNumber = begeleider?.Email, UserName = begeleider?.UserName};
-        var e4 = new Employee { Company = "interactives", Email = user?.Email, PhoneNumber = user?.Email, UserName = user?.UserName};
-        var e5 = new Employee { Company = "Karel De Grote", Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName};
-        var e6 = new Employee { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName};
-        var e7 = new Employee { Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName};
-        var e8 = new Employee { Company = "KVMechelen", Email = robbe?.Email, PhoneNumber = robbe?.PhoneNumber, UserName = robbe?.UserName};
-        var e9 = new Employee { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName};
+        var e1 = new Employee
+            { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName };
+        var e2 = new Employee
+        {
+            Company = "interactives", Email = beheerder?.Email, PhoneNumber = beheerder?.Email,
+            UserName = beheerder?.UserName
+        };
+        var e3 = new Employee
+        {
+            Company = "interactives", Email = begeleider?.Email, PhoneNumber = begeleider?.Email,
+            UserName = begeleider?.UserName
+        };
+        var e4 = new Employee
+            { Company = "interactives", Email = user?.Email, PhoneNumber = user?.Email, UserName = user?.UserName };
+        var e5 = new Employee
+            { Company = "Karel De Grote", Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName };
+        var e6 = new Employee
+            { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName };
+        var e7 = new Employee
+        {
+            Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName
+        };
+        var e8 = new Employee
+        {
+            Company = "KVMechelen", Email = robbe?.Email, PhoneNumber = robbe?.PhoneNumber, UserName = robbe?.UserName
+        };
+        var e9 = new Employee
+            { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
 
         fl1.Project = pr1;
         fl2.Project = pr2;
@@ -276,7 +430,7 @@ public static class DataSeeder
         su8.Flow = fl4;
         su9.Flow = fl5;
         su10.Flow = fl5;
-        
+
         q1.Subtheme = su1;
         q2.Subtheme = su1;
         q3.Subtheme = su1;
@@ -297,19 +451,35 @@ public static class DataSeeder
         q18.Subtheme = su8;
         q19.Subtheme = su8;
         q20.Subtheme = su9;
-        q21.Subtheme = su10;
-        var a1 = new Answer {Content = "vodka", Question = q13,User = null };
-        var a2 = new Answer {Content = "NVA want ze zijn leuk idk?", Question = q7,User = null };
-        var a3 = new Answer {Content = "jupiler 0.0", Question = q13,User = null };
+        q21.Subtheme = su8;
+        q22.Subtheme = su8;
+        q23.Subtheme = su8;
+        q24.Subtheme = su9;
+        q25.Subtheme = su9;
+        q26.Subtheme = su9;
+        q27.Subtheme = su9;
+        q28.Subtheme = su10;
+        q29.Subtheme = su10;
+        q30.Subtheme = su10;
+        q31.Subtheme = su10;
         
+        var a1 = new Answer { Content = "vodka", Question = q13, User = null };
+        var a2 = new Answer { Content = "NVA want ze zijn leuk idk?", Question = q7, User = null };
+        var a3 = new Answer { Content = "jupiler 0.0", Question = q13, User = null };
+
         dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
-        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18, q19, q20, q21);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27, o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48, o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67);
+        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18,
+            q19, q20, q21 , q22 , q23 , q24 , q25 , q26 , q27 , q28 , q29 , q30 , q31);
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27,
+            o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48,
+            o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67, o68, o69, o70, o71, o72, o73, o74, o75, o76, o77, o78, o79
+            , o81, o82,o83,o84,o85,o86,o87,o88,o89,o90,o91,o91, o91, o92, o93, o94, o95, o96, o97, o98, o99, o100, o101, o102, o103, o104, o105, o106, o107, o108, o109, o110, o111,
+            o112, o113, o114, o115, o116, o117);
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9);
-        
+
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();
     }

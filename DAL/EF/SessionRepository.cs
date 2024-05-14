@@ -21,7 +21,7 @@ public class SessionRepository : ISessionRepository
     {
         return _context.Sessions.Include(s => s.Flow)
             .ThenInclude(f => f.Project)
-            .FirstOrDefault(s => s.Id == sessionId);
+            .SingleOrDefault(s => s.Id == sessionId);
     }
 
     public IEnumerable<Session> ReadAllSessions()
@@ -45,14 +45,14 @@ public class SessionRepository : ISessionRepository
         _context.Sessions.Remove(ReadSession(sessionId));
     }
 
-    public IQueryable<Session> ReadAllSessionsWithFlowsAndProjects()
+    public  IEnumerable<Session> ReadAllSessionsWithFlowsAndProjects()
     {
         return _context.Sessions.Include(s => s.Flow).ThenInclude(f => f.Project);
     }
 
     public int? ReadFlowIdBySessionId(int sessionId)
     {
-        var session = _context.Sessions.Include(s => s.Flow).FirstOrDefault(s => s.Id == sessionId);
+        var session = _context.Sessions.Include(s => s.Flow).SingleOrDefault(s => s.Id == sessionId);
         return session?.Flow.Id;
     }
 

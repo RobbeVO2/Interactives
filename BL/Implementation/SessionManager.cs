@@ -29,7 +29,7 @@ public class SessionManager : ISessionManager
         return _sessionRepository.ReadAllSessions();
     }
 
-    public IQueryable<Session> GetAllSessionsWithFlowsAndProjects()
+    public  IEnumerable<Session> GetAllSessionsWithFlowsAndProjects()
     {
         return _sessionRepository.ReadAllSessionsWithFlowsAndProjects();
     }

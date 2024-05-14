@@ -15,12 +15,14 @@ public class QuestionController : Controller
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
     private readonly IOptionManager _optionManager;
+    private readonly IFlowManager _flowManager;
     private readonly UnitOfWork _unitOfWork;
 
     public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
-        IOptionManager optionManager, UnitOfWork unitOfWork)
+        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager)
     {
         _unitOfWork = unitOfWork;
+        _flowManager = flowManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
         _optionManager = optionManager;
@@ -38,11 +40,10 @@ public class QuestionController : Controller
         return View(question);
     }
 
-    public IActionResult ThankYou(string user, string redirectedFlow)
+    public IActionResult ThankYou(string user, int redirectedFlow)
     {
         ViewBag.User = user;
-        ViewBag.redirectedFlow = redirectedFlow;
-        return View();
+        return View(_flowManager.GetFlow(redirectedFlow));
     }
 
 

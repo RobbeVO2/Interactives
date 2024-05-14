@@ -1,14 +1,18 @@
-﻿@model IEnumerable<IA.Domain.Flow>
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IEnumerable<IA.Domain.Flow>
+
+@inject IStringLocalizer<TranslationController> Localizer
 @{
     ViewBag.Title = "Project Details";
     Layout = "_Layout";
 }
 
-<h2>Flows</h2>
+<h2>@Localizer["Flows"]</h2>
 <table class="table">
     <tr>
-        <th>Name</th>
-        <th>Flow Type</th>
+        <th>@Localizer["Name"]</th>
+        <th>@Localizer["FlowType"]</th>
         <th></th>
         <th></th>
     </tr>
@@ -17,7 +21,7 @@
         <tr>
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
-            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-primary">Select</button></a></td>
+            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-primary">@Localizer["Select"]</button></a></td>
         </tr>
     }
 </table>
