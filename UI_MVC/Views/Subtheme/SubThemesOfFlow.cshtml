@@ -1,14 +1,17 @@
-﻿@model IA.Domain.Flow
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Flow
 
+@inject IStringLocalizer<TranslationController> Localizer
 @{
     ViewBag.Title = "Choose Subtheme";
     Layout = "_Layout";
 }
-<h2>Subthemes of @Model.Name</h2>
+<h2>@Localizer["SubthemesOf"] @Model.Name</h2>
 <table class="table">
     <tr>
-        <th>Name</th>
-        <th>Description</th>
+        <th>@Localizer["Name"]</th>
+        <th>@Localizer["Description"]</th>
         <th></th>
     </tr>
     @foreach (var subtheme in Model.Subthemes)
@@ -21,31 +24,31 @@
                 var questionWithLowestOrder = subtheme.Questions.OrderBy(q => q.QuestionOrderPlacement).First();
                 <td>
                     <a asp-controller="Question" asp-action="Question" asp-route-user="@ViewBag.User" asp-route-Id="@questionWithLowestOrder.Id">
-                        <button class="btn btn-outline-primary">Select</button>
+                        <button class="btn btn-outline-primary">@Localizer["Select"]</button>
                     </a>
                 </td>
             }
             else
             {
                 <td>
-                    <button class="btn btn-outline-secondary" disabled>No Questions</button>
+                    <button class="btn btn-outline-secondary" disabled>@Localizer["NoQuestions"]</button>
                 </td>
             }
             @if (User.IsInRole("beheerder"))
             {
                 <td>
                     <a asp-controller="SubTheme" asp-action="EditSubtheme" asp-route-id="@subtheme.Id">
-                        <button class="btn btn-outline-warning EditSubThemeButton" data-subtheme-id="@subtheme.Id">Edit SubTheme</button>
+                        <button class="btn btn-outline-warning EditSubThemeButton" data-subtheme-id="@subtheme.Id">@Localizer["Edit"] @Localizer["Subtheme"]</button>
                     </a>
                 </td>
 
                 <td>
                     <a asp-controller="SubTheme" asp-action="Details" asp-route-id="@subtheme.Id">
-                        <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subtheme.Id">Edit Questions</button>
+                        <button class="btn btn-outline-warning EditSubthemeButton" data-subtheme-id="@subtheme.Id">@Localizer["Edit"] @Localizer["Questions"]</button>
                     </a>
                 </td>
                 <td>
-                    <button class="btn btn-outline-danger deleteSubthemeButton" data-subtheme-id="@subtheme.Id">Delete</button>
+                    <button class="btn btn-outline-danger deleteSubthemeButton" data-subtheme-id="@subtheme.Id">@Localizer["Delete"]</button>
                 </td>
             }
         </tr>
@@ -56,7 +59,7 @@
 {
     <a asp-action="AddSubTheme" asp-controller="SubTheme" asp-route-flowId="@Model.Id">
         <button class="btn btn-outline-success">
-            Add a new SubTheme
+            @Localizer["AddNewSubtheme"]
         </button>
     </a>
 }

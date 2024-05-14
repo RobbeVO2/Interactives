@@ -1,4 +1,5 @@
-﻿import { NextQuestion } from "../Answer/NextQuestion";
+﻿import {NextQuestion} from "../Answer/NextQuestion";
+
 
 document.addEventListener('DOMContentLoaded', () => {
     let remainingTime = 30;
@@ -13,7 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateTimer() {
         if (!isPaused) {
             remainingTime -= 1;
-            timerElement.textContent = remainingTime + ' seconden over';
+            const secondsLeftText = timerElement.getAttribute('data-seconds-left-text');
+            timerElement.textContent = remainingTime + ' ' + secondsLeftText;
+
 
             if (remainingTime <= 0) {
                 clearInterval(timerInterval);
@@ -28,8 +31,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const timerInterval = setInterval(updateTimer, 1000); // Update every second
 
+    const pauseText = pauseButton.getAttribute('data-pause-text');
+    const resumeText = pauseButton.getAttribute('data-resume-text');
+
+    pauseButton.textContent = pauseText;
+
     pauseButton.addEventListener('click', () => {
         isPaused = !isPaused;
-        pauseButton.textContent = isPaused ? 'Hervat' : 'Pauzeer';
+        pauseButton.textContent = isPaused ? resumeText : pauseText;
     });
 });

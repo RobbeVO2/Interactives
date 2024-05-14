@@ -1,5 +1,8 @@
-﻿@model dynamic
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model dynamic
 
+@inject IStringLocalizer<TranslationController> Localizer
 <li class="nav-link">
-    <a class="text-center" href="/Identity/Account/Register">Create New Account</a>
+    <a class="text-center" href="/Identity/Account/Register">@Localizer["CreateNewAcc"]</a>
 </li>
