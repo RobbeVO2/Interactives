@@ -13,7 +13,7 @@ public class AnswerRepository : IAnswerRepository
     {
         _context = context;
     }
-    public IQueryable<Answer> ReadAllAnswers()
+    public  IEnumerable<Answer> ReadAllAnswers()
     {
         return _context.Answers;
     }
@@ -31,13 +31,13 @@ public class AnswerRepository : IAnswerRepository
     
     //zou het niet logisch zijn dat je ook het id van de entiteit meegeeft (ik weet dat je dat kan afleiden vanuit
     // de entiteit maar het is gwn voor clarity gewijs)
-    public void UpdateAnswer(Answer entity)
+    public Answer UpdateAnswer(Answer entity)
     {
         var existingAnswer = ReadAnswer(entity.Id);
 
         if (existingAnswer == null)
         {
-            return;
+            return null;
         }
 
         var entityProperties = typeof(Answer).GetProperties();
@@ -52,6 +52,8 @@ public class AnswerRepository : IAnswerRepository
             // Set the value of the corresponding property in the existing entity
             prop.SetValue(existingAnswer, updatedValue);
         }
+
+        return entity;
     }
 
     public void DeleteAnswer(int id)

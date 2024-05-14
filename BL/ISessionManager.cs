@@ -12,7 +12,7 @@ public interface ISessionManager
     
     IEnumerable<Session> GetAllSessions();
     
-    IQueryable<Session> GetAllSessionsWithFlowsAndProjects();
+    IEnumerable<Session> GetAllSessionsWithFlowsAndProjects();
     
     void AddSession(int flowId);
     

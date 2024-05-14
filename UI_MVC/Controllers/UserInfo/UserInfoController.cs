@@ -28,7 +28,7 @@ public class UserInfoController : Controller
     [HttpGet]
     public IActionResult AddUserInfo(int redirectedFlow, string user)
     {
-        IQueryable<IA.Domain.Flow> flows;
+        IEnumerable<IA.Domain.Flow> flows;
         if (User.Identity?.IsAuthenticated ?? false)
         {
             flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name).Company);

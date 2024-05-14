@@ -6,7 +6,7 @@ public interface IProjectManager
 {
     Project GetProject(int id);
     
-    IQueryable<Project> GetAllProjects();
+    IEnumerable<Project> GetAllProjects();
     
     Project GetProjectWithFlows(int id);
     
@@ -18,7 +18,7 @@ public interface IProjectManager
     
     Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string ownerCompany);
 
-    IQueryable<Project> GetProjectsOfCompany(string company);
+    IEnumerable<Project> GetProjectsOfCompany(string company);
     
     void UpdateProject(Project project);
     void UpdateProject(int projectId, string name, string description, DateOnly? endDate);

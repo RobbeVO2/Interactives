@@ -7,7 +7,7 @@ public interface IFlowManager
 {
     public Flow GetFlow(int? id);
     
-    public IQueryable<Flow> GetAllFlows();
+    public  IEnumerable<Flow> GetAllFlows();
     
     public Flow AddFlow(string name, FlowType type);
     public Flow AddFlow(string name, FlowType type, Project project);
@@ -19,5 +19,5 @@ public interface IFlowManager
     
     public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
-    public IQueryable<Flow> GetFlowsOfCompany(string company);
+    public  IEnumerable<Flow> GetFlowsOfCompany(string company);
 }

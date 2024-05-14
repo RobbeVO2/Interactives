@@ -7,9 +7,9 @@ public interface IAnswerManager
 {
     public Answer GetAnswer(int id);
     
-    public IQueryable<Answer> GetAllAnswers();
+    public  IEnumerable<Answer> GetAllAnswers();
     
-    public void UpdateAnswer(Answer answer);
+    public Answer UpdateAnswer(Answer answer);
     
     public void DeleteAnswer(int id);
     
