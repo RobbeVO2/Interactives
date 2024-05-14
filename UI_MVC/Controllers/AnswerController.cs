@@ -26,11 +26,7 @@ public class AnswerController : Controller
         _unitOfWork = unitOfWork;
         _participantManager = participantManager;
     }
-   
-    public IActionResult Index()
-    {
-        return View();
-    }
+    
 
     [HttpGet("answerForm/{id}")]
     [HttpGet("answerForm/{id:int}")]
