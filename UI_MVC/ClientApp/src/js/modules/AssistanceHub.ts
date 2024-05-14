@@ -1,8 +1,15 @@
 ﻿import * as signalR from "@microsoft/signalr";
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
     const sessionIdElement = document.querySelector("p[data-session-id]");
     const sessionId = sessionIdElement ? sessionIdElement.getAttribute("data-session-id") : null;
+
+    const questionIdElement = document.getElementById('questionId');
+    const questionContentElement = document.getElementById('currentQuestionContent');
+
+    const questionId = questionIdElement ? questionIdElement.textContent : null;
+    const questionContent = questionContentElement ? questionContentElement.textContent : null;
+
 
     if (!sessionId) {
         console.error("Session ID is missing or not accessible.");
@@ -14,30 +21,62 @@ document.addEventListener("DOMContentLoaded", function() {
         .build();
 
     if (document.body.classList.contains('question-page')) {
-        
-        connection.on("ReceiveSubThemeChange", function(url) {
-            window.location.href = url;
-        });
-        
 
-        connection.on("ReceiveRedirectProjectIndex", function(url) {
+        connection.on("ReceiveSubThemeChange", function (url) {
             window.location.href = url;
         });
-        
 
-        connection.on("ReceiveRedirectToFlowIndex", function(url) {
+
+        connection.on("ReceiveRedirectProjectIndex", function (url) {
             window.location.href = url;
         });
-        
+
+
+        connection.on("ReceiveRedirectToFlowIndex", function (url) {
+            window.location.href = url;
+        });
+
+
+    }
+
+    if (document.body.classList.contains('question-page')) {
+        connection.start()
+            .then(function () {
+                
+                connection.invoke("BroadcastCurrentQuestionDetails", sessionId, questionId, questionContent)
+                    .catch(function (error) {
+                        console.error('Error sending question details:', error);
+                    });
+            });
+
+    }
+
+
+    if (document.body.classList.contains('admin-dashboard')) {
+
+        connection.on("ReceiveCurrentQuestionDetails", function (questionId, questionContent) {
+            const currentQuestionContentElement = document.getElementById('currentQuestionContent');
+            const noteQuestionIdInput = document.getElementById('noteQuestionId') as HTMLInputElement;
+            
+            
+            if ( currentQuestionContentElement) {
+                currentQuestionContentElement.textContent = questionContent; // Display the Question Content
+                noteQuestionIdInput.value = questionId;
+
+                console.log('Received Question ID:', questionId); // Log the received question ID
+                console.log('Received Question Content:', questionContent); // Log the received question content
+            }
+        });
+
     }
 
 
     connection.start()
-        .then(function() {
+        .then(function () {
             if (document.body.classList.contains('admin-dashboard')) {
                 const changeSubthemeBtn = document.getElementById("changeSubThemeBtn");
                 if (changeSubthemeBtn) {
-                    changeSubthemeBtn.addEventListener("click", function() {
+                    changeSubthemeBtn.addEventListener("click", function () {
                         const flowId = document.getElementById("flowId")?.textContent || "defaultFlowId";
                         const url = `/SubTheme/SubThemesOfFlow?flowId=${flowId}`;
                         connection.invoke("RequestSubThemeChange", sessionId, url);
@@ -46,7 +85,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
                 const changeFlowBtn = document.getElementById("changeFlowBtn");
                 if (changeFlowBtn) {
-                    changeFlowBtn.addEventListener("click", async function() {
+                    changeFlowBtn.addEventListener("click", async function () {
                         const projectIdElement = document.querySelector("p[data-project-id]");
                         const projectId = projectIdElement ? projectIdElement.getAttribute("data-project-id") : null;
                         const url = `/Project/ProjectDetails/${projectId}`;
@@ -63,9 +102,11 @@ document.addEventListener("DOMContentLoaded", function() {
                         location.reload();
                     });
                 }
+
+
             }
         })
-        .catch(function(err) {
+        .catch(function (err) {
             console.error("Connection error:", err.toString());
         });
 });

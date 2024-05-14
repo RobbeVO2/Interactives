@@ -68,6 +68,13 @@ namespace UI_MVC
                 Console.WriteLine("Failed to parse sessionId to an integer.");
             }
         }
+        
+        public async Task BroadcastCurrentQuestionDetails(string sessionId, string questionId, string questionContent)
+        {
+            
+            await Clients.Group(sessionId).SendAsync("ReceiveCurrentQuestionDetails", questionId, questionContent);
+        }
+
 
         public override async Task OnDisconnectedAsync(Exception exception)
         {

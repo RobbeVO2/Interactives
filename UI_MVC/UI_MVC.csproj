@@ -221,6 +221,13 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js.map" />
+      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Question\Flow.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Answer\Index.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Note\AddNote.cshtml" />
+      <_ContentIncludedByDefault Remove="Pages\Note\Index.cshtml" />
     </ItemGroup>
 
 

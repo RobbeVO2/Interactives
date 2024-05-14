@@ -6,11 +6,13 @@
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
     <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
+    <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
     <input type="hidden" id="answerText" name="answerText"/>
     <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
+    
+    <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
 
-    <h2>@Model.Item1.Content</h2>
     @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
     {
         <div>
@@ -35,6 +37,7 @@
 }
 
 <script src="~/dist/circulair.entry.js" defer></script>
+
 <script>
 document.addEventListener('DOMContentLoaded', function() {
 var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
