@@ -15,7 +15,7 @@ public class QuestionRepository : IQuestionRepository
         _context = context;
     }
     
-    public IQueryable<Question> ReadAllQuestions()
+    public  IEnumerable<Question> ReadAllQuestions()
     {
         return _context.Questions;
     }
@@ -25,7 +25,7 @@ public class QuestionRepository : IQuestionRepository
         return _context.Questions.Include(q => q.Option)
             .Include(q => q.Subtheme)
             .ThenInclude(s => s.Flow)
-            .FirstOrDefault(q => q.Id == id);
+            .SingleOrDefault(q => q.Id == id);
     }
 
     public Question CreateQuestions(Question entity)
@@ -67,7 +67,7 @@ public class QuestionRepository : IQuestionRepository
             .Include(q => q.Subtheme)
             .ThenInclude(s => s.Flow)
             .ThenInclude(f => f.Sessions)
-            .FirstOrDefault(q => q.Id == id);
+            .SingleOrDefault(q => q.Id == id);
     }
 
     public Question CreateQuestion(Question question)

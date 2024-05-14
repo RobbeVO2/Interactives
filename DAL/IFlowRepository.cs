@@ -4,7 +4,7 @@ namespace IA.DAL;
 
 public interface IFlowRepository
 {
-    public IQueryable<Flow> ReadAllFlows();
+    public  IEnumerable<Flow> ReadAllFlows();
 
     public Flow ReadFlow(int id);
 
@@ -15,5 +15,5 @@ public interface IFlowRepository
 
     public void DeleteFlow(int id);
     public Flow ReadFlowWithSubThemesAndQuestions(int id);
-    IQueryable<Flow> ReadFlowsOfCompany(string company);
+    IEnumerable<Flow> ReadFlowsOfCompany(string company);
 }

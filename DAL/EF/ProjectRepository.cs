@@ -24,7 +24,7 @@ public class ProjectRepository : IProjectRepository
         }
     }
     
-    public IQueryable<Project> ReadAllProjects()
+    public  IEnumerable<Project> ReadAllProjects()
     {
         return _context.Projects;
     }
@@ -33,7 +33,7 @@ public class ProjectRepository : IProjectRepository
     {
         var project = _context.Projects
             .Include(p => p.Flows)
-            .FirstOrDefault(p => p.Id == id);
+            .SingleOrDefault(p => p.Id == id);
         return project;
     }
 
@@ -86,7 +86,7 @@ public class ProjectRepository : IProjectRepository
         _context.Projects.Remove(project);
     }
 
-    public IQueryable<Project> ReadProjectsOfCompany(string company)
+    public  IEnumerable<Project> ReadProjectsOfCompany(string company)
     {
         return _context.Projects.Where(p => p.OwnerCompany == company);
     }

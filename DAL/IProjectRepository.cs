@@ -4,7 +4,7 @@ namespace IA.DAL;
 
 public interface IProjectRepository
 {
-    public IQueryable<Project> ReadAllProjects();
+    public  IEnumerable<Project> ReadAllProjects();
     
     public Project ReadProjectWithFlows(int id);
 
@@ -17,5 +17,5 @@ public interface IProjectRepository
     public void UpdateProjectStatus(int projectId, bool status);
 
     public void DeleteProject(int id);
-    IQueryable<Project> ReadProjectsOfCompany(string company);
+    IEnumerable<Project> ReadProjectsOfCompany(string company);
 }

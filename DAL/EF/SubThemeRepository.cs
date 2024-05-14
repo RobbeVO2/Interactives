@@ -27,7 +27,7 @@ public class SubThemeRepository : ISubThemeRepository
             .AsEnumerable();
     }
 
-    public IQueryable<Subtheme> ReadAllSubThemes()
+    public  IEnumerable<Subtheme> ReadAllSubThemes()
     {
         return _context.Subthemes;
     }
@@ -75,7 +75,7 @@ public class SubThemeRepository : ISubThemeRepository
 
     public Subtheme ReadSubThemeWithQuestions(int id)
     {
-        return _context.Subthemes.Include(s => s.Questions).FirstOrDefault(s => s.Id == id);
+        return _context.Subthemes.Include(s => s.Questions).SingleOrDefault(s => s.Id == id);
     }
     
     /*public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
