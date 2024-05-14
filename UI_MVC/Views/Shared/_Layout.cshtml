@@ -82,14 +82,6 @@
         @RenderBody()
     </main>
 </div>
-@if (User.IsInRole("begeleider"))
-{
-    <div class="stop-application-button">
-        <form asp-controller="Home" asp-action="StopApplication">
-            <button type="submit" class="nav-link">Stop Applicatie</button>
-        </form>
-    </div>
-}
 <footer class="border-top footer text-muted">
     <div class="container">
         &copy; 2024 - UI_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>

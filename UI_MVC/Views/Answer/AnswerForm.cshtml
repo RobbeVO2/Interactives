@@ -26,7 +26,7 @@
 </form>
 } else if (Model.Type == Type.MultipleChoice || Model.Type == Type.SingleChoice)
 {
-<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@ViewBag.User" asp-controller="Answer" asp-route-cameFromQr="true" method="post">
+<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@ViewBag.User" asp-controller="Answer" asp-route-questionId="@Model.Id" asp-route-cameFromQr="true" method="post">
     <input type="hidden" name="questionId" value="@Model.Id"/>
     <input type="hidden" id="answerText" name="answerText"/>
     <input type="hidden" id="questionType" value="@Model.Type"/>
@@ -45,6 +45,9 @@
     <button type="submit" class="styled-button">Submit</button>
 </form>
 }
-<script src="~/dist/answerform.entry.js" defer></script>
+@section Scripts
+{
+    <script src="~/dist/answerform.entry.js" defer></script>
+}
 </body>
 </html>
