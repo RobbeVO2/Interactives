@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Identity;
 
 namespace IA.Domain;
 
@@ -7,12 +8,9 @@ public class Note
     [Key]
     public int Id { get; set; }
     [Required]
-    public int UserId { get; set; }
-    [Required]
     public string Text { get; set; }
     public DateTime CreatedOn { get; set; } = DateTime.Now;
-    
-    public Answer Answer { get; set; }
+    public int QuestionId { get; set; }
     public Session Session { get; set; }
     
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
