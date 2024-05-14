@@ -152,12 +152,6 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .WithMany(p => p.Flows)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
-        
-        modelBuilder.Entity<Note>()
-            .HasOne(n => n.Session)
-            .WithMany(se => se.Notes)
-            .IsRequired()
-            .OnDelete(DeleteBehavior.Cascade);
     }
 
 

@@ -1,6 +1,8 @@
 ﻿using IA.BL;
 using IA.DAL;
+using IA.Domain;
 using Microsoft.AspNetCore.Mvc;
+using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers;
 
@@ -9,12 +11,14 @@ public class SessionController : Controller
 {
     
     private readonly ISessionManager _sessionManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _uow;
     
-    public SessionController(ISessionManager sessionManager, UnitOfWork uow)
+    public SessionController(ISessionManager sessionManager, UnitOfWork uow, IEmployeeManager employeeManager)
     {
         _sessionManager = sessionManager;
         _uow = uow;
+        _employeeManager = employeeManager;
     }
 
     [HttpGet]
@@ -28,7 +32,8 @@ public class SessionController : Controller
     public IActionResult ChooseSession(int sessionId)
     {
         var session = _sessionManager.GetSessionWithFlowAndProject(sessionId);
-        return View(session);
+        ViewBag.Begeleider = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Id;
+        return View(new Tuple<Session, AddNoteDto>(session, new AddNoteDto()));
     }
     
     

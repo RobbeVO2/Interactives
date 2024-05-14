@@ -24,7 +24,7 @@ module.exports = {
         nextQuestion: './src/js/entrypoints/Answer/nextQuestion.js',
         logout: './src/css/logout.css',
         login: './src/js/entrypoints/login.js',
-        register: './src/js/entrypoints/register.js',
+        addNote: './src/js/entrypoints/Note/addNote.js'
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
@@ -53,7 +53,7 @@ module.exports = {
         ]
     },
     plugins: [
-        new MiniCssExtractPlugin({
+        new MiniCssExtractPlugin( {
             filename: '[name].css' // Use [name] placeholder to generate unique CSS filenames
         })
     ]
