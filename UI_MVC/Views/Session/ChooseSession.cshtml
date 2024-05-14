@@ -1,6 +1,5 @@
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@model IA.Domain.Session
 @model Tuple<IA.Domain.Session, UI_MVC.Models.Dto.AddNoteDto>
 
 @inject IStringLocalizer<TranslationController> Localizer
@@ -17,8 +16,8 @@
             <th>@Localizer["Session"] @Localizer["EndTime"]</th>
         </tr>
         <tr>
-            <td>@Model.StartTime</td>
-            <td>@(Model.EndTime == null ? "Session Running Currently" : Model.EndTime)</td>
+            <td>@Model.Item1.StartTime</td>
+            <td>@(Model.Item1.EndTime == null ? "Session Running Currently" : Model.Item1.EndTime)</td>
         </tr>
     </table>
    <p hidden="hidden" id="flowId">@Model.Item1.Flow.Id</p>

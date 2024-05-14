@@ -69,11 +69,13 @@ builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
+builder.Services.AddScoped<INoteManager, NoteManager>();
+builder.Services.AddScoped<INoteRepository, NoteRepository>();
 builder.Services
     .AddControllersWithViews()
     .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
     .AddDataAnnotationsLocalization();
-builder.Services.AddScoped<INoteManager, NoteManager>();
+
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddSignalR();
