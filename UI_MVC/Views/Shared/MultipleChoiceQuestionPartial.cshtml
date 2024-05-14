@@ -2,14 +2,18 @@
 @using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using IA.Domain
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model Tuple<Question, string>
+
+@inject IStringLocalizer<TranslationController> Localizer
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 
 <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
 <div class="mainContainer">
     <div class="qrContainer">
-        <p>Scan deze QR code</p>
+        <p>@Localizer["ScanQr"]</p>
         <div class="imgContainer">
             <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
         </div>
@@ -22,25 +26,25 @@
         <h2>@Model.Item1.Content</h2>
         @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
         {
-        <div>
-            @{
-            var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
-            }
-            <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
-            <label for="@($"option{(int)option.Index}")">@option.Value</label>
-        </div>
+            <div>
+                @{
+                    var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
+                }
+                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
+                <label for="@($"option{(int)option.Index}")">@option.Value</label>
+            </div>
         }
-        <button type="submit" class="styled-button">Submit</button>
+        <button type="submit" class="styled-button">@Localizer["Submit"]</button>
     </form>
 </div>
 
 @if (Model.Item1.Subtheme.Flow.FlowType == FlowType.Circular)
 {
-<div id="timer">30 seconden over</div>
-<div id="pauseText"></div>
-<div id="TogglePauseButtonContainer">
-    <button id="TogglePauseButton" type="button">Pauzeer</button>
-</div>
+    <div id="timer" data-seconds-left-text="@Localizer["SecondsLeft"]">30 @Localizer["SecondsLeft"]</div>
+    <div id="pauseText"></div>
+    <div id="TogglePauseButtonContainer">
+        <button id="TogglePauseButton" type="button" data-pause-text="@Localizer["Pause"]" data-resume-text="@Localizer["Resume"]">@Localizer["Pause"]</button>
+    </div>
 }
 
 <script src="~/dist/circulair.entry.js" defer></script>

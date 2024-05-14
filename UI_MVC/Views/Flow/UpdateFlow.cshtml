@@ -1,19 +1,23 @@
 ﻿@using Type = IA.Domain.Question.Type
 @using IA.Domain.Question
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model IA.Domain.Flow
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Update Flow";
     Layout = "_Layout";
 }
 
-<h2>Update Flow</h2>
+<h2>@Localizer["UpdateFlow"]</h2>
 
 <table class="table">
     <thead>
     <tr>
-        <th>Name</th>
-        <th>Type</th>
+        <th>@Localizer["Name"]</th>
+        <th>@Localizer["FlowType"]</th>
         <th></th>
     </tr>
     </thead>
@@ -33,7 +37,7 @@
 
         </td>
         <td>
-            <button class="btn btn-outline-warning">Update Data</button>
+            <button class="btn btn-outline-warning">@Localizer["UpdateData"]</button>
         </td>
     </tr>
     </tbody>

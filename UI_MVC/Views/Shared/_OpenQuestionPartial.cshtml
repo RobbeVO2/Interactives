@@ -1,8 +1,15 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using UI_MVC.Resources
+@using UI_MVC.Resources.Controllers
 @using ZXing.QrCode.Internal
 @model Tuple<Question, string>
 
+@inject IStringLocalizer<TranslationController> Localizer
+
+<h1>@Localizer["Title"]</h1>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,7 +22,7 @@
 
 <div class="mainContainer">
     <div class="qrContainer">
-        <p>Scan deze QR code</p>
+        <p>@Localizer["ScanQr"]</p>
         <div class="imgContainer">
             <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
         </div>
@@ -36,10 +43,11 @@
     if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
     {
         <div id="timerContainer">
-            <div id="timer">30 seconden over</div>
+            <div id="timer" data-seconds-left-text="@Localizer["SecondsLeft"]">30 @Localizer["SecondsLeft"]</div>
         </div>
+        <div id="pauseText"></div>
         <div id="TogglePauseButtonContainer">
-            <button id="TogglePauseButton" type="button">Pauzeer</button>
+            <button id="TogglePauseButton" type="button" data-pause-text="@Localizer["Pause"]" data-resume-text="@Localizer["Resume"]">@Localizer["Pause"]</button>
         </div>
     }
 }

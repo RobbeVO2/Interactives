@@ -1,4 +1,8 @@
-﻿@{
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@inject IStringLocalizer<TranslationController> Localizer
+
+@{
     Layout = "_Layout"; // Dit zou je standaard layout file zijn met de header, footer etc.
     ViewBag.Title = "Home Page";
 }
@@ -8,40 +12,33 @@
     <script src="~/dist/index.entry.js" defer></script>
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HOME</title>
-    <script src="dist/site.entry.js" ></script>
-</head>
-<body>
+@*
 <header class="hero-section">
     <div class="container text-center">
-        <h1>Welkom bij Interactives</h1>
-        <p class="lead">Het platform dat jongeren betrekt bij lokale besluitvorming.</p>
+        <h1>@Localizer["Welcome"]</h1>
+        <p class="lead">@Localizer["PlatformInvolvingYoungPeople"]</p>
     </div>
 </header>
+*@
 
 <section class="info-section">
     <div class="container">
         <div class="row">
             <div class="col-md-4">
-                <h2>Over het Project</h2>
-                <p>In samenwerking met overheden en organisaties biedt Interactives een digitale brug naar actieve jongerenparticipatie.</p>
+                <h2>@Localizer["AboutProject"]</h2>
+                <p>@Localizer["Collaboration"]</p>
             </div>
             <div class="col-md-4">
-                <h2>Begin met Participeren</h2>
-                <p>Deel uw ideeën en gedachten over lokale projecten en beleidsinitiatieven.</p>
+                <h2>@Localizer["StartParticipating"]</h2>
+                <p>@Localizer["ShareIdeas"]</p>
                 @if (User.Identity?.IsAuthenticated ?? false)
                 {
-                    <a asp-controller="Flow" asp-action="Index" class="btn btn-primary">Participeer nu!</a>
+                    <a asp-controller="Flow" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"]!</a>
                 }
             </div>
             <div class="col-md-4">
-                <h2>Contact Informatie</h2>
-                <p>Heeft u vragen of wilt u meer informatie? Neem gerust contact met ons op.</p>
+                <h2>@Localizer["ContactInformation"]</h2>
+                <p>@Localizer["ContactUs"]</p>
             </div>
         </div>
     </div>
@@ -49,15 +46,13 @@
 
 <section class="how-it-works-section">
     <div class="container">
-        <h2>Hoe het Werkt</h2>
-        <p>Interactives combineert fysieke en digitale tools om een uitnodigende ervaring te creëren voor jongeren om deel te nemen aan beleidsvorming.</p>
+        <h2>@Localizer["HowItWorks"]</h2>
+        <p>@Localizer["InvitingExperience"]</p>
     </div>
 </section>
 
 <footer class="footer-section">
     <div class="container text-center">
-        <p>&copy; 2024 Interactives. Alle rechten voorbehouden.</p>
+        <p>&copy; @Localizer["Footer"]</p>
     </div>
 </footer>
-</body>
-</html>

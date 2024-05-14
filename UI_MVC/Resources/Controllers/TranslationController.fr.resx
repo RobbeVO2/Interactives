@@ -1,0 +1,361 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<root>
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:element name="root" msdata:IsDataSet="true">
+            
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>1.3</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AboutProject" xml:space="preserve">
+        <value>À propos du projet</value>
+    </data>
+    <data name="Active" xml:space="preserve">
+        <value>Active</value>
+    </data>
+    <data name="AddFlow" xml:space="preserve">
+        <value>Ajouter un flux</value>
+    </data>
+    <data name="AddNewFlow" xml:space="preserve">
+        <value>Ajouter un nouveau flux</value>
+    </data>
+    <data name="AddNewProject" xml:space="preserve">
+        <value>Ajouter un nouveau projet</value>
+    </data>
+    <data name="AddNewQuestion" xml:space="preserve">
+        <value>Ajouter une nouvelle question</value>
+    </data>
+    <data name="AddOptions" xml:space="preserve">
+        <value>Ajouter des options</value>
+    </data>
+    <data name="AddOptionsToQuestion" xml:space="preserve">
+        <value>Ajouter des options à la question</value>
+    </data>
+    <data name="AddProject" xml:space="preserve">
+        <value>Ajouter un projet</value>
+    </data>
+    <data name="AddQuestion" xml:space="preserve">
+        <value>Ajouter une question</value>
+    </data>
+    <data name="AddSubtheme" xml:space="preserve">
+        <value>Ajouter un sous-thème</value>
+    </data>
+    <data name="Answer" xml:space="preserve">
+        <value>Répondre</value>
+    </data>
+    <data name="BackToHome" xml:space="preserve">
+        <value>Retour à la page d'accueil</value>
+    </data>
+    <data name="ChooseFlow" xml:space="preserve">
+        <value>Choisissez un flux</value>
+    </data>
+    <data name="ChooseProject" xml:space="preserve">
+        <value>Choisissez un projet</value>
+    </data>
+    <data name="Collaboration" xml:space="preserve">
+        <value>En collaboration avec des gouvernements et des organisations, Interactives offre un pont numérique vers la participation active des jeunes. À propos du projet</value>
+    </data>
+    <data name="ContactDetails" xml:space="preserve">
+        <value>Détails du contact</value>
+    </data>
+    <data name="ContactInformation" xml:space="preserve">
+        <value>Coordonnées</value>
+    </data>
+    <data name="ContactUs" xml:space="preserve">
+        <value>Vous avez des questions ou souhaitez plus d'informations ? N'hésitez pas à nous contacter.</value>
+    </data>
+    <data name="DataAnalysis" xml:space="preserve">
+        <value>L'analyse des données</value>
+    </data>
+    <data name="Delete" xml:space="preserve">
+        <value>Supprimer</value>
+    </data>
+    <data name="Description" xml:space="preserve">
+        <value>Description</value>
+    </data>
+    <data name="Edit" xml:space="preserve">
+        <value>Modifier</value>
+    </data>
+    <data name="EditSubthemDetails" xml:space="preserve">
+        <value>Modifier les détails du sous-thème</value>
+    </data>
+    <data name="Email" xml:space="preserve">
+        <value>E-mail</value>
+    </data>
+    <data name="EndDate" xml:space="preserve">
+        <value>Date de fin
+</value>
+    </data>
+    <data name="FlowName" xml:space="preserve">
+        <value>Nom du flux</value>
+    </data>
+    <data name="Flows" xml:space="preserve">
+        <value>Les flux</value>
+    </data>
+    <data name="FlowType" xml:space="preserve">
+        <value>Type de flux</value>
+    </data>
+    <data name="Footer" xml:space="preserve">
+        <value>2024 Interactifs. Tous droits réservés.</value>
+    </data>
+    <data name="Home" xml:space="preserve">
+        <value>Page d'accueil</value>
+    </data>
+    <data name="HowItWorks" xml:space="preserve">
+        <value>Comment ça fonctionne</value>
+    </data>
+    <data name="Inactive" xml:space="preserve">
+        <value>Inactive</value>
+    </data>
+    <data name="InfoAboutSubtheme" xml:space="preserve">
+        <value>Informations sur le sous-thème</value>
+    </data>
+    <data name="InvitingExperience" xml:space="preserve">
+        <value>Interactives combine des outils physiques et numériques pour créer une expérience invitante permettant aux jeunes de participer à l'élaboration des politiques.</value>
+    </data>
+    <data name="Language" xml:space="preserve">
+        <value>Langue</value>
+    </data>
+    <data name="LeaveYourContactDetails" xml:space="preserve">
+        <value>Laissez vos coordonnées</value>
+    </data>
+    <data name="Name" xml:space="preserve">
+        <value>Nom</value>
+    </data>
+    <data name="NoDescriptionAvailable" xml:space="preserve">
+        <value>Pas de description disponible</value>
+    </data>
+    <data name="NoQuestions" xml:space="preserve">
+        <value>Pas de questions</value>
+    </data>
+    <data name="OptionsText" xml:space="preserve">
+        <value>Texte des options</value>
+    </data>
+    <data name="Pause" xml:space="preserve">
+        <value>Pause</value>
+    </data>
+    <data name="PhoneNumber" xml:space="preserve">
+        <value>Numéro de téléphone</value>
+    </data>
+    <data name="PlatformInvolvingYoungPeople" xml:space="preserve">
+        <value>La plateforme qui implique les jeunes dans la prise de décision locale.</value>
+    </data>
+    <data name="ProjectName" xml:space="preserve">
+        <value>Nom du projet</value>
+    </data>
+    <data name="ProjectsTitle" xml:space="preserve">
+        <value>Projets</value>
+    </data>
+    <data name="Question" xml:space="preserve">
+        <value>Question</value>
+    </data>
+    <data name="QuestionDetails" xml:space="preserve">
+        <value>Détails des questions</value>
+    </data>
+    <data name="QuestionOrder" xml:space="preserve">
+        <value>Ordre des questions</value>
+    </data>
+    <data name="Questions" xml:space="preserve">
+        <value>Des questions</value>
+    </data>
+    <data name="QuestionTitle" xml:space="preserve">
+        <value>Titre de question</value>
+    </data>
+    <data name="QuestionType" xml:space="preserve">
+        <value>Type de question</value>
+    </data>
+    <data name="ScanQr" xml:space="preserve">
+        <value>Scannez ce QR-code</value>
+    </data>
+    <data name="SecondsLeft" xml:space="preserve">
+        <value>secondes restantes</value>
+    </data>
+    <data name="Select" xml:space="preserve">
+        <value>Sélectionner</value>
+    </data>
+    <data name="ShareIdeas" xml:space="preserve">
+        <value>Partagez vos idées et réflexions sur les projets locaux et les initiatives politiques.</value>
+    </data>
+    <data name="StartDate" xml:space="preserve">
+        <value>Date de début</value>
+    </data>
+    <data name="StartParticipating" xml:space="preserve">
+        <value>Commencez à participer</value>
+    </data>
+    <data name="Submit" xml:space="preserve">
+        <value>Soumettre</value>
+    </data>
+    <data name="Subtheme" xml:space="preserve">
+        <value>Sous-thème</value>
+    </data>
+    <data name="SubthemeDescription" xml:space="preserve">
+        <value>Description du sous-thème</value>
+    </data>
+    <data name="SubthemeName" xml:space="preserve">
+        <value>Nom du sous-thème</value>
+    </data>
+    <data name="SubthemesOf" xml:space="preserve">
+        <value>Sous-thèmes de</value>
+    </data>
+    <data name="ThanksForYourParticipation" xml:space="preserve">
+        <value>Merci pour votre participation</value>
+    </data>
+    <data name="ThankYou" xml:space="preserve">
+        <value>Merci</value>
+    </data>
+    <data name="ThankYouForMessage" xml:space="preserve">
+        <value>Merci pour votre message</value>
+    </data>
+    <data name="Title" xml:space="preserve">
+        <value>Titre</value>
+    </data>
+    <data name="Type" xml:space="preserve">
+        <value>Type</value>
+    </data>
+    <data name="UnknownQuestionType" xml:space="preserve">
+        <value>Type de question inconnu</value>
+    </data>
+    <data name="UpdateData" xml:space="preserve">
+        <value>Dates de mise à jour</value>
+    </data>
+    <data name="UpdateFlow" xml:space="preserve">
+        <value>Flux de mise à jour</value>
+    </data>
+    <data name="UpdateProjectDetails" xml:space="preserve">
+        <value>Mettre à jour les détails du projet</value>
+    </data>
+    <data name="WeAppreciateYou" xml:space="preserve">
+        <value>Nous apprécions le temps que vous avez pris pour nous faire part de vos commentaires. Votre avis est très important pour nous.</value>
+    </data>
+    <data name="Welcome" xml:space="preserve">
+        <value>Bienvenue chez Interactifs</value>
+    </data>
+    <data name="WeWillContactYou" xml:space="preserve">
+        <value>Nous avons reçu votre message et vous contacterons dans les plus brefs délais</value>
+    </data>
+    <data name="Status" xml:space="preserve">
+        <value>Statut</value>
+    </data>
+    <data name="FlowsOf" xml:space="preserve">
+        <value>Flux de </value>
+    </data>
+    <data name="AddNewSubtheme" xml:space="preserve">
+        <value>Ajouter un nouveau sous-thème</value>
+    </data>
+    <data name="SessionDashboard" xml:space="preserve">
+        <value>Tableau de bord des sessions</value>
+    </data>
+    <data name="Login" xml:space="preserve">
+        <value>Se connecter
+</value>
+    </data>
+    <data name="Logout" xml:space="preserve">
+        <value>Se déconnecter
+</value>
+    </data>
+    <data name="CreateNewAcc" xml:space="preserve">
+        <value>Créer un nouveau compte
+</value>
+    </data>
+    <data name="Password" xml:space="preserve">
+        <value>Mot de passe
+</value>
+    </data>
+    <data name="RememberMe" xml:space="preserve">
+        <value>Souviens-toi de moi
+</value>
+    </data>
+    <data name="ForgotPassword" xml:space="preserve">
+        <value>Mot de passe oublié</value>
+    </data>
+    <data name="ResendEmail" xml:space="preserve">
+        <value>Renvoyer l'e-mail de confirmation
+</value>
+    </data>
+    <data name="ClickToLogout" xml:space="preserve">
+        <value>Cliquez ici pour pour se déconnecter
+</value>
+    </data>
+    <data name="Confirm" xml:space="preserve">
+        <value>Confirmez</value>
+    </data>
+    <data name="Company" xml:space="preserve">
+        <value>Entreprise</value>
+    </data>
+    <data name="GeneralManager" xml:space="preserve">
+        <value>Directeur général
+</value>
+    </data>
+    <data name="Manager" xml:space="preserve">
+        <value>Directeur</value>
+    </data>
+    <data name="ChooseRole" xml:space="preserve">
+        <value>Choisissez un rôle
+</value>
+    </data>
+    <data name="Attendant" xml:space="preserve">
+        <value>Préposé</value>
+    </data>
+    <data name="User" xml:space="preserve">
+        <value>Utilisateur</value>
+    </data>
+    <data name="Register" xml:space="preserve">
+        <value>Registrez</value>
+    </data>
+    <data name="UseLocalAcc" xml:space="preserve">
+        <value>Utilisez un compte local pour vous connecter
+</value>
+    </data>
+    <data name="UseAnotherService" xml:space="preserve">
+        <value>Utiliser un autre service pour vous connecter
+</value>
+    </data>
+    <data name="AllSessions" xml:space="preserve">
+        <value>Toutes les séances
+</value>
+    </data>
+    <data name="Ended" xml:space="preserve">
+        <value>Terminé</value>
+    </data>
+    <data name="Started" xml:space="preserve">
+        <value>Commencé</value>
+    </data>
+    <data name="StartTime" xml:space="preserve">
+        <value>Heure de début
+</value>
+    </data>
+    <data name="Session" xml:space="preserve">
+        <value>Session</value>
+    </data>
+    <data name="Overview" xml:space="preserve">
+        <value>Aperçu</value>
+    </data>
+    <data name="EndTime" xml:space="preserve">
+        <value>Heure de fin
+</value>
+    </data>
+    <data name="Flow" xml:space="preserve">
+        <value>Le flux</value>
+    </data>
+    <data name="GoProjectIndex" xml:space="preserve">
+        <value>Aller à l'index du projet
+</value>
+    </data>
+    <data name="Skip" xml:space="preserve">
+        <value>Sautez</value>
+    </data>
+    <data name="Resume" xml:space="preserve">
+        <value>Recommencé</value>
+    </data>
+</root>
