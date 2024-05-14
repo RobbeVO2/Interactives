@@ -1,1 +1,1 @@
-﻿import '../../css/ThankYou.css';
+﻿import '../../css/ThankYou.scss';

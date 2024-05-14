@@ -47,10 +47,10 @@
     text-decoration: none;
     font-weight: bold;
     transition: background-color 0.3s;
-}
 
-.thank-you-button:hover {
-    background-color: #2a8c9e;
+    &:hover {
+        background-color: #2a8c9e;
+    }
 }
 
 h1 {
@@ -63,6 +63,6 @@ p {
     margin: 10px 0 20px;
 }
 
-.navbar{
+.navbar {
     display: none;
 }

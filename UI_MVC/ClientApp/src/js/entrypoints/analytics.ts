@@ -1,5 +1,5 @@
 ﻿import { loadAndDisplayAllQuestions } from '../modules/data/data';
-import '../../css/data.css';
+import '../../css/data.scss';
 
 document.addEventListener('DOMContentLoaded', () => {
     loadAndDisplayAllQuestions();
