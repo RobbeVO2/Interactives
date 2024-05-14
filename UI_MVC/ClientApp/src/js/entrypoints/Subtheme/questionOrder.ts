@@ -1,3 +1,3 @@
 ﻿import '../../modules/Subtheme/QuestionsOrder.ts';
-import '../../modules/Subtheme/Subthemes.js';
+import '../../modules/Subtheme/DeleteSubtheme.ts';
 import '../../modules/Subtheme/UpdateSubtheme';

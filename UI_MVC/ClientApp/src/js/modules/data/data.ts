@@ -1,8 +1,18 @@
 ﻿import Chart from 'chart.js/auto';
 
-let charts = {};
+interface SummaryDataItem {
+    response: string;
+}
 
-async function loadAndDisplaySummary(questionId, questionText) {
+interface Question {
+    id: string;
+    content: string;
+    type: number;
+}
+
+let charts: { [key: string]: Chart<"pie", number[], string> } = {};
+
+async function loadAndDisplaySummary(questionId: string, questionText: string): Promise<void> {
     const canvasId = createCanvasElement(questionId, questionText);
 
     try {
@@ -11,24 +21,38 @@ async function loadAndDisplaySummary(questionId, questionText) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
 
-        const summaryData = await response.json();
+        const summaryData: SummaryDataItem[] = await response.json();
         if (summaryData.length === 0) {
             console.log('No data available for this question.');
             return;
         }
 
-        let counts = {};
+        let counts: { [key: string]: number } = {};
         summaryData.forEach(item => {
             let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
-                counts[response] = (counts[response] || 0) + 1;
+                if (response.trim()) { // Filter out empty strings
+                    counts[response] = (counts[response] || 0) + 1;
+                }
             });
         });
+
+        // Check if there are any valid responses
+        const hasValidResponses = Object.keys(counts).length > 0;
+
+        if (!hasValidResponses) {
+            console.log('Only null or empty responses are present. Chart will not be shown.');
+            return;
+        }
 
         const labels = Object.keys(counts);
         const data = Object.values(counts);
 
-        const ctx = document.getElementById(canvasId).getContext('2d');
+        const ctx = (document.getElementById(canvasId) as HTMLCanvasElement).getContext('2d');
+        if (!ctx) {
+            throw new Error('Failed to get canvas context');
+        }
+
         if (charts[canvasId]) {
             charts[canvasId].destroy();
         }
@@ -74,15 +98,15 @@ async function loadAndDisplaySummary(questionId, questionText) {
     }
 }
 
-let loadedQuestions = new Set();
+let loadedQuestions = new Set<string>();
 
-export async function loadAndDisplayAllQuestions() {
+export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/questions`);
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        const questions = await response.json();
+        const questions: Question[] = await response.json();
 
         questions.forEach(question => {
             if (!loadedQuestions.has(question.id) && (question.type === 0 || question.type === 2 || question.type === 3)) {
@@ -96,8 +120,7 @@ export async function loadAndDisplayAllQuestions() {
     }
 }
 
-
-function createCanvasElement(questionId, questionText) {
+function createCanvasElement(questionId: string, questionText: string): string {
     const canvasId = `answersChart-${questionId}`;
 
     // Create the column div to hold the canvas and the question text
@@ -126,6 +149,5 @@ function createCanvasElement(questionId, questionText) {
 
     return canvasId;
 }
-
 
 document.addEventListener('DOMContentLoaded', loadAndDisplayAllQuestions);
