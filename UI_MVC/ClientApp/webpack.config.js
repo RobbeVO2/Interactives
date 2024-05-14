@@ -23,6 +23,7 @@ module.exports = {
         assistanceHub: './src/js/entrypoints/assistancehub.js',
         nextQuestion: './src/js/entrypoints/Answer/nextQuestion.js',
         logout: './src/css/logout.css',
+        addSuggestion: './src/js/entrypoints/Suggestions/AddSuggestion.ts'
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
