@@ -1,5 +1,9 @@
-﻿@using Type = IA.Domain.Question.Type
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using Type = IA.Domain.Question.Type
 @model IA.Domain.Question.Question
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Add Question";
@@ -7,16 +11,16 @@
     var subThemeId = ViewBag.SubthemeId;
 }
 
-<h2>Add Question</h2>
+<h2>@Localizer["AddQuestion"]</h2>
 <form asp-controller="Question" asp-action="AddQuestion" method="post">
     <div class="form-group">
-        <label asp-for="Content">Question Title</label>
+        <label asp-for="Content">@Localizer["QuestionTitle"]</label>
         <input asp-for="Content" class="form-control" placeholder="What is ur favorite fruit?"/>
         <span asp-validation-for="Content" class="text-danger"></span>
     </div>
 
     <div class="form-group">
-        <label asp-for="Type">Question Type</label>
+        <label asp-for="Type">@Localizer["QuestionType"]</label>
         <select asp-for="Type" asp-items="@(new SelectList(Enum.GetValues<Type>()))" class="form-control"></select>
         <span asp-validation-for="Type" class="text-danger"></span>
     </div>
@@ -37,7 +41,7 @@
 
     <input name="subThemeId" value="@subThemeId" type="hidden"/>
     <br/>
-    <button type="submit" class="btn btn-outline-success">Add Question</button>
+    <button type="submit" class="btn btn-outline-success">@Localizer["AddQuestion"]</button>
 </form>
 
 

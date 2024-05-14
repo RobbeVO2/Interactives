@@ -1,5 +1,9 @@
-﻿@using Type = IA.Domain.Question.Type
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using Type = IA.Domain.Question.Type
 @model IA.Domain.Question.Question
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 <!DOCTYPE html>
 <html lang="en">
@@ -18,7 +22,7 @@
     <div>
         <textarea id="answerText" name="answerText" maxlength="255"></textarea>
     </div>
-    <button type="submit">Submit</button>
+    <button type="submit">@Localizer["Submit"]</button>
 </form>
 } else if (Model.Type == Type.MultipleChoice || Model.Type == Type.SingleChoice)
 {

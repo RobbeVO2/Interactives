@@ -1,18 +1,22 @@
 ﻿@using IA.Domain
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model System.Collections.Generic.List<IA.Domain.Answer>
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Data Analysis";
     Layout = "_Layout";
 }
 
-<h1>Data Analysis</h1>
+<h1>@Localizer["DataAnalysis"]</h1>
 
 <table class="table">
     <thead>
     <tr>
-        <th>Question</th>
-        <th>Answer</th>
+        <th>@Localizer["Question"]</th>
+        <th>@Localizer["Answer"]</th>
         <th>Subthemes</th>
     </tr>
     </thead>

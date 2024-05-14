@@ -1,17 +1,21 @@
-﻿@model IA.Domain.Subtheme
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Subtheme
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Edit SubTheme";
     Layout = "_Layout";
 }
 
-<h2>Edit SubTheme Details</h2>
+<h2>@Localizer["EditSubthemDetails"]</h2>
 
 <table class="table">
     <thead>
     <tr>
-        <th>Title</th>
-        <th>Description</th>
+        <th>@Localizer["Title"]</th>
+        <th>@Localizer["Description"]</th>
         <th></th>
     </tr>
     </thead>
@@ -25,7 +29,7 @@
             <input id="descriptionInput" value="@Model.Description">
         </td>
         <td>
-            <button class="btn btn-outline-warning">Update Data</button>
+            <button class="btn btn-outline-warning">@Localizer["UpdateData"]</button>
         </td>
     </tr>
     </tbody>

@@ -1,4 +1,7 @@
-﻿@model ContactViewModel
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model ContactViewModel
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Contact";
@@ -25,5 +28,5 @@
         <span asp-validation-for="Message" class="small text-danger"></span>
     </div>
 
-    <button class="btn btn-primary" type="submit">Submit</button>
+    <button class="btn btn-primary" type="submit">@Localizer["Submit"]</button>
 </form>

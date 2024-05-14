@@ -1,5 +1,8 @@
-﻿@model IEnumerable<IA.Domain.Session>
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IEnumerable<IA.Domain.Session>
 
+@inject IStringLocalizer<TranslationController> Localizer
 @{
     ViewBag.Title = "Running Sessions";
     Layout = "_Layout";
@@ -12,7 +15,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
 </head>
 
-<h2>All Sessions</h2>
+<h2>@Localizer["AllSessions"]</h2>
 <div class="row">
     @foreach (var session in Model)
     {
@@ -24,12 +27,12 @@
                     </div>
                     <div class="mt-auto">
                         <h6 class="card-subtitle mb-2 text-muted text-center">Flow: @session.Flow.Name</h6>
-                        <p class="card-text text-center">Started: @session.StartTime.ToString("g")</p>
-                        <p class="card-text text-center">Ended: @(session.EndTime == null ? "Session Running Currently" : session.EndTime)</p>
+                        <p class="card-text text-center">@Localizer["Started"]: @session.StartTime.ToString("g")</p>
+                        <p class="card-text text-center">@Localizer["Ended"]: @(session.EndTime == null ? "Session Running Currently" : session.EndTime)</p>
                     </div>
                     <div class="d-flex justify-content-center button-container">
                         <a asp-action="ChooseSession" asp-controller="Session" asp-route-sessionId="@session.Id" class="btn btn-outline-primary select-button">
-                            select <i class="bi bi-check2-square"></i>
+                            @Localizer["Select"] <i class="bi bi-check2-square"></i>
                         </a>
                     </div>
                 </div>
