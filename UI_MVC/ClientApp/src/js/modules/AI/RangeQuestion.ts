@@ -2,22 +2,21 @@
 import '@tensorflow/tfjs';
 
 document.addEventListener('DOMContentLoaded', async () => {
-    const video = document.getElementById('cameraVideo');
-    const canvas = document.getElementById('canvas');
-    const ctx = canvas.getContext('2d');
-    const labelsContainer = document.querySelector('.range-labels');
-    const answerInput = document.getElementById('answerText');
-    const slidersContainer = document.getElementById('slidersContainer');
-    const colors = ['#FF5733', '#33FF57', '#3357FF', '#FFFF33', '#FF33FF'];
+    const video: HTMLVideoElement = document.getElementById('cameraVideo') as HTMLVideoElement;
+    const canvas: HTMLCanvasElement = document.getElementById('canvas') as HTMLCanvasElement;
+    const ctx: CanvasRenderingContext2D = canvas.getContext('2d')!;
+    const labelsContainer: HTMLUListElement = document.querySelector('.range-labels') as HTMLUListElement;
+    const answerInput: HTMLInputElement = document.getElementById('answerText') as HTMLInputElement;
+    const slidersContainer: HTMLElement = document.getElementById('slidersContainer') as HTMLElement;
+    const colors: string[] = ['#FF5733', '#33FF57', '#3357FF', '#FFFF33', '#FF33FF'];
 
-
-    const optionIds = Array.from(document.querySelectorAll('.range-labels li'))
-        .map(li => li.dataset.optionId);
+    const optionIds: string[] = Array.from(document.querySelectorAll('.range-labels li'))
+        .map(li => (li as HTMLElement).dataset.optionId!);
     console.log(optionIds);
 
-    async function setupCamera() {
+    async function setupCamera(): Promise<HTMLVideoElement> {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            const stream = await navigator.mediaDevices.getUserMedia({video: true});
+            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
@@ -36,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         detectFrame(video, model);
     }
 
-    function detectFrame(video, model) {
+    function detectFrame(video: HTMLVideoElement, model: cocoSsd.ObjectDetection) {
         model.detect(video).then(predictions => {
             ctx.clearRect(0, 0, canvas.width, canvas.height);
             handlePredictions(predictions, ctx, video);
@@ -46,10 +45,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     }
 
-    function handlePredictions(predictions, ctx, video) {
+    function handlePredictions(predictions: cocoSsd.DetectedObject[], ctx: CanvasRenderingContext2D, video: HTMLVideoElement) {
         const persons = predictions.filter(pred => pred.class === 'person');
         const sectionWidth = video.videoWidth / optionIds.length;
-        const answers = new Array(optionIds.length).fill(null).map(() => []);
+        const answers: string[][] = new Array(optionIds.length).fill(null).map(() => []);
 
         persons.forEach((person, index) => {
             const color = colors[index % colors.length];
@@ -68,8 +67,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         updateAnswerInput(answers);
     }
 
-
-    function updateLabels(answers) {
+    function updateLabels(answers: string[][]) {
         labelsContainer.querySelectorAll('li').forEach((li, index) => {
             const colors = answers[index] || [];
             if (colors.length > 0) {
@@ -78,29 +76,27 @@ document.addEventListener('DOMContentLoaded', async () => {
                     return `${color} ${size * idx}%, ${color} ${size * (idx + 1)}%`;
                 }).join(', ');
 
-                li.style.background = `linear-gradient(to right, ${gradient})`;
+                (li as HTMLElement).style.background = `linear-gradient(to right, ${gradient})`;
             } else {
-                // Stel de achtergrondkleur in op transparant als er geen kleuren zijn
-                li.style.background = 'none';
+                // Set the background color to transparent if there are no colors
+                (li as HTMLElement).style.background = 'none';
             }
         });
     }
 
-
-
-    function updateAnswerInput(answers) {
+    function updateAnswerInput(answers: string[][]) {
         const selectedOptions = answers.reduce((acc, colors, index) => {
             colors.forEach(color => {
                 if (color) acc.push(optionIds[index]);
             });
             return acc;
-        }, []);
+        }, [] as string[]);
 
-        // Update het answerInput veld met de verzamelde IDs, gescheiden door komma's
+        // Update the answerInput field with the collected IDs, separated by commas
         answerInput.value = selectedOptions.join(',');
     }
 
-    function updateCanvas(person, x, y, width, height, color, ctx) {
+    function updateCanvas(person: cocoSsd.DetectedObject, x: number, y: number, width: number, height: number, color: string, ctx: CanvasRenderingContext2D) {
         ctx.strokeStyle = color;
         ctx.lineWidth = 4;
         ctx.strokeRect(x, y, width, height);
@@ -108,8 +104,7 @@ document.addEventListener('DOMContentLoaded', async () => {
         ctx.fillText(`Score: ${person.score.toFixed(3)} | Person`, x, y);
     }
 
-    function updateAnswerText(personIndex, section) {
-        const answerInput = document.getElementById('answerText');
+    function updateAnswerText(personIndex: number, section: number) {
         let currentValue = answerInput.value ? answerInput.value.split(',') : [];
         if (section >= 1 && section <= optionIds.length) {
             currentValue[personIndex] = optionIds[section - 1];
@@ -119,13 +114,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         }
     }
 
-    
-    document.getElementById('QuestionForm').addEventListener('submit', (event) => {
-        // Loop door alle sliders
-        const sliders = document.querySelectorAll('.sliderContainer input[type="range"]');
+    document.getElementById('QuestionForm')!.addEventListener('submit', (event) => {
+        // Loop through all sliders
+        const sliders = document.querySelectorAll('.sliderContainer input[type="range"]') as NodeListOf<HTMLInputElement>;
         sliders.forEach((slider, index) => {
-            // Update de verborgen inputvelden met de huidige waarde van de sliders
-            updateAnswerText(index, slider.value);
+            // Update the hidden input fields with the current value of the sliders
+            updateAnswerText(index, parseInt(slider.value));
         });
     });
 
@@ -137,4 +131,4 @@ document.addEventListener('DOMContentLoaded', async () => {
     await setupCamera();
     video.play();
     await runDetection();
-}); 
+});

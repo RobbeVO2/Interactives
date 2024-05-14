@@ -3,10 +3,15 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (table) {
         table.addEventListener('click', function (event) {
-            if (event.target.classList.contains('deleteFlowButton')) {
-                const button = event.target;
+            const target = event.target as HTMLElement;
+            if (target && target.classList.contains('deleteFlowButton')) {
+                const button = target as HTMLButtonElement;
                 const flowId = button.getAttribute('data-flow-id');
-                removeFlowFromProject(flowId, button);
+                if (flowId) {
+                    removeFlowFromProject(flowId, button);
+                } else {
+                    console.error('Flow ID not found');
+                }
             }
         });
     } else {
@@ -14,7 +19,7 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 
-async function removeFlowFromProject(flowId, button) {
+async function removeFlowFromProject(flowId: string, button: HTMLElement): Promise<void> {
     try {
         const response = await fetch(`/api/Flows/${flowId}`, {
             method: "DELETE",
@@ -26,7 +31,11 @@ async function removeFlowFromProject(flowId, button) {
 
         if (response.ok) {
             const row = button.closest('tr');
-            row.remove();
+            if (row) {
+                row.remove();
+            } else {
+                console.error('Row element not found');
+            }
         } else {
             console.error("Failed to delete the flow from the project");
         }

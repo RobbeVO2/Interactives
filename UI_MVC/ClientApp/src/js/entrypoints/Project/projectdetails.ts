@@ -1,2 +1,2 @@
 ﻿import '../../modules/Project/DeleteProject.ts';
-import '../../modules/Project/ToggleStatus.js';
+import '../../modules/Project/ToggleStatus.ts';

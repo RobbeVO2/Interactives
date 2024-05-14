@@ -1,4 +1,4 @@
-﻿export function NextQuestion(questionId) {
+﻿export function NextQuestion(questionId: string): void {
     fetch(`/api/Answers/NextQuestion/${questionId}`, {
         method: 'POST'
     })
@@ -12,7 +12,6 @@
         .then(nextQuestionUrl => {
             // Redirect the user to the next question's view
             window.location.href = nextQuestionUrl;
-            console.log("heyyyyyy");
         })
         .catch(error => {
             console.error('Error:', error);
