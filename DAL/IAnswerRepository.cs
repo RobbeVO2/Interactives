@@ -18,4 +18,5 @@ public interface IAnswerRepository
     public void DeleteAnswer(int id);
     
     public Answer CreateAnswerToQuestion(Answer answer);
+    IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
 }

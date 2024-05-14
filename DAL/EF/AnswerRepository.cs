@@ -66,5 +66,13 @@ public class AnswerRepository : IAnswerRepository
         _context.Answers.Add(answer);
         return answer;
     }
-    
+
+    public IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId)
+    {
+        return _context.Answers.Include(answer => answer.Question)
+            .AsEnumerable()
+            .Where(a => a.Question.Id == questionId)
+            .GroupBy(a => a.Content)
+            .Select(g => new AnswerSummary { Response = g.Key, Count = g.Count() });
+    }
 }

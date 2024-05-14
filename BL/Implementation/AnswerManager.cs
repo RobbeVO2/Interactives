@@ -82,4 +82,9 @@ public class AnswerManager : IAnswerManager
         }
         return _answerRepository.CreateAnswerToQuestion(answer);
     }
+
+    public IEnumerable<AnswerSummary> GetAnswersSummary(int questionId)
+    {
+        return _answerRepository.ReadAnswersSummary(questionId);
+    }
 }

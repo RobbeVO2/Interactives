@@ -14,4 +14,5 @@ public interface IAnswerManager
     public void DeleteAnswer(int id);
     
     public Answer AddAnswerToQuestion(int questionId, string answerText, Participant user);
+    IEnumerable<AnswerSummary> GetAnswersSummary(int questionId);
 }
