@@ -27,11 +27,11 @@
                     <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere">
                         <button type="submit" class="nav-link">contactgegevens achterlaten</button>
                     </form>
-                    @if (User.IsInRole("beheerder") || User.IsInRole("algemeenBeheerder"))
+                    @if (User.IsInRole(Constants.BeheerderRole) || User.IsInRole(Constants.AlgBeheerderRole))
                     {
                         <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">Data Analysis</a>
                     }
-                    @if (User.IsInRole("begeleider"))
+                    @if (User.IsInRole(Constants.BegeleiderRole))
                     {
                         <a class="nav-link" asp-controller="Session" asp-action="AllSessions">Session Dashboard</a>
                     }
@@ -39,7 +39,7 @@
                 <div class="m-lg-auto">
                     <div class="row">
                         <div class="col">
-                            @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
+                            @if (User.IsInRole(Constants.AlgBeheerderRole) || User.IsInRole(Constants.BeheerderRole))
                             {
                                 <partial name="_RegisterPartial"/>
                             }
@@ -59,7 +59,7 @@
         @RenderBody()
     </main>
 </div>
-@if (User.IsInRole("begeleider"))
+@if (User.IsInRole(Constants.BegeleiderRole))
 {
     <div class="stop-application-button">
         <form asp-controller="Home" asp-action="StopApplication">

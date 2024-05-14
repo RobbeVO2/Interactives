@@ -31,7 +31,7 @@
                     <button class="btn btn-outline-secondary" disabled>No Questions</button>
                 </td>
             }
-            @if (User.IsInRole("beheerder"))
+            @if (User.IsInRole(Constants.BeheerderRole))
             {
                 <td>
                     <a asp-controller="SubTheme" asp-action="EditSubtheme" asp-route-id="@subtheme.Id">
@@ -52,7 +52,7 @@
     }
 </table>
 
-@if (User.IsInRole("beheerder"))
+@if (User.IsInRole(Constants.BeheerderRole))
 {
     <a asp-action="AddSubTheme" asp-controller="SubTheme" asp-route-flowId="@Model.Id">
         <button class="btn btn-outline-success">

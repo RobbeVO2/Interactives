@@ -132,7 +132,7 @@ namespace UI_MVC.Areas.Identity.Pages.Account
                     {
                         if (Input.Company == null)
                         {
-                            if (User.IsInRole("beheerder"))
+                            if (User.IsInRole(Constants.BeheerderRole))
                             {
                                 _employeeManager.AddEmployee(user,
                                     _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company);

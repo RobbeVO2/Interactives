@@ -1,4 +1,5 @@
 ﻿@page
+@using UI_MVC
 @model RegisterModel
 @{
     ViewData["Title"] = "Register";
@@ -28,7 +29,7 @@
                 <label asp-for="Input.ConfirmPassword">Confirm Password</label>
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
-            @if (User.IsInRole("algemeenBeheerder"))
+            @if (User.IsInRole(Constants.AlgBeheerderRole))
             {
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Company" class="form-control" aria-required="true" placeholder="company"/>
@@ -44,7 +45,7 @@
                     <span asp-validation-for="Input.Role" class="text-danger"></span>
                 </div>
             }
-            else if (User.IsInRole("beheerder"))
+            else if (User.IsInRole(Constants.BeheerderRole))
             {
                 <div class="form-floating mb-3">
                     <select asp-for="Input.Role" class="form-control">

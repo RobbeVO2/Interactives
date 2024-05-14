@@ -54,7 +54,7 @@ public class HomeController : Controller
     public IActionResult StopApplication()
     {
         // Controleer of de huidige gebruiker de rol 'begeleider' heeft
-        if (User.IsInRole("begeleider"))
+        if (User.IsInRole(Constants.BegeleiderRole))
         {
             // Stop de applicatie
             Environment.Exit(0);

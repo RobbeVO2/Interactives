@@ -19,7 +19,7 @@
 <h2>Projects</h2>
 @foreach (var group in groupedProjects)
 {
-    if (User.IsInRole("algemeenBeheerder"))
+    if (User.IsInRole(Constants.AlgBeheerderRole))
     {
         <h3>@group.Key</h3>
     }
@@ -33,7 +33,7 @@
                         <div>
                             <h5 class="card-title text-center">@project.Name</h5>
                         </div>
-                        @if (User.IsInRole("beheerder"))
+                        @if (User.IsInRole(Constants.BeheerderRole))
                         {
                             <div class="d-flex justify-content-end">
                                 <label class="switch">
@@ -46,7 +46,7 @@
                             <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
                         </div>
                         <div class="d-flex justify-content-center">
-                            @if (User.IsInRole("beheerder"))
+                            @if (User.IsInRole(Constants.BeheerderRole))
                             {
                                 <a class="btn btn-outline-danger button-padding" data-project-id="@project.Id">
                                     delete <i class="bi bi-trash"></i>
@@ -65,7 +65,7 @@
         }
     </div>
 }
-@if (User.IsInRole("beheerder"))
+@if (User.IsInRole(Constants.BeheerderRole))
 {
     <a asp-action="AddProject" asp-controller="Project" asp-route-ownerCompany="@company">
         <button class="btn btn-outline-success">

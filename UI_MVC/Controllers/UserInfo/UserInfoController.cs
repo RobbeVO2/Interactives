@@ -37,7 +37,7 @@ public class UserInfoController : Controller
         {
             flows = _flowManager.GetAllFlows();
         }
-        if (!User.IsInRole("algemeenBeheerder"))
+        if (!User.IsInRole(Constants.AlgBeheerderRole))
         {
             flows = _flowManager.GetAllFlows();
         }

@@ -19,7 +19,7 @@
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
             <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
-            @if (User.IsInRole("beheerder"))
+            @if (User.IsInRole(Constants.BeheerderRole))
             {
                 <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">Edit</button></a></td>
                 <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
@@ -27,7 +27,7 @@
         </tr>
     }
 </table>
-@if (User.IsInRole("beheerder"))
+@if (User.IsInRole(Constants.BeheerderRole))
 {
     <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
         <button class="btn btn-outline-success">
