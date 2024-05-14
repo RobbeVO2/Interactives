@@ -22,7 +22,7 @@ module.exports = {
         circulair: './src/js/entrypoints/circulair.ts',
         assistanceHub: './src/js/entrypoints/assistancehub.ts',
         nextQuestion: './src/js/entrypoints/Answer/nextQuestion.ts',
-        logout: './src/css/logout.css',
+        logout: './src/css/logout.scss',
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
@@ -37,7 +37,11 @@ module.exports = {
         rules: [
             {
                 test: /\.css$/,
-                use: [{loader: MiniCssExtractPlugin.loader}, 'css-loader'],
+                use: [MiniCssExtractPlugin.loader, 'css-loader'],
+            },
+            {
+                test: /\.scss$/,
+                use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader'],
             },
             {
                 test: /\.(eot|woff(2)?|ttf|otf|svg)$/i,

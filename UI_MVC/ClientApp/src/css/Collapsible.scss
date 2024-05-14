@@ -1,20 +1,22 @@
-﻿details {
+﻿@import 'site.scss';
+
+details {
     user-select: none;
     align-self: auto;
     border-width: 1px;
     border-style: solid;
-    border-color: #e0e0e0;
-    border-radius: 5px;
+    border-color: $border-color;
+    border-radius: $button-radius;
     padding: 0.5em;
-    background-color: #5c636a ;
+    background-color: #5c636a;
     position: relative;
     margin-top: 4em;
     bottom: 0;
     width: 100%;
-    color:white;
+    color: white;
 }
 
-details>summary span.icon {
+details > summary span.icon {
     width: 24px;
     height: 24px;
     transition: all 0.3s;
@@ -29,25 +31,24 @@ summary {
     display: flex;
     cursor: pointer;
     color: white;
-}
 
-summary::-webkit-details-marker {
-    display: none;
+    &::-webkit-details-marker {
+        display: none;
+    }
 }
 
 .button {
     width: 100%;
     padding: 10px;
     margin-top: 0.5em;
-    background-color: #0056b3;
+    background-color: var(--primary-color);
     color: white !important;
     border: none !important;
-    border-radius: 5px !important;
+    border-radius: $button-radius !important;
     cursor: pointer;
     font-size: 18px;
-}
 
-
-.button:hover {
-    background-color: #003d82;
+    &:hover {
+        background-color: var(--primary-color-hover);
+    }
 }

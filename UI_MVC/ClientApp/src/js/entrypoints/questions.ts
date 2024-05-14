@@ -1,7 +1,7 @@
-﻿import '../../css/AnswerForm.css';
-import '../../css/Collapsible.css';
-import '../../css/index.css';
-import '../../css/Multiplechoice.css';
-import '../../css/OpenQuestion.css';
-import '../../css/QuestionDetails.css';
-import '../../css/RangeQuestion.css';
+﻿import '../../css/AnswerForm.scss';
+import '../../css/Collapsible.scss';
+import '../../css/index.scss';
+import '../../css/Multiplechoice.scss';
+import '../../css/OpenQuestion.scss';
+import '../../css/QuestionDetails.scss';
+import '../../css/RangeQuestion.scss';
