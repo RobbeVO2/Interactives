@@ -349,4 +349,10 @@
     <data name="Resume" xml:space="preserve">
         <value>Hervat</value>
     </data>
+    <data name="PauseFlow" xml:space="preserve">
+        <value>Pauzeer De Flow</value>
+    </data>
+    <data name="SkipQuestion" xml:space="preserve">
+        <value>Sla De Vraag Over</value>
+    </data>
 </root>

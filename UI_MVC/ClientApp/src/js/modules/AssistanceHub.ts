@@ -35,8 +35,22 @@ document.addEventListener("DOMContentLoaded", function () {
         connection.on("ReceiveRedirectToFlowIndex", function (url) {
             window.location.href = url;
         });
-
-
+        
+        
+        connection.on("ReceivePauseFlow", function () {
+            const pauseButton = document.getElementById('TogglePauseButton');
+            if (pauseButton) {
+                pauseButton.click();  
+            }
+        });
+        
+        connection.on("ReceiveSkipQuestion", function () {
+            const skipButton = document.getElementById('SkipQuestionButton');
+            if (skipButton) {
+                skipButton.click();
+            }
+            
+        });
     }
 
     if (document.body.classList.contains('question-page')) {
@@ -103,7 +117,26 @@ document.addEventListener("DOMContentLoaded", function () {
                     });
                 }
 
-
+                const pauseFlowButton = document.getElementById('pauseFlowButton');
+                if (pauseFlowButton) {
+                    pauseFlowButton.addEventListener('click', function () {
+                        connection.invoke("PauseFlow", sessionId)
+                            .catch(function (err) {
+                                console.error('Error invoking PauseFlow:', err.toString());
+                            });
+                    });
+                }
+                
+                const skipQuestionButton = document.getElementById('skipQuestionButton');
+                if (skipQuestionButton) {
+                    skipQuestionButton.addEventListener('click', function () {
+                        connection.invoke("SkipQuestion", sessionId)
+                            .catch(function (err) {
+                                console.error('Error invoking SkipQuestion:', err.toString());
+                            });
+                    });
+                }
+                
             }
         })
         .catch(function (err) {

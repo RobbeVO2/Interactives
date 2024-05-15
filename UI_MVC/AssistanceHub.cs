@@ -74,6 +74,18 @@ namespace UI_MVC
             
             await Clients.Group(sessionId).SendAsync("ReceiveCurrentQuestionDetails", questionId, questionContent);
         }
+        
+        public async Task PauseFlow(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceivePauseFlow");
+        }
+        
+        
+        public async Task SkipQuestion(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceiveSkipQuestion");
+        }
+
 
 
         public override async Task OnDisconnectedAsync(Exception exception)

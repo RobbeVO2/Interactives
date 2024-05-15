@@ -358,4 +358,10 @@
     <data name="Resume" xml:space="preserve">
         <value>Recommencé</value>
     </data>
+    <data name="PauseFlow" xml:space="preserve">
+        <value>suspendre le flux</value>
+    </data>
+    <data name="SkipQuestion" xml:space="preserve">
+        <value>Sautez Question</value>
+    </data>
 </root>

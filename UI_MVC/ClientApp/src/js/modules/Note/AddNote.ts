@@ -1,16 +1,16 @@
 ﻿document.addEventListener('DOMContentLoaded', function() {
     console.log("typescript found");
 
+    const textElement: HTMLInputElement | null = document.getElementById("noteText") as HTMLInputElement;
     const submitButton = document.getElementById("noteSubmitBtn");
 
     if (submitButton) {
         console.log("submit button found!");
         submitButton.addEventListener('click', handleSubmit);
     }
-});
+
 
 function handleSubmit() {
-    const textElement: HTMLInputElement | null = document.getElementById("noteText") as HTMLInputElement;
     const dateElement: HTMLInputElement | null = document.getElementById("noteDate") as HTMLInputElement;
     const questionIdElement: HTMLInputElement | null = document.getElementById("noteQuestionId") as HTMLInputElement;
     const managerIdElement: HTMLInputElement | null = document.getElementById("noteManagerId") as HTMLInputElement;
@@ -58,8 +58,13 @@ function handleSubmit() {
 
 function handleResponse(response: { success: boolean; message: string }) {
     if (response.success) {
-        alert(response.message);
+        if (textElement) {
+            textElement.value = "";
+            alert(response.message);
+        }
     } else {
         alert(response.message);
     }
 }
+
+}); // end of DOMContentLoaded event listener
