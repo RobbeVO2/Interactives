@@ -26,7 +26,8 @@ module.exports = {
         multiplechoide: './src/js/entrypoints/Question/MultipleChoice/multiplechoice.ts',
         answerform: './src/js/entrypoints/answerform.ts',
         translate: './src/js/entrypoints/Translation/translate.ts',
-        login: './src/js/entrypoints/login.js',
+        login: './src/js/entrypoints/login.ts',
+        register: './src/js/entrypoints/register.ts',
         addNote: './src/js/entrypoints/Note/addNote.js'
     },
     output: {

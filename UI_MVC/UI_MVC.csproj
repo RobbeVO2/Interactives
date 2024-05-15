@@ -108,6 +108,10 @@
           <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
@@ -172,7 +176,6 @@
 
     <ItemGroup>
       <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
     </ItemGroup>
 
     <ItemGroup>

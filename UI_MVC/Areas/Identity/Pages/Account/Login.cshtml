@@ -14,121 +14,83 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login</title>
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="/dist/login.css">
 </head>
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
-    <div class="col-md-4">
-        <section>
-            <form id="account" method="post">
-                <h2>@Localizer["UseLocalAcc"].</h2>
-                <hr />
-                <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
-                    <label asp-for="Input.Email" class="form-label">@Localizer["Email"]</label>
-                    <span asp-validation-for="Input.Email" class="text-danger"></span>
-                </div>
-                <div class="form-floating mb-3">
-                    <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
-                    <label asp-for="Input.Password" class="form-label">@Localizer["Password"]</label>
-                    <span asp-validation-for="Input.Password" class="text-danger"></span>
-                </div>
-                <div class="checkbox mb-3">
-                    <label asp-for="Input.RememberMe" class="form-label">
-                        <input class="form-check-input" asp-for="Input.RememberMe" />
-                        @Localizer["RememberMe"]
-                    </label>
-                </div>
-                <div>
-                    <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Login"]</button>
-                </div>
-                <div>
-                    <p>
-                        <a id="forgot-password" asp-page="./ForgotPassword">@Localizer["ForgotPassword"]</a>
-                    </p>
-                    <p>
-                        <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">@Localizer["ResendEmail"]</a>
-                    </p>
-                </div>
-            </form>
-        </section>
+
+<div id="container">
+    <div class="login-section">
+        <form id="account" method="post">
+            <h1>@ViewData["Title"]</h1>
+            @* <h2>@Localizer["UseLocalAcc"].</h2> *@
+            <hr/>
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com"/>
+                <label asp-for="Input.Email" class="form-label">@Localizer["Email"]</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password"/>
+                <label asp-for="Input.Password" class="form-label">@Localizer["Password"]</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="checkbox mb-3">
+                <label asp-for="Input.RememberMe" class="form-label">
+                    <input class="form-check-input" asp-for="Input.RememberMe"/>
+                    @Localizer["RememberMe"]
+                </label>
+            </div>
+            <div>
+                <button id="login-submit" type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Login"]</button>
+            </div>
+            <div class="underLoginButton">
+                <p>
+                    <a id="forgot-password" asp-page="./ForgotPassword">@Localizer["ForgotPassword"]</a>
+                </p>
+                <p>
+                    <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">@Localizer["ResendEmail"]</a>
+                </p>
+            </div>
+        </form>
+        <div class="image-section">
+            <img src="/Login-rafiki.svg" alt="Login Image">
+        </div>
+
     </div>
-    <div class="col-md-6 col-md-offset-2">
-        <section>
-            <h3>Use another service to log in.</h3>
-            <hr />
-            @{
-                if ((Model.ExternalLogins?.Count ?? 0) == 0)
-                {
-                    <div>
-                        <p>
-                            There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article
-                            about setting up this ASP.NET application to support logging in via external services</a>.
-                        </p>
-                    </div>
-                }
-                else
-                {
-                    <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal">
-                        <div>
-                            <p>
-                                @foreach (var provider in Model.ExternalLogins!)
-                                {
-                                    <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button>
-                                }
-                            </p>
-                        </div>
-                    </form>
-                }
-                <table class="table">
-                    <tr>
-                        <th>user</th>
-                        <th>pass</th>
-                        <th>role</th>
-                    </tr>
-                    <tr>
-                        <td>Robbe@KVMechelen.be</td>
-                        <td>Robbe1!</td>
-                        <td>begeleider</td>
-                    </tr>
-                    <tr>
-                        <td>Jens@KVMechelen.be</td>
-                        <td>Jens1!</td>
-                        <td>beheerder</td>
-                    </tr>
-                    <tr>
-                        <td>beheerder.phygital@interactives.be</td>
-                        <td>Beheerder1!</td>
-                        <td>beheerder</td>
-                    </tr>
-                    <tr>
-                        <td>bob.thebuilder@kdg.be</td>
-                        <td>BobTheBuilder1!</td>
-                        <td>beheerder</td>
-                    </tr>
-                    <tr>
-                        <td>begeleider.phygital@interactives.be</td>
-                        <td>Begeleider1!</td>
-                        <td>begeleider</td>
-                    </tr>
-                    <tr>
-                        <td>bert.muppet@kdg.be</td>
-                        <td>Bert1!</td>
-                        <td>begeleider</td>
-                    </tr>
-                    <tr>
-                        <td>algemeenBeheerder.phygital@interactives.be</td>
-                        <td>AlgBeheerder1!</td>
-                        <td>algemene beheerder</td>
-                    </tr>
-                </table>
-            }
-        </section>
-    </div>
+    @* <div class="col-md-6 col-md-offset-2"> *@
+    @*     <section> *@
+    @*         <h3>Use another service to log in.</h3> *@
+    @*         <hr /> *@
+    @*         @{ *@
+    @*             if ((Model.ExternalLogins?.Count ?? 0) == 0) *@
+    @*             { *@
+    @*                 <div> *@
+    @*                     <p> *@
+    @*                         There are no external authentication services configured. See this <a href="https://go.microsoft.com/fwlink/?LinkID=532715">article *@
+    @*                         about setting up this ASP.NET application to support logging in via external services</a>. *@
+    @*                     </p> *@
+    @*                 </div> *@
+    @*             } *@
+    @*             else *@
+    @*             { *@
+    @*                 <form id="external-account" asp-page="./ExternalLogin" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="form-horizontal"> *@
+    @*                     <div> *@
+    @*                         <p> *@
+    @*                             @foreach (var provider in Model.ExternalLogins!) *@
+    @*                             { *@
+    @*                                 <button type="submit" class="btn btn-primary" name="provider" value="@provider.Name" title="Log in using your @provider.DisplayName account">@provider.DisplayName</button> *@
+    @*                             } *@
+    @*                         </p> *@
+    @*                     </div> *@
+    @*                 </form> *@
+    @*             } *@
+    @*         } *@
+    @*     </section> *@
+    @* </div> *@
 </div>
 
+
 @section Scripts {
-    <partial name="_ValidationScriptsPartial" />
+    <partial name="_ValidationScriptsPartial"/>
 }
