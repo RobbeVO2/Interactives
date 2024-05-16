@@ -51,10 +51,13 @@
         </div>
     </div>
 
-    <h3>Add notes to the current Question</h3>
+<div>
+    <h3><span id="currentQuestionContent">Waiting for content...</span></h3> 
+</div>
+
+<h3>Add notes to the current Question</h3>
 
     <div class="note-input-group">
-        <label for="noteText">Take Note</label>
         <input id="noteText" type="text"/>
         <input id="noteDate" type="hidden" value="@DateTime.Now"/>
         <input id="noteQuestionId" type="hidden" value=""/>
