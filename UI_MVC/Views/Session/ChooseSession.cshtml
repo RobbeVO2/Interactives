@@ -8,45 +8,60 @@
     Layout = "_Layout";
 }
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supervisor Dashboard</title>
+    <link rel="stylesheet" href="/dist/dashboard.css">
+</head>
+
 <body class="admin-dashboard">
     <h2>@Localizer["SessionDashboard"]</h2>
-    <table class="table">
-        <tr>
-            <th>@Localizer["Session"] @Localizer["StartTime"]</th>
-            <th>@Localizer["Session"] @Localizer["EndTime"]</th>
-        </tr>
-        <tr>
-            <td>@Model.Item1.StartTime</td>
-            <td>@(Model.Item1.EndTime == null ? "Session Running Currently" : Model.Item1.EndTime)</td>
-        </tr>
-    </table>
-   <p hidden="hidden" id="flowId">@Model.Item1.Flow.Id</p>
-   <p hidden="hidden" data-session-id="@Model.Item1.Id"></p>
-   <p hidden="hidden" data-project-id="@Model.Item1.Flow.Project.Id"></p>
+    <div class="table-container">
+        <table class="table">
+            <tr>
+                <th>@Localizer["Session"] @Localizer["StartTime"]</th>
+                <th>@Localizer["Session"] @Localizer["EndTime"]</th>
+            </tr>
+            <tr>
+                <td>@Model.Item1.StartTime</td>
+                <td>@(Model.Item1.EndTime == null ? "Session Running Currently" : Model.Item1.EndTime)</td>
+            </tr>
+        </table>
+    </div>
+    <p hidden="hidden" id="flowId">@Model.Item1.Flow.Id</p>
+    <p hidden="hidden" data-session-id="@Model.Item1.Id"></p>
+    <p hidden="hidden" data-project-id="@Model.Item1.Flow.Project.Id"></p>
 
-    <button id="changeSubThemeBtn" class="btn btn-outline-primary">@Localizer["Subtheme"] @Localizer["Overview"]</button>
-    <button id="changeFlowBtn" class="btn btn-outline-primary">@Localizer["Flow"] @Localizer["Overview"]</button>
-    <button id="goToProjectIndexBtn" class="btn btn-outline-primary">@Localizer["GoProjectIndex"]</button>
-    <button id="pauseFlowButton" class="btn btn-outline-primary">@Localizer["PauseFlow"]</button>
-    <button id="skipQuestionButton" class="btn btn-outline-primary">@Localizer["SkipQuestion"]</button>
+    <div class="grid-container">
+        <div class="grid-item">
+            <button id="changeSubThemeBtn" class="btn btn-outline-primary">@Localizer["Subtheme"] @Localizer["Overview"]</button>
+        </div>
+        <div class="grid-item">
+            <button id="changeFlowBtn" class="btn btn-outline-primary">@Localizer["Flow"] @Localizer["Overview"]</button>
+        </div>
+        <div class="grid-item">
+            <button id="goToProjectIndexBtn" class="btn btn-outline-primary">@Localizer["GoProjectIndex"]</button>
+        </div>
+        <div class="grid-item">
+            <button id="pauseFlowButton" class="btn btn-outline-primary">@Localizer["PauseFlow"]</button>
+        </div>
+        <div class="grid-item">
+            <button id="skipQuestionButton" class="btn btn-outline-primary">@Localizer["SkipQuestion"]</button>
+        </div>
+    </div>
 
-<br/>
-<br/>
-<h3>Add notes to the current Question</h3>
+    <h3>Add notes to the current Question</h3>
 
-<div>
-    <p><span id="currentQuestionContent">Waiting for content...</span></p> 
-</div>
-
-<label>Take Note</label>
-<input id="noteText" type="text"/>
-<input id="noteDate" type="hidden" value="@DateTime.Now"/>
-<input id="noteQuestionId" type="hidden" value=""/>
-<input id="noteManagerId" type="hidden" value="@ViewBag.Begeleider"/>
-<input id="noteSessionId" type="hidden" value="@Model.Item1.Id"/>
-
-<button id="noteSubmitBtn" type="submit">Submit note</button>
-
+    <div class="note-input-group">
+        <label for="noteText">Take Note</label>
+        <input id="noteText" type="text"/>
+        <input id="noteDate" type="hidden" value="@DateTime.Now"/>
+        <input id="noteQuestionId" type="hidden" value=""/>
+        <input id="noteManagerId" type="hidden" value="@ViewBag.Begeleider"/>
+        <input id="noteSessionId" type="hidden" value="@Model.Item1.Id"/>
+        <button id="noteSubmitBtn" type="submit">Submit note</button>
+    </div>
 </body>
 
 @section Scripts {

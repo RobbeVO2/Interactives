@@ -28,7 +28,8 @@ module.exports = {
         translate: './src/js/entrypoints/Translation/translate.ts',
         login: './src/js/entrypoints/login.ts',
         register: './src/js/entrypoints/register.ts',
-        addNote: './src/js/entrypoints/Note/addNote.js'
+        addNote: './src/js/entrypoints/Note/addNote.js',
+        dashboard: './src/js/entrypoints/dashboard.ts',
     },
     output: {
         filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
