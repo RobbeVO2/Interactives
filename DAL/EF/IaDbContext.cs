@@ -22,6 +22,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Option> Options { get; set; }
     public DbSet<Participant> Participants { get; set; }
     public DbSet<Employee> Employees { get; set; }
+    public DbSet<Suggestion> Suggestions { get; set; }
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
