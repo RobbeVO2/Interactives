@@ -24,7 +24,7 @@ public class FlowManager : IFlowManager
 
     }
 
-    public IQueryable<Flow> GetAllFlows()
+    public  IEnumerable<Flow> GetAllFlows()
     {
         return _flowRepository.ReadAllFlows();
     }
@@ -71,7 +71,7 @@ public class FlowManager : IFlowManager
         return _flowRepository.ReadFlowWithSubThemesAndQuestions(id);
     }
 
-    public IQueryable<Flow> GetFlowsOfCompany(string company)
+    public  IEnumerable<Flow> GetFlowsOfCompany(string company)
     {
         return _flowRepository.ReadFlowsOfCompany(company);
     }

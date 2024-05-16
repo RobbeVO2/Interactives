@@ -1,16 +1,20 @@
-﻿@model IA.Domain.Project
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Project
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
     ViewBag.Title = "Project Details";
     Layout = "_Layout";
 }
 
-<h2>Flows of @Model.Name</h2>
+<h2>@Localizer["FlowsOf"] @Model.Name</h2>
 <p>@Model.Description</p>
 <table class="table">
     <tr>
-        <th>Name</th>
-        <th>Flow Type</th>
+        <th>@Localizer["Name"]</th>
+        <th>@Localizer["FlowType"]</th>
         <th></th>
     </tr>
     @foreach (var flow in @Model.Flows)
@@ -18,11 +22,11 @@
         <tr data-flow-id="@flow.Id">
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
-            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">Select</button></a></td>
+            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">@Localizer["Select"]</button></a></td>
             @if (User.IsInRole(Constants.BeheerderRole))
             {
-                <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">Edit</button></a></td>
-                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">Delete</button></td>
+                <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">@Localizer["Edit"]</button></a></td>
+                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">@Localizer["Delete"]</button></td>
             }
         </tr>
     }
@@ -31,7 +35,7 @@
 {
     <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
         <button class="btn btn-outline-success">
-            Add a new Flow
+            @Localizer["AddNewFlow"]
         </button>
     </a>
 }
@@ -40,5 +44,3 @@
 {
     <script src="/dist/flow.entry.js" defer></script>
 }
-
-

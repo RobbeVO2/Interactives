@@ -10,7 +10,7 @@ public class OptionRepository : IOptionRepository
     {
         _context = context;
     }
-    public IQueryable<Option> ReadAllOptions()
+    public  IEnumerable<Option> ReadAllOptions()
     {
         return _context.Options;
     }

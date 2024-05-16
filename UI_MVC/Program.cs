@@ -1,3 +1,4 @@
+using System.Globalization;
 using IA.BL;
 using IA.BL.Implementation;
 using IA.DAL;
@@ -5,12 +6,32 @@ using IA.DAL.EF;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using NuGet.Common;
 using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
 // Add services to the container.
+var supportedCultures = new[]
+{
+    new CultureInfo("nl"),
+    new CultureInfo("en"),
+    new CultureInfo("fr"),
+};
+
+builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
+
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture("nl");
+    options.SupportedUICultures = supportedCultures;
+    options.SupportedCultures = supportedCultures;
+    options.FallBackToParentCultures = true;
+    options.FallBackToParentUICultures = true;
+});
 
 string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
                           Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
@@ -52,9 +73,10 @@ builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
 builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
 
-
-builder.Services.AddControllersWithViews();
-
+builder.Services
+    .AddControllersWithViews()
+    .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
+    .AddDataAnnotationsLocalization();
 builder.Services.AddSignalR();
 
 builder.Services.AddDefaultIdentity<IdentityUser>()
@@ -184,6 +206,14 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
+var requestLocalizationOptions = new RequestLocalizationOptions
+{
+    DefaultRequestCulture = new RequestCulture("nl"),
+    SupportedCultures = supportedCultures,
+    SupportedUICultures = supportedCultures,
+};
+
+app.UseRequestLocalization(requestLocalizationOptions);
 app.MapRazorPages();
 
 app.MapHub<AssistanceHub>("/assistanceHub");

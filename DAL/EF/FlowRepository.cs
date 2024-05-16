@@ -22,14 +22,14 @@ public class FlowRepository : IFlowRepository
         }
     }
 
-    public IQueryable<Flow> ReadAllFlows()
+    public  IEnumerable<Flow> ReadAllFlows()
     {
         return _context.Flows;
     }
 
     public Flow ReadFlow(int id)
     {
-        return _context.Flows.FirstOrDefault(f => f.Id == id);
+        return _context.Flows.SingleOrDefault(f => f.Id == id);
     }
 
     public Flow CreateFlow(Flow entity)
@@ -65,10 +65,10 @@ public class FlowRepository : IFlowRepository
 
     public Flow ReadFlowWithSubThemesAndQuestions(int id)
     {
-        return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).FirstOrDefault(f => f.Id == id);
+        return _context.Flows.Include(f => f.Subthemes).ThenInclude(s => s.Questions).SingleOrDefault(f => f.Id == id);
     }
 
-    public IQueryable<Flow> ReadFlowsOfCompany(string company)
+    public  IEnumerable<Flow> ReadFlowsOfCompany(string company)
     {
         return _context.Flows
             .Where(f => f.Project.OwnerCompany == company);

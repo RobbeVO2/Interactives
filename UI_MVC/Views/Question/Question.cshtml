@@ -1,6 +1,10 @@
-﻿@using Type = IA.Domain.Question.Type
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using Type = IA.Domain.Question.Type
 @using IA.Domain.Question
 @model IA.Domain.Question.Question
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 <!DOCTYPE html>
 <html lang="en">
@@ -8,7 +12,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Question</title>
-    <link rel="stylesheet" href="/dist/questions.css">
+    <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 </head>
 <body class="question-page">
 @{
@@ -27,21 +31,36 @@
             @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
             break;
         default:
-            <p>Onbekend vraagtype</p>
+            <p>@Localizer["UnknownQuestionType"]</p>
             break;
     }
-
-
 }
 <form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" asp-route-user="@ViewBag.User" method="post">
-    <button class="button" type="submit">Overslaan</button>
+    <button class="button" type="submit">@Localizer["Skip"]</button>
 </form>
+
+@if (Model.Subtheme.Flow.FlowType == FlowType.Circular)
+{
+    <div class="qrContainer">
+        <p>Scan deze QR code</p>
+        <div class="imgContainer">
+            <img src="" alt="" id="qrContactImg" data-question-id="@Model.Id"/>
+        </div>
+    </div>
+    
+    <button id="contactButton" class="thank-you-button">Laat hier je contactgegevens achter</button>
+    
+}
+
+<input type="hidden" id="question-Id" value="@Model.Id"/>
+<input type="hidden" id="userId" value="@ViewBag.User"/>
+<input type="hidden" id="flow-Id" value="@Model.Subtheme.Flow.Id"/>
 
 <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
 
 <details>
     <summary>
-        info about the subtheme: @Model.Subtheme.Title
+        @Localizer["InfoAboutSubtheme"]: @Model.Subtheme.Title
         <span class="icon">^</span>
     </summary>
 
@@ -51,10 +70,11 @@
     }
     else
     {
-        <p>No description available</p>
+        <p>@Localizer["NoDescriptionAvailable"]</p>
     }
 </details>
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="/dist/contact.entry.js"></script>
 <script src="/dist/rangeQuestion.entry.js"></script>
 <script src="/dist/assistanceHub.entry.js"></script>
 </body >

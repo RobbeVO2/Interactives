@@ -14,7 +14,7 @@ public interface ISessionRepository
     
     void DeleteSession(int sessionId);
 
-    IQueryable<Session> ReadAllSessionsWithFlowsAndProjects();
+    IEnumerable<Session> ReadAllSessionsWithFlowsAndProjects();
     
     int? ReadFlowIdBySessionId(int sessionId);
     void UpdateSessionEndDate(int sessionId);

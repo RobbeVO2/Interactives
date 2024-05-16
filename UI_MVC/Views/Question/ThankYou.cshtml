@@ -1,7 +1,11 @@
-﻿@model dynamic
+@model IA.Domain.Flow
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+
+@inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    string redirectedFlow = ViewBag.redirectedFlow;
+    var redirectedFlow = Model.Id;
 }
 
 <!DOCTYPE html>
@@ -9,7 +13,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bedankt!</title>
+    <title>@Localizer["ThankYou"]!</title>
     <link rel="stylesheet" href="~/dist/thankyou.css">
 </head>
 <body>
@@ -19,9 +23,9 @@
             <path d="M26 2C12.745 2 2 12.745 2 26s10.745 24 24 24 24-10.745 24-24S39.255 2 26 2z"/>
             <path class="checkmark" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-miterlimit="10" d="M14 27l5.917 4.917L38 17"/>
         </svg>
-        <h1>Bedankt voor je deelname!</h1>
-        <p>We waarderen de tijd die je hebt genomen om ons jouw feedback te geven. Jouw mening is voor ons erg belangrijk.</p>
-        <a asp-controller="Home" asp-action="Index" class="thank-you-button">Terug naar de homepage</a>
+        <h1>@Localizer["ThanksForYourParticipation"]!</h1>
+        <p>@Localizer["WeAppreciateYou"]</p>
+        <a asp-controller="Subtheme" asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-route-flowId="@redirectedFlow" class="thank-you-button">Terug naar subthemas</a>
         <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
     </div>
 </div>

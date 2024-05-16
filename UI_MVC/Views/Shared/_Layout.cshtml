@@ -1,10 +1,17 @@
-﻿<!DOCTYPE html>
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using UI_MVC.Resources
+@using UI_MVC.Resources.Controllers
+@inject IStringLocalizer<TranslationController> Localizer
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"] - UI_MVC</title>
     <script src="~/dist/site.entry.js" defer></script>
+    <script src="~/dist/translate.entry.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css"/>
 </head>
@@ -18,22 +25,22 @@
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
                 <div class="navbar-nav">
-                    <a class="nav-link" asp-controller="Home" asp-action="Index">Home</a>
+                    <a class="nav-link" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
                     @if (User.Identity?.IsAuthenticated ?? false)
                     {
-                        <a class="nav-link" asp-controller="Project" asp-action="Index">choose Project</a>
-                        <a class="nav-link" asp-controller="Flow" asp-action="Index">choose Flow</a>
+                        <a class="nav-link" asp-controller="Project" asp-action="Index">@Localizer["ChooseProject"]</a>
+                        <a class="nav-link" asp-controller="Flow" asp-action="Index">@Localizer["ChooseFlow"]</a>
                     }
                     <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere">
-                        <button type="submit" class="nav-link">contactgegevens achterlaten</button>
+                        <button type="submit" class="nav-link">@Localizer["ContactDetails"]</button>
                     </form>
                     @if (User.IsInRole(Constants.BeheerderRole) || User.IsInRole(Constants.AlgBeheerderRole))
                     {
-                        <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">Data Analysis</a>
+                        <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">@Localizer["DataAnalysis"]</a>
                     }
                     @if (User.IsInRole(Constants.BegeleiderRole))
                     {
-                        <a class="nav-link" asp-controller="Session" asp-action="AllSessions">Session Dashboard</a>
+                        <a class="nav-link" asp-controller="Session" asp-action="AllSessions">@Localizer["SessionDashboard"]</a>
                     }
                 </div>
                 <div class="m-lg-auto">
@@ -50,6 +57,22 @@
                     </div>
                 </div>
             </div>
+            <div class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    @Localizer["Language"]
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                    <li>
+                        <a class="dropdown-item" href="#" id="nl-NL">Nederlands</a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#" id="en-US">English</a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item" href="#" id="fr-FR">Français</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 </header>
@@ -59,14 +82,6 @@
         @RenderBody()
     </main>
 </div>
-@if (User.IsInRole(Constants.BegeleiderRole))
-{
-    <div class="stop-application-button">
-        <form asp-controller="Home" asp-action="StopApplication">
-            <button type="submit" class="nav-link">Stop Applicatie</button>
-        </form>
-    </div>
-}
 <footer class="border-top footer text-muted">
     <div class="container">
         &copy; 2024 - UI_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>

@@ -1,4 +1,8 @@
 ﻿@using IA.Domain
+@inject IStringLocalizer<TranslationController> Localizer
+
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model IEnumerable<IA.Domain.Project>
 
 @{
@@ -11,12 +15,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Projects</title>
+    <title>@Localizer["ProjectsTitle"]</title>
     <link rel="stylesheet" href="/dist/questions.css">
     <script src="/dist/projectDetails.entry.js" defer></script>
 </head>
 
-<h2>Projects</h2>
+<h2>@Localizer["ProjectsTitle"]</h2>
 @foreach (var group in groupedProjects)
 {
     if (User.IsInRole(Constants.AlgBeheerderRole))
@@ -43,20 +47,20 @@
                             </div>
                         }
                         <div>
-                            <p class="card-text">Status: @(project.IsActive ? "Active" : "Inactive")</p>
+                            <p class="card-text">@Localizer["Status"]: @(project.IsActive ? Localizer["Active"] : Localizer["Inactive"])</p>
                         </div>
                         <div class="d-flex justify-content-center">
                             @if (User.IsInRole(Constants.BeheerderRole))
                             {
                                 <a class="btn btn-outline-danger button-padding" data-project-id="@project.Id">
-                                    delete <i class="bi bi-trash"></i>
+                                    @Localizer["Delete"] <i class="bi bi-trash"></i>
                                 </a>
                                 <a asp-action="UpdateProject" asp-controller="Project" asp-route-projectId="@project.Id" class="btn btn-outline-warning button-padding">
-                                edit <i class="bi bi-pencil-square"></i>
+                                    @Localizer["Edit"] <i class="bi bi-pencil-square"></i>
                                 </a>
                             }
                             <a asp-action="ProjectDetails" asp-controller="Project" asp-route-Id="@project.Id" class="btn btn-outline-primary">
-                                select <i class="bi bi-check2-square"></i>
+                                @Localizer["Select"] <i class="bi bi-check2-square"></i>
                             </a>
                         </div>
                     </div>
@@ -69,7 +73,7 @@
 {
     <a asp-action="AddProject" asp-controller="Project" asp-route-ownerCompany="@company">
         <button class="btn btn-outline-success">
-            Add a new Project
+            @Localizer["AddNewProject"]
             <i class="bi bi-plus-circle"></i>
         </button>
     </a>

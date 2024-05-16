@@ -1,8 +1,12 @@
 ﻿@page
 @using UI_MVC
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model RegisterModel
+
+@inject IStringLocalizer<TranslationController> Localizer
 @{
-    ViewData["Title"] = "Register";
+    ViewData["Title"] = @Localizer["Register"];
     Layout = "../../../Views/Shared/_Layout";
 }
 
@@ -11,36 +15,36 @@
 <div class="row">
     <div class="col-md-4">
         <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post">
-            <h2>Create a new account.</h2>
+            <h2>@Localizer["CreateNewAcc"].</h2>
             <hr/>
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com"/>
-                <label asp-for="Input.Email">Email</label>
+                <label asp-for="Input.Email">@Localizer["Email"]</label>
                 <span asp-validation-for="Input.Email" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password"/>
-                <label asp-for="Input.Password">Password</label>
+                <label asp-for="Input.Password">@Localizer["Password"]</label>
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
                 <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password"/>
-                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                <label asp-for="Input.ConfirmPassword">@Localizer["Confirm"] @Localizer["Password"]</label>
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
             @if (User.IsInRole(Constants.AlgBeheerderRole))
             {
                 <div class="form-floating mb-3">
                     <input asp-for="Input.Company" class="form-control" aria-required="true" placeholder="company"/>
-                    <label asp-for="Input.Company">Company</label>
+                    <label asp-for="Input.Company">@Localizer["Company"]</label>
                     <span asp-validation-for="Input.Company" class="text-danger"></span>
                 </div>
                 <div class="form-floating mb-3">
                     <select asp-for="Input.Role" class="form-control">
-                        <option selected="selected" value="">Choose Role</option>
-                        <option value="beheerder">Beheerder</option>
-                        <option value="algemeenBeheerder">Algemeen Beheerder</option>
+                        <option selected="selected" value="">@Localizer["ChooseRole"]</option>
+                        <option value="beheerder">@Localizer["Manager"]</option>
+                        <option value="algemeenBeheerder">@Localizer["GeneralManager"]</option>
                     </select>
                     <span asp-validation-for="Input.Role" class="text-danger"></span>
                 </div>
@@ -49,20 +53,20 @@
             {
                 <div class="form-floating mb-3">
                     <select asp-for="Input.Role" class="form-control">
-                        <option selected="selected" value="">Choose Role</option>
-                        <option value="beheerder">Beheerder</option>
-                        <option value="begeleider">Begeleider</option>
-                        <option value="user">Medewerker (User)</option>
+                        <option selected="selected" value="">@Localizer["ChooseRole"]</option>
+                        <option value="beheerder">@Localizer["Manager"]</option>
+                        <option value="begeleider">@Localizer["Attendant"]</option>
+                        <option value="user">@Localizer["User"]</option>
                     </select>
                     <span asp-validation-for="Input.Role" class="text-danger"></span>
                 </div>
             }
-            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">Register</button>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary">@Localizer["Register"]</button>
         </form>
     </div>
     <div class="col-md-6 col-md-offset-2">
         <section>
-            <h3>Use another service to register.</h3>
+            <h3>@Localizer["UseAnotherService"].</h3>
             <hr/>
             @{
                 if ((Model.ExternalLogins?.Count ?? 0) == 0)

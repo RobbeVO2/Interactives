@@ -16,7 +16,7 @@ public class OptionManager: IOptionManager
         return _repo.ReadOption(id);
     }
 
-    public IQueryable<Option> GetAllOptions()
+    public IEnumerable<Option> GetAllOptions()
     {
         return _repo.ReadAllOptions();
     }

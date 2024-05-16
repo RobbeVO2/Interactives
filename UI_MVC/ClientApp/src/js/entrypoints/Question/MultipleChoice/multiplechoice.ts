@@ -1,0 +1,1 @@
+﻿import '../../../modules/Question/multiplechoice/MultipleChoice.ts'

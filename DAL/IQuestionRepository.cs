@@ -5,7 +5,7 @@ namespace IA.DAL;
 
 public interface IQuestionRepository
 {
-    public IQueryable<Question> ReadAllQuestions();
+    public  IEnumerable<Question> ReadAllQuestions();
 
     public Question ReadQuestion(int id);
 
@@ -17,4 +17,5 @@ public interface IQuestionRepository
     Question CreateQuestion(Question question);
 
     int? GetMaxQuestionOrderPlacement();
+    IEnumerable<Question> ReadDataQuestions();
 }

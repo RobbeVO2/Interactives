@@ -33,7 +33,7 @@ public class ProjectManager : IProjectManager
         return _projectRepository.ReadProject(id);
     }
 
-    public IQueryable<Project> GetAllProjects()
+    public  IEnumerable<Project> GetAllProjects()
     {
         return _projectRepository.ReadAllProjects();
     }
@@ -70,7 +70,7 @@ public class ProjectManager : IProjectManager
         return _projectRepository.CreateProject(project);
     }
 
-    public IQueryable<Project> GetProjectsOfCompany(string company)
+    public  IEnumerable<Project> GetProjectsOfCompany(string company)
     {
         return _projectRepository.ReadProjectsOfCompany(company);
     }

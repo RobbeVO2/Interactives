@@ -2,91 +2,51 @@
 @using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
 @using IA.Domain
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @model Tuple<Question, string>
+
+@inject IStringLocalizer<TranslationController> Localizer
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
-<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
-    <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
-    <input type="hidden" id="answerText" name="answerText"/>
-    <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
+<input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
-    <h2>@Model.Item1.Content</h2>
-    @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
-    {
-        <div>
-            @{
-                var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
-            }
-            <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
-            <label for="@($"option{(int)option.Index}")">@option.Value</label>
+<div class="mainContainer">
+    <div class="qrContainer">
+        <p>@Localizer["ScanQr"]</p>
+        <div class="imgContainer">
+            <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
         </div>
-    }
-    <button type="submit" class="styled-button">Submit</button>
-</form>
-@{
-    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
-    {
-        <div id="timer">30 seconden over</div>
-        <div id="pauseText"></div>
-        <div id="TogglePauseButtonContainer">
-            <button id="TogglePauseButton" type="button">Pauzeer</button>
-        </div>
-    }
+    </div>
+    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
+        <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
+        <input type="hidden" id="answerText" name="answerText"/>
+        <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
+
+        <h2>@Model.Item1.Content</h2>
+        @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
+        {
+            <div>
+                @{
+                    var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
+                }
+                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
+                <label for="@($"option{(int)option.Index}")">@option.Value</label>
+            </div>
+        }
+        <button type="submit" class="styled-button">@Localizer["Submit"]</button>
+    </form>
+</div>
+
+@if (Model.Item1.Subtheme.Flow.FlowType == FlowType.Circular)
+{
+    <div id="timer" data-seconds-left-text="@Localizer["SecondsLeft"]">30 @Localizer["SecondsLeft"]</div>
+    <div id="pauseText"></div>
+    <div id="TogglePauseButtonContainer">
+        <button id="TogglePauseButton" type="button" data-pause-text="@Localizer["Pause"]" data-resume-text="@Localizer["Resume"]">@Localizer["Pause"]</button>
+    </div>
 }
 
 <script src="~/dist/circulair.entry.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-var flowType = "@Model.Item1.Subtheme.Flow.FlowType";
-var countdown = 30;
-var timerId;
-
-/*function startTimer() {
-    timerId = setInterval(function() {
-                countdown--;
-                document.getElementById('timer').innerText = countdown + " seconden over";
-    
-                if (countdown <= 0) {
-                    clearInterval(timerId);
-                    NextQuestion(@Model.Item1.Id);
-                }
-            }, 1000);
-    }
-    
-    if (flowType === "Circular") {
-        // Initieer de timer tekst
-        document.getElementById('timer').innerText = "30 seconden over";
-        startTimer();
-        document.getElementById('TogglePauseButtonContainer').style.display = '';
-    }
-    
-    //eventListener to pause the timer
-    document.getElementById('TogglePauseButton').addEventListener('click', function () {
-        // Check if the timer is currently running (not paused)
-        if (timerId) {
-            clearInterval(timerId); 
-            timerId = null;
-            this.classList.add("clicked");
-        } else {
-            startTimer();
-            this.classList.remove("clicked");
-        }
-    });*/
-
-    document.getElementById('MultipleChoiceForm').addEventListener('submit', function(event) {
-        event.preventDefault();
-
-        var selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked');
-        var answerIds = Array.from(selectedCheckboxes).map(function(checkbox) {
-            return checkbox.value;
-        });
-
-        document.getElementById('answerText').value = answerIds.join(',');
-
-        if (countdown <= 0) {
-            this.submit();
-        }
-        this.submit();
-    });
-});
-</script>
+<script src="~/dist/openQuestion.entry.js" defer></script>
+<script src="~/dist/multiplechoide.entry.js" defer></script>
