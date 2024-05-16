@@ -8,6 +8,7 @@ public interface IFlowManager
     public Flow GetFlow(int? id);
     
     public  IEnumerable<Flow> GetAllFlows();
+    public  IEnumerable<Flow> GetAllFlowsWithProject();
     
     public Flow AddFlow(string name, FlowType type);
     public Flow AddFlow(string name, FlowType type, Project project);

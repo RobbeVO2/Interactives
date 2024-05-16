@@ -1,0 +1,26 @@
+﻿@using UI_MVC.Controllers
+@using Microsoft.Extensions.Localization
+@model IEnumerable<IA.Domain.Flow>
+
+@inject IStringLocalizer<TranslationController> Localizer
+
+@{
+    ViewBag.Title = "title";
+}
+
+<h2>@Localizer["ForumWelcome"]</h2>
+<h4>@Localizer["ChooseFlowForum"]</h4>
+<div class="row">
+    @foreach (var flow in Model)
+    {
+        <div class="col-md-4 mb-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h5 class="card-title font-weight-bold">@flow.Name</h5>
+                    <p class="card-text">@Localizer["by"] @flow.Project.OwnerCompany</p>
+                    <a asp-action="Index" asp-controller="ForumFlow" asp-route-flowId="@flow.Id" class="btn btn-primary">@Localizer["InteractWithOthers"]</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

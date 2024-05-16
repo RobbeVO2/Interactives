@@ -358,4 +358,22 @@
     <data name="Resume" xml:space="preserve">
         <value>Recommencé</value>
     </data>
+    <data name="ForumWelcome" xml:space="preserve">
+        <value>Bienvenue chez le forum interactives!</value>
+    </data>
+    <data name="ChooseFlowForum" xml:space="preserve">
+        <value>choisissez un flow dans lequel vous aimeriez interagez avec d'autres personnes</value>
+    </data>
+    <data name="ReturnToSubthemes" xml:space="preserve">
+        <value>Retourner chez aperçu des sous-thèmes</value>
+    </data>
+    <data name="by" xml:space="preserve">
+        <value>par</value>
+    </data>
+    <data name="InteractWithOthers" xml:space="preserve">
+        <value>Interagez avec d'autres</value>
+    </data>
+    <data name="RatePost" xml:space="preserve">
+        <value>test</value>
+    </data>
 </root>

@@ -60,7 +60,7 @@ builder.Services.AddScoped<IUserInfoRepository, UserInfoRepository>();
 builder.Services.AddScoped<IParticipantRepository, ParticipantRepository>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
 builder.Services.AddScoped<IEmployeeRepository, EmployeeRepository>();
-builder.Services.AddScoped<ISuggestionRepository, SuggestionRepository>();
+builder.Services.AddScoped<IPostRepository, PostRepository>();
 builder.Services.AddScoped<IEmployeeManager, EmployeeManager>();
 builder.Services.AddScoped<IFlowManager, FlowManager>();
 builder.Services.AddScoped<IQuestionManager, QuestionManager>();
@@ -71,7 +71,7 @@ builder.Services.AddScoped<IOptionManager, OptionManager>();
 builder.Services.AddScoped<IUserInfoManager, UserInfoManager>();
 builder.Services.AddScoped<ISessionManager, SessionManager>();
 builder.Services.AddScoped<IParticipantManager, ParticipantManager>();
-builder.Services.AddScoped<ISuggestionManager, SuggestionManager>();
+builder.Services.AddScoped<IPostManager, PostManager>();
 
 builder.Services
     .AddControllersWithViews()

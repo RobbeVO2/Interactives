@@ -29,6 +29,11 @@ public class FlowManager : IFlowManager
         return _flowRepository.ReadAllFlows();
     }
     
+    public  IEnumerable<Flow> GetAllFlowsWithProject()
+    {
+        return _flowRepository.ReadAllFlowsWithProject();
+    }
+    
     public Flow AddFlow(string name, FlowType type)
     { 
         var flow = new Flow {Name = name, FlowType = type};

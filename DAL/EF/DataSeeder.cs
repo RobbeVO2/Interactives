@@ -359,22 +359,22 @@ public static class DataSeeder
         dbContext.SaveChanges();
 
 
-        var Ui1 = new UserInfo
+        var ui1 = new UserInfo
             { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" };
-        var Ui2 = new UserInfo
+        var ui2 = new UserInfo
             { Name = "Robbe van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" };
-        var Ui3 = new UserInfo
+        var ui3 = new UserInfo
             { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" };
-        var Ui4 = new UserInfo
+        var ui4 = new UserInfo
             { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" };
-        var Ui5 = new UserInfo
+        var ui5 = new UserInfo
             { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027" };
 
-        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = Ui1 };
-        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = Ui2 };
-        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3 };
-        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4 };
-        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5 };
+        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = ui1 };
+        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = ui2 };
+        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = ui3 };
+        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = ui4 };
+        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = ui5 };
 
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
@@ -414,6 +414,9 @@ public static class DataSeeder
         var e9 = new Employee
             { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
 
+        var po1 = new Post { Title = "Test", Content = "Test for score system", Flow = fl3};
+        
+        
         fl1.Project = pr1;
         fl2.Project = pr2;
         fl3.Project = pr3;
@@ -479,6 +482,7 @@ public static class DataSeeder
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9);
+        dbContext.Posts.Add(po1);
 
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();

@@ -10,12 +10,12 @@ namespace UI_MVC.Controllers.Api;
 [Route("/api/{controller}")]
 public class SuggestionsController : Controller
 {
-    private readonly ISuggestionManager _suggestionManager;
+    private readonly IPostManager _postManager;
     private readonly UnitOfWork _uow;
 
-    public SuggestionsController(ISuggestionManager suggestionManager, UnitOfWork uow)
+    public SuggestionsController(IPostManager postManager, UnitOfWork uow)
     {
-        _suggestionManager = suggestionManager;
+        _postManager = postManager;
         _uow = uow;
     }
 
@@ -31,7 +31,7 @@ public class SuggestionsController : Controller
             return BadRequest("suggestion wrongly created");
         }
         _uow.StartTransaction();
-        _suggestionManager.AddSuggestion(text, DateTime.Now);
+        _postManager.AddPost(text, DateTime.Now);
         _uow.Commit();
         return Ok();
     }

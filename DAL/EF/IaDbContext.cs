@@ -22,7 +22,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Option> Options { get; set; }
     public DbSet<Participant> Participants { get; set; }
     public DbSet<Employee> Employees { get; set; }
-    public DbSet<Suggestion> Suggestions { get; set; }
+    public DbSet<Post> Posts { get; set; }
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
@@ -158,6 +158,12 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .HasOne(n => n.Session)
             .WithMany(se => se.Notes)
             .IsRequired()
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Post>()
+            .HasOne(p => p.Flow)
+            .WithMany(f => f.Posts)
+            .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
     }
 

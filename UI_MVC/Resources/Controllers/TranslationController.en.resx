@@ -350,4 +350,22 @@
     <data name="Resume" xml:space="preserve">
         <value>Resume</value>
     </data>
+    <data name="ForumWelcome" xml:space="preserve">
+        <value>Welcome to the interactives forum!</value>
+    </data>
+    <data name="ChooseFlowForum" xml:space="preserve">
+        <value>choose a flow in which you would like to interact with other people</value>
+    </data>
+    <data name="ReturnToSubthemes" xml:space="preserve">
+        <value>Return to subtheme overview</value>
+    </data>
+    <data name="by" xml:space="preserve">
+        <value>by</value>
+    </data>
+    <data name="InteractWithOthers" xml:space="preserve">
+        <value>Interact  With Others</value>
+    </data>
+    <data name="RatePost" xml:space="preserve">
+        <value>test</value>
+    </data>
 </root>

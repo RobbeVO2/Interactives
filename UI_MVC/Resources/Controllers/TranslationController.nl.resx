@@ -349,4 +349,22 @@
     <data name="Resume" xml:space="preserve">
         <value>Hervat</value>
     </data>
+    <data name="ChooseFlowForum" xml:space="preserve">
+        <value>kies een flow waarin je met andere mensen wilt interageren</value>
+    </data>
+    <data name="ReturnToSubthemes" xml:space="preserve">
+        <value>Ga terug naar subthema overzicht</value>
+    </data>
+    <data name="ForumWelcome" xml:space="preserve">
+        <value>Welkom op het interactives forum</value>
+    </data>
+    <data name="by" xml:space="preserve">
+        <value>door</value>
+    </data>
+    <data name="InteractWithOthers" xml:space="preserve">
+        <value>interageer met anderen</value>
+    </data>
+    <data name="RatePost" xml:space="preserve">
+        <value>test</value>
+    </data>
 </root>

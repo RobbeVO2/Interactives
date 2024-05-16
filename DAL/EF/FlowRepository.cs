@@ -27,6 +27,11 @@ public class FlowRepository : IFlowRepository
         return _context.Flows;
     }
 
+    public IEnumerable<Flow> ReadAllFlowsWithProject()
+    {
+        return _context.Flows.Include(f => f.Project);
+    }
+
     public Flow ReadFlow(int id)
     {
         return _context.Flows.SingleOrDefault(f => f.Id == id);

@@ -5,6 +5,7 @@ namespace IA.DAL;
 public interface IFlowRepository
 {
     public  IEnumerable<Flow> ReadAllFlows();
+    public  IEnumerable<Flow> ReadAllFlowsWithProject();
 
     public Flow ReadFlow(int id);
 
