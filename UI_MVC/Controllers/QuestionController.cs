@@ -63,7 +63,7 @@ public class QuestionController : Controller
     }
 
 
-    [HttpPost]
+    [HttpPost("AddOptionsToQuestion/{questionId:int}")]
     public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
     {
         if (!ModelState.IsValid)
@@ -95,7 +95,7 @@ public class QuestionController : Controller
     }
 
 
-    [HttpPost]
+    [HttpPost("AddQuestion")]
     public IActionResult AddQuestion(AddQuestionViewModel model, int subThemeId)
     {
         if (!ModelState.IsValid)
