@@ -21,7 +21,6 @@ public class ProjectController : Controller
         _employeeManager = employeeManager;
     }
 
-    // GET
     [HttpGet]
     public IActionResult Index()
     {

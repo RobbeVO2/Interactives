@@ -1,7 +1,6 @@
 ﻿using IA.DAL;
 using IA.Domain.Question;
 using IA.Domain;
-using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -17,23 +16,19 @@ public class QuestionManager : IQuestionManager
     }
     public void ProcessAnswer(int questionId, int answerId)
     {
-        // Retrieve the question
         var question = _questionRepository.ReadQuestion(questionId);
 
-        // Assuming you have an _answerRepository field of type IRepository<Answer>
         var answer = _answerRepository.ReadAnswer(answerId);
 
         if (question == null || answer == null) return;
-        // Update the question to indicate that it has been answered
+
         question.IsAnswered = true;
         _questionRepository.UpdateQuestion(question);
 
-        // Save the user's answer to the database
         answer.Question = _questionRepository.ReadQuestion(questionId);
         _answerRepository.UpdateAnswer(answer);
     }
 
-    //lijkt me overbodig
     public void AddRangeQuestion(RangeQuestion rangeQuestion)
     {
         _questionRepository.CreateQuestions(rangeQuestion);
@@ -43,13 +38,7 @@ public class QuestionManager : IQuestionManager
     {
         return _questionRepository.ReadQuestionWithSubThemeAndFlowAndSession(id);
     }
-
-    //waarom hier? wat is het nut? En naamgeving is verwarrend
-    public void SaveMultipleChoice(Answer answer)
-    {
-        _answerRepository.CreateAnswer(answer);
-    }
-
+    
     public Question GetQuestion(int id)
     {
         return _questionRepository.ReadQuestion(id);

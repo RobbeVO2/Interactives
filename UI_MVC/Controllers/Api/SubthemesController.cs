@@ -77,7 +77,6 @@ public class SubthemesController : ControllerBase
         }
         catch (Exception ex)
         {
-            // Log the exception and return an error response
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the subtheme.");
         }

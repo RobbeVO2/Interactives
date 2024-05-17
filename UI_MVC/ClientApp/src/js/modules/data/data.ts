@@ -123,23 +123,19 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
 function createCanvasElement(questionId: string, questionText: string): string {
     const canvasId = `answersChart-${questionId}`;
 
-    // Create the column div to hold the canvas and the question text
     const columnDiv = document.createElement('div');
     columnDiv.className = 'col';
 
-    // Create the canvas element for the chart
     const canvas = document.createElement('canvas');
     canvas.id = canvasId;
     canvas.width = 400;
     canvas.height = 400;
     columnDiv.appendChild(canvas);
 
-    // Create a paragraph element to hold the question text
     const questionParagraph = document.createElement('p');
     questionParagraph.textContent = questionText;
     columnDiv.appendChild(questionParagraph);
 
-    // Append the column div to the charts container
     const chartsContainer = document.getElementById('chartsContainer');
     if (chartsContainer) {
         chartsContainer.appendChild(columnDiv);

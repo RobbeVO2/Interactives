@@ -8,10 +8,5 @@ public class AddOptionsViewModel
     [Required]
     [StringLength(255)]
     public string Text { get; set; }
-
-    public AddOptionsViewModel()
-    {
-        
-    }
     
 }

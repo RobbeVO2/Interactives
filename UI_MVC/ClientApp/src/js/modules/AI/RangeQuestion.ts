@@ -92,7 +92,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             return acc;
         }, [] as string[]);
 
-        // Update the answerInput field with the collected IDs, separated by commas
         answerInput.value = selectedOptions.join(',');
     }
 
@@ -115,10 +114,8 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     document.getElementById('QuestionForm')!.addEventListener('submit', (event) => {
-        // Loop through all sliders
         const sliders = document.querySelectorAll('.sliderContainer input[type="range"]') as NodeListOf<HTMLInputElement>;
         sliders.forEach((slider, index) => {
-            // Update the hidden input fields with the current value of the sliders
             updateAnswerText(index, parseInt(slider.value));
         });
     });

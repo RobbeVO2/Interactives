@@ -1,8 +1,6 @@
-using IA.DAL;
-using IA.DAL.EF;
-using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
+using Type = IA.Domain.Question.Type;
 
 namespace IA.DAL.EF;
 
@@ -52,7 +50,6 @@ public class QuestionRepository : IQuestionRepository
 
             prop.SetValue(existingQuestion, updatedValue);
         }
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteQuestion(int id)
@@ -79,6 +76,18 @@ public class QuestionRepository : IQuestionRepository
     public int? GetMaxQuestionOrderPlacement()
     {
         return _context.Questions.Max(q => (int?)q.QuestionOrderPlacement);
+    }
+
+    public IEnumerable<Question> ReadDataQuestions()
+    {
+        if (_context.Questions == null)
+        {
+            throw new InvalidOperationException("Questions collection in the context is null.");
+        }
+
+        return _context.Questions
+            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
+            .ToList();
     }
 
 }
