@@ -87,4 +87,9 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.ReadAnswersSummary(questionId);
     }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
+    {
+        return _answerRepository.GetAnswersWithQuestionAndSubtheme();
+    }
 }

@@ -28,7 +28,7 @@ public class FlowsController : ControllerBase
         _unitOfWork.StartTransaction();
         _mgr.RemoveFlow(flowId);
         _unitOfWork.Commit();
-        return Ok();
+        return NoContent();
     }
     
     [HttpPut("{flowId}")]
@@ -44,7 +44,7 @@ public class FlowsController : ControllerBase
             _unitOfWork.StartTransaction();
             _mgr.UpdateFlow(flowId, updateFlowDto.Name, updateFlowDto.FlowType);
             _unitOfWork.Commit();
-            return Ok();
+            return NoContent();
         }
         catch (Exception ex)
         {
