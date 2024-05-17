@@ -1,4 +1,4 @@
-﻿﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
 using IA.DAL;
 using Microsoft.AspNetCore.Identity;

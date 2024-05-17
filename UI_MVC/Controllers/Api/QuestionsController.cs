@@ -28,5 +28,4 @@ public class QuestionsController : ControllerBase
         _unitOfWork.Commit();
         return Ok();
     }
-    
 }

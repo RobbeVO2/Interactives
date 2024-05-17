@@ -40,10 +40,8 @@ async function toggleProjectStatus(projectId: string): Promise<void> {
             throw new Error('Network response was not ok');
         }
 
-        // Handle success response
         console.log('Project status toggled successfully');
     } catch (error) {
-        // Handle error
         console.error('There was a problem with the request:', error);
     }
 }

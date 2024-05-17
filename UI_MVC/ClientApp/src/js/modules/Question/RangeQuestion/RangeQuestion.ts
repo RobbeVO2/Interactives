@@ -10,7 +10,6 @@
         const val = (curVal - 1) * 16.666666667;
         let style = '';
 
-        // Set active label
         const rangeLabels = document.querySelectorAll('.range-labels li');
         rangeLabels.forEach(label => {
             label.classList.remove('active', 'selected');
@@ -28,7 +27,6 @@
             }
         }
 
-        // Change background gradient
         prefs.forEach(pref => {
             style += `.range {background: linear-gradient(to right, #37adbf 0%, #37adbf ${val}%, #fff ${val}%, #fff 100%)}`;
             style += `.range input::-${pref} {background: linear-gradient(to right, #37adbf 0%, #37adbf ${val}%, #b2b2b2 ${val}%, #b2b2b2 100%)}`;

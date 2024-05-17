@@ -29,7 +29,7 @@ module.exports = {
         contact: './src/js/entrypoints/contact.ts',
     },
     output: {
-        filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
+        filename: '[name].entry.js', 
         path: path.resolve(__dirname, '..', 'wwwroot', 'dist')
     },
     resolve: {
@@ -60,7 +60,7 @@ module.exports = {
     },
     plugins: [
         new MiniCssExtractPlugin({
-            filename: '[name].css' // Use [name] placeholder to generate unique CSS filenames
+            filename: '[name].css' 
         })
     ]
 };

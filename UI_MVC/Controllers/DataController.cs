@@ -17,10 +17,9 @@ public class DataController : Controller
 
     public IActionResult DataAnalysis()
     {
-        // Ensuring that the subtheme data is eagerly loaded with questions
         var data = _context.Answers
             .Include(a => a.Question)
-            .ThenInclude(q => q.Subtheme) // Assuming Subtheme is a navigation property in Question
+            .ThenInclude(q => q.Subtheme) 
             .ToList();
         return View(data);
     }

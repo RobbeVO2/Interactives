@@ -1,6 +1,3 @@
-using IA.DAL;
-using IA.DAL.EF;
-using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 using Type = IA.Domain.Question.Type;
@@ -53,7 +50,6 @@ public class QuestionRepository : IQuestionRepository
 
             prop.SetValue(existingQuestion, updatedValue);
         }
-        //_context.SaveChanges(); zou vervangen moeten zijn door de UnitOfWork
     }
 
     public void DeleteQuestion(int id)

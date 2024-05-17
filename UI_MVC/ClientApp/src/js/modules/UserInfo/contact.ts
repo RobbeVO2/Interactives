@@ -20,7 +20,7 @@
     const btnElement = document.getElementById("contactButton")
     if (btnElement) {
         btnElement.addEventListener("click", function() {
-            test(questionId, userId, flowId)
+            test(userId, flowId)
         })
     }
 
@@ -28,10 +28,10 @@
     GenerateCode(img, userId, flowId);
 })
 
-function test(questionId : string, userId : string, redirectedFlow : string) {
+function test(userId : string, redirectedFlow : string) {
     var baseUrl = "/Question/ThankYou";
     var queryParams = "?user=" + encodeURIComponent(userId) + "&redirectedFlow=" + encodeURIComponent(redirectedFlow);
-    window.location.href = baseUrl + encodeURIComponent(questionId) + queryParams;
+    window.location.href = baseUrl + queryParams;
 }
 
 function GenerateCode(img : HTMLImageElement | null, userId : string, redirectedFlow : string) {

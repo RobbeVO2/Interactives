@@ -9,24 +9,24 @@
 }
 
 <body class="admin-dashboard">
-    <h2>@Localizer["SessionDashboard"]</h2>
-    <table class="table">
-        <tr>
-            <th>@Localizer["Session"] @Localizer["StartTime"]</th>
-            <th>@Localizer["Session"] @Localizer["EndTime"]</th>
-        </tr>
-        <tr>
-            <td>@Model.StartTime</td>
-            <td>@(Model.EndTime == null ? "Session Running Currently" : Model.EndTime)</td>
-        </tr>
-    </table>
-    <p hidden="hidden" id="flowId">@Model.Flow.Id</p>
-    <p hidden="hidden" data-session-id="@Model.Id"></p>
-    <p hidden="hidden" data-project-id="@Model.Flow.Project.Id"></p>
+<h2>@Localizer["SessionDashboard"]</h2>
+<table class="table">
+    <tr>
+        <th>@Localizer["Session"] @Localizer["StartTime"]</th>
+        <th>@Localizer["Session"] @Localizer["EndTime"]</th>
+    </tr>
+    <tr>
+        <td>@Model.StartTime</td>
+        <td>@(Model.EndTime == null ? "Session Running Currently" : Model.EndTime)</td>
+    </tr>
+</table>
+<p hidden="hidden" id="flowId">@Model.Flow.Id</p>
+<p hidden="hidden" data-session-id="@Model.Id"></p>
+<p hidden="hidden" data-project-id="@Model.Flow.Project.Id"></p>
 
-    <button id="changeSubThemeBtn" class="btn btn-primary">@Localizer["Subtheme"] @Localizer["Overview"]</button>
-    <button id="changeFlowBtn" class="btn btn-primary">@Localizer["Flow"] @Localizer["Overview"]</button>
-    <button id="goToProjectIndexBtn" class="btn btn-primary">@Localizer["GoProjectIndex"]</button>
+<button id="changeSubThemeBtn" class="btn btn-primary">@Localizer["Subtheme"] @Localizer["Overview"]</button>
+<button id="changeFlowBtn" class="btn btn-primary">@Localizer["Flow"] @Localizer["Overview"]</button>
+<button id="goToProjectIndexBtn" class="btn btn-primary">@Localizer["GoProjectIndex"]</button>
 
 </body>
 

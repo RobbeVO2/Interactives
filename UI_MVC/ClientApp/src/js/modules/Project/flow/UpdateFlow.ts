@@ -16,7 +16,7 @@
 
             const updateFlowDto = {
                 name: nameInput.value,
-                flowType: parseInt(typeInput.value) // Convert the value to integer
+                flowType: parseInt(typeInput.value) 
             };
 
             updateFlow(flowId, updateFlowDto);
@@ -25,7 +25,7 @@
 });
 
 async function updateFlow(flowId: number, updateFlowDto: {
-        name: string; flowType: number; // Convert the value to integer
+        name: string; flowType: number; 
     }) {
     try {
         const response = await fetch(`/api/Flows/${flowId}`, {

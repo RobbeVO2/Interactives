@@ -14,7 +14,6 @@ public class SubThemeController : Controller
     private readonly UnitOfWork _uow;
     private readonly IParticipantManager _umgr;
     private readonly ISessionManager _sessionManager;
-//test123
     
     public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, IParticipantManager umgr, ISessionManager sessionManager)
     {

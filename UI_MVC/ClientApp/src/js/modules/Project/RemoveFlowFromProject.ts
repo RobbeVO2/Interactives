@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const table = document.querySelector('.table'); // Make sure this is a unique enough selector
+    const table = document.querySelector('.table'); 
 
     if (table) {
         table.addEventListener('click', function (event) {

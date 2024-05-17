@@ -33,7 +33,6 @@ namespace UI_MVC.Controllers.Api
 
                 var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
 
-                // Determine the next question based on the current index
                 Question nextQuestion = null;
                 if (currentIndex != -1)
                 {
@@ -44,13 +43,12 @@ namespace UI_MVC.Controllers.Api
                     }
                     else if (question.Subtheme.Flow.FlowType == FlowType.Circular)
                     {
-                        nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
+                        nextQuestion = questionsInSubtheme.First(); 
                     }
                 }
 
                 if (nextQuestion != null)
                 {
-                    // Construct the URL of the next question's view
                     string nextQuestionUrl = Url.Action("Question", "Question", new { id = nextQuestion.Id });
                     return Ok(nextQuestionUrl);
                 }
@@ -61,7 +59,6 @@ namespace UI_MVC.Controllers.Api
                 throw;
             }
 
-            // Return a default response if there is no next question
             return NotFound();
         }
     }

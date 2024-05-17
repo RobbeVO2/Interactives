@@ -38,11 +38,9 @@ async function updateSubTheme(subThemeId: number, updateSubThemeDto: any): Promi
         if (response.ok) {
             console.log("Subtheme updated successfully");
             alert("Subtheme updated successfully")
-            // Optionally, you can perform any UI updates here if needed
         } else {
             console.error("Failed to update Subtheme");
             alert("Failed to update Subtheme")
-            // Optionally, you can handle error responses here
         }
     } catch (error) {
         console.error("Error updating Subtheme:", error);

@@ -11,7 +11,6 @@ $btn-primary-border: #1861ac;
 $border-color: #e5e5e5;
 $button-radius: 5px;
 
-/* Base layout and typography */
 body {
     font-family: 'Arial', sans-serif;
     margin: 0;
@@ -51,7 +50,6 @@ body {
     }
 }
 
-/* Hero section styles */
 .hero-section {
     background-color: $primary-color;
     color: #ffffff;
@@ -59,7 +57,6 @@ body {
     margin-top: 60px;
 }
 
-/* Info section styles */
 .info-section {
     padding: 2rem;
     background-color: #ffffff;
@@ -67,7 +64,6 @@ body {
     margin: -50px 0 2rem;
 }
 
-/* Footer styles */
 .footer-section {
     background-color: $footer-bg-color;
     color: $footer-text-color;
@@ -93,21 +89,18 @@ a {
     }
 }
 
-/* Button styles */
 .btn-primary {
     color: #fff;
     background-color: $btn-primary-bg;
     border-color: $btn-primary-border;
 }
 
-/* Nav pills styles */
 .nav-pills .nav-link.active, .nav-pills .show > .nav-link {
     color: #fff;
     background-color: $btn-primary-bg;
     border-color: $btn-primary-border;
 }
 
-/* Utility classes */
 .border-top {
     border-top: 1px solid $border-color;
 }

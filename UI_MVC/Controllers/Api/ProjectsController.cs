@@ -75,7 +75,4 @@ public class ProjectsController : ControllerBase
                 "An error occurred while updating the project.");
         }
     }
-    
-
-
 }
