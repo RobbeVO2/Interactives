@@ -367,4 +367,7 @@
     <data name="RatePost" xml:space="preserve">
         <value>test</value>
     </data>
+    <data name="CreateYourPost" xml:space="preserve">
+        <value>maak post</value>
+    </data>
 </root>

@@ -15,26 +15,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@ViewBag.Title</title>
-    <link rel="stylesheet" href="~/dist/site.css">
+    <link rel="stylesheet" href="~/dist/site.css"> <!-- Include site.css stylesheet -->
 </head>
-<div class="row">
-    @foreach (var post in Model)
-    {
-        <div class="col-md-6 mb-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">@post.Title</h5>
-                    <p class="card-text">@post.Content</p>
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <a href="#" id="arrowUp_@post.Id" class="btn btn-sm btn-outline-success arrow-up">&#9650;</a> <!-- Up arrow -->
-                            <span class="mx-2">@post.Score</span> <!-- Score -->
-                            <a href="#" id="arrowDown_@post.Id" class="btn btn-sm btn-outline-danger arrow-down">&#9660;</a> <!-- Down arrow -->
+<body>
+    <div class="container">
+        <div class="row">
+            @foreach (var post in Model)
+            {
+                <div class="col-md-6 mb-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">@post.Title</h5>
+                            <p class="card-text">@post.Content</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <button id="arrowUp_@post.Id" class="btn btn-sm btn-outline-success arrow-up" data-post-id="@post.Id">&#9650;</button> <!-- Up arrow -->
+                                    <span class="mx-2">@post.Score</span> <!-- Score -->
+                                    <button id="arrowDown_@post.Id" class="btn btn-sm btn-outline-danger arrow-down" data-post-id="@post.Id">&#9660;</button> <!-- Down arrow -->
+                                </div>
+                            </div>
                         </div>
-                        <a href="#" class="btn btn-primary">@Localizer["RatePost"]</a>
                     </div>
                 </div>
-            </div>
+            }
         </div>
-    }
-</div>
+
+        <div class="text-center mt-4">
+            <a @*asp-action="CreatePost"*@ class="btn btn-success">@Localizer["CreateYourPost"]</a>
+        </div>
+    </div>
+
+    @*<script src="postInteractions.js"></script> <!-- Include the JavaScript file -->*@
+</body>
+</html>
