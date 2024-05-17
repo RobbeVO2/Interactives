@@ -21,3 +21,12 @@
         flex: 0 1 calc(33.333% - 16px);
     }
 }
+
+.table-container {
+    height: 400px;
+    overflow:scroll;
+}
+
+.container {
+    margin-top: 20px;
+}

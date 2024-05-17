@@ -1,47 +1,63 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.Linq;
-using IA.BL;
 using Microsoft.EntityFrameworkCore;
 using IA.DAL.EF;
-using Type = IA.Domain.Question.Type; 
+using IA.Domain.Question;
+using System.Linq;
+using Type = IA.Domain.Question.Type;
 
-namespace UI_MVC.Controllers.Api;
-
-[ApiController]
-[Route("api/[controller]")]
-public class DataController : ControllerBase
+namespace UI_MVC.Controllers.Api
 {
-    private readonly IaDbContext _context;
-    private readonly IQuestionManager _questionManager;
-    private readonly IAnswerManager _answerManager;
-
-    public DataController(IQuestionManager questionManager, IAnswerManager answerManager)
+    [ApiController]
+    [Route("api/[controller]")]
+    public class DataController : ControllerBase
     {
-        _questionManager = questionManager;
-        _answerManager = answerManager;
-    }
-    
-    [HttpGet("questions")]
-    public IActionResult GetQuestions()
-    {
-        var questions = _questionManager.GetDataQuestions();
+        private readonly IaDbContext _context;
 
-        if (!questions.Any()) {
-            return NotFound("No questions found.");
+        public DataController(IaDbContext context)
+        {
+            _context = context;
         }
 
-        return Ok(questions);
-    }
-    [HttpGet("{questionId}")]
-    public IActionResult GetAnswersSummary(int questionId)
-    {
-        var summary = _answerManager.GetAnswersSummary(questionId);
+        [HttpGet("questions")]
+        public IActionResult GetQuestions()
+        {
+            var questions = _context.Questions
+                .Include(q => q.Option)
+                .Include(q => q.Subtheme)
+                .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
+                .Select(q => new 
+                {
+                    q.Id,
+                    q.Content,
+                    q.Type,
+                    Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
+                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Title } : null
+                })
+                .ToList();
 
-        if (!summary.Any()) {
-            return NotFound("No data found for this question ID.");
+            if (!questions.Any())
+            {
+                return NotFound("No questions found.");
+            }
+
+            return Ok(questions);
         }
 
-        return Ok(summary);
-    }
+        [HttpGet("{questionId}")]
+        public IActionResult GetAnswersSummary(int questionId)
+        {
+            var summary = _context.Answers
+                .Where(a => a.Question.Id == questionId)
+                .GroupBy(a => a.Content)
+                .Select(g => new { Response = g.Key, Count = g.Count() })
+                .ToList();
 
+            if (!summary.Any())
+            {
+                return NotFound("No data found for this question ID.");
+            }
+
+            return Ok(summary);
+        }
+    }
 }

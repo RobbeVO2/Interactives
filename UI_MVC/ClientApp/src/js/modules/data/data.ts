@@ -43,7 +43,6 @@ async function loadAndDisplaySummary(question: Question): Promise<void> {
             });
         });
 
-        // Check if there are any valid responses
         const hasValidResponses = Object.keys(counts).length > 0;
 
         if (!hasValidResponses) {
@@ -107,8 +106,7 @@ async function loadAndDisplaySummary(question: Question): Promise<void> {
                     datalabels: {
                         formatter: (value, ctx) => {
                             let sum = (ctx.dataset.data as number[]).reduce((a, b) => (a || 0) + (b || 0), 0);
-                            let percentage = (value * 100 / (sum || 1)).toFixed(1) + "%";
-                            return percentage;
+                            return (value * 100 / (sum || 1)).toFixed(1) + "%";
                         },
                         color: '#fff',
                     }
@@ -169,31 +167,25 @@ function createCanvasElements(questionId: string, questionText: string, options:
     const pieCanvasId = `answersChart-pie-${questionId}`;
     const barCanvasId = `answersChart-bar-${questionId}`;
 
-    // Create the row div to hold the canvas and the question options
     const rowDiv = document.createElement('div');
     rowDiv.className = 'row mb-4';
 
-    // Create the column div for the pie chart
     const pieColumnDiv = document.createElement('div');
     pieColumnDiv.className = 'col-md-6';
 
-    // Create the pie canvas element for the chart
     const pieCanvas = document.createElement('canvas');
     pieCanvas.id = pieCanvasId;
     pieCanvas.width = 400;
     pieCanvas.height = 400;
     pieColumnDiv.appendChild(pieCanvas);
 
-    // Create the column div for the question text and options
     const textColumnDiv = document.createElement('div');
     textColumnDiv.className = 'col-md-6';
 
-    // Create a paragraph element to hold the question text
     const questionParagraph = document.createElement('p');
     questionParagraph.textContent = questionText;
     textColumnDiv.appendChild(questionParagraph);
 
-    // Create a list to hold the options
     const optionsList = document.createElement('ul');
     options.forEach(option => {
         const optionItem = document.createElement('li');
@@ -202,7 +194,6 @@ function createCanvasElements(questionId: string, questionText: string, options:
     });
     textColumnDiv.appendChild(optionsList);
 
-    // Create the bar canvas element for the chart
     const barCanvas = document.createElement('canvas');
     barCanvas.id = barCanvasId;
     barCanvas.width = 400;
