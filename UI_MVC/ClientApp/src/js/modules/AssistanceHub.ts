@@ -85,11 +85,8 @@ document.addEventListener("DOMContentLoaded", function () {
             
             
             if ( currentQuestionContentElement) {
-                currentQuestionContentElement.textContent = questionContent; // Display the Question Content
+                currentQuestionContentElement.textContent = questionContent; 
                 noteQuestionIdInput.value = questionId;
-
-                console.log('Received Question ID:', questionId); // Log the received question ID
-                console.log('Received Question Content:', questionContent); // Log the received question content
             }
         });
 
