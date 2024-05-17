@@ -1,4 +1,6 @@
 ﻿/* Variables */
+$paypal-blue: #142c8e;
+$paypal-font: 'PayPalOpen-Regular', 'Helvetica Neue', Arial, sans-serif;
 $primary-color: #007bff;
 $primary-color-hover: #0056b3;
 $background-color: #f4f4f4;
@@ -13,127 +15,65 @@ $button-radius: 5px;
 
 /* Base layout and typography */
 body {
-    font-family: 'Arial', sans-serif;
+    font-family: $paypal-font;
     margin: 0;
-    padding-top: 15px;
     background: $background-color;
     color: $text-color;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 
     h2 {
         margin-top: 70px;
     }
 }
 
+.main-container {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}
+
 /* Navbar styles */
-.navbar {
-    background-color: $navbar-bg-color;
-    border-bottom: 2px solid $primary-color;
+.paypal-navbar {
+    background-color: $paypal-blue;
     padding: 0.5rem 1rem;
-    width: 100%;
+    width: 100vw;
     z-index: 1000;
 
-    .navbar-brand, .nav-link {
-        color: $primary-color !important;
+    .paypal-brand {
+        color: #ffffff !important;
         font-weight: bold;
         text-transform: uppercase;
         letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+    }
+    
+    .paypal-nav-link {
+        color: #ffffff !important;
+        font-weight: bold;
+        margin-right: 1rem;
+        transition: color 0.3s;
 
         &:hover {
-            color: $primary-color-hover !important;
+            color: #00a8ea !important;
             text-decoration: none;
         }
     }
 
-    .nav-link {
-        margin-right: 1rem;
-        transition: color 0.3s;
+    .nav-item.dropdown:hover .dropdown-menu {
+        display: block;
     }
-}
 
-/* Hero section styles */
-.hero-section {
-    background-color: $primary-color;
-    color: #ffffff;
-    padding: 2rem 0;
-    margin-top: 60px;
-}
-
-/* Info section styles */
-.info-section {
-    padding: 2rem;
-    background-color: #ffffff;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    margin: -50px 0 2rem;
-}
-
-/* Footer styles */
-.footer-section {
-    background-color: $footer-bg-color;
-    color: $footer-text-color;
-    padding: 1rem 0;
-    text-align: center;
-}
-
-#contactForm {
-    margin-top: 2rem;
-}
-
-#QuestionForm {
-    margin-top: 70px;
-}
-
-a {
-    color: #0077cc;
-
-    &.navbar-brand {
-        white-space: normal;
-        text-align: center;
-        word-break: break-all;
+    .nav-item.dropdown:hover .nav-link {
+        color: #00a8ea !important;
     }
-}
 
-/* Button styles */
-.btn-primary {
-    color: #fff;
-    background-color: $btn-primary-bg;
-    border-color: $btn-primary-border;
-}
-
-/* Nav pills styles */
-.nav-pills .nav-link.active, .nav-pills .show > .nav-link {
-    color: #fff;
-    background-color: $btn-primary-bg;
-    border-color: $btn-primary-border;
-}
-
-/* Utility classes */
-.border-top {
-    border-top: 1px solid $border-color;
-}
-
-.border-bottom {
-    border-bottom: 1px solid $border-color;
-}
-
-.box-shadow {
-    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.05);
-}
-
-button.accept-policy {
-    font-size: 1rem;
-    line-height: inherit;
-}
-
-.footer {
-    position: relative;
-    bottom: 0;
-    width: 100%;
-    white-space: nowrap;
-    line-height: 60px;
-}
-
-.stop-application-button {
-    position: fixed;
-    left: 20px;
-    bottom: 20px;
+    .navbar-nav.ms-auto {
+        display: flex;
+        align-items: center;
+    }
 }
