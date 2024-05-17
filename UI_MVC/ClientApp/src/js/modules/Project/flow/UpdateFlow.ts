@@ -2,7 +2,9 @@
     const updateButton = document.querySelector('.btn-outline-warning');
 
     if (updateButton) {
-        updateButton.addEventListener('click', () => {
+        updateButton.addEventListener('click', async function(event) {
+            event.preventDefault();  // Prevent the default action (navigation)
+
             const nameInput = document.querySelector('#nameInput') as HTMLInputElement;
             const typeInput = document.querySelector('#typeInput') as HTMLSelectElement;
             const flowIdElement = document.querySelector('#flowId') as HTMLElement;
@@ -13,13 +15,17 @@
             }
 
             const flowId = parseInt(flowIdElement.innerText.trim());
-
             const updateFlowDto = {
                 name: nameInput.value,
-                flowType: parseInt(typeInput.value) 
+                flowType: parseInt(typeInput.value)
             };
 
-            updateFlow(flowId, updateFlowDto);
+            try {
+                await updateFlow(flowId, updateFlowDto);
+                window.location.href = `/Project/ProjectDetails/${flowId}`
+            } catch (error) {
+                console.error("An error occurred while updating the flow:", error);
+            }
         });
     }
 });
@@ -39,7 +45,7 @@ async function updateFlow(flowId: number, updateFlowDto: {
 
         if (response.ok) {
             alert("Flow updated successfully");
-          
+            
         } else {
             console.error("Failed to update Flow");
            

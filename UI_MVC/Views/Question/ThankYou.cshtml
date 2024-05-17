@@ -25,7 +25,10 @@
         </svg>
         <h1>@Localizer["ThanksForYourParticipation"]!</h1>
         <p>@Localizer["WeAppreciateYou"]</p>
-        <a asp-controller="Subtheme" asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-route-flowId="@redirectedFlow" class="thank-you-button">Terug naar subthemas</a>
+        @if (User.Identity?.IsAuthenticated ?? false)
+        {
+            <a asp-controller="Subtheme" asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-route-flowId="@redirectedFlow" class="thank-you-button">Terug naar subthemas</a>
+        }
         <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
     </div>
 </div>
