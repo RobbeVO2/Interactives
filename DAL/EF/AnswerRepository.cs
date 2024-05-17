@@ -71,4 +71,11 @@ public class AnswerRepository : IAnswerRepository
             .GroupBy(a => a.Content)
             .Select(g => new AnswerSummary { Response = g.Key, Count = g.Count() });
     }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .ToList();    }
 }

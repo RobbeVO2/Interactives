@@ -11,7 +11,6 @@ namespace UI_MVC.Controllers.Api;
 [Route("api/[controller]")]
 public class DataController : ControllerBase
 {
-    private readonly IaDbContext _context;
     private readonly IQuestionManager _questionManager;
     private readonly IAnswerManager _answerManager;
 
