@@ -85,6 +85,11 @@ namespace UI_MVC
         {
             await Clients.Group(sessionId).SendAsync("ReceiveSkipQuestion");
         }
+        
+        public async Task SubmitQuestion(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceiveSubmitQuestion");
+        }
 
 
 

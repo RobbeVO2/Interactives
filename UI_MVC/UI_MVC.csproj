@@ -243,6 +243,23 @@
       <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
 
     </ItemGroup>
 

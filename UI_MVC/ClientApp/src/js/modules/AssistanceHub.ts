@@ -51,7 +51,18 @@ document.addEventListener("DOMContentLoaded", function () {
             }
             
         });
+        
+        
+        connection.on("ReceiveSubmitQuestion", function () {
+            const submitButton = document.getElementById('SubmitQuestionButton');
+            if (submitButton) {
+                submitButton.click();
+            }
+        });
     }
+    
+    
+    
 
     if (document.body.classList.contains('question-page')) {
         connection.start()
@@ -136,6 +147,17 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                     });
                 }
+                
+                const submitQuestionButton = document.getElementById('submitQuestionButton');
+                if (submitQuestionButton){
+                    submitQuestionButton.addEventListener('click', function () {
+                        connection.invoke("SubmitQuestion", sessionId)
+                            .catch(function (err) {
+                                console.error('Error invoking Submit Question:', err.toString());
+                            });
+                    });
+                }
+                
                 
             }
         })
