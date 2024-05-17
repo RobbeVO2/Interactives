@@ -17,6 +17,11 @@ public class SubThemeManager : ISubThemeManager
     {
         return _subThemeRepository.ReadSubTheme(id);
     }
+    
+    public Subtheme GetSubThemeWithFlow(int id)
+    {
+        return _subThemeRepository.ReadSubThemeWithFlow(id);
+    }
 
     public IEnumerable<Subtheme> GetAllSubThemes()
     {
@@ -76,6 +81,11 @@ public class SubThemeManager : ISubThemeManager
     public Subtheme GetSubThemeWithQuestions(int id)
     {
         return _subThemeRepository.ReadSubThemeWithQuestions(id);
+    }
+
+    public Subtheme GetSubThemeWithFlowAndQuestions(int id)
+    {
+        return _subThemeRepository.ReadSubThemeWithFlowAndQuestions(id);
     }
 
     public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)

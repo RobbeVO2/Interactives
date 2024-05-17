@@ -50,14 +50,14 @@ public class SubThemeController : Controller
     [HttpGet]
     public IActionResult EditSubTheme(int id)
     {
-        Subtheme subtheme = _mgr.GetSubTheme(id);
+        Subtheme subtheme = _mgr.GetSubThemeWithFlow(id);
         return View(subtheme);
     }
 
     [HttpGet]
     public IActionResult Details(int id)
     {
-        Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);
+        Subtheme subtheme = _mgr.GetSubThemeWithFlowAndQuestions(id);
         return View(subtheme);
     }
     

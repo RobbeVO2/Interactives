@@ -36,6 +36,11 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.Subthemes.Find(id);
     }
+
+    public Subtheme ReadSubThemeWithFlow(int id)
+    {
+        return _context.Subthemes.Include(s => s.Flow).SingleOrDefault(s => s.Id == id);
+    }
     
     public void UpdateSubTheme(int subThemeId, Subtheme entity)
     {
@@ -89,5 +94,13 @@ public class SubThemeRepository : ISubThemeRepository
             var newOrder = questionIds.IndexOf(question.Id) + 1;  
             question.QuestionOrderPlacement = newOrder;
         }
+    }
+
+    public Subtheme ReadSubThemeWithFlowAndQuestions(int id)
+    {
+        return _context.Subthemes
+            .Include(s => s.Flow)
+            .Include(s => s.Questions)
+            .SingleOrDefault(s => s.Id == id);
     }
 }
