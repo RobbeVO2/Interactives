@@ -10,25 +10,28 @@ using Type = IA.Domain.Question.Type;
 
 namespace UI_MVC.Controllers;
 
+[Route("/{controller}")]
 public class QuestionController : Controller
 {
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
     private readonly IOptionManager _optionManager;
     private readonly IFlowManager _flowManager;
+    private readonly IParticipantManager _participantManager;
     private readonly UnitOfWork _unitOfWork;
-
+    
     public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
-        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager)
+        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager, IParticipantManager participantManager)
     {
         _unitOfWork = unitOfWork;
         _flowManager = flowManager;
+        _participantManager = participantManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
         _optionManager = optionManager;
     }
 
-    [HttpGet]
+    [HttpGet("{id:int}")]
     public IActionResult Question(int id, string user)
     {
         Question question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
@@ -39,15 +42,20 @@ public class QuestionController : Controller
         ViewBag.User = user;
         return View(question);
     }
-
+    
+    [HttpGet("ThankYou")]
     public IActionResult ThankYou(string user, int redirectedFlow)
     {
+        if (user == null)
+        {
+            user = _participantManager.AddDummyUser().Id.ToString();
+        }
         ViewBag.User = user;
         return View(_flowManager.GetFlow(redirectedFlow));
     }
 
 
-    [HttpGet]
+    [HttpGet("AddOptionsToQuestion/{questionId:int}")]
     public IActionResult AddOptionsToQuestion(int questionId)
     {
         ViewBag.QuestionId = questionId;
@@ -55,7 +63,7 @@ public class QuestionController : Controller
     }
 
 
-    [HttpPost]
+    [HttpPost("AddOptionsToQuestion/{questionId:int}")]
     public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
     {
         if (!ModelState.IsValid)
@@ -79,7 +87,7 @@ public class QuestionController : Controller
     }
 
 
-    [HttpGet]
+    [HttpGet("AddQuestion")]
     public IActionResult AddQuestion(int subThemeId)
     {
         ViewBag.SubThemeId = subThemeId;
@@ -87,7 +95,7 @@ public class QuestionController : Controller
     }
 
 
-    [HttpPost]
+    [HttpPost("AddQuestion")]
     public IActionResult AddQuestion(AddQuestionViewModel model, int subThemeId)
     {
         if (!ModelState.IsValid)

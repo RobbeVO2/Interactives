@@ -119,7 +119,6 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         console.error('Error loading the questions:', error);
     }
 }
-
 function createCanvasElement(questionId: string, questionText: string): string {
     const canvasId = `answersChart-${questionId}`;
 

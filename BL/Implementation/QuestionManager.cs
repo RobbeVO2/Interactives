@@ -1,6 +1,7 @@
 ﻿using IA.DAL;
 using IA.Domain.Question;
 using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -38,7 +39,18 @@ public class QuestionManager : IQuestionManager
     {
         return _questionRepository.ReadQuestionWithSubThemeAndFlowAndSession(id);
     }
-    
+
+    public IEnumerable<Question> GetDataQuestions()
+    {
+        return _questionRepository.ReadDataQuestions();
+    }
+
+    //waarom hier? wat is het nut? En naamgeving is verwarrend
+    public void SaveMultipleChoice(Answer answer)
+    {
+        _answerRepository.CreateAnswer(answer);
+    }
+
     public Question GetQuestion(int id)
     {
         return _questionRepository.ReadQuestion(id);

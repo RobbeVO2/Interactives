@@ -22,10 +22,16 @@
             event.preventDefault();
 
             const answerInputs = multipleChoiceForm.querySelectorAll('input[name="Answers"]') as NodeListOf<HTMLInputElement>;
-            const selectedValues = Array.from(answerInputs).filter(input => input.checked).map(input => input.value);
-            const answerText = selectedValues.join(',');
-
-            multipleChoiceForm.setAttribute('asp-route-answerText', answerText);
+            console.log(answerInputs);
+            if (answerInputs.length > 0) {
+                const selectedValues = Array.from(answerInputs).filter(input => input.checked).map(input => input.value);
+                const answerText = selectedValues.join(',');
+                console.log(answerText);
+                const answerTextInput = multipleChoiceForm.querySelector("#answerText") as HTMLInputElement;
+                if(answerTextInput) {
+                    answerTextInput.value = answerText;
+                }
+            }
             multipleChoiceForm.submit();
         });
     }
