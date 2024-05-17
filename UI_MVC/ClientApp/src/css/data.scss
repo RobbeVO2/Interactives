@@ -23,10 +23,19 @@
 }
 
 .table-container {
-    height: 400px;
-    overflow:scroll;
+    max-height: 400px;
+    overflow: scroll;
 }
 
 .container {
     margin-top: 20px;
+}
+
+.subtheme-container {
+    margin-top: 20px;
+}
+
+.subtheme-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
 }

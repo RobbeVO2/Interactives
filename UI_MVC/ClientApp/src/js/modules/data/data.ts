@@ -7,12 +7,21 @@ interface SummaryDataItem {
     response: string;
 }
 
+interface Option {
+    id: string;
+    text: string;
+}
+
 interface Question {
     id: string;
     content: string;
     type: number;
-    options: { id: string; text: string }[];
-    subtheme: { title: string } | null;
+    options: Option[];
+}
+
+interface Subtheme {
+    subtheme: string;
+    questions: Question[];
 }
 
 let charts: { [key: string]: Chart<"pie", number[], string> | Chart<"bar", number[], string> } = {};
@@ -37,7 +46,7 @@ async function loadAndDisplaySummary(question: Question): Promise<void> {
         summaryData.forEach(item => {
             let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
-                if (response.trim()) { // Filter out empty strings
+                if (response.trim()) {
                     counts[response] = (counts[response] || 0) + 1;
                 }
             });
@@ -149,14 +158,28 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        const questions: Question[] = await response.json();
+        const subthemes: Subtheme[] = await response.json();
 
-        questions.forEach(question => {
-            if (!loadedQuestions.has(question.id) && (question.type === 0 || question.type === 2 || question.type === 3)) {
-                loadedQuestions.add(question.id);
-                console.log('Loading question:', question.id, question.content);
-                loadAndDisplaySummary(question);
-            }
+        subthemes.forEach(subtheme => {
+            const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
+
+            subtheme.questions.forEach(question => {
+                if (!loadedQuestions.has(question.id) && (question.type === 0 || question.type === 2 || question.type === 3)) {
+                    loadedQuestions.add(question.id);
+                    console.log('Loading question:', question.id, question.content);
+                    loadAndDisplaySummary(question).then(() => {
+                        const row = document.createElement('div');
+                        row.className = 'row mb-4';
+                        const pieColumn = document.getElementById(`pieColumn-${question.id}`);
+                        const barColumn = document.getElementById(`barColumn-${question.id}`);
+                        if (pieColumn && barColumn) {
+                            row.appendChild(pieColumn);
+                            row.appendChild(barColumn);
+                        }
+                        subthemeContainer.appendChild(row);
+                    });
+                }
+            });
         });
     } catch (error) {
         console.error('Error loading the questions:', error);
@@ -167,11 +190,9 @@ function createCanvasElements(questionId: string, questionText: string, options:
     const pieCanvasId = `answersChart-pie-${questionId}`;
     const barCanvasId = `answersChart-bar-${questionId}`;
 
-    const rowDiv = document.createElement('div');
-    rowDiv.className = 'row mb-4';
-
     const pieColumnDiv = document.createElement('div');
     pieColumnDiv.className = 'col-md-6';
+    pieColumnDiv.id = `pieColumn-${questionId}`;
 
     const pieCanvas = document.createElement('canvas');
     pieCanvas.id = pieCanvasId;
@@ -181,6 +202,7 @@ function createCanvasElements(questionId: string, questionText: string, options:
 
     const textColumnDiv = document.createElement('div');
     textColumnDiv.className = 'col-md-6';
+    textColumnDiv.id = `barColumn-${questionId}`;
 
     const questionParagraph = document.createElement('p');
     questionParagraph.textContent = questionText;
@@ -200,14 +222,11 @@ function createCanvasElements(questionId: string, questionText: string, options:
     barCanvas.height = 200;
     textColumnDiv.appendChild(barCanvas);
 
-    // Append the column divs to the row div
-    rowDiv.appendChild(pieColumnDiv);
-    rowDiv.appendChild(textColumnDiv);
-
-    // Append the row div to the charts container
+    // Append the column divs to the charts container
     const chartsContainer = document.getElementById('chartsContainer');
     if (chartsContainer) {
-        chartsContainer.appendChild(rowDiv);
+        chartsContainer.appendChild(pieColumnDiv);
+        chartsContainer.appendChild(textColumnDiv);
     } else {
         console.error('chartsContainer not found');
     }
@@ -215,4 +234,23 @@ function createCanvasElements(questionId: string, questionText: string, options:
     return { pie: pieCanvasId, bar: barCanvasId };
 }
 
+function createSubthemeContainer(subtheme: string): HTMLDivElement {
+    const container = document.createElement('div');
+    container.className = 'subtheme-container';
+
+    const title = document.createElement('h2');
+    title.textContent = subtheme;
+    container.appendChild(title);
+
+    const chartsContainer = document.getElementById('chartsContainer');
+    if (chartsContainer) {
+        chartsContainer.appendChild(container);
+    } else {
+        console.error('chartsContainer not found');
+    }
+
+    return container;
+}
+
 document.addEventListener('DOMContentLoaded', loadAndDisplayAllQuestions);
+

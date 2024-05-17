@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using IA.DAL.EF;
-using IA.Domain.Question;
 using System.Linq;
 using Type = IA.Domain.Question.Type;
 
@@ -31,7 +30,14 @@ namespace UI_MVC.Controllers.Api
                     q.Content,
                     q.Type,
                     Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
-                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Title } : null
+                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
+                })
+                .ToList()
+                .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
+                .Select(g => new 
+                {
+                    Subtheme = g.Key,
+                    Questions = g.ToList()
                 })
                 .ToList();
 
