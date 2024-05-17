@@ -24,11 +24,11 @@ interface Subtheme {
     questions: Question[];
 }
 
-let charts: { [key: string]: Chart<"pie", number[], string> | Chart<"bar", number[], string> } = {};
+let charts: { [key: string]: Chart<"bar", number[], string> } = {};
 
-async function loadAndDisplaySummary(question: Question): Promise<void> {
+async function loadAndDisplaySummary(question: Question, subthemeContainer: HTMLDivElement): Promise<void> {
     const { id: questionId, content: questionText, options } = question;
-    const canvasIds = createCanvasElements(questionId, questionText, options);
+    const canvasId = createCanvasElement(questionId, questionText, options);
 
     try {
         const response = await fetch(`/api/Data/${questionId}`);
@@ -62,68 +62,21 @@ async function loadAndDisplaySummary(question: Question): Promise<void> {
         const labels = Object.keys(counts);
         const data = Object.values(counts);
 
-        const pieCtx = (document.getElementById(canvasIds.pie) as HTMLCanvasElement).getContext('2d');
-        if (!pieCtx) {
-            throw new Error('Failed to get pie canvas context');
+        const canvasElement = document.getElementById(canvasId) as HTMLCanvasElement;
+        if (!canvasElement) {
+            throw new Error(`Canvas element with id ${canvasId} not found`);
         }
 
-        const barCtx = (document.getElementById(canvasIds.bar) as HTMLCanvasElement).getContext('2d');
-        if (!barCtx) {
+        const ctx = canvasElement.getContext('2d');
+        if (!ctx) {
             throw new Error('Failed to get bar canvas context');
         }
 
-        if (charts[canvasIds.pie]) {
-            charts[canvasIds.pie].destroy();
+        if (charts[canvasId]) {
+            charts[canvasId].destroy();
         }
 
-        if (charts[canvasIds.bar]) {
-            charts[canvasIds.bar].destroy();
-        }
-
-        charts[canvasIds.pie] = new Chart(pieCtx, {
-            type: 'pie',
-            data: {
-                labels: labels,
-                datasets: [{
-                    label: 'Aantal Antwoorden',
-                    data: data,
-                    backgroundColor: [
-                        'rgba(255, 99, 132, 0.2)',
-                        'rgba(54, 162, 235, 0.2)',
-                        'rgba(255, 206, 86, 0.2)',
-                        'rgba(75, 192, 192, 0.2)',
-                        'rgba(153, 102, 255, 0.2)',
-                        'rgba(255, 159, 64, 0.2)'
-                    ],
-                    borderColor: [
-                        'rgba(255, 99, 132, 1)',
-                        'rgba(54, 162, 235, 1)',
-                        'rgba(255, 206, 86, 1)',
-                        'rgba(75, 192, 192, 1)',
-                        'rgba(153, 102, 255, 1)',
-                        'rgba(255, 159, 64, 1)'
-                    ],
-                    borderWidth: 1
-                }]
-            },
-            options: {
-                responsive: true,
-                plugins: {
-                    legend: {
-                        position: 'top',
-                    },
-                    datalabels: {
-                        formatter: (value, ctx) => {
-                            let sum = (ctx.dataset.data as number[]).reduce((a, b) => (a || 0) + (b || 0), 0);
-                            return (value * 100 / (sum || 1)).toFixed(1) + "%";
-                        },
-                        color: '#fff',
-                    }
-                }
-            }
-        });
-
-        charts[canvasIds.bar] = new Chart(barCtx, {
+        charts[canvasId] = new Chart(ctx, {
             type: 'bar',
             data: {
                 labels: labels,
@@ -136,14 +89,42 @@ async function loadAndDisplaySummary(question: Question): Promise<void> {
                 }]
             },
             options: {
+                indexAxis: 'y', 
                 responsive: true,
                 scales: {
-                    y: {
+                    x: {
                         beginAtZero: true
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                    datalabels: {
+                        anchor: 'end',
+                        align: 'end',
+                        formatter: (value, ctx) => {
+                            let sum = (ctx.dataset.data as number[]).reduce((a, b) => (a || 0) + (b || 0), 0);
+                            return (value * 100 / (sum || 1)).toFixed(1) + "%";
+                        },
+                        color: '#000',
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const index = tooltipItems[0].dataIndex;
+                                return options[index] ? options[index].text : '';
+                            }
+                        }
                     }
                 }
             }
         });
+
+        const barColumn = document.getElementById(`barColumn-${question.id}`);
+        if (barColumn) {
+            subthemeContainer.appendChild(barColumn);
+        }
 
     } catch (error) {
         console.error('Error loading the data:', error);
@@ -161,77 +142,51 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         const subthemes: Subtheme[] = await response.json();
 
         subthemes.forEach(subtheme => {
-            const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
+            const validQuestions = subtheme.questions.filter(question => question.type === 0 || question.type === 2 || question.type === 3);
+            if (validQuestions.length > 0) {
+                const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
 
-            subtheme.questions.forEach(question => {
-                if (!loadedQuestions.has(question.id) && (question.type === 0 || question.type === 2 || question.type === 3)) {
-                    loadedQuestions.add(question.id);
-                    console.log('Loading question:', question.id, question.content);
-                    loadAndDisplaySummary(question).then(() => {
-                        const row = document.createElement('div');
-                        row.className = 'row mb-4';
-                        const pieColumn = document.getElementById(`pieColumn-${question.id}`);
-                        const barColumn = document.getElementById(`barColumn-${question.id}`);
-                        if (pieColumn && barColumn) {
-                            row.appendChild(pieColumn);
-                            row.appendChild(barColumn);
-                        }
-                        subthemeContainer.appendChild(row);
-                    });
-                }
-            });
+                validQuestions.forEach(question => {
+                    if (!loadedQuestions.has(question.id)) {
+                        loadedQuestions.add(question.id);
+                        console.log('Loading question:', question.id, question.content);
+                        loadAndDisplaySummary(question, subthemeContainer);
+                    }
+                });
+            }
         });
     } catch (error) {
         console.error('Error loading the questions:', error);
     }
 }
 
-function createCanvasElements(questionId: string, questionText: string, options: { id: string; text: string }[]): { pie: string, bar: string } {
-    const pieCanvasId = `answersChart-pie-${questionId}`;
+function createCanvasElement(questionId: string, questionText: string, options: { id: string; text: string }[]): string {
     const barCanvasId = `answersChart-bar-${questionId}`;
 
-    const pieColumnDiv = document.createElement('div');
-    pieColumnDiv.className = 'col-md-6';
-    pieColumnDiv.id = `pieColumn-${questionId}`;
-
-    const pieCanvas = document.createElement('canvas');
-    pieCanvas.id = pieCanvasId;
-    pieCanvas.width = 400;
-    pieCanvas.height = 400;
-    pieColumnDiv.appendChild(pieCanvas);
-
-    const textColumnDiv = document.createElement('div');
-    textColumnDiv.className = 'col-md-6';
-    textColumnDiv.id = `barColumn-${questionId}`;
+    const containerDiv = document.createElement('div');
+    containerDiv.className = 'chart-container';
+    containerDiv.style.width = '500px';
 
     const questionParagraph = document.createElement('p');
     questionParagraph.textContent = questionText;
-    textColumnDiv.appendChild(questionParagraph);
-
-    const optionsList = document.createElement('ul');
-    options.forEach(option => {
-        const optionItem = document.createElement('li');
-        optionItem.textContent = `${option.id}: ${option.text}`;
-        optionsList.appendChild(optionItem);
-    });
-    textColumnDiv.appendChild(optionsList);
+    containerDiv.appendChild(questionParagraph);
 
     const barCanvas = document.createElement('canvas');
     barCanvas.id = barCanvasId;
-    barCanvas.width = 400;
-    barCanvas.height = 200;
-    textColumnDiv.appendChild(barCanvas);
+    barCanvas.width = 300;
+    barCanvas.height = 150;
+    containerDiv.appendChild(barCanvas);
 
-    // Append the column divs to the charts container
+    containerDiv.id = `barColumn-${questionId}`;
+
     const chartsContainer = document.getElementById('chartsContainer');
     if (chartsContainer) {
-        chartsContainer.appendChild(pieColumnDiv);
-        chartsContainer.appendChild(textColumnDiv);
+        chartsContainer.appendChild(containerDiv);
     } else {
         console.error('chartsContainer not found');
     }
 
-    return { pie: pieCanvasId, bar: barCanvasId };
+    return barCanvasId;
 }
 
 function createSubthemeContainer(subtheme: string): HTMLDivElement {
@@ -253,4 +208,3 @@ function createSubthemeContainer(subtheme: string): HTMLDivElement {
 }
 
 document.addEventListener('DOMContentLoaded', loadAndDisplayAllQuestions);
-
