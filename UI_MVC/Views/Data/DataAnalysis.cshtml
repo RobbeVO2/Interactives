@@ -12,9 +12,25 @@ Layout = "_Layout";
 
 <h1>@Localizer["DataAnalysis"]</h1>
 
-<div class="container">
-    <div id="chartsContainer" class="row"></div>
+<div class="dashboard-container">
+    <div id="total-answers"></div>
+    <div id="total-flows"></div>
+    <div id="total-subthemes"></div>
 </div>
+
+<div class="charts-container">
+    <div class="chart-container">
+        <h2>Flow Usage</h2>
+        <canvas id="flowUsageChart" class="half-width" width="200px" height="200px"></canvas>
+    </div>
+    <div class="chart-container">
+        <h2>Subtheme Usage</h2>
+        <canvas id="subthemeUsageChart" class="half-width" width="200px" height="200px"></canvas>
+    </div>
+</div>
+
+<div class="charts-container" id="chartsContainer"></div>
+
 
 <div class="table-container">
     <table class="table">

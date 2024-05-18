@@ -1,13 +1,30 @@
 ﻿.charts-container {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px;
-    justify-content: flex-start;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    border-radius: 5px;
 }
 
 .chart-container {
-    width: 500px; /* Fixed width to contain the charts and options */
-    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(50% - 20px);
+    padding: 20px;
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.chart-container h2 {
+    text-align: center;
+    margin-bottom: 15px;
 }
 
 .chart-container canvas {
@@ -15,15 +32,9 @@
     height: auto !important;
 }
 
-@media (min-width: 600px) {
-    .chart-container {
-        flex: 0 1 calc(50% - 16px);
-    }
-}
-
 @media (min-width: 900px) {
     .chart-container {
-        flex: 0 1 calc(33.333% - 16px);
+        width: calc(33.333% - 20px);
     }
 }
 
@@ -34,4 +45,19 @@
 
 .container {
     margin-top: 20px;
+}
+
+.dashboard-container {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-container div {
+    font-size: 20px;
+    font-weight: bold;
 }

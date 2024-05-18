@@ -65,5 +65,58 @@ namespace UI_MVC.Controllers.Api
 
             return Ok(summary);
         }
+        
+        [HttpGet("dashboard")]
+        public IActionResult GetDashboardData()
+        {
+            var answeredQuestions = _context.Answers.Count();
+            var flows = _context.Flows.Count(); // Assuming you have a Flows entity
+            var subthemes = _context.Subthemes.Count(); // Assuming you have a Subthemes entity
+
+            return Ok(new
+            {
+                answeredQuestions,
+                flows,
+                subthemes
+                
+            });
+        }
+        
+        [HttpGet("flows")]
+        public IActionResult GetFlowUsage()
+        {
+            var flowUsage = _context.Answers
+                .Include(a => a.Question)
+                .ThenInclude(q => q.Subtheme)
+                .ThenInclude(s => s.Flow)
+                .GroupBy(a => new { a.Question.Subtheme.Flow.Name, a.Question.Subtheme.Title })
+                .Select(g => new { Flow = g.Key.Name, Subtheme = g.Key.Title, Usage = g.Count() })
+                .ToList();
+
+            if (!flowUsage.Any())
+            {
+                return NotFound("No data found for flow usage.");
+            }
+
+            return Ok(flowUsage);
+        }
+        
+        [HttpGet("subthemes")]
+        public IActionResult GetSubthemeUsage()
+        {
+            var subthemeUsage = _context.Answers
+                .Include(a => a.Question)
+                .ThenInclude(q => q.Subtheme)
+                .GroupBy(a => a.Question.Subtheme.Title)
+                .Select(g => new { Subtheme = g.Key, Usage = g.Count() })
+                .ToList();
+
+            if (!subthemeUsage.Any())
+            {
+                return NotFound("No data found for subtheme usage.");
+            }
+
+            return Ok(subthemeUsage);
+        }
     }
 }

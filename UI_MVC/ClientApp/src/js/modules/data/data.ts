@@ -29,7 +29,10 @@ let charts: { [key: string]: Chart<"bar", number[], string> } = {};
 async function loadAndDisplaySummary(question: Question, subthemeContainer: HTMLDivElement): Promise<void> {
     const { id: questionId, content: questionText, options } = question;
     const canvasId = createCanvasElement(questionId, questionText, options);
-
+    const optionMap = options.reduce((map, option) => {
+        map[option.id] = option.text;
+        return map;
+    }, {} as { [key: string]: string });
     try {
         const response = await fetch(`/api/Data/${questionId}`);
         if (!response.ok) {
@@ -47,7 +50,10 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
                 if (response.trim()) {
-                    counts[response] = (counts[response] || 0) + 1;
+                    const optionText = optionMap[response];
+                    if (optionText) {
+                        counts[optionText] = (counts[optionText] || 0) + 1;
+                    }
                 }
             });
         });
@@ -59,8 +65,8 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             return;
         }
 
-        const labels = Object.keys(counts);
-        const data = Object.values(counts);
+        const labels = options.map(option => option.text);
+        const data = labels.map(label => counts[label] || 0);
 
         const canvasElement = document.getElementById(canvasId) as HTMLCanvasElement;
         if (!canvasElement) {
@@ -132,7 +138,150 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
 }
 
 let loadedQuestions = new Set<string>();
+async function loadAndDisplayDashboardData(): Promise<void> {
+    try {
+        console.log('Loading dashboard data...');
+        const response = await fetch(`/api/Data/dashboard`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch data: ${response.status}`);
+        }
+        console.log(response);
+        const dashboardData = await response.json();
 
+        const totalAnswersElement = document.getElementById('total-answers');
+        if (totalAnswersElement) {
+            totalAnswersElement.textContent = `Total Answers: ${dashboardData.answeredQuestions}`;
+        }
+
+        const totalFlowsElement = document.getElementById('total-flows');
+        if (totalFlowsElement) {
+            totalFlowsElement.textContent = `Total Flows: ${dashboardData.flows}`;
+        }
+
+        const totalSubthemesElement = document.getElementById('total-subthemes');
+        if (totalSubthemesElement) {
+            totalSubthemesElement.textContent = `Total Subthemes: ${dashboardData.subthemes}`;
+        }
+
+    } catch (error) {
+        console.error('Error loading the dashboard data:', error);
+    }
+}
+
+async function loadAndDisplaySubthemeUsage(): Promise<void> {
+    try {
+        console.log('Loading subtheme usage data...');
+        const response = await fetch(`/api/Data/subthemes`); 
+        if (!response.ok) {
+            throw new Error(`Failed to fetch data: ${response.status}`);
+        }
+        console.log("subthemes: ", response);
+
+        const subthemeUsage = await response.json();
+        console.log("subthemeUsage: ", subthemeUsage);
+        const labels = subthemeUsage.map((subtheme: { subtheme: string }) => subtheme.subtheme);
+        const data = subthemeUsage.map((subtheme: { usage: number }) => subtheme.usage);
+
+     
+        const backgroundColors = ['red', 'blue', 'green', 'yellow', 'purple'];
+        const canvasId = 'subthemeUsageChart';
+        const canvasElement = document.getElementById(canvasId) as HTMLCanvasElement;
+        if (!canvasElement) {
+            throw new Error(`Canvas element with id ${canvasId} not found`);
+        }
+
+        const ctx = canvasElement.getContext('2d');
+        if (!ctx) {
+            throw new Error('Failed to get canvas context');
+        }
+
+        new Chart(ctx, {
+            type: 'polarArea',
+            data: {
+                labels: labels, 
+                datasets: [{
+                    label: 'Subtheme Usage',
+                    data: data, 
+                    backgroundColor: backgroundColors,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Error loading the subtheme usage data:', error);
+    }
+}
+async function loadAndDisplayFlowUsage(): Promise<void> {
+    try {
+        console.log('Loading flow usage data...');
+        const response = await fetch(`/api/Data/flows`);
+        if (!response.ok) {
+            throw new Error(`Failed to fetch data: ${response.status}`);
+        }
+        console.log("flows: ", response);
+
+        const flowUsage = await response.json();
+        console.log("flowUsage: ", flowUsage);
+
+        const groupedFlowUsage = flowUsage.reduce((acc: any, curr: { flow: string, usage: number }) => {
+            if (acc[curr.flow]) {
+                acc[curr.flow] += curr.usage;
+            } else {
+                acc[curr.flow] = curr.usage;
+            }
+            return acc;
+        }, {});
+
+        const labels = Object.keys(groupedFlowUsage);
+        const data = Object.values(groupedFlowUsage);
+
+        const backgroundColors = ['red', 'blue', 'green', 'yellow', 'purple'];
+
+        const canvasId = 'flowUsageChart';
+        const canvasElement = document.getElementById(canvasId) as HTMLCanvasElement;
+        if (!canvasElement) {
+            throw new Error(`Canvas element with id ${canvasId} not found`);
+        }
+
+        const ctx = canvasElement.getContext('2d');
+        if (!ctx) {
+            throw new Error('Failed to get canvas context');
+        }
+
+        new Chart(ctx, {
+            type: 'polarArea', 
+            data: {
+                labels: labels, 
+                datasets: [{
+                    label: 'Flow Usage',
+                    data: data, 
+                    backgroundColor: backgroundColors, 
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    r: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    } catch (error) {
+        console.error('Error loading the flow usage data:', error);
+    }
+}
 export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/questions`);
@@ -167,7 +316,7 @@ function createCanvasElement(questionId: string, questionText: string, options: 
     containerDiv.className = 'chart-container';
     containerDiv.style.width = '500px';
 
-    const questionParagraph = document.createElement('p');
+    const questionParagraph = document.createElement('h6');
     questionParagraph.textContent = questionText;
     containerDiv.appendChild(questionParagraph);
 
@@ -207,4 +356,17 @@ function createSubthemeContainer(subtheme: string): HTMLDivElement {
     return container;
 }
 
-document.addEventListener('DOMContentLoaded', loadAndDisplayAllQuestions);
+document.addEventListener('DOMContentLoaded', () => {
+    loadAndDisplayAllQuestions().catch(error => {
+        console.error('Error in loadAndDisplayAllQuestions:', error);
+    });
+    loadAndDisplayDashboardData().catch(error => {
+        console.error('Error in loadAndDisplayDashboardData:', error);
+    });
+    loadAndDisplayFlowUsage().catch(error => {
+        console.error('Error in loadAndDisplayFlowUsage:', error);
+    });
+    loadAndDisplaySubthemeUsage().catch(error => {
+        console.error('Error in loadAndDisplaySubthemeUsage:', error);
+    });
+});
