@@ -3,32 +3,27 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    Layout = "_Layout"; // Dit zou je standaard layout file zijn met de header, footer etc.
+    Layout = "_Layout"; 
     ViewBag.Title = "Home Page";
 }
 
-@section Scripts
-{
-    <script src="~/dist/index.entry.js" defer></script>
-}
-
-@*
-<header class="hero-section">
-    <div class="container text-center">
-        <h1>@Localizer["Welcome"]</h1>
-        <p class="lead">@Localizer["PlatformInvolvingYoungPeople"]</p>
-    </div>
-</header>
-*@
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index</title>
+    <link rel="stylesheet" href="/dist/index.css">
+</head>
 
 <section class="info-section">
     <div class="container">
         <div class="row">
             <div class="col-md-4">
+                <img src="/Digital presentation-bro.svg" alt="about-image" class="svg-icon">
                 <h2>@Localizer["AboutProject"]</h2>
                 <p>@Localizer["Collaboration"]</p>
             </div>
             <div class="col-md-4">
+                <img src="/Launching-amico.svg" alt="start-participating-image" class="svg-icon">
                 <h2>@Localizer["StartParticipating"]</h2>
                 <p>@Localizer["ShareIdeas"]</p>
                 @if (User.Identity?.IsAuthenticated ?? false)
@@ -37,6 +32,7 @@
                 }
             </div>
             <div class="col-md-4">
+                <img src="/Contact us-amico.svg" alt="contact-information-image" class="svg-icon">
                 <h2>@Localizer["ContactInformation"]</h2>
                 <p>@Localizer["ContactUs"]</p>
             </div>

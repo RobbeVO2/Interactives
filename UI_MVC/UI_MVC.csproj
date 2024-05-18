@@ -113,6 +113,9 @@
           <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
           <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
@@ -260,6 +263,8 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
 
     </ItemGroup>
 
