@@ -28,7 +28,6 @@ let charts: { [key: string]: Chart<"bar", number[], string> } = {};
 
 async function loadAndDisplaySummary(question: Question, subthemeContainer: HTMLDivElement): Promise<void> {
     const { id: questionId, content: questionText, options } = question;
-    const canvasId = createCanvasElement(questionId, questionText, options);
     const optionMap = options.reduce((map, option) => {
         map[option.id] = option.text;
         return map;
@@ -64,6 +63,8 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             console.log('Only null or empty responses are present. Chart will not be shown.');
             return;
         }
+        const canvasId = createCanvasElement(questionId, questionText, options);
+
 
         const labels = options.map(option => option.text);
         const data = labels.map(label => counts[label] || 0);
@@ -343,7 +344,13 @@ function createCanvasElement(questionId: string, questionText: string, options: 
 }
 
 function createSubthemeContainer(subtheme: string): HTMLDivElement {
-    const container = document.createElement('div');
+    let container = document.getElementById(`subthemeContainer-${subtheme}`);
+    if (container) {
+        return container as HTMLDivElement;
+    }
+
+    container = document.createElement('div');
+    container.id = `subthemeContainer-${subtheme}`;
     container.className = 'subtheme-container';
 
     const title = document.createElement('h2');
@@ -357,9 +364,8 @@ function createSubthemeContainer(subtheme: string): HTMLDivElement {
         console.error('chartsContainer not found');
     }
 
-    return container;
+    return container as HTMLDivElement;
 }
-
 document.addEventListener('DOMContentLoaded', () => {
     loadAndDisplayAllQuestions().catch(error => {
         console.error('Error in loadAndDisplayAllQuestions:', error);
