@@ -286,6 +286,10 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/questions`);
         if (!response.ok) {
+            if (response.status === 404) {
+                console.log('No multiplechoice, range, or singlechoice questions found.');
+                return;
+            }
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
         const subthemes: Subtheme[] = await response.json();
