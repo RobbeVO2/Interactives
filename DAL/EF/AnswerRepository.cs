@@ -75,4 +75,25 @@ public class AnswerRepository : IAnswerRepository
             .GroupBy(a => a.Content)
             .Select(g => new AnswerSummary { Response = g.Key, Count = g.Count() });
     }
+
+    public IEnumerable<FlowSummary> ReadFlowUsage()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .ThenInclude(s => s.Flow)
+            .GroupBy(a => new { a.Question.Subtheme.Flow.Name, a.Question.Subtheme.Title })
+            .Select(g => new FlowSummary { Flow = g.Key.Name, Subtheme = g.Key.Title, Usage = g.Count() })
+            .ToList();
+    }
+
+    public IEnumerable<SubthemeSummary> ReadSubthemeUsage()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .GroupBy(a => a.Question.Subtheme.Title)
+            .Select(g => new SubthemeSummary { Subtheme = g.Key, Usage = g.Count() })
+            .ToList();
+    }
 }

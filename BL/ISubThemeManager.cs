@@ -31,5 +31,6 @@ public interface ISubThemeManager
     
     void ChangeQuestionOrder(List<int> questionIds);
 
-    
+
+    IEnumerable<Subtheme> GetSubthemes();
 }

@@ -75,4 +75,14 @@ public class FlowManager : IFlowManager
     {
         return _flowRepository.ReadFlowsOfCompany(company);
     }
+
+    public IEnumerable<Question> GetAnsweredQuestions()
+    {
+        return _flowRepository.ReadAnsweredQuestions();
+    }
+
+    public IEnumerable<Flow> GetFlows()
+    {
+        return _flowRepository.ReadAllFlows();
+    }
 }

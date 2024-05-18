@@ -19,4 +19,6 @@ public interface IAnswerRepository
     
     public Answer CreateAnswerToQuestion(Answer answer);
     IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
+    IEnumerable<FlowSummary> ReadFlowUsage();
+    IEnumerable<SubthemeSummary> ReadSubthemeUsage();
 }

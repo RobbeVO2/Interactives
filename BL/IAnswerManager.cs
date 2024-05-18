@@ -15,4 +15,6 @@ public interface IAnswerManager
     
     public Answer AddAnswerToQuestion(int questionId, string answerText, Participant user);
     IEnumerable<AnswerSummary> GetAnswersSummary(int questionId);
+    IEnumerable<FlowSummary> GetFlowUsage();
+    IEnumerable<SubthemeSummary> GetSubthemeUsage();
 }

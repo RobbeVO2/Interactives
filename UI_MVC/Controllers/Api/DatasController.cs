@@ -2,6 +2,8 @@
 using Microsoft.EntityFrameworkCore;
 using IA.DAL.EF;
 using System.Linq;
+using IA.BL;
+using IA.Domain.Question;
 using Type = IA.Domain.Question.Type;
 
 namespace UI_MVC.Controllers.Api
@@ -11,11 +13,20 @@ namespace UI_MVC.Controllers.Api
     public class DataController : ControllerBase
     {
         private readonly IaDbContext _context;
+        private readonly IQuestionManager _questionManager;
+        private readonly IAnswerManager _answerManager;
+        private readonly IFlowManager _flowManager;
+        private readonly ISubThemeManager _subThemeManager;
 
-        public DataController(IaDbContext context)
+        public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager, IFlowManager flowManager, ISubThemeManager subThemeManager)
         {
             _context = context;
+            _questionManager = questionManager;
+            _answerManager = answerManager;
+            _flowManager = flowManager;
+            _subThemeManager = subThemeManager;
         }
+
 
         [HttpGet("questions")]
         public IActionResult GetQuestions()
@@ -40,7 +51,7 @@ namespace UI_MVC.Controllers.Api
                     Questions = g.ToList()
                 })
                 .ToList();
-
+    
             if (!questions.Any())
             {
                 return NotFound("No questions found.");
@@ -52,11 +63,7 @@ namespace UI_MVC.Controllers.Api
         [HttpGet("{questionId}")]
         public IActionResult GetAnswersSummary(int questionId)
         {
-            var summary = _context.Answers
-                .Where(a => a.Question.Id == questionId)
-                .GroupBy(a => a.Content)
-                .Select(g => new { Response = g.Key, Count = g.Count() })
-                .ToList();
+            var summary = _answerManager.GetAnswersSummary(questionId);
 
             if (!summary.Any())
             {
@@ -65,33 +72,26 @@ namespace UI_MVC.Controllers.Api
 
             return Ok(summary);
         }
-        
+
         [HttpGet("dashboard")]
         public IActionResult GetDashboardData()
         {
-            var answeredQuestions = _context.Answers.Count();
-            var flows = _context.Flows.Count(); // Assuming you have a Flows entity
-            var subthemes = _context.Subthemes.Count(); // Assuming you have a Subthemes entity
+            var answeredQuestions = _flowManager.GetAnsweredQuestions().Count();
+            var flows = _flowManager.GetFlows().Count();
+            var subthemes = _subThemeManager.GetSubthemes().Count();
 
             return Ok(new
             {
                 answeredQuestions,
                 flows,
                 subthemes
-                
             });
         }
-        
+
         [HttpGet("flows")]
         public IActionResult GetFlowUsage()
         {
-            var flowUsage = _context.Answers
-                .Include(a => a.Question)
-                .ThenInclude(q => q.Subtheme)
-                .ThenInclude(s => s.Flow)
-                .GroupBy(a => new { a.Question.Subtheme.Flow.Name, a.Question.Subtheme.Title })
-                .Select(g => new { Flow = g.Key.Name, Subtheme = g.Key.Title, Usage = g.Count() })
-                .ToList();
+            var flowUsage = _answerManager.GetFlowUsage();
 
             if (!flowUsage.Any())
             {
@@ -100,16 +100,11 @@ namespace UI_MVC.Controllers.Api
 
             return Ok(flowUsage);
         }
-        
+
         [HttpGet("subthemes")]
         public IActionResult GetSubthemeUsage()
         {
-            var subthemeUsage = _context.Answers
-                .Include(a => a.Question)
-                .ThenInclude(q => q.Subtheme)
-                .GroupBy(a => a.Question.Subtheme.Title)
-                .Select(g => new { Subtheme = g.Key, Usage = g.Count() })
-                .ToList();
+            var subthemeUsage = _answerManager.GetSubthemeUsage();
 
             if (!subthemeUsage.Any())
             {

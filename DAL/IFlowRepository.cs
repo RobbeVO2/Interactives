@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 
 namespace IA.DAL;
 
@@ -16,4 +17,5 @@ public interface IFlowRepository
     public void DeleteFlow(int id);
     public Flow ReadFlowWithSubThemesAndQuestions(int id);
     IEnumerable<Flow> ReadFlowsOfCompany(string company);
+    IEnumerable<Question> ReadAnsweredQuestions();
 }

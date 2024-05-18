@@ -1,7 +1,9 @@
-﻿namespace UI_MVC.Models;
+﻿using IA.Domain.Question;
+
+namespace UI_MVC.Models;
 
 public class QuestionViewModel
 {
-    public int Id { get; set; }
-    public string Content { get; set; }
+    public string Subtheme { get; set; }
+    public List<Question> Questions { get; set; }
 }

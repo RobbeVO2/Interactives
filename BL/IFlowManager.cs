@@ -20,4 +20,6 @@ public interface IFlowManager
     public void RemoveFlow(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
     public  IEnumerable<Flow> GetFlowsOfCompany(string company);
+    IEnumerable<Question> GetAnsweredQuestions();
+    IEnumerable<Flow> GetFlows();
 }

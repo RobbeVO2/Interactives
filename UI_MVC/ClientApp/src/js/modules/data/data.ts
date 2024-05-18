@@ -6,10 +6,23 @@ Chart.register(ChartDataLabels);
 interface SummaryDataItem {
     response: string;
 }
-
+interface Answer {
+    content: string;
+    question: Question;
+}
 interface Option {
     id: string;
     text: string;
+}
+interface SubthemeUsage {
+    subtheme: string;
+    usage: number;
+}
+
+interface FlowUsage {
+    flow: string;
+    subtheme: string;
+    usage: number;
 }
 
 interface Question {
@@ -17,6 +30,7 @@ interface Question {
     content: string;
     type: number;
     options: Option[];
+    answers: Answer[];
 }
 
 interface Subtheme {
@@ -172,18 +186,17 @@ async function loadAndDisplayDashboardData(): Promise<void> {
 async function loadAndDisplaySubthemeUsage(): Promise<void> {
     try {
         console.log('Loading subtheme usage data...');
-        const response = await fetch(`/api/Data/subthemes`); 
+        const response = await fetch(`/api/Data/subthemes`);
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
         console.log("subthemes: ", response);
 
-        const subthemeUsage = await response.json();
+        const subthemeUsage: SubthemeUsage[] = await response.json();
         console.log("subthemeUsage: ", subthemeUsage);
-        const labels = subthemeUsage.map((subtheme: { subtheme: string }) => subtheme.subtheme);
-        const data = subthemeUsage.map((subtheme: { usage: number }) => subtheme.usage);
+        const labels = subthemeUsage.map((subtheme: SubthemeUsage) => subtheme.subtheme);
+        const data = subthemeUsage.map((subtheme: SubthemeUsage) => subtheme.usage);
 
-     
         const backgroundColors = ['red', 'blue', 'green', 'yellow', 'purple'];
         const canvasId = 'subthemeUsageChart';
         const canvasElement = document.getElementById(canvasId) as HTMLCanvasElement;
@@ -199,10 +212,10 @@ async function loadAndDisplaySubthemeUsage(): Promise<void> {
         new Chart(ctx, {
             type: 'polarArea',
             data: {
-                labels: labels, 
+                labels: labels,
                 datasets: [{
                     label: 'Subtheme Usage',
-                    data: data, 
+                    data: data,
                     backgroundColor: backgroundColors,
                     borderColor: 'rgba(75, 192, 192, 1)',
                     borderWidth: 1
@@ -221,6 +234,7 @@ async function loadAndDisplaySubthemeUsage(): Promise<void> {
         console.error('Error loading the subtheme usage data:', error);
     }
 }
+
 async function loadAndDisplayFlowUsage(): Promise<void> {
     try {
         console.log('Loading flow usage data...');
@@ -230,10 +244,10 @@ async function loadAndDisplayFlowUsage(): Promise<void> {
         }
         console.log("flows: ", response);
 
-        const flowUsage = await response.json();
+        const flowUsage: FlowUsage[] = await response.json();
         console.log("flowUsage: ", flowUsage);
 
-        const groupedFlowUsage = flowUsage.reduce((acc: any, curr: { flow: string, usage: number }) => {
+        const groupedFlowUsage = flowUsage.reduce((acc: any, curr: FlowUsage) => {
             if (acc[curr.flow]) {
                 acc[curr.flow] += curr.usage;
             } else {
@@ -259,13 +273,13 @@ async function loadAndDisplayFlowUsage(): Promise<void> {
         }
 
         new Chart(ctx, {
-            type: 'polarArea', 
+            type: 'polarArea',
             data: {
-                labels: labels, 
+                labels: labels,
                 datasets: [{
                     label: 'Flow Usage',
-                    data: data, 
-                    backgroundColor: backgroundColors, 
+                    data: data,
+                    backgroundColor: backgroundColors,
                     borderColor: 'rgba(75, 192, 192, 1)',
                     borderWidth: 1
                 }]
@@ -283,6 +297,7 @@ async function loadAndDisplayFlowUsage(): Promise<void> {
         console.error('Error loading the flow usage data:', error);
     }
 }
+
 export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/questions`);
@@ -366,7 +381,90 @@ function createSubthemeContainer(subtheme: string): HTMLDivElement {
 
     return container as HTMLDivElement;
 }
+
+function convertToCSV(data: any[]): string {
+    const array = [Object.keys(data[0])].concat(data);
+
+    return array.map(row => {
+        return Object.values(row).map(value => {
+            value = value.replace(/"/g, '""');
+            return /[,"\r\n]/.test(value) ? `"${value}"` : value;
+        }).join(',');
+    }).join('\r\n');
+}
+
+async function exportDataToCSV() {
+    const questionsResponse = await fetch(`/api/Data/questions`);
+    const questionsData: Subtheme[] = await questionsResponse.json();
+
+    const dashboardResponse = await fetch(`/api/Data/dashboard`);
+    const dashboardData = await dashboardResponse.json();
+
+    const subthemesResponse = await fetch(`/api/Data/subthemes`);
+    const subthemesData: SubthemeUsage[] = await subthemesResponse.json();
+
+    const flowsResponse = await fetch(`/api/Data/flows`);
+    const flowsData: FlowUsage[] = await flowsResponse.json();
+
+    let data = [];
+
+    questionsData.forEach(subtheme => {
+        subtheme.questions.forEach(question => {
+            data.push({
+                Subtheme: subtheme.subtheme,
+                Question: question.content,
+                Type: question.type,
+                Options: question.options.map(option => option.text).join('|'),
+                Answers: question.answers.map(answer => answer.content).join('|')
+            });
+        });
+    });
+
+    data.push({
+        Subtheme: 'Dashboard Data',
+        Question: '',
+        Type: '',
+        Options: '',
+        Answers: `Total Answers: ${dashboardData.answeredQuestions}, Total Flows: ${dashboardData.flows}, Total Subthemes: ${dashboardData.subthemes}`
+    });
+
+    subthemesData.forEach(subtheme => {
+        data.push({
+            Subtheme: subtheme.subtheme,
+            Question: '',
+            Type: '',
+            Options: '',
+            Answers: `Usage: ${subtheme.usage}`
+        });
+    });
+
+    flowsData.forEach(flow => {
+        data.push({
+            Subtheme: 'Flow Data',
+            Question: '',
+            Type: '',
+            Options: '',
+            Answers: `Flow: ${flow.flow}, Subtheme: ${flow.subtheme}, Usage: ${flow.usage}`
+        });
+    });
+
+    const csvData = convertToCSV(data);
+    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.setAttribute('download', 'exported_data.csv');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+
+    const exportButton = document.getElementById('exportButton');
+    if (exportButton) {
+        exportButton.addEventListener('click', exportDataToCSV);
+    }
+
     loadAndDisplayAllQuestions().catch(error => {
         console.error('Error in loadAndDisplayAllQuestions:', error);
     });
@@ -379,4 +477,5 @@ document.addEventListener('DOMContentLoaded', () => {
     loadAndDisplaySubthemeUsage().catch(error => {
         console.error('Error in loadAndDisplaySubthemeUsage:', error);
     });
+    
 });

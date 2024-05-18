@@ -87,4 +87,14 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.ReadAnswersSummary(questionId);
     }
+
+    public IEnumerable<FlowSummary> GetFlowUsage()
+    {
+        return _answerRepository.ReadFlowUsage();
+    }
+
+    public IEnumerable<SubthemeSummary> GetSubthemeUsage()
+    {
+        return _answerRepository.ReadSubthemeUsage();
+    }
 }
