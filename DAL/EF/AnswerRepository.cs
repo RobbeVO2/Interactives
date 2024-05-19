@@ -96,4 +96,9 @@ public class AnswerRepository : IAnswerRepository
             .Select(g => new SubthemeSummary { Subtheme = g.Key, Usage = g.Count() })
             .ToList();
     }
+
+    public IEnumerable<Answer> ReadAnsweredQuestions()
+    {
+        return _context.Answers;
+    }
 }

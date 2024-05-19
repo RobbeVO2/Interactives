@@ -17,14 +17,16 @@ namespace UI_MVC.Controllers.Api
         private readonly IAnswerManager _answerManager;
         private readonly IFlowManager _flowManager;
         private readonly ISubThemeManager _subThemeManager;
+        private readonly ILogger<DataController> _logger;
 
-        public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager, IFlowManager flowManager, ISubThemeManager subThemeManager)
+        public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager, IFlowManager flowManager, ISubThemeManager subThemeManager, ILogger<DataController> logger)
         {
             _context = context;
             _questionManager = questionManager;
             _answerManager = answerManager;
             _flowManager = flowManager;
             _subThemeManager = subThemeManager;
+            _logger = logger;
         }
 
 
@@ -76,7 +78,8 @@ namespace UI_MVC.Controllers.Api
         [HttpGet("dashboard")]
         public IActionResult GetDashboardData()
         {
-            var answeredQuestions = _flowManager.GetAnsweredQuestions().Count();
+            
+            var answeredQuestions = _answerManager.GetAnsweredQuestions().Count();
             var flows = _flowManager.GetFlows().Count();
             var subthemes = _subThemeManager.GetSubthemes().Count();
 

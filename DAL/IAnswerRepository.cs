@@ -21,4 +21,5 @@ public interface IAnswerRepository
     IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
     IEnumerable<FlowSummary> ReadFlowUsage();
     IEnumerable<SubthemeSummary> ReadSubthemeUsage();
+    IEnumerable<Answer> ReadAnsweredQuestions();
 }

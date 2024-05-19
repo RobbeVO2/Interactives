@@ -17,4 +17,5 @@ public interface IAnswerManager
     IEnumerable<AnswerSummary> GetAnswersSummary(int questionId);
     IEnumerable<FlowSummary> GetFlowUsage();
     IEnumerable<SubthemeSummary> GetSubthemeUsage();
+    IEnumerable<Answer> GetAnsweredQuestions();
 }

@@ -97,4 +97,9 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.ReadSubthemeUsage();
     }
+
+    public IEnumerable<Answer> GetAnsweredQuestions()
+    {
+        return _answerRepository.ReadAnsweredQuestions();
+    }
 }
