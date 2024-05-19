@@ -7,6 +7,7 @@ interface SummaryDataItem {
     response: string;
 }
 interface Answer {
+    id: number;
     content: string;
     question: Question;
 }
@@ -391,7 +392,7 @@ function convertToCSV(data: any[]): string {
 
     return array.map(row => {
         return Object.values(row).map(value => {
-            value = value.replace(/"/g, '""');
+            value = String(value).replace(/"/g, '""');
             return /[,"\r\n]/.test(value) ? `"${value}"` : value;
         }).join(',');
     }).join('\r\n');
@@ -417,10 +418,10 @@ async function exportDataToCSV() {
 
             answersData.forEach(answer => {
                 data.push({
+                    Id: answer.id,
                     Answer: answer.content,
                 });
             });
-
             const csvData = convertToCSV(data);
             const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
