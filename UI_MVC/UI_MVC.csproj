@@ -265,6 +265,7 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
 
     </ItemGroup>
 
