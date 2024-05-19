@@ -383,6 +383,10 @@ function createSubthemeContainer(subtheme: string): HTMLDivElement {
 }
 
 function convertToCSV(data: any[]): string {
+    if (!data || data.length === 0) {
+        console.error('Data is empty or undefined');
+        return '';
+    }
     const array = [Object.keys(data[0])].concat(data);
 
     return array.map(row => {
@@ -394,70 +398,42 @@ function convertToCSV(data: any[]): string {
 }
 
 async function exportDataToCSV() {
-    const questionsResponse = await fetch(`/api/Data/questions`);
-    const questionsData: Subtheme[] = await questionsResponse.json();
+    try {
+        const response = await fetch(`/api/Data/export`);
+        console.log(response.headers);
+        if (!response.ok) {
+            if (response.status === 500) {
+                console.error('Server error when fetching data');
+            } else {
+                throw new Error(`Failed to fetch data: ${response.status}`);
+            }
+        } else {
+            const answersData: Answer[] = await response.json();
 
-    const dashboardResponse = await fetch(`/api/Data/dashboard`);
-    const dashboardData = await dashboardResponse.json();
+            // Log the answersData
+            console.log('answersData:', answersData);
 
-    const subthemesResponse = await fetch(`/api/Data/subthemes`);
-    const subthemesData: SubthemeUsage[] = await subthemesResponse.json();
+            let data: any[] = [];
 
-    const flowsResponse = await fetch(`/api/Data/flows`);
-    const flowsData: FlowUsage[] = await flowsResponse.json();
-
-    let data = [];
-
-    questionsData.forEach(subtheme => {
-        subtheme.questions.forEach(question => {
-            data.push({
-                Subtheme: subtheme.subtheme,
-                Question: question.content,
-                Type: question.type,
-                Options: question.options.map(option => option.text).join('|'),
-                Answers: question.answers.map(answer => answer.content).join('|')
+            answersData.forEach(answer => {
+                data.push({
+                    Answer: answer.content,
+                });
             });
-        });
-    });
 
-    data.push({
-        Subtheme: 'Dashboard Data',
-        Question: '',
-        Type: '',
-        Options: '',
-        Answers: `Total Answers: ${dashboardData.answeredQuestions}, Total Flows: ${dashboardData.flows}, Total Subthemes: ${dashboardData.subthemes}`
-    });
-
-    subthemesData.forEach(subtheme => {
-        data.push({
-            Subtheme: subtheme.subtheme,
-            Question: '',
-            Type: '',
-            Options: '',
-            Answers: `Usage: ${subtheme.usage}`
-        });
-    });
-
-    flowsData.forEach(flow => {
-        data.push({
-            Subtheme: 'Flow Data',
-            Question: '',
-            Type: '',
-            Options: '',
-            Answers: `Flow: ${flow.flow}, Subtheme: ${flow.subtheme}, Usage: ${flow.usage}`
-        });
-    });
-
-    const csvData = convertToCSV(data);
-    const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
-    const link = document.createElement('a');
-    link.href = URL.createObjectURL(blob);
-    link.setAttribute('download', 'exported_data.csv');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+            const csvData = convertToCSV(data);
+            const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute('download', 'exported_data.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+    } catch (error) {
+        console.error('Error in exportDataToCSV:', error);
+    }
 }
-
 document.addEventListener('DOMContentLoaded', () => {
 
     const exportButton = document.getElementById('exportButton');

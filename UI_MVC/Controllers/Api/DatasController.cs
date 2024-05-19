@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using IA.DAL.EF;
 using System.Linq;
+using System.Text;
 using IA.BL;
 using IA.Domain.Question;
 using Type = IA.Domain.Question.Type;
@@ -79,7 +80,7 @@ namespace UI_MVC.Controllers.Api
         public IActionResult GetDashboardData()
         {
             
-            var answeredQuestions = _answerManager.GetAnsweredQuestions().Count();
+            var answeredQuestions = _answerManager.GetAnswers().Count();
             var flows = _flowManager.GetFlows().Count();
             var subthemes = _subThemeManager.GetSubthemes().Count();
 
@@ -115,6 +116,17 @@ namespace UI_MVC.Controllers.Api
             }
 
             return Ok(subthemeUsage);
+        }
+        [HttpGet("export")]
+        public IActionResult ExportData()
+        {
+            var answers = _answerManager.GetAnswersForExport();
+            if (!answers.Any())
+            {
+                return NotFound("No data found for export.");
+            }
+            
+            return Ok(answers);
         }
     }
 }

@@ -101,4 +101,15 @@ public class AnswerRepository : IAnswerRepository
     {
         return _context.Answers;
     }
+
+    public IEnumerable<Answer> ReadAnswersForExport()
+    {
+        return _context.Answers
+            .Select(a => new Answer
+            {
+                Id = a.Id,
+                Content = a.Content
+            })
+            .ToList();
+    }
 }

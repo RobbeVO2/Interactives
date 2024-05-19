@@ -22,4 +22,5 @@ public interface IAnswerRepository
     IEnumerable<FlowSummary> ReadFlowUsage();
     IEnumerable<SubthemeSummary> ReadSubthemeUsage();
     IEnumerable<Answer> ReadAnsweredQuestions();
+    IEnumerable<Answer> ReadAnswersForExport();
 }

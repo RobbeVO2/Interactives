@@ -98,8 +98,13 @@ public class AnswerManager : IAnswerManager
         return _answerRepository.ReadSubthemeUsage();
     }
 
-    public IEnumerable<Answer> GetAnsweredQuestions()
+    public IEnumerable<Answer> GetAnswers()
     {
-        return _answerRepository.ReadAnsweredQuestions();
+        return _answerRepository.ReadAllAnswers();
+    }
+
+    public IEnumerable<Answer> GetAnswersForExport()
+    {
+        return _answerRepository.ReadAnswersForExport();
     }
 }

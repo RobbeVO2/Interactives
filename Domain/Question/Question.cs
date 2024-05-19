@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.Extensions.Options;
 
 namespace IA.Domain.Question;
@@ -19,9 +20,10 @@ public class Question
     public Subtheme Subtheme { get; set; }
     
     public IEnumerable<Option> Option { get; set; }
-  
+    [NotMapped]
+    public UserInfo User { get; set; }
 
-    
+
     public Question(string content)
     {
         Content = content;
