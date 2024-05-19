@@ -180,11 +180,11 @@
     </ItemGroup>
 
     <ItemGroup>
-<<<<<<< HEAD
+
       <Folder Include="Controllers\QrCode\" />
-=======
+
       <Folder Include="wwwroot\dist\" />
->>>>>>> main
+
     </ItemGroup>
 
     <ItemGroup>
@@ -280,26 +280,6 @@
         <None Include="wwwroot\Launching-amico.svg" />
       <Folder Include="Controllers\QrCode\" />
       <Folder Include="wwwroot\dist\" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
-      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
 
     </ItemGroup>
 
