@@ -31,7 +31,4 @@ public class FlowController : Controller
         var flow = _mgr.GetFlow(flowId);
         return View(flow);
     }
-    
-    
-    
 }

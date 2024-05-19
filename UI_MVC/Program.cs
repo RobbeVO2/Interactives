@@ -13,7 +13,6 @@ using UI_MVC;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
-// Add services to the container.
 var supportedCultures = new[]
 {
     new CultureInfo("nl"),
@@ -117,7 +116,7 @@ using (IServiceScope scope = app.Services.CreateScope())
     {
         dbContext.Database.EnsureDeleted();
     }
-    bool isCreated = dbContext.Database.EnsureCreated(); // Code First Flow triggeren
+    bool isCreated = dbContext.Database.EnsureCreated(); 
     if (isCreated)
     {
         UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
@@ -202,21 +201,18 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     userManager.CreateAsync(robbe, "Robbe1!").Wait();
     userManager.AddToRoleAsync(robbe, begeleiderRole).Wait();
     
-    var jens = new IdentityUser("Jens@KVMechelen.be")
+    var jens = new IdentityUser("Jens@kdg.be")
     {
         Id = "jensId",
-        Email = "Jens@KVMechelen.be"
+        Email = "Jens@kdg.be"
     };
     userManager.CreateAsync(jens, "Jens1!").Wait();
     userManager.AddToRoleAsync(jens, beheerderRole).Wait();
 }
 
-
-// Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
 

@@ -20,7 +20,13 @@
                 Description: descriptionInput.value
             };
 
-            await updateProject(projectId, updateProjectDto);
+            try {
+                await updateProject(projectId, updateProjectDto);
+                window.location.href = `/Project`
+            } catch (error) {
+                console.error("An error occurred while updating the flow:", error);
+            }
+            
         });
     }
 });

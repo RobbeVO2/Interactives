@@ -52,15 +52,12 @@ public class AnswerController : Controller
         }
         
 
-        // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
         var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
             .OrderBy(q => q.QuestionOrderPlacement)
             .ToList();
 
-        // Find the index of the current question
         int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
     
-        // Determine the next question based on the current index
         Question nextQuestion = null;
         if (currentIndex != -1)
         {
@@ -69,9 +66,9 @@ public class AnswerController : Controller
             {
                 nextQuestion = questionsInSubtheme[nextIndex];
             }
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) 
             {
-                nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
+                nextQuestion = questionsInSubtheme.First(); 
             }
         }
 
@@ -89,15 +86,12 @@ public class AnswerController : Controller
     {
         var question = _questionManager.GetQuestion(questionId);
         
-        // Get all questions for the same subtheme, ordered by QuestionOrderPlacement
         var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
             .OrderBy(q => q.QuestionOrderPlacement)
             .ToList();
 
-        // Find the index of the current question
         int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
     
-        // Determine the next question based on the current index
         Question nextQuestion = null;
         if (currentIndex != -1)
         {
@@ -106,9 +100,9 @@ public class AnswerController : Controller
             {
                 nextQuestion = questionsInSubtheme[nextIndex];
             }
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) // Handle circular flow of questions
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) 
             {
-                nextQuestion = questionsInSubtheme.First(); // Loop back to the first question
+                nextQuestion = questionsInSubtheme.First(); 
             }
         }
 

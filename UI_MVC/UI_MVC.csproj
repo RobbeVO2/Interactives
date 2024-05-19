@@ -13,6 +13,7 @@
 
     <ItemGroup>
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
         <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.18" />
@@ -179,7 +180,11 @@
     </ItemGroup>
 
     <ItemGroup>
+<<<<<<< HEAD
       <Folder Include="Controllers\QrCode\" />
+=======
+      <Folder Include="wwwroot\dist\" />
+>>>>>>> main
     </ItemGroup>
 
     <ItemGroup>
@@ -246,6 +251,35 @@
       <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
       <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+      <Folder Include="Controllers\QrCode\" />
+      <Folder Include="wwwroot\dist\" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />

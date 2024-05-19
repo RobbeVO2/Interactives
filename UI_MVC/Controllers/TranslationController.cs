@@ -4,5 +4,4 @@ namespace UI_MVC.Controllers;
 
 public class TranslationController : Controller
 {
-    
 }

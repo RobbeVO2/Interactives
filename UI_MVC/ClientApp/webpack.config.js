@@ -26,13 +26,14 @@ module.exports = {
         multiplechoide: './src/js/entrypoints/Question/MultipleChoice/multiplechoice.ts',
         answerform: './src/js/entrypoints/answerform.ts',
         translate: './src/js/entrypoints/Translation/translate.ts',
+        contact: './src/js/entrypoints/contact.ts',
         login: './src/js/entrypoints/login.ts',
         register: './src/js/entrypoints/register.ts',
         addNote: './src/js/entrypoints/Note/addNote.js',
         dashboard: './src/js/entrypoints/dashboard.ts',
     },
     output: {
-        filename: '[name].entry.js', // Use [name] placeholder to generate unique filenames
+        filename: '[name].entry.js', 
         path: path.resolve(__dirname, '..', 'wwwroot', 'dist')
     },
     resolve: {
@@ -62,8 +63,8 @@ module.exports = {
         ]
     },
     plugins: [
-        new MiniCssExtractPlugin( {
-            filename: '[name].css' // Use [name] placeholder to generate unique CSS filenames
+        new MiniCssExtractPlugin({
+            filename: '[name].css' 
         })
     ]
 };

@@ -1,27 +1,20 @@
-﻿using IA.DAL.EF;
-using IA.Domain;
+﻿using IA.BL;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 
 namespace UI_MVC.Controllers;
 
 public class DataController : Controller
 {
-    private readonly IaDbContext _context;
+    private readonly IAnswerManager _answerManager;
 
-    public DataController(IaDbContext context)
+    public DataController(IAnswerManager answerManager)
     {
-        _context = context;
+        _answerManager = answerManager;
     }
 
     public IActionResult DataAnalysis()
     {
-        // Ensuring that the subtheme data is eagerly loaded with questions
-        var data = _context.Answers
-            .Include(a => a.Question)
-            .ThenInclude(q => q.Subtheme) // Assuming Subtheme is a navigation property in Question
-            .ToList();
+        var data = _answerManager.GetAnswersWithQuestionAndSubtheme().ToList();
         return View(data);
     }
 

@@ -1,7 +1,5 @@
 ﻿using IA.Domain;
-using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace IA.DAL.EF;
 
@@ -29,8 +27,6 @@ public class AnswerRepository : IAnswerRepository
         return dbAnswer.Entity;
     }
     
-    //zou het niet logisch zijn dat je ook het id van de entiteit meegeeft (ik weet dat je dat kan afleiden vanuit
-    // de entiteit maar het is gwn voor clarity gewijs)
     public Answer UpdateAnswer(Answer entity)
     {
         var existingAnswer = ReadAnswer(entity.Id);
@@ -75,4 +71,11 @@ public class AnswerRepository : IAnswerRepository
             .GroupBy(a => a.Content)
             .Select(g => new AnswerSummary { Response = g.Key, Count = g.Count() });
     }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .ToList();    }
 }

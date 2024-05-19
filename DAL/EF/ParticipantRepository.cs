@@ -34,16 +34,13 @@ public class ParticipantRepository : IParticipantRepository
     public void RemoveUserAndNullifyReferences(Participant user)
     {
         if (user == null) return;
-        // Find all entities referencing the user
         var entitiesToUpdate = _context.Answers.Where(e => e.User == user).ToList();
 
         foreach (var answer in entitiesToUpdate)
         {
-            // Nullify the foreign key reference
             answer.User = null;
         }
 
-        // Delete the user
         _context.Participants.Remove(user);
         _context.SaveChanges();
     }

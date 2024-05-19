@@ -1,4 +1,3 @@
-﻿@using IA.Domain.Question
 @model IA.Domain.Flow
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
@@ -6,11 +5,7 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    int? redirectedFlow = null;
-    if (Model != null)
-    {
-        redirectedFlow = Model.Id;
-    }
+    var redirectedFlow = Model.Id;
 }
 
 <!DOCTYPE html>
@@ -30,17 +25,11 @@
         </svg>
         <h1>@Localizer["ThanksForYourParticipation"]!</h1>
         <p>@Localizer["WeAppreciateYou"]</p>
-        <a asp-controller="Home" asp-action="Index" class="thank-you-button">@Localizer["BackToHome"]</a>
-        @if (Model != null && Model.FlowType == FlowType.Circular)
+        @if (User.Identity?.IsAuthenticated ?? false)
         {
-            <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere" asp-route-comesFromThankYou="true">
-                <button type="submit" class="thank-you-button">@Localizer["LeaveYourContactDetails"]</button>
-            </form>
+            <a asp-controller="Subtheme" asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-route-flowId="@redirectedFlow" class="thank-you-button">Terug naar subthemas</a>
         }
-        else
-        {
-            <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">@Localizer["LeaveYourContactDetails"]</a>
-        }
+        <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
     </div>
 </div>
 </body>

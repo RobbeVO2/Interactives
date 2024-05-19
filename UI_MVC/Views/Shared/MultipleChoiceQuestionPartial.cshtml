@@ -18,7 +18,7 @@
             <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
         </div>
     </div>
-    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
+    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
         <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
         <input type="hidden" id="answerText" name="answerText"/>
          <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
@@ -49,5 +49,5 @@
 }
 
 <script src="~/dist/circulair.entry.js" defer></script>
-<script src="/dist/openQuestion.entry.js" defer></script>
+<script src="~/dist/openQuestion.entry.js" defer></script>
 <script src="~/dist/multiplechoide.entry.js" defer></script>

@@ -26,7 +26,6 @@ public class QuestionsController : ControllerBase
         _unitOfWork.StartTransaction();
         _questionManager.DeleteQuestion(questionId);
         _unitOfWork.Commit();
-        return Ok();
+        return NoContent();
     }
-    
 }

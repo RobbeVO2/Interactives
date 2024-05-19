@@ -1,5 +1,5 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
-    const table = document.querySelector('.table'); // Ensure your selector targets the specific table you want.
+    const table = document.querySelector('.table'); 
 
     if (table) {
         table.addEventListener('click', event => {

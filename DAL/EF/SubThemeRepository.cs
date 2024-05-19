@@ -36,6 +36,11 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.Subthemes.Find(id);
     }
+
+    public Subtheme ReadSubThemeWithFlow(int id)
+    {
+        return _context.Subthemes.Include(s => s.Flow).SingleOrDefault(s => s.Id == id);
+    }
     
     public void UpdateSubTheme(int subThemeId, Subtheme entity)
     {
@@ -78,25 +83,24 @@ public class SubThemeRepository : ISubThemeRepository
         return _context.Subthemes.Include(s => s.Questions).SingleOrDefault(s => s.Id == id);
     }
     
-    /*public IEnumerable<Question> GetQuestionsBySubTheme(int subThemeId)
-    {
-        return _context.Questions
-            .Where(q => q.Subtheme.Id == subThemeId)
-            .AsEnumerable();
-    }*/
-    
     public void UpdateQuestionOrder(List<int> questionIds)
     {
-        // Fetch all questions that match the provided IDs
         var questions = _context.Questions
             .Where(q => questionIds.Contains(q.Id))
             .ToList();
 
-        // Update the QuestionOrderPlacement based on the index in the questionIds list
         foreach (var question in questions)
         {
-            var newOrder = questionIds.IndexOf(question.Id) + 1;  // Ensure the order starts at 1
+            var newOrder = questionIds.IndexOf(question.Id) + 1;  
             question.QuestionOrderPlacement = newOrder;
         }
+    }
+
+    public Subtheme ReadSubThemeWithFlowAndQuestions(int id)
+    {
+        return _context.Subthemes
+            .Include(s => s.Flow)
+            .Include(s => s.Questions)
+            .SingleOrDefault(s => s.Id == id);
     }
 }

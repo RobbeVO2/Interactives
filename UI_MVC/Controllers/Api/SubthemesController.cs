@@ -29,7 +29,7 @@ public class SubthemesController : ControllerBase
         _unitOfWork.StartTransaction();
         _subThemeManager.RemoveSubTheme(subthemeId);
         _unitOfWork.Commit();
-        return Ok();
+        return NoContent();
     }
 
 
@@ -46,11 +46,10 @@ public class SubthemesController : ControllerBase
             _unitOfWork.StartTransaction();
             _subThemeManager.ChangeQuestionOrder(updateOrderDto.QuestionIds);
             _unitOfWork.Commit();
-            return Ok();
+            return NoContent();
         }
         catch (Exception ex)
         {
-            // Log the exception and return an error response
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the question order.");
         }
@@ -73,11 +72,10 @@ public class SubthemesController : ControllerBase
             _unitOfWork.StartTransaction();
             _subThemeManager.UpdateSubTheme(subThemeId, updatedSubTheme);
             _unitOfWork.Commit();
-            return Ok();
+            return NoContent();
         }
         catch (Exception ex)
         {
-            // Log the exception and return an error response
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the subtheme.");
         }

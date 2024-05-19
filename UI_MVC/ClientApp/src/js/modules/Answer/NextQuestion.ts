@@ -10,7 +10,6 @@
             }
         })
         .then(nextQuestionUrl => {
-            // Redirect the user to the next question's view
             window.location.href = nextQuestionUrl;
         })
         .catch(error => {
