@@ -30,11 +30,12 @@
         <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-route-questionId=@Model.Item1.Id method="post">
             <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
             <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
-            <h2>@Model.Item1.Content</h2>
+            <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
+            <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
             <div>
                 <textarea id="answerText" name="answerText" maxlength="255"></textarea>
             </div>
-            <button type="submit">Submit</button>
+            <button id="SubmitQuestionButton" class="styled-button" type="submit">Submit</button>
         </form>
     
 </div>

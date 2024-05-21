@@ -253,7 +253,7 @@
         <value>Voeg een nieuw subthema toe</value>
     </data>
     <data name="SessionDashboard" xml:space="preserve">
-        <value>Sessiedashboard</value>
+        <value>Sessie dashboard</value>
     </data>
     <data name="Login" xml:space="preserve">
         <value>Inloggen</value>
@@ -348,5 +348,11 @@
     </data>
     <data name="Resume" xml:space="preserve">
         <value>Hervat</value>
+    </data>
+    <data name="PauseFlow" xml:space="preserve">
+        <value>Pauzeer De Flow</value>
+    </data>
+    <data name="SkipQuestion" xml:space="preserve">
+        <value>Sla De Vraag Over</value>
     </data>
 </root>

@@ -17,71 +17,73 @@
 </head>
 <body>
 <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-light">
+    <nav class="navbar navbar-expand-lg paypal-navbar">
         <div class="container-fluid">
-            <a class="navbar-brand" asp-controller="Home" asp-action="Index">PHYGITAL</a>
+            <a class="navbar-brand paypal-brand" asp-controller="Home" asp-action="Index">
+                PHYGITAL
+            </a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-                <div class="navbar-nav">
-                    <a class="nav-link" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
+                <div class="navbar-nav me-auto">
+                    <a class="nav-link paypal-nav-link text-nowrap" asp-controller="Home" asp-action="Index">@Localizer["Home"]</a>
                     @if (User.Identity?.IsAuthenticated ?? false)
                     {
-                        <a class="nav-link" asp-controller="Project" asp-action="Index">@Localizer["ChooseProject"]</a>
-                        <a class="nav-link" asp-controller="Flow" asp-action="Index">@Localizer["ChooseFlow"]</a>
+                        <a class="nav-link paypal-nav-link" asp-controller="Project" asp-action="Index">@Localizer["ChooseProject"]</a>
+                        <a class="nav-link paypal-nav-link" asp-controller="Flow" asp-action="Index">@Localizer["ChooseFlow"]</a>
                     }
                     @if (User.IsInRole("beheerder") || User.IsInRole("algemeenBeheerder"))
                     {
-                        <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">@Localizer["DataAnalysis"]</a>
+                        <a class="nav-link paypal-nav-link" asp-controller="Data" asp-action="DataAnalysis">@Localizer["DataAnalysis"]</a>
                     }
                     @if (User.IsInRole("begeleider"))
                     {
-                        <a class="nav-link" asp-controller="Session" asp-action="AllSessions">@Localizer["SessionDashboard"]</a>
+                        <a class="nav-link paypal-nav-link" asp-controller="Session" asp-action="AllSessions">@Localizer["SessionDashboard"]</a>
                     }
                 </div>
-                <div class="m-lg-auto">
-                    <div class="row">
-                        <div class="col">
-                            @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
-                            {
-                                <partial name="_RegisterPartial"/>
-                            }
-                        </div>
-                        <div class="col">
-                            <partial name="_LoginPartial"/>
-                        </div>
+                <div class="navbar-nav ms-auto">
+                    <div class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle paypal-nav-link" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            @Localizer["Language"]
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+                            <li>
+                                <a class="dropdown-item" href="#" id="nl-NL">Nederlands</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#" id="en-US">English</a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#" id="fr-FR">Français</a>
+                            </li>
+                        </ul>
                     </div>
+
+                    <div>
+                        @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
+                        {
+                            <partial name="_RegisterPartial"/>
+                        }
+                    </div>
+                    <div>
+                        <partial name="_LoginPartial"/>
+                    </div>
+
                 </div>
-            </div>
-            <div class="nav-item dropdown">
-                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                    @Localizer["Language"]
-                </a>
-                <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                    <li>
-                        <a class="dropdown-item" href="#" id="nl-NL">Nederlands</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#" id="en-US">English</a>
-                    </li>
-                    <li>
-                        <a class="dropdown-item" href="#" id="fr-FR">Français</a>
-                    </li>
-                </ul>
             </div>
         </div>
     </nav>
 </header>
 
-<div class="container">
+<div class="container main-container">
     <main role="main" class="pb-3">
         @RenderBody()
     </main>
 </div>
 <footer class="border-top footer text-muted">
-    <div class="container">
-        &copy; 2024 - UI_MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+    <div class="container text-center">
+        <p>&copy; @Localizer["Footer"]</p>
     </div>
 </footer>
 </body>

@@ -68,6 +68,30 @@ namespace UI_MVC
                 Console.WriteLine("Failed to parse sessionId to an integer.");
             }
         }
+        
+        public async Task BroadcastCurrentQuestionDetails(string sessionId, string questionId, string questionContent)
+        {
+            
+            await Clients.Group(sessionId).SendAsync("ReceiveCurrentQuestionDetails", questionId, questionContent);
+        }
+        
+        public async Task PauseFlow(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceivePauseFlow");
+        }
+        
+        
+        public async Task SkipQuestion(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceiveSkipQuestion");
+        }
+        
+        public async Task SubmitQuestion(string sessionId)
+        {
+            await Clients.Group(sessionId).SendAsync("ReceiveSubmitQuestion");
+        }
+
+
 
         public override async Task OnDisconnectedAsync(Exception exception)
         {
