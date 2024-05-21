@@ -19,4 +19,5 @@ public interface IAnswerManager
     IEnumerable<SubthemeSummary> GetSubthemeUsage();
     IEnumerable<Answer> GetAnswers();
     IEnumerable<Answer> GetAnswersForExport();
+    IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme();
 }

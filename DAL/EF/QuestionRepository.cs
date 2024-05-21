@@ -1,3 +1,4 @@
+using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 using Type = IA.Domain.Question.Type;
