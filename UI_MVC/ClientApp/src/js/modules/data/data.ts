@@ -406,8 +406,9 @@ async function exportDataToCSV() {
             answersData.forEach(answer => {
                 data.push({
                     Id: answer.id,
-                    Answer: answer.content,
                     Question: answer.question.content,
+                    Answer: answer.content,
+                    
                     
                 });
             });
