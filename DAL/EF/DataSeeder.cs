@@ -317,6 +317,7 @@ public static class DataSeeder
         q1.QuestionOrderPlacement = 2;
         q2.QuestionOrderPlacement = 3;
         q3.QuestionOrderPlacement = 1;
+        
         q4.QuestionOrderPlacement = 4;
         q5.QuestionOrderPlacement = 5;
         q6.QuestionOrderPlacement = 6;
@@ -383,6 +384,8 @@ public static class DataSeeder
         var berent = dbContext.Users.Find("berentId");
         var robbe = dbContext.Users.Find("robbeId");
         var jens = dbContext.Users.Find("jensId");
+        var echteRobbe = dbContext.Users.Find("echteRobbeId");
+
         var e1 = new Employee
             { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName };
         var e2 = new Employee
@@ -411,6 +414,7 @@ public static class DataSeeder
         };
         var e9 = new Employee
             { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
+        var e10 = new Employee { Company = "interactives", Email = echteRobbe?.Email, PhoneNumber = echteRobbe?.PhoneNumber, UserName = echteRobbe?.UserName};
 
         fl1.Project = pr1;
         fl2.Project = pr2;
@@ -476,8 +480,8 @@ public static class DataSeeder
             o112, o113, o114, o115, o116, o117);
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
-        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9);
-
+        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9, e10);
+        
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();
     }
