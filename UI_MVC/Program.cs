@@ -10,6 +10,8 @@ using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using NuGet.Common;
 using UI_MVC;
+using Microsoft.AspNetCore.Identity.UI.Services;
+using UI_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
@@ -46,6 +48,7 @@ else
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
         optionsBuilder.UseNpgsql(connectionstring));
 }
+builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
@@ -79,9 +82,24 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddSignalR();
 
-builder.Services.AddDefaultIdentity<IdentityUser>()
+builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedEmail = true)
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<IaDbContext>();
+
+builder.Services.AddRazorPages();
+
+builder.Services.AddTransient<IEmailSender, EmailSender>();
+builder.Services.Configure<AuthMessageSenderOptions>(options =>
+{
+    builder.Configuration.Bind(options);
+
+    // Override SendGridKey if the environment variable is set
+    var sendGridKeyFromEnv = Environment.GetEnvironmentVariable("SENDGRID_API_KEY");
+    if (!string.IsNullOrEmpty(sendGridKeyFromEnv))
+    {
+        options.SendGridKey = sendGridKeyFromEnv;
+    }
+});
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
@@ -140,7 +158,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var beheerder = new IdentityUser("beheerder.phygital@interactives.be")
     {
         Id = "beheerderId",
-        Email = "beheerder.phygital@interactives.be"
+        Email = "beheerder.phygital@interactives.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(beheerder, "Beheerder1!").Wait();
     userManager.AddToRoleAsync(beheerder, beheerderRole).Wait();
@@ -148,7 +167,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var bob = new IdentityUser("bob.thebuilder@kdg.be")
     {
         Id = "bobId",
-        Email = "bob.thebuilder@kdg.be"
+        Email = "bob.thebuilder@kdg.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
     userManager.AddToRoleAsync(bob, beheerderRole).Wait();
@@ -156,7 +176,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var begeleider = new IdentityUser("begeleider.phygital@interactives.be")
     {
         Id = "begeleiderId",
-        Email = "begeleider.phygital@interactives.be"
+        Email = "begeleider.phygital@interactives.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(begeleider, "Begeleider1!").Wait();
     userManager.AddToRoleAsync(begeleider, begeleiderRole).Wait();
@@ -164,7 +185,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var bert = new IdentityUser("bert.muppet@kdg.be")
     {
         Id = "bertId",
-        Email = "bert.muppet@kdg.be"
+        Email = "bert.muppet@kdg.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(bert, "Bert1!").Wait();
     userManager.AddToRoleAsync(bert, begeleiderRole).Wait();
@@ -172,7 +194,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var algBeheerder = new IdentityUser("algemeenBeheerder.phygital@interactives.be")
     {
         Id = "algBeheerderId",
-        Email = "algemeenBeheerder.phygital@interactives.be"
+        Email = "algemeenBeheerder.phygital@interactives.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(algBeheerder, "AlgBeheerder1!").Wait();
     userManager.AddToRoleAsync(algBeheerder, algBeheerderRole).Wait();
@@ -180,7 +203,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var user = new IdentityUser("user.phygital@interactives.be")
     {
         Id = "userId",
-        Email = "user.phygital@interactives.be"
+        Email = "user.phygital@interactives.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(user, "User1!").Wait();
     userManager.AddToRoleAsync(user, userRole).Wait();
@@ -188,7 +212,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var berent = new IdentityUser("berent.brokkepap@kdg.be")
     {
         Id = "berentId",
-        Email = "berent.brokkepap@kdg.be"
+        Email = "berent.brokkepap@kdg.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(berent, "Berent1!").Wait();
     userManager.AddToRoleAsync(berent, userRole).Wait();
@@ -196,7 +221,8 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var robbe = new IdentityUser("Robbe@KVMechelen.be")
     {
         Id = "robbeId",
-        Email = "Robbe@KVMechelen.be"
+        Email = "Robbe@KVMechelen.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(robbe, "Robbe1!").Wait();
     userManager.AddToRoleAsync(robbe, begeleiderRole).Wait();
@@ -204,16 +230,30 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     var jens = new IdentityUser("Jens@kdg.be")
     {
         Id = "jensId",
-        Email = "Jens@kdg.be"
+        Email = "Jens@kdg.be",
+        EmailConfirmed = true
     };
     userManager.CreateAsync(jens, "Jens1!").Wait();
     userManager.AddToRoleAsync(jens, beheerderRole).Wait();
+
+    var echteRobbe = new IdentityUser("van.osselaer.robbe@hotmail.com")
+    {
+        Id = "echteRobbeId",
+        Email = "van.osselaer.robbe@hotmail.com",
+        EmailConfirmed = true
+    };
+    userManager.CreateAsync(echteRobbe, "Robbe371!").Wait();
+    userManager.AddToRoleAsync(echteRobbe, beheerderRole).Wait();
 }
 
 if (!app.Environment.IsDevelopment())
 {
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
+}
+else
+{
+    app.UseMigrationsEndPoint();
 }
 
 app.UseHttpsRedirection();
