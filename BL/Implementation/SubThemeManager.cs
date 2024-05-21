@@ -97,4 +97,9 @@ public class SubThemeManager : ISubThemeManager
     {
         _subThemeRepository.UpdateQuestionOrder(questionIds);
     }
+
+    public IEnumerable<Subtheme> GetSubthemes()
+    {
+        return _subThemeRepository.ReadAllSubThemes();
+    }
 }

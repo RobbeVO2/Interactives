@@ -1,5 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-
 namespace IA.Domain;
 
 //splitsen in participant met Id en flow + contactgegevens (participant: suggestie owned type)
@@ -13,4 +12,5 @@ public class UserInfo
     public string PhoneNumber { get; set; }
 
     public Participant Participant { get; set; }
+
 }

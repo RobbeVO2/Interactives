@@ -20,4 +20,8 @@ public interface IAnswerRepository
     public Answer CreateAnswerToQuestion(Answer answer);
     IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
     IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme();
+    IEnumerable<FlowSummary> ReadFlowUsage();
+    IEnumerable<SubthemeSummary> ReadSubthemeUsage();
+    IEnumerable<Answer> ReadAnsweredQuestions();
+    IEnumerable<Answer> ReadAnswersForExport();
 }

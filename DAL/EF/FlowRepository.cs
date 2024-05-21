@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
@@ -72,5 +73,12 @@ public class FlowRepository : IFlowRepository
     {
         return _context.Flows
             .Where(f => f.Project.OwnerCompany == company);
+    }
+
+    public IEnumerable<Question> ReadAnsweredQuestions()
+    {
+        return _context.Questions
+            .Include(q => q.Answers)
+            .Where(q => q.Answers.Any());
     }
 }

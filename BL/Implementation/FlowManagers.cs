@@ -75,4 +75,9 @@ public class FlowManager : IFlowManager
     {
         return _flowRepository.ReadFlowsOfCompany(company);
     }
+
+    public IEnumerable<Flow> GetFlows()
+    {
+        return _flowRepository.ReadAllFlows();
+    }
 }

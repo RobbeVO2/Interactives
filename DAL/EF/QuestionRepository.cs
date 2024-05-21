@@ -1,3 +1,4 @@
+using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 using Type = IA.Domain.Question.Type;
@@ -12,8 +13,8 @@ public class QuestionRepository : IQuestionRepository
     {
         _context = context;
     }
-    
-    public  IEnumerable<Question> ReadAllQuestions()
+
+    public IEnumerable<Question> ReadAllQuestions()
     {
         return _context.Questions;
     }
@@ -72,7 +73,7 @@ public class QuestionRepository : IQuestionRepository
         var dbQuestion = _context.Questions.Add(question);
         return dbQuestion.Entity;
     }
-    
+
     public int? GetMaxQuestionOrderPlacement()
     {
         return _context.Questions.Max(q => (int?)q.QuestionOrderPlacement);
@@ -86,8 +87,19 @@ public class QuestionRepository : IQuestionRepository
         }
 
         return _context.Questions
+            .Include(q => q.Option)
+            .Include(q => q.Subtheme)
             .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
+            .Select(q => new Question
+            {
+                Id = q.Id,
+                Content = q.Content,
+                Type = q.Type,
+                Subtheme = q.Subtheme != null ? new Subtheme { Id = q.Subtheme.Id, Title = q.Subtheme.Title } : null,
+                Option = q.Option.Select(o => new Option { Id = o.Id, Text = o.Text }).ToList()
+            })
             .ToList();
-    }
+            
 
+    }
 }

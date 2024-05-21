@@ -6,34 +6,54 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    ViewBag.Title = "Data Analysis";
-    Layout = "_Layout";
+ViewBag.Title = "Data Analysis";
+Layout = "_Layout";
 }
+<button id="exportButton" class="btn btn-primary">Exporteer naar CSV</button>
 
 <h1>@Localizer["DataAnalysis"]</h1>
 
-<table class="table">
-    <thead>
-    <tr>
-        <th>@Localizer["Question"]</th>
-        <th>@Localizer["Answer"]</th>
-        <th>Subthemes</th>
-    </tr>
-    </thead>
-    <tbody>
-    @foreach (var answer in Model)
-    {
-        <tr>
-            <td>@answer.Question.Content</td>
-            <td>@answer.Content</td>
-            <td>@answer.Question.Subtheme.Title</td>
-        </tr>
-    }
-    </tbody>
-</table>
-<div id="chartsContainer" class="charts-container col-3">
-    <div class="row"></div>
-</div>
-<link rel="stylesheet" href="/dist/analytics.css">
+<div class="dashboard-container">
+    <div id="total-answers"></div>
+    <div id="total-flows"></div>
+    <div id="total-subthemes"></div>
 
+</div>
+
+<div class="charts-container">
+    <div class="chart-container">
+        <h2>Flow Usage</h2>
+        <canvas id="flowUsageChart" class="half-width" width="200px" height="200px"></canvas>
+    </div>
+    <div class="chart-container">
+        <h2>Subtheme Usage</h2>
+        <canvas id="subthemeUsageChart" class="half-width" width="200px" height="200px"></canvas>
+    </div>
+</div>
+
+<div class="charts-container" id="chartsContainer"></div>
+
+<div class="table-container">
+    <table class="table">
+        <thead>
+        <tr>
+            <th>@Localizer["Question"]</th>
+            <th>@Localizer["Answer"]</th>
+            <th>Subthemes</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var answer in Model.Where(a => a.Question.Type == IA.Domain.Question.Type.Open))
+        {
+            <tr>
+                <td>@answer.Question.Content</td>
+                <td>@answer.Content</td>
+                <td>@answer.Question.Subtheme.Title</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<link rel="stylesheet" href="/dist/analytics.css">
 <script type="module" src="/dist/analytics.entry.js"></script>
