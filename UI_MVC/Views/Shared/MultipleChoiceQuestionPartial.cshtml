@@ -21,9 +21,10 @@
     <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
         <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
         <input type="hidden" id="answerText" name="answerText"/>
+         <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
         <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
-        <h2>@Model.Item1.Content</h2>
+        <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
         @foreach (var option in Model.Item1.Option.Select((value, index) => new { Value = value, Index = index }))
         {
             <div>
@@ -34,7 +35,7 @@
                 <label for="@($"option{(int)option.Index}")">@option.Value</label>
             </div>
         }
-        <button type="submit" class="styled-button">@Localizer["Submit"]</button>
+        <button id="SubmitQuestionButton" type="submit" class="styled-button">@Localizer["Submit"]</button>
     </form>
 </div>
 

@@ -8,10 +8,11 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 <link rel="stylesheet" href="~/dist/questions.css">
-<h2>@Model.Item1.Content</h2>
+<h2 id="currentQuestionContent">@Model.Item1.Content</h2>
 <form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
 
     <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
+    <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
     <input type="hidden" id="answerText" name="answerText"/>
     <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
@@ -28,12 +29,12 @@
         <li data-option-id="@option.Id">@option.Text</li>
         }
     </ul>
-    <div id="slidersContainer"></div>
+    <div  id="slidersContainer"></div>
 
 
 
 
-    <button type="submit">@Localizer["Submit"]</button>
+    <button id="SubmitQuestionButton" class="styled-button" type="submit">@Localizer["Submit"]</button>
 
 </form>
 <div id="interactionContainer">

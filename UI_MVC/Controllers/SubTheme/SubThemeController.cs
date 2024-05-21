@@ -83,6 +83,6 @@ public class SubThemeController : Controller
         var createdSubtheme = _mgr.AddSubTheme(subThemeViewModel.Description, subThemeViewModel.Title, flow);
         _uow.Commit();
 
-        return RedirectToAction(nameof(ChooseFlowAndStartSessionAndDisplaySubThemes), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
+        return RedirectToAction(nameof(SubThemesOfFlow), "SubTheme", new { flowId = createdSubtheme.Flow.Id });
     }
 }

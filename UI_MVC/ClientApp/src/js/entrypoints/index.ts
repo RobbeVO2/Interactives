@@ -1,2 +1,4 @@
-﻿console.log('The \'index\' bundle has been loaded!');
+﻿import "../../css/IndexPage.scss";
+
+
 

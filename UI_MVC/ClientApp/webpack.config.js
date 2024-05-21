@@ -27,6 +27,10 @@ module.exports = {
         answerform: './src/js/entrypoints/answerform.ts',
         translate: './src/js/entrypoints/Translation/translate.ts',
         contact: './src/js/entrypoints/contact.ts',
+        login: './src/js/entrypoints/login.ts',
+        register: './src/js/entrypoints/register.ts',
+        addNote: './src/js/entrypoints/Note/addNote.js',
+        dashboard: './src/js/entrypoints/dashboard.ts',
     },
     output: {
         filename: '[name].entry.js', 

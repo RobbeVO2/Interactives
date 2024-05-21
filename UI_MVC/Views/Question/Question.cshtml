@@ -36,7 +36,7 @@
     }
 }
 <form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" asp-route-user="@ViewBag.User" method="post">
-    <button class="button" type="submit">@Localizer["Skip"]</button>
+    <button id="SkipQuestionButton" class="button" type="submit">@Localizer["Skip"]</button>
 </form>
 
 @if (Model.Subtheme.Flow.FlowType == FlowType.Circular)

@@ -350,4 +350,10 @@
     <data name="Resume" xml:space="preserve">
         <value>Resume</value>
     </data>
+    <data name="PauseFlow" xml:space="preserve">
+        <value>Pause Flow</value>
+    </data>
+    <data name="SkipQuestion" xml:space="preserve">
+        <value>Skip Question</value>
+    </data>
 </root>

@@ -1,0 +1,45 @@
+﻿.info-section .container,
+.how-it-works-section .container {
+  padding: 20px;
+}
+
+.info-section .row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.info-section .col-md-4 {
+  text-align: center;
+  flex: 1;
+  margin: 0 20px;
+}
+
+.svg-icon {
+  width: 350px; 
+  height: 350px;
+  margin-bottom: 20px;
+}
+
+h2 {
+  font-size: 1.5em;
+  margin: 10px 0;
+}
+
+p {
+  font-size: 1em;
+  color: #555;
+}
+
+
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
