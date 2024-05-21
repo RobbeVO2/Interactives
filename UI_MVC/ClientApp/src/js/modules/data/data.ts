@@ -156,12 +156,10 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
 let loadedQuestions = new Set<string>();
 async function loadAndDisplayDashboardData(): Promise<void> {
     try {
-        console.log('Loading dashboard data...');
         const response = await fetch(`/api/Data/dashboard`);
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        console.log(response);
         const dashboardData = await response.json();
 
         const totalAnswersElement = document.getElementById('total-answers');
@@ -186,15 +184,12 @@ async function loadAndDisplayDashboardData(): Promise<void> {
 
 async function loadAndDisplaySubthemeUsage(): Promise<void> {
     try {
-        console.log('Loading subtheme usage data...');
         const response = await fetch(`/api/Data/subthemes`);
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        console.log("subthemes: ", response);
 
         const subthemeUsage: SubthemeUsage[] = await response.json();
-        console.log("subthemeUsage: ", subthemeUsage);
         const labels = subthemeUsage.map((subtheme: SubthemeUsage) => subtheme.subtheme);
         const data = subthemeUsage.map((subtheme: SubthemeUsage) => subtheme.usage);
 
@@ -238,15 +233,12 @@ async function loadAndDisplaySubthemeUsage(): Promise<void> {
 
 async function loadAndDisplayFlowUsage(): Promise<void> {
     try {
-        console.log('Loading flow usage data...');
         const response = await fetch(`/api/Data/flows`);
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        console.log("flows: ", response);
 
         const flowUsage: FlowUsage[] = await response.json();
-        console.log("flowUsage: ", flowUsage);
 
         const groupedFlowUsage = flowUsage.reduce((acc: any, curr: FlowUsage) => {
             if (acc[curr.flow]) {
@@ -319,7 +311,6 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
                 validQuestions.forEach(question => {
                     if (!loadedQuestions.has(question.id)) {
                         loadedQuestions.add(question.id);
-                        console.log('Loading question:', question.id, question.content);
                         loadAndDisplaySummary(question, subthemeContainer);
                     }
                 });
@@ -401,7 +392,6 @@ function convertToCSV(data: any[]): string {
 async function exportDataToCSV() {
     try {
         const response = await fetch(`/api/Data/export`);
-        console.log(response.headers);
         if (!response.ok) {
             if (response.status === 500) {
                 console.error('Server error when fetching data');
@@ -410,9 +400,6 @@ async function exportDataToCSV() {
             }
         } else {
             const answersData: Answer[] = await response.json();
-
-            // Log the answersData
-            console.log('answersData:', answersData);
 
             let data: any[] = [];
 
