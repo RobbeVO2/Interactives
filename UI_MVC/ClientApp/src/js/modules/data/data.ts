@@ -307,7 +307,7 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
                 console.log('No multiplechoice, range, or singlechoice questions found.');
                 return;
             }
-            throw new Error(`Failed to fetch data: ${response.status}`);
+            //throw new Error(`Failed to fetch data: ${response.status}`);
         }
         const subthemes: Subtheme[] = await response.json();
 
@@ -420,6 +420,8 @@ async function exportDataToCSV() {
                 data.push({
                     Id: answer.id,
                     Answer: answer.content,
+                    Question: answer.question.content,
+                    
                 });
             });
             const csvData = convertToCSV(data);

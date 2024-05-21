@@ -108,7 +108,8 @@ public class AnswerRepository : IAnswerRepository
             .Select(a => new Answer
             {
                 Id = a.Id,
-                Content = a.Content
+                Content = a.Content,
+                Question = a.Question
             })
             .ToList();
     }
