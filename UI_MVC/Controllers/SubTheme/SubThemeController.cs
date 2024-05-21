@@ -14,7 +14,6 @@ public class SubThemeController : Controller
     private readonly UnitOfWork _uow;
     private readonly IParticipantManager _umgr;
     private readonly ISessionManager _sessionManager;
-//test123
     
     public SubThemeController(ISubThemeManager manager, IFlowManager flowManager, UnitOfWork uow, IParticipantManager umgr, ISessionManager sessionManager)
     {
@@ -51,14 +50,14 @@ public class SubThemeController : Controller
     [HttpGet]
     public IActionResult EditSubTheme(int id)
     {
-        Subtheme subtheme = _mgr.GetSubTheme(id);
+        Subtheme subtheme = _mgr.GetSubThemeWithFlow(id);
         return View(subtheme);
     }
 
     [HttpGet]
     public IActionResult Details(int id)
     {
-        Subtheme subtheme = _mgr.GetSubThemeWithQuestions(id);
+        Subtheme subtheme = _mgr.GetSubThemeWithFlowAndQuestions(id);
         return View(subtheme);
     }
     

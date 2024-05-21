@@ -107,4 +107,9 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.ReadAnswersForExport();
     }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
+    {
+        return _answerRepository.GetAnswersWithQuestionAndSubtheme();
+    }
 }

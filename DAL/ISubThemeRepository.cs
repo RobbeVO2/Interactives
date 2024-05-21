@@ -8,6 +8,8 @@ public interface ISubThemeRepository
     public  IEnumerable<Subtheme> ReadAllSubThemes();
 
     public Subtheme ReadSubTheme(int id);
+    
+    public Subtheme ReadSubThemeWithFlow(int id);
 
     public Subtheme CreateSubTheme(Subtheme entity);
 
@@ -22,4 +24,5 @@ public interface ISubThemeRepository
     
     void UpdateQuestionOrder(List<int> questionIds);
 
+    Subtheme ReadSubThemeWithFlowAndQuestions(int id);
 }

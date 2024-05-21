@@ -31,9 +31,6 @@
                         <a class="nav-link" asp-controller="Project" asp-action="Index">@Localizer["ChooseProject"]</a>
                         <a class="nav-link" asp-controller="Flow" asp-action="Index">@Localizer["ChooseFlow"]</a>
                     }
-                    <form asp-controller="UserInfo" asp-action="CreateDummyParticipantFromAnywhere">
-                        <button type="submit" class="nav-link">@Localizer["ContactDetails"]</button>
-                    </form>
                     @if (User.IsInRole("beheerder") || User.IsInRole("algemeenBeheerder"))
                     {
                         <a class="nav-link" asp-controller="Data" asp-action="DataAnalysis">@Localizer["DataAnalysis"]</a>

@@ -32,7 +32,7 @@ public class ProjectsController : ControllerBase
             return StatusCode(500, $"An error occured while updating project status: {e.Message}");
         }
 
-        return Ok();
+        return NoContent();
     }
     
     
@@ -51,7 +51,7 @@ public class ProjectsController : ControllerBase
             return NotFound();
         }
         
-        return Ok();
+        return NoContent();
     }
     
     [HttpPut("{projectId}")]
@@ -67,7 +67,7 @@ public class ProjectsController : ControllerBase
             _unitOfWork.StartTransaction();
             _projectManager.UpdateProject(projectId, updateProjectDto.Name, updateProjectDto.Description, updateProjectDto.EndDate);
             _unitOfWork.Commit();
-            return Ok();
+            return NoContent();
         }
         catch (Exception ex)
         {
@@ -75,7 +75,4 @@ public class ProjectsController : ControllerBase
                 "An error occurred while updating the project.");
         }
     }
-    
-
-
 }

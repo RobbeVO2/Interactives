@@ -33,11 +33,6 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     {
         base.OnConfiguring(optionsBuilder);
         
-        // if (!optionsBuilder.IsConfigured)
-        // {
-        //     optionsBuilder.UseNpgsql("Host=104.155.45.229; Database=Interactives; Username=postgres; Password=KdGpSAN1");
-        //     
-        // }
         optionsBuilder.LogTo(logmessage => Debug.WriteLine(logmessage), LogLevel.Information);
     }
 
