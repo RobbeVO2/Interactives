@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
+using StackExchange.Redis;
 using NuGet.Common;
 using UI_MVC;
 
@@ -47,7 +48,12 @@ else
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
         optionsBuilder.UseNpgsql(connectionstring));
 }
+var redisConfigurationOptions = ConfigurationOptions.Parse("10.135.112.107:6379");
 
+builder.Services.AddStackExchangeRedisCache(redisCacheConfig =>
+{
+    redisCacheConfig.ConfigurationOptions = redisConfigurationOptions;
+});
 builder.Services.AddScoped<UnitOfWork>();
 builder.Services.AddScoped<IFlowRepository, FlowRepository>();
 builder.Services.AddScoped<IQuestionRepository, QuestionRepository>();
@@ -98,6 +104,10 @@ builder.Services.ConfigureApplicationCookie(options =>
         }
         return Task.CompletedTask;
     };
+});
+builder.Services.AddSession(options => {
+    options.Cookie.Name = "myapp_session";
+    options.IdleTimeout = TimeSpan.FromMinutes(60 * 24);
 });
 
 var app = builder.Build();
@@ -214,7 +224,7 @@ if (!app.Environment.IsDevelopment())
     // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
-
+app.UseSession();
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
