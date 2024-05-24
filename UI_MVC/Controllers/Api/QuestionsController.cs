@@ -28,4 +28,11 @@ public class QuestionsController : ControllerBase
         _unitOfWork.Commit();
         return NoContent();
     }
+    
+    [HttpGet("key")]
+    public IActionResult GetKey()
+    {
+        var api = "AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA";
+        return Ok(api);
+    }
 }

@@ -18,4 +18,5 @@ public interface IQuestionRepository
 
     int? GetMaxQuestionOrderPlacement();
     IEnumerable<Question> ReadDataQuestions();
+    IEnumerable<Question> ReadQuestionsForData();
 }

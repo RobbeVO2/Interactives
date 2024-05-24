@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using IA.BL;
 using IA.Domain.Question;
+using UI_MVC.Models.Dto;
 using Type = IA.Domain.Question.Type;
 
 namespace UI_MVC.Controllers.Api
@@ -34,34 +35,32 @@ namespace UI_MVC.Controllers.Api
         [HttpGet("questions")]
         public IActionResult GetQuestions()
         {
-            var questions = _context.Questions
-                .Include(q => q.Option)
-                .Include(q => q.Subtheme)
-                .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
-                .Select(q => new 
-                {
-                    q.Id,
-                    q.Content,
-                    q.Type,
-                    Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
-                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
-                })
-                .ToList()
-                .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
-                .Select(g => new 
-                {
-                    Subtheme = g.Key,
-                    Questions = g.ToList()
-                })
-                .ToList();
-    
-            if (!questions.Any())
-            {
-                return NotFound("No questions found.");
-            }
+            
+                var questions = _questionManager.GetQuestionsForData();
 
-            return Ok(questions);
+                var enumerable = questions as Question[] ?? questions.ToArray();
+                if (!enumerable.Any())
+                {
+                    return NotFound("No questions found.");
+                }
+
+                var questionDtos = enumerable.Select(q => new QuestionDto
+                {
+                    Id = q.Id,
+                    Content = q.Content,
+                    Type = q.Type,
+                    Answers = q.Answers.Select(a => new AnswerDto
+                    {
+                        Id = a.Id,
+                        Content = a.Content
+                    }).ToList()
+                });
+
+                return Ok(questionDtos);
+            
+            
         }
+
 
         [HttpGet("{questionId}")]
         public IActionResult GetAnswersSummary(int questionId)

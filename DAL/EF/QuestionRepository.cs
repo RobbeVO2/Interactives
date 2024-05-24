@@ -102,4 +102,14 @@ public class QuestionRepository : IQuestionRepository
             
 
     }
+
+    public IEnumerable<Question> ReadQuestionsForData()
+    {
+        return _context.Questions
+            .Include(q => q.Answers)
+            .Include(q => q.Option)
+            .Include(q => q.Subtheme)
+            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
+            .ToList();
+    }
 }
