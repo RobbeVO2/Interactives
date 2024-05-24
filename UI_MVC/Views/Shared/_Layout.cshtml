@@ -11,7 +11,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"]</title>
     <script src="~/dist/site.entry.js" defer></script>
-    <script src="~/dist/translate.entry.js"></script>
+    <script src="~/dist/translateCookie.entry.js" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css"/>
 </head>
@@ -49,16 +49,17 @@
                         </a>
                         <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
                             <li>
-                                <a class="dropdown-item" href="#" id="nl-NL">Nederlands</a>
+                                <a class="dropdown-item" href="#" data-lang="nl-NL">Nederlands</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#" id="en-US">English</a>
+                                <a class="dropdown-item" href="#" data-lang="en-US">English</a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#" id="fr-FR">Français</a>
+                                <a class="dropdown-item" href="#" data-lang="fr-FR">Français</a>
                             </li>
                         </ul>
                     </div>
+
 
                     <div>
                         @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))

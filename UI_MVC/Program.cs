@@ -13,10 +13,12 @@ using NuGet.Common;
 using UI_MVC;
 using StackExchange.Redis;
 using Microsoft.AspNetCore.Identity.UI.Services;
+using Microsoft.Extensions.Options;
 using UI_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ?? throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ??
+                       throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
 var supportedCultures = new[]
 {
     new CultureInfo("nl"),
@@ -33,23 +35,29 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     options.SupportedCultures = supportedCultures;
     options.FallBackToParentCultures = true;
     options.FallBackToParentUICultures = true;
+    options.RequestCultureProviders = new List<IRequestCultureProvider>
+    {
+        new CookieRequestCultureProvider(),
+        new AcceptLanguageHeaderRequestCultureProvider()
+    };
 });
 
 string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
                           Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
                           Environment.GetEnvironmentVariable("DB_USER") + "; Password=" +
                           Environment.GetEnvironmentVariable("DB_PASS");
-if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") ==  "Development")
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
 {
-    builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+    builder.Services.AddDbContext<IaDbContext>(optionsBuilder =>
         optionsBuilder.UseSqlite("Data Source=LocalDB.sqlite"));
 }
 else
 {
     Console.WriteLine(connectionstring);
-    builder.Services.AddDbContext<IaDbContext>(optionsBuilder => 
+    builder.Services.AddDbContext<IaDbContext>(optionsBuilder =>
         optionsBuilder.UseNpgsql(connectionstring));
 }
+
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 builder.Services.AddScoped<UnitOfWork>();
@@ -96,7 +104,7 @@ else
     {
         options.Configuration.ChannelPrefix = "SignalR";
         options.Configuration.KeepAlive = 10;
-        
+
         // options.Configuration.AbortOnConnectFail = false;
         // options.Configuration.KeepAlive = 10;
     });
@@ -139,6 +147,7 @@ builder.Services.ConfigureApplicationCookie(options =>
         {
             context.Response.StatusCode = 403;
         }
+
         return Task.CompletedTask;
     };
 });
@@ -173,11 +182,12 @@ AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 using (IServiceScope scope = app.Services.CreateScope())
 {
     IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
-    if(Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+    if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
     {
         dbContext.Database.EnsureDeleted();
     }
-    bool isCreated = dbContext.Database.EnsureCreated(); 
+
+    bool isCreated = dbContext.Database.EnsureCreated();
     if (isCreated)
     {
         UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
@@ -206,7 +216,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(beheerder, "Beheerder1!").Wait();
     userManager.AddToRoleAsync(beheerder, beheerderRole).Wait();
-    
+
     var bob = new IdentityUser("bob.thebuilder@kdg.be")
     {
         Id = "bobId",
@@ -215,7 +225,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(bob, "BobTheBuilder1!").Wait();
     userManager.AddToRoleAsync(bob, beheerderRole).Wait();
-    
+
     var begeleider = new IdentityUser("begeleider.phygital@interactives.be")
     {
         Id = "begeleiderId",
@@ -224,7 +234,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(begeleider, "Begeleider1!").Wait();
     userManager.AddToRoleAsync(begeleider, begeleiderRole).Wait();
-    
+
     var bert = new IdentityUser("bert.muppet@kdg.be")
     {
         Id = "bertId",
@@ -233,7 +243,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(bert, "Bert1!").Wait();
     userManager.AddToRoleAsync(bert, begeleiderRole).Wait();
-    
+
     var algBeheerder = new IdentityUser("algemeenBeheerder.phygital@interactives.be")
     {
         Id = "algBeheerderId",
@@ -242,7 +252,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(algBeheerder, "AlgBeheerder1!").Wait();
     userManager.AddToRoleAsync(algBeheerder, algBeheerderRole).Wait();
-    
+
     var user = new IdentityUser("user.phygital@interactives.be")
     {
         Id = "userId",
@@ -251,7 +261,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(user, "User1!").Wait();
     userManager.AddToRoleAsync(user, userRole).Wait();
-    
+
     var berent = new IdentityUser("berent.brokkepap@kdg.be")
     {
         Id = "berentId",
@@ -260,7 +270,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(berent, "Berent1!").Wait();
     userManager.AddToRoleAsync(berent, userRole).Wait();
-    
+
     var robbe = new IdentityUser("Robbe@KVMechelen.be")
     {
         Id = "robbeId",
@@ -269,7 +279,7 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     };
     userManager.CreateAsync(robbe, "Robbe1!").Wait();
     userManager.AddToRoleAsync(robbe, begeleiderRole).Wait();
-    
+
     var jens = new IdentityUser("Jens@kdg.be")
     {
         Id = "jensId",
@@ -307,14 +317,13 @@ app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
 
-var requestLocalizationOptions = new RequestLocalizationOptions
-{
-    DefaultRequestCulture = new RequestCulture("nl"),
-    SupportedCultures = supportedCultures,
-    SupportedUICultures = supportedCultures,
-};
+var requestLocalizationOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>()?.Value;
 
-app.UseRequestLocalization(requestLocalizationOptions);
+if (requestLocalizationOptions != null)
+{
+    app.UseRequestLocalization(requestLocalizationOptions);
+}
+
 app.MapRazorPages();
 
 app.MapHub<AssistanceHub>("/assistanceHub");
