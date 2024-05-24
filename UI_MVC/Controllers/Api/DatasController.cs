@@ -21,7 +21,8 @@ namespace UI_MVC.Controllers.Api
         private readonly ISubThemeManager _subThemeManager;
         private readonly ILogger<DataController> _logger;
 
-        public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager, IFlowManager flowManager, ISubThemeManager subThemeManager, ILogger<DataController> logger)
+        public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager,
+            IFlowManager flowManager, ISubThemeManager subThemeManager, ILogger<DataController> logger)
         {
             _context = context;
             _questionManager = questionManager;
@@ -35,30 +36,35 @@ namespace UI_MVC.Controllers.Api
         [HttpGet("questions")]
         public IActionResult GetQuestions()
         {
-            
-                var questions = _questionManager.GetQuestionsForData();
-
-                var enumerable = questions as Question[] ?? questions.ToArray();
-                if (!enumerable.Any())
+            var questions = _context.Questions
+                .Include(q => q.Option)
+                .Include(q => q.Subtheme)
+                .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
+                            q.Answers.Any())
+                .Select(q => new
                 {
-                    return NotFound("No questions found.");
-                }
-
-                var questionDtos = enumerable.Select(q => new QuestionDto
+                    q.Id,
+                    q.Content,
+                    q.Type,
+                    Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
+                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
+                })
+                .ToList()
+                .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
+                .Select(g => new
                 {
-                    Id = q.Id,
-                    Content = q.Content,
-                    Type = q.Type,
-                    Answers = q.Answers.Select(a => new AnswerDto
-                    {
-                        Id = a.Id,
-                        Content = a.Content
-                    }).ToList()
-                });
+                    Subtheme = g.Key,
+                    Questions = g.ToList()
+                })
+                .ToList();
 
-                return Ok(questionDtos);
-            
-            
+            if (!questions.Any())
+            {
+                return NotFound("No questions found.");
+            }
+
+
+            return Ok(questions);
         }
 
 
@@ -78,7 +84,6 @@ namespace UI_MVC.Controllers.Api
         [HttpGet("dashboard")]
         public IActionResult GetDashboardData()
         {
-            
             var answeredQuestions = _answerManager.GetAnswers().Count();
             var flows = _flowManager.GetFlows().Count();
             var subthemes = _subThemeManager.GetSubthemes().Count();
@@ -116,6 +121,7 @@ namespace UI_MVC.Controllers.Api
 
             return Ok(subthemeUsage);
         }
+
         [HttpGet("export")]
         public IActionResult ExportData()
         {
@@ -124,7 +130,7 @@ namespace UI_MVC.Controllers.Api
             {
                 return NotFound("No data found for export.");
             }
-            
+
             return Ok(answers);
         }
     }
