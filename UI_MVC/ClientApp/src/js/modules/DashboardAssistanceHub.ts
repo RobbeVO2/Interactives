@@ -19,83 +19,25 @@ document.addEventListener("DOMContentLoaded", function () {
     const connection = new signalR.HubConnectionBuilder()
         .withUrl("/assistanceHub?sessionId=" + sessionId)
         .build();
-
-    if (document.body.classList.contains('question-page')) {
-
-        connection.on("ReceiveSubThemeChange", function (url) {
-            window.location.href = url;
-        });
-
-
-        connection.on("ReceiveRedirectProjectIndex", function (url) {
-            window.location.href = url;
-        });
-
-
-        connection.on("ReceiveRedirectToFlowIndex", function (url) {
-            window.location.href = url;
-        });
-        
-        
-        connection.on("ReceivePauseFlow", function () {
-            const pauseButton = document.getElementById('TogglePauseButton');
-            if (pauseButton) {
-                pauseButton.click();  
-            }
-        });
-        
-        connection.on("ReceiveSkipQuestion", function () {
-            const skipButton = document.getElementById('SkipQuestionButton');
-            if (skipButton) {
-                skipButton.click();
-            }
-            
-        });
-        
-        
-        connection.on("ReceiveSubmitQuestion", function () {
-            const submitButton = document.getElementById('SubmitQuestionButton');
-            if (submitButton) {
-                submitButton.click();
-            }
-        });
-    }
     
     
     
-
-    if (document.body.classList.contains('question-page')) {
-        connection.start()
-            .then(function () {
-                
-                connection.invoke("BroadcastCurrentQuestionDetails", sessionId, questionId, questionContent)
-                    .catch(function (error) {
-                        console.error('Error sending question details:', error);
-                    });
-            });
-
-    }
-
-
-    if (document.body.classList.contains('admin-dashboard')) {
 
         connection.on("ReceiveCurrentQuestionDetails", function (questionId, questionContent) {
             const currentQuestionContentElement = document.getElementById('currentQuestionContent');
             const noteQuestionIdInput = document.getElementById('noteQuestionId') as HTMLInputElement;
-            
-            
+
+
             if ( currentQuestionContentElement) {
-                currentQuestionContentElement.textContent = questionContent; 
+                currentQuestionContentElement.textContent = questionContent;
                 noteQuestionIdInput.value = questionId;
             }
         });
 
-    }
 
 
     connection.start()
         .then(function () {
-            if (document.body.classList.contains('admin-dashboard')) {
                 const changeSubthemeBtn = document.getElementById("changeSubThemeBtn");
                 if (changeSubthemeBtn) {
                     changeSubthemeBtn.addEventListener("click", function () {
@@ -134,7 +76,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                     });
                 }
-                
+
                 const skipQuestionButton = document.getElementById('skipQuestionButton');
                 if (skipQuestionButton) {
                     skipQuestionButton.addEventListener('click', function () {
@@ -144,7 +86,7 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                     });
                 }
-                
+
                 const submitQuestionButton = document.getElementById('submitQuestionButton');
                 if (submitQuestionButton){
                     submitQuestionButton.addEventListener('click', function () {
@@ -154,9 +96,9 @@ document.addEventListener("DOMContentLoaded", function () {
                             });
                     });
                 }
-                
-                
-            }
+
+
+            
         })
         .catch(function (err) {
             console.error("Connection error:", err.toString());

@@ -15,7 +15,7 @@
         
         <div class="form-group">
             <label asp-for="Text">@Localizer["OptionsText"]</label>
-            <input asp-for="Text" type="text" class="form-control mb-2" placeholder="Enter an option"/>
+            <input asp-for="Text" type="text" class="form-control mb-2"/>
             <span asp-validation-for="Text" class="text-danger"></span>
         </div>
     
@@ -23,7 +23,7 @@
     <br/>
     <br/>
     <br/>
-    <button type="submit" class="btn btn-outline-success">@Localizer["AddOptions"]</button>
+    <button type="submit" class="btn btn-outline-success">@Localizer["AddOptions"] <i class="bi bi-plus-circle"></i></button>
 </form>
 
 

@@ -77,3 +77,15 @@ footer {
         align-items: center;
     }
 }
+
+.btn-primary {
+    background-color: $paypal-blue;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.btn-primary:hover {
+    background-color: #007bff;
+}
