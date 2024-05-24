@@ -22,7 +22,7 @@
         <value>Titel</value>
     </data>
     <data name="ChooseProject" xml:space="preserve">
-        <value>Kies een Project</value>
+        <value>Kies Project</value>
     </data>
     <data name="Submit" xml:space="preserve">
         <value>Dien in</value>
@@ -37,10 +37,10 @@
         <value>Scan deze QR-code</value>
     </data>
     <data name="ChooseFlow" xml:space="preserve">
-        <value>Kies een Flow</value>
+        <value>Kies Flow</value>
     </data>
     <data name="Home" xml:space="preserve">
-        <value>Home Pagina</value>
+        <value>Home</value>
     </data>
     <data name="ContactDetails" xml:space="preserve">
         <value>Contactgegevens</value>

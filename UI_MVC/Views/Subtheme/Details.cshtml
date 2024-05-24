@@ -43,7 +43,7 @@
                 {
                     <td>
                         <a asp-controller="Question" asp-action="AddOptionsToQuestion" asp-route-questionId="@question.Id">
-                            <button class="btn btn-outline-success">@Localizer["AddOptions"]</button>
+                            <button class="btn btn-outline-success">@Localizer["AddOptions"] <i class="bi bi-plus-circle"></i></button>
                         </a>
                     </td>
                 }
@@ -52,7 +52,7 @@
                     <td> </td>
                 }
                 <td>
-                    <button class="btn btn-outline-danger deleteQuestionButton" data-question-id="@question.Id">@Localizer["Delete"] @Localizer["Question"]</button>
+                    <button class="btn btn-outline-danger deleteQuestionButton" data-question-id="@question.Id">@Localizer["Delete"] @Localizer["Question"] <i class="bi bi-trash"></i></button>
                 </td>
                 <td class="handle">☰</td>
             </tr>
@@ -63,7 +63,7 @@
 
 <a asp-action="AddQuestion" asp-controller="Question" asp-route-subThemeId="@Model.Id">
     <button class="btn btn-outline-success">
-        @Localizer["AddNewQuestion"]
+        @Localizer["AddNewQuestion"] <i class="bi bi-plus-circle"></i>
     </button>
 </a>
 <a asp-action="SubThemesOfFlow" asp-route-flowId="@Model.Flow.Id" class="btn btn-primary">@Localizer["Confirm"]</a>

@@ -4,7 +4,7 @@
 
 @{
     Layout = "_Layout"; 
-    ViewBag.Title = "Home Page";
+    ViewBag.Title = "Home";
 }
 
 <head>
@@ -28,7 +28,7 @@
                 <p>@Localizer["ShareIdeas"]</p>
                 @if (User.Identity?.IsAuthenticated ?? false)
                 {
-                    <a asp-controller="Flow" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"]!</a>
+                    <a asp-controller="Flow" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"] <i class="bi bi-pencil-square"></i></a>
                 }
             </div>
             <div class="col-md-4">

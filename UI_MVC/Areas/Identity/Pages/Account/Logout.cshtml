@@ -8,21 +8,22 @@
     ViewData["Title"] = @Localizer["Logout"];
     Layout = "../../../Views/Shared/_Layout";
 }
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
+    <title>Logout</title>
     <link rel="stylesheet" href="/dist/logout.css">
 </head>
 
-<header>
-    <div class="logout-body">
-        <h1>@ViewData["Title"]</h1>
+<body>
+<div id="container">
+    <div class="logout-section">
         @{
             if (User.Identity?.IsAuthenticated ?? false)
             {
                 <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Page("/", new { area = "" })" method="post">
-                    <button type="submit" class="nav-link btn btn-link text-dark">@Localizer["ClickToLogout"]</button>
+                    <button type="submit" class="btn btn-outline-danger">@Localizer["ClickToLogout"]</button>
                 </form>
             }
             else
@@ -31,4 +32,14 @@
             }
         }
     </div>
-</header>
+    <div class="image-section">
+        <img src="/logout.svg" alt="Logout Image">
+    </div>
+</div>
+</body>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}
+

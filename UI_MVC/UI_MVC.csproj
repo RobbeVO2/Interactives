@@ -184,9 +184,9 @@
 
     <ItemGroup>
 
-      <Folder Include="Controllers\QrCode\" />
+      <Folder Include="ClientApp\src\images\" />
 
-      <Folder Include="wwwroot\dist\" />
+      <Folder Include="Controllers\QrCode\" />
 
     </ItemGroup>
 
@@ -282,7 +282,14 @@
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
       <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
 
     </ItemGroup>
 

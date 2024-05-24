@@ -20,7 +20,8 @@ module.exports = {
         updateFlow: './src/js/entrypoints/Project/Flow/updateFlow.ts',
         artificieel: './src/js/entrypoints/artificieel.ts',
         circulair: './src/js/entrypoints/circulair.ts',
-        assistanceHub: './src/js/entrypoints/assistancehub.ts',
+        questionassistanceHub: './src/js/entrypoints/questionassistancehub.ts',
+        dashboardassistanceHub: './src/js/entrypoints/dashboardassistancehub.ts',
         nextQuestion: './src/js/entrypoints/Answer/nextQuestion.ts',
         logout: './src/css/logout.scss',
         multiplechoide: './src/js/entrypoints/Question/MultipleChoice/multiplechoice.ts',
@@ -31,6 +32,7 @@ module.exports = {
         register: './src/js/entrypoints/register.ts',
         addNote: './src/js/entrypoints/Note/addNote.js',
         dashboard: './src/js/entrypoints/dashboard.ts',
+        
     },
     output: {
         filename: '[name].entry.js', 

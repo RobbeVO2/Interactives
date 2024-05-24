@@ -5,7 +5,7 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    ViewBag.Title = "Project Details";
+    ViewBag.Title = "Flows";
     Layout = "_Layout";
 }
 
@@ -22,11 +22,11 @@
         <tr data-flow-id="@flow.Id">
             <td>@flow.Name</td>
             <td>@flow.FlowType</td>
-            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">@Localizer["Select"]</button></a></td>
+            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">@Localizer["Select"] <i class="bi bi-check2-square"></i></button></a></td>
             @if (User.IsInRole("beheerder"))
             {
-                <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">@Localizer["Edit"]</button></a></td>
-                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">@Localizer["Delete"]</button></td>
+                <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">@Localizer["Edit"] <i class="bi bi-pencil-square"></i></button></a></td>
+                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">@Localizer["Delete"] <i class="bi bi-trash"></i></button></td>
             }
         </tr>
     }
@@ -35,7 +35,7 @@
 {
     <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
         <button class="btn btn-outline-success">
-            @Localizer["AddNewFlow"]
+            @Localizer["AddNewFlow"] <i class="bi bi-plus-circle"></i>
         </button>
     </a>
 }
