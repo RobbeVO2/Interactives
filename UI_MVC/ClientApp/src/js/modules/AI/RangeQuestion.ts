@@ -54,8 +54,9 @@ document.addEventListener('DOMContentLoaded', async () => {
             const color = colors[index % colors.length];
             const [x, y, width, height] = person.bbox;
             const centerOfPerson = x + width / 2;
-            const sectionIndex = Math.floor(centerOfPerson / sectionWidth);
-
+            const maxIndex = optionIds.length - 1;
+            const sectionIndex = maxIndex - Math.floor(centerOfPerson / sectionWidth);
+            
             if (sectionIndex >= 0 && sectionIndex < optionIds.length) {
                 answers[sectionIndex].push(color);
             }
