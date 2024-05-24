@@ -4,12 +4,14 @@ using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
 using IA.Domain.Question;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
 using NuGet.Common;
 using UI_MVC;
+using StackExchange.Redis;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using UI_MVC.Services;
 
@@ -78,9 +80,28 @@ builder.Services
     .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
     .AddDataAnnotationsLocalization();
 
-builder.Services.AddControllersWithViews();
+string REDISCONNECT = Environment.GetEnvironmentVariable("REDISCONNECT");
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+{
+    builder.Services.AddSignalR();
+}
+else
+{
+    // string REDISCONNECT = "localhost:6379";
+    var redis = ConnectionMultiplexer.Connect(REDISCONNECT);
+    builder.Services
+        .AddDataProtection()
+        .PersistKeysToStackExchangeRedis(redis, "DataProtectionKeys");
+    builder.Services.AddSignalR().AddStackExchangeRedis(REDISCONNECT, options =>
+    {
+        options.Configuration.ChannelPrefix = "SignalR";
+        options.Configuration.KeepAlive = 10;
+        
+        // options.Configuration.AbortOnConnectFail = false;
+        // options.Configuration.KeepAlive = 10;
+    });
+}
 
-builder.Services.AddSignalR();
 
 builder.Services.AddDefaultIdentity<IdentityUser>(options => options.SignIn.RequireConfirmedEmail = true)
     .AddRoles<IdentityRole>()
@@ -121,8 +142,30 @@ builder.Services.ConfigureApplicationCookie(options =>
         return Task.CompletedTask;
     };
 });
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development")
+{
+    var redisConfigurationOptions = ConfigurationOptions.Parse(REDISCONNECT);
+
+
+    builder.Services.AddStackExchangeRedisCache(redisCacheConfig =>
+    {
+        redisCacheConfig.ConfigurationOptions = redisConfigurationOptions;
+        redisConfigurationOptions.ChannelPrefix = new RedisChannel("session", RedisChannel.PatternMode.Auto);
+    });
+
+    builder.Services.AddSession(options =>
+    {
+        options.Cookie.Name = "phygital";
+        options.IdleTimeout = TimeSpan.FromMinutes(60 * 24);
+    });
+}
+
 
 var app = builder.Build();
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development")
+{
+    app.UseSession();
+}
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
