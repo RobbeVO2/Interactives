@@ -1,5 +1,7 @@
 ﻿const path = require('path');
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
+const webpack = require('webpack');
+
 
 module.exports = {
     entry: {
@@ -32,7 +34,7 @@ module.exports = {
         register: './src/js/entrypoints/register.ts',
         addNote: './src/js/entrypoints/Note/addNote.js',
         dashboard: './src/js/entrypoints/dashboard.ts',
-        
+        moderation: './src/js/entrypoints/Ai/contentmoderation.ts'
     },
     output: {
         filename: '[name].entry.js', 
@@ -67,6 +69,9 @@ module.exports = {
     plugins: [
         new MiniCssExtractPlugin({
             filename: '[name].css' 
-        })
+        }),
+        new webpack.DefinePlugin({
+            'process.env.AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA': JSON.stringify(process.env.AIzaSyDdH71Qx5FSCSQdblV8KT4jie1urhVduo4)
+        })    
     ]
 };

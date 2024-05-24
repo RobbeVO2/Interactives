@@ -44,6 +44,11 @@ public class QuestionManager : IQuestionManager
         return _questionRepository.ReadDataQuestions();
     }
 
+    public IEnumerable<Question> GetQuestionsForData()
+    {
+        return _questionRepository.ReadQuestionsForData();
+    }
+
     public Question GetQuestion(int id)
     {
         return _questionRepository.ReadQuestion(id);

@@ -22,4 +22,5 @@ public interface IQuestionManager
     void AddRangeQuestion(RangeQuestion rangeQuestion);
     Question GetQuestionWithSubThemeAndFlowAndSession(int id);
     IEnumerable<Question> GetDataQuestions();
+    IEnumerable<Question> GetQuestionsForData();
 }
