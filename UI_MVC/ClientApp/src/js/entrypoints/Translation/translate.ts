@@ -1,1 +1,0 @@
-﻿import '../../modules/Translation/Translate.ts'
