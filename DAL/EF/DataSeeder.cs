@@ -377,6 +377,92 @@ public static class DataSeeder
         var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3 };
         var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4 };
         var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5 };
+        
+        var fq1 = new ForumQuestion
+        {
+            Id = 1, Title = "Is het stemrecht de beste manier om jongeren politiek betrokken te maken?",
+            Content =
+                "Voor jongeren lijkt politiek soms ver van hun bed te staan. Is het toekennen van stemrecht op jongere leeftijd de oplossing om hen meer bij de politiek te betrekken?",
+            CreatedAt = DateTime.Today, Author = "Mathias"
+        };
+
+        var fq2 = new ForumQuestion
+        {
+            Id = 2, Title = "Hoe kunnen we de politieke interesse onder jongeren vergroten?",
+            Content =
+                "Jongeren lijken vaak minder geïnteresseerd in politiek dan oudere generaties. Wat zijn effectieve manieren om jongeren meer te betrekken bij politieke kwesties?",
+            CreatedAt = DateTime.Today,
+            Author = "Jens"
+        };
+
+
+        var fa1 = new ForumAnswer
+        {
+            Id = 1,
+            Content =
+                "Het verlagen van de stemgerechtigde leeftijd naar 16 kan jongeren vroeg betrekken bij politieke besluitvorming, waardoor ze een stem krijgen in zaken die hun toekomst beïnvloeden.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq1,
+            ForumQuestionId = 1, Author = "Robbe", ForumAnswers = new List<ForumAnswer>()
+        };
+        var fa2 = new ForumAnswer
+        {
+            Id = 2,
+            Content =
+                "Naast het verlenen van stemrecht op jongere leeftijd, is het essentieel om verschillende vormen van jongerenparticipatie te stimuleren, zoals jeugdparlementen, jongerenpanels en betrokkenheid bij lokale politiek. Door actief deel te nemen aan politieke processen kunnen jongeren hun stem laten horen en zich meer verbonden voelen met de politiek.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq1,
+            ForumQuestionId = 1, Author = "Erik"
+        };
+        var fa3 = new ForumAnswer
+        {
+            Id = 3,
+            Content =
+                "Om jongeren beter voor te bereiden op hun rol als burgers in een democratische samenleving, is het belangrijk om politiek onderwijs op scholen te versterken. Door middel van vakken als maatschappijleer en actief burgerschap kunnen jongeren niet alleen kennis opdoen over politieke systemen, maar ook leren hoe ze effectief kunnen deelnemen aan politieke processen.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq1,
+            ForumQuestionId = 1, Author = "Afi"
+        };
+        var fa4 = new ForumAnswer
+        {
+            Id = 4,
+            Content =
+                "Politieke jongerenorganisaties vormen een essentiële brug tussen jongeren en de politiek. Door lid te worden van deze organisaties kunnen jongeren niet alleen hun stem laten horen, maar ook actief deelnemen aan politieke discussies, campagnes voeren en beleidsstandpunten ontwikkelen die hen direct aangaan. Deze betrokkenheid kan jongeren inspireren en empoweren om een verschil te maken in de politieke arena.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq2,
+            ForumQuestionId = 2, Author = "Robbe vo"
+        };
+
+        var fa5 = new ForumAnswer
+        {
+            Id = 5,
+            Content =
+                "Het organiseren van jongerendebatten en discussieforums biedt jongeren een platform om hun ideeën en standpunten over politieke kwesties te delen en te bespreken. Door deze open dialoog te faciliteren, kunnen jongeren hun politieke bewustzijn vergroten en zich meer betrokken voelen bij het besluitvormingsproces.\n\n",
+            CreatedAt = DateTime.Today, ForumQuestion = fq1,
+            ForumQuestionId = 1, Author = "Mathilde"
+        };
+        var fa6 = new ForumAnswer
+        {
+            Id = 6,
+            Content =
+                "Naast traditionele politieke onderwerpen kunnen jongeren ook worden betrokken bij maatschappelijke vraagstukken die hen direct raken, zoals klimaatverandering, onderwijskwaliteit en sociaal beleid. Door jongeren aan te moedigen zich in te zetten voor deze kwesties, kunnen ze een gevoel van empowerment ervaren en zich meer verbonden voelen met de politiek.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq1,
+            ForumQuestionId = 1, Author = "Phillipe"
+        };
+        var fa7 = new ForumAnswer
+        {
+            Id = 7,
+            Content =
+                "Politieke jongerenorganisaties bieden jongeren een unieke kans om de basis van politiek engagement te leren. Door middel van trainingen, workshops en evenementen kunnen jongeren vaardigheden ontwikkelen zoals debatteren, lobbyen en campagnevoeren. Deze praktische ervaringen helpen jongeren niet alleen om zichzelf te ontwikkelen als toekomstige leiders, maar ook om meer vertrouwd te raken met het politieke proces.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq2,
+            ForumQuestionId = 2, Author = "Mia"
+        };
+        var fa8 = new ForumAnswer
+        {
+            Id = 8,
+            Content =
+                "Het bevorderen van diversiteit en inclusie binnen politieke jongerenorganisaties is van cruciaal belang voor het creëren van een representatieve en inclusieve democratie. Door een diverse groep jongeren samen te brengen, kunnen deze organisaties verschillende perspectieven en standpunten vertegenwoordigen en een platform bieden voor ondervertegenwoordigde stemmen. Op deze manier kunnen politieke jongerenorganisaties een inclusieve gemeenschap vormen waarin alle jongeren zich vertegenwoordigd en gehoord voelen.",
+            CreatedAt = DateTime.Today, ForumQuestion = fq2,
+            ForumQuestionId = 2, Author = "Cecilia"
+        };
+
+        
 
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
@@ -477,7 +563,9 @@ public static class DataSeeder
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8);
-
+        dbContext.ForumAnswers.AddRange(fa1, fa2, fa3, fa4, fa5, fa6, fa7, fa8);
+        dbContext.ForumQuestions.AddRange(fq1, fq2);
+        
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();
     }

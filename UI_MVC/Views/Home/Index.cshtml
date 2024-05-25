@@ -28,13 +28,19 @@
                 <p>@Localizer["ShareIdeas"]</p>
                 @if (User.Identity?.IsAuthenticated ?? false)
                 {
-                    <a asp-controller="Flow" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"] <i class="bi bi-pencil-square"></i></a>
+                    <a asp-controller="Project" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"] <i class="bi bi-pencil-square"></i></a>
                 }
             </div>
             <div class="col-md-4">
                 <img src="/Contact us-amico.svg" alt="contact-information-image" class="svg-icon">
                 <h2>@Localizer["ContactInformation"]</h2>
                 <p>@Localizer["ContactUs"]</p>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4">
+                <h2>@Localizer["GoToForum"]</h2>
+                <a asp-controller="Forum" asp-action="Index" class="btn btn-primary">@Localizer["GoToForum"]</a>
             </div>
         </div>
     </div>

@@ -9,4 +9,5 @@ public interface IParticipantRepository
     void RemoveUser(Participant user);
     Participant CreateUser(Participant user);
     void RemoveUserAndNullifyReferences(Participant user);
+    Participant ReadParticipantByEmail(string email);
 }
