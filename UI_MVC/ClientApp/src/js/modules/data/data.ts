@@ -64,14 +64,14 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
                 if (response.trim()) {
-                    const optionText = optionMap[response];
+                    const optionText = optionMap[response.trim()];
                     if (optionText) {
                         counts[optionText] = (counts[optionText] || 0) + 1;
                     }
                 }
             });
         });
-
+        
         const hasValidResponses = Object.keys(counts).length > 0;
 
         if (!hasValidResponses) {
@@ -79,7 +79,6 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             return;
         }
         const canvasId = createCanvasElement(questionId, questionText, options);
-
 
         const labels = options.map(option => option.text);
         const data = labels.map(label => counts[label] || 0);
@@ -97,6 +96,7 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
         if (charts[canvasId]) {
             charts[canvasId].destroy();
         }
+        const maxCount = Math.max(...data);
 
         charts[canvasId] = new Chart(ctx, {
             type: 'bar',
@@ -115,7 +115,8 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
                 responsive: true,
                 scales: {
                     x: {
-                        beginAtZero: true
+                        beginAtZero: true,
+                        max: maxCount + 1
                     }
                 },
                 plugins: {
@@ -152,6 +153,8 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
         console.error('Error loading the data:', error);
     }
 }
+
+
 
 let loadedQuestions = new Set<string>();
 async function loadAndDisplayDashboardData(): Promise<void> {
@@ -296,10 +299,8 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         const response = await fetch(`/api/Data/questions`);
         if (!response.ok) {
             if (response.status === 404) {
-                console.log('No multiplechoice, range, or singlechoice questions found.');
                 return;
             }
-            //throw new Error(`Failed to fetch data: ${response.status}`);
         }
         const subthemes: Subtheme[] = await response.json();
 

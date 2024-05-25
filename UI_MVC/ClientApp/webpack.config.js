@@ -15,7 +15,6 @@ module.exports = {
         questionOption: './src/js/entrypoints/Question/optionquestion.ts',
         questionOrder: './src/js/entrypoints/Subtheme/questionOrder.ts',
         openQuestion: './src/js/entrypoints/Question/OpenQuestion/openquestion.ts',
-        rangeQuestion: './src/js/entrypoints/Question/RangeQuestion/rangequestion.ts',
         response: './src/js/entrypoints/Question/Response/response.ts',
         flow: './src/js/entrypoints/Project/Flow/flow.ts',
         updateproject: './src/js/entrypoints/Project/updateproject.ts',

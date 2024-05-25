@@ -21,7 +21,6 @@ document.addEventListener('DOMContentLoaded', async () => {
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
-                    // Set the canvas dimensions to match the video
                     canvas.width = video.videoWidth;
                     canvas.height = video.videoHeight;
                     resolve(video);
@@ -80,7 +79,6 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 (li as HTMLElement).style.background = `linear-gradient(to right, ${gradient})`;
             } else {
-                // Set the background color to transparent if there are no colors
                 (li as HTMLElement).style.background = 'none';
             }
         });
@@ -88,13 +86,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     function updateAnswerInput(answers: string[][]) {
         const selectedOptions = answers.reduce((acc, colors, index) => {
-            colors.forEach(color => {
-                if (color) acc.push(optionIds[index]);
-            });
+            if (colors.length > 0) acc.push(optionIds[index]);
             return acc;
         }, [] as string[]);
 
-        answerInput.value = selectedOptions.join(',');
+        answerInput.value = selectedOptions.join(',') || ''; 
+        console.log(`Selected option IDs: ${answerInput.value}`); 
     }
 
     function updateCanvas(person: cocoSsd.DetectedObject, x: number, y: number, width: number, height: number, color: string, ctx: CanvasRenderingContext2D) {
@@ -155,7 +152,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         input.addEventListener('input', function () {
             sheet.textContent = getTrackStyle(this as HTMLInputElement);
 
-            // Update hidden input value
             const curVal = parseInt(this.value);
             const selectedOption = document.querySelector(`.range-labels li:nth-child(${curVal})`);
             if (selectedOption && answerInput) {
@@ -165,7 +161,6 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
     });
 
-    // Change input value on label click
     const rangeLabels = document.querySelectorAll('.range-labels li');
     rangeLabels.forEach((label, index) => {
         label.addEventListener('click', function () {
