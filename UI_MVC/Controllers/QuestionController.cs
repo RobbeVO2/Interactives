@@ -32,24 +32,22 @@ public class QuestionController : Controller
     }
 
     [HttpGet("{id:int}")]
-    public IActionResult Question(int id, string user)
+    public IActionResult Question(int id)
     {
         Question question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
         if (question == null)
         {
             return NotFound();
         }
-        ViewBag.User = user;
         return View(question);
     }
     
     [HttpGet("ThankYou")]
-    public IActionResult ThankYou(string user, int redirectedFlow)
+    public IActionResult ThankYou(int redirectedFlow)
     {
-        if (user == null)
-        {
-            user = _participantManager.AddDummyUser().Id.ToString();
-        }
+        _unitOfWork.StartTransaction();
+        var user = _participantManager.AddDummyUser().Id.ToString();
+        _unitOfWork.Commit();
         ViewBag.User = user;
         return View(_flowManager.GetFlow(redirectedFlow));
     }

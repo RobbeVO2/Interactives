@@ -8,28 +8,33 @@ public static class DataSeeder
 {
     public static void Seed(IaDbContext dbContext)
     {
+        var c1 = new Company { Name = "interactives"};
+        var c2 = new Company { Name = "Karel de Grote"};
+        var c3 = new Company { Name = "KVMechelen"};
+        var c4 = new Company { Name = "levuur" };
+        
         var pr1 = new Project
         {
             Name = "TestProject", StartDate = new DateOnly(2024, 3, 22), EndDate = new DateOnly(2024, 6, 26),
-            Description = "Testproject for devs", OwnerCompany = "interactives"
+            Description = "Testproject for devs", OwnerCompany = c1
         };
         var pr2 = new Project
         {
             Name = "Verkiezingen", StartDate = new DateOnly(2024, 6, 26),
             Description =
                 "Project bedoeld voor verzamelen informatie omtrend verkiezingsvoorkeuren jongeren op vlak van gemeentebestuur",
-            OwnerCompany = "interactives"
+            OwnerCompany = c1
         };
         var pr3 = new Project
         {
             Name = "Kantine hervorming", StartDate = new DateOnly(2024, 5, 3), EndDate = new DateOnly(2024, 7, 1),
             Description = "het menu word herwerkt en we willen  weten wat jullie interesse trekt",
-            OwnerCompany = "KVMechelen"
+            OwnerCompany = c3
         };
         var pr4 = new Project
         {
             Name = "Campus Meir", StartDate = new DateOnly(2024, 12, 25), EndDate = new DateOnly(2026, 9, 20),
-            Description = "prioriteiten voor het aangenaam maken voor de studenten", OwnerCompany = "Karel De Grote"
+            Description = "prioriteiten voor het aangenaam maken voor de studenten", OwnerCompany = c2
         };
         var pr5 = new Project
         {
@@ -38,7 +43,7 @@ public static class DataSeeder
             Description =
                 "we willen het transport tussen de campussen vergemakkelijken voor de studenten. Dit project is met het doel te weten te" +
                 " komen welke connecties voorrang krijgen en welke transportmogelijkheden de voorkeur horen te krijgen.",
-            OwnerCompany = "Karel De Grote"
+            OwnerCompany = c2
         };
 
 
@@ -317,7 +322,6 @@ public static class DataSeeder
         q1.QuestionOrderPlacement = 2;
         q2.QuestionOrderPlacement = 3;
         q3.QuestionOrderPlacement = 1;
-        
         q4.QuestionOrderPlacement = 4;
         q5.QuestionOrderPlacement = 5;
         q6.QuestionOrderPlacement = 6;
@@ -356,8 +360,7 @@ public static class DataSeeder
         var fl5 = new Flow { Name = "connecties en transport mogelijkheden", FlowType = FlowType.Linear };
         dbContext.Flows.AddRange(fl1, fl2, fl3, fl4, fl5);
         dbContext.SaveChanges();
-
-
+        
         var Ui1 = new UserInfo
             { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" };
         var Ui2 = new UserInfo
@@ -378,44 +381,36 @@ public static class DataSeeder
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
         var begeleider = dbContext.Users.Find("begeleiderId");
-        var user = dbContext.Users.Find("userId");
         var bob = dbContext.Users.Find("bobId");
         var bert = dbContext.Users.Find("bertId");
-        var berent = dbContext.Users.Find("berentId");
         var robbe = dbContext.Users.Find("robbeId");
         var jens = dbContext.Users.Find("jensId");
         var echteRobbe = dbContext.Users.Find("echteRobbeId");
 
         var e1 = new Employee
-            { Company = "all", Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName };
+            { Company = c4, Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName };
         var e2 = new Employee
         {
-            Company = "interactives", Email = beheerder?.Email, PhoneNumber = beheerder?.Email,
+            Company = c1, Email = beheerder?.Email, PhoneNumber = beheerder?.Email,
             UserName = beheerder?.UserName
         };
         var e3 = new Employee
         {
-            Company = "interactives", Email = begeleider?.Email, PhoneNumber = begeleider?.Email,
+            Company = c1, Email = begeleider?.Email, PhoneNumber = begeleider?.Email,
             UserName = begeleider?.UserName
         };
         var e4 = new Employee
-            { Company = "interactives", Email = user?.Email, PhoneNumber = user?.Email, UserName = user?.UserName };
+            { Company = c2, Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName };
         var e5 = new Employee
-            { Company = "Karel De Grote", Email = bob?.Email, PhoneNumber = bob?.Email, UserName = bob?.UserName };
+            { Company = c2, Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName };
         var e6 = new Employee
-            { Company = "Karel De Grote", Email = bert?.Email, PhoneNumber = bert?.Email, UserName = bert?.UserName };
+        {
+            Company = c3, Email = robbe?.Email, PhoneNumber = robbe?.PhoneNumber, UserName = robbe?.UserName
+        };
         var e7 = new Employee
-        {
-            Company = "Karel De Grote", Email = berent?.Email, PhoneNumber = berent?.Email, UserName = berent?.UserName
-        };
-        var e8 = new Employee
-        {
-            Company = "KVMechelen", Email = robbe?.Email, PhoneNumber = robbe?.PhoneNumber, UserName = robbe?.UserName
-        };
-        var e9 = new Employee
-            { Company = "KVMechelen", Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
-        var e10 = new Employee { Company = "interactives", Email = echteRobbe?.Email, PhoneNumber = echteRobbe?.PhoneNumber, UserName = echteRobbe?.UserName};
-
+            { Company = c3, Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
+        var e8 = new Employee { Company = c1, Email = echteRobbe?.Email, PhoneNumber = echteRobbe?.PhoneNumber, UserName = echteRobbe?.UserName};
+        
         fl1.Project = pr1;
         fl2.Project = pr2;
         fl3.Project = pr3;
@@ -468,7 +463,8 @@ public static class DataSeeder
         var a1 = new Answer { Content = "vodka", Question = q13, User = null };
         var a2 = new Answer { Content = "NVA want ze zijn leuk idk?", Question = q7, User = null };
         var a3 = new Answer { Content = "jupiler 0.0", Question = q13, User = null };
-
+        
+        dbContext.Companies.AddRange(c1, c2, c3, c4);
         dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
         dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
         dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18,
@@ -480,8 +476,8 @@ public static class DataSeeder
             o112, o113, o114, o115, o116, o117);
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
-        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8, e9, e10);
-        
+        dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8);
+
         dbContext.SaveChanges();
         dbContext.ChangeTracker.Clear();
     }

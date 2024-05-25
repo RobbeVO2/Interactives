@@ -33,7 +33,5 @@ public interface ISubThemeManager
     public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId);
     
     void ChangeQuestionOrder(List<int> questionIds);
-
-
-    IEnumerable<Subtheme> GetSubthemes();
+    void LinkImageToSubTheme(string fileName, int subthemeId);
 }

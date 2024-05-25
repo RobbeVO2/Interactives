@@ -355,4 +355,19 @@
     <data name="SkipQuestion" xml:space="preserve">
         <value>Sla De Vraag Over</value>
     </data>
+    <data name="AddImage" xml:space="preserve">
+        <value>Voeg Afbeelding toe</value>
+    </data>
+    <data name="UploadFile" xml:space="preserve">
+        <value>Kies een bestand</value>
+    </data>
+    <data name="File" xml:space="preserve">
+        <value>Bestand</value>
+    </data>
+    <data name="Upload" xml:space="preserve">
+        <value>Upload</value>
+    </data>
+    <data name="ImageNotLoad" xml:space="preserve">
+        <value>de afbeelding zal hier worden getoond</value>
+    </data>
 </root>

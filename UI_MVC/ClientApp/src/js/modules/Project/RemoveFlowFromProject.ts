@@ -1,8 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
-    const table = document.querySelector('.table'); 
+    const container = document.querySelector('.row');
 
-    if (table) {
-        table.addEventListener('click', function (event) {
+    if (container) {
+        container.addEventListener('click', function (event) {
             const target = event.target as HTMLElement;
             if (target && target.classList.contains('deleteFlowButton')) {
                 const button = target as HTMLButtonElement;
@@ -15,7 +15,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     } else {
-        console.error("Table element not found");
+        console.error("Container element not found");
     }
 });
 
@@ -30,11 +30,11 @@ async function removeFlowFromProject(flowId: string, button: HTMLElement): Promi
         });
 
         if (response.ok) {
-            const row = button.closest('tr');
-            if (row) {
-                row.remove();
+            const card = button.closest('.col-md-4');
+            if (card) {
+                card.remove();
             } else {
-                console.error('Row element not found');
+                console.error('Card element not found');
             }
         } else {
             console.error("Failed to delete the flow from the project");

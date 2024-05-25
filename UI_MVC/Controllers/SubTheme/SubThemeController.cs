@@ -30,11 +30,6 @@ public class SubThemeController : Controller
         var flow = _fmgr.GetFlowWithSubThemesAndQuestions(flowId);
         _uow.StartTransaction();
         _sessionManager.AddSession(flowId);
-        if (flow.FlowType == FlowType.Linear)
-        {
-            var user = _umgr.AddDummyUser(flow.Id);
-            ViewBag.User = user.Id.ToString();
-        }
         _uow.Commit();
         return View(flow);
     }

@@ -1,5 +1,6 @@
 ﻿@using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
+@using IA.Domain
 @model IA.Domain.Project
 
 @inject IStringLocalizer<TranslationController> Localizer
@@ -11,36 +12,52 @@
 
 <h2>@Localizer["FlowsOf"] @Model.Name</h2>
 <p>@Model.Description</p>
-<table class="table">
-    <tr>
-        <th>@Localizer["Name"]</th>
-        <th>@Localizer["FlowType"]</th>
-        <th></th>
-    </tr>
-    @foreach (var flow in @Model.Flows)
+
+<div class="row">
+    @foreach (var flow in Model.Flows)
     {
-        <tr data-flow-id="@flow.Id">
-            <td>@flow.Name</td>
-            <td>@flow.FlowType</td>
-            <td><a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id"><button class="btn btn-outline-primary">@Localizer["Select"] <i class="bi bi-check2-square"></i></button></a></td>
-            @if (User.IsInRole("beheerder"))
-            {
-                <td><a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id"><button class="btn btn-outline-warning">@Localizer["Edit"] <i class="bi bi-pencil-square"></i></button></a></td>
-                <td><button class="btn btn-outline-danger deleteFlowButton" data-flow-id="@flow.Id">@Localizer["Delete"] <i class="bi bi-trash"></i></button></td>
-            }
-        </tr>
+        <div class="project-container col-md-4">
+            <div class="card mb-4 shadow-sm" data-flow-id="@flow.Id">
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title text-center">@flow.Name</h5>
+                    @if (flow.ImageName != null)
+                    {
+                        <input type="hidden" class="flowImageFileName" value="@flow.ImageName"/>
+                        <img src="" alt="The image will display here" class="flowImage"/>
+                    }
+                    <p class="card-text">@flow.FlowType</p>
+                    <div class="d-flex justify-content-center">
+                        <a asp-action="ChooseFlowAndStartSessionAndDisplaySubThemes" asp-controller="SubTheme" asp-route-flowId="@flow.Id" class="btn btn-outline-primary mx-1">
+                            @Localizer["Select"]
+                        </a>
+                        @if (User.IsInRole("beheerder"))
+                        {
+                            <a asp-action="UpdateFlow" asp-controller="Flow" asp-route-flowId="@flow.Id" class="btn btn-outline-warning mx-1">
+                                @Localizer["Edit"]
+                            </a>
+                            <a asp-action="Index" asp-controller="Bucket" asp-route-linkObjectId="@flow.Id" asp-route-imagePurpose="@ImagePurpose.LinkToFlow" class="btn btn-outline-warning mx-1">
+                                @Localizer["AddImage"]
+                            </a>
+                            <button class="btn btn-outline-danger mx-1 deleteFlowButton" data-flow-id="@flow.Id">
+                                @Localizer["Delete"]
+                            </button>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
     }
-</table>
+</div>
+
 @if (User.IsInRole("beheerder"))
 {
-    <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id">
-        <button class="btn btn-outline-success">
-            @Localizer["AddNewFlow"] <i class="bi bi-plus-circle"></i>
-        </button>
+    <a asp-action="AddFlow" asp-controller="Project" asp-route-projectId="@Model.Id" class="btn btn-outline-success mt-3">
+        @Localizer["AddNewFlow"]
     </a>
 }
 
 @section Scripts
 {
     <script src="/dist/flow.entry.js" defer></script>
+    <script src="/dist/loadFlowImage.entry.js"></script>
 }

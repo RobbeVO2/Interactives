@@ -1,15 +1,10 @@
 ﻿document.addEventListener("DOMContentLoaded", function(event) {
     let questionId: string = "";
-    let userId : string = "";
     let flowId : string = "";
 
     let questionElement = document.getElementById("question-Id") as HTMLInputElement | null;
     if (questionElement) {
         questionId = questionElement.value
-    }
-    let userElement = document.getElementById("userId") as HTMLInputElement | null;
-    if (userElement) {
-        userId = userElement.value
     }
 
     let flowElement = document.getElementById("flow-Id") as HTMLInputElement | null
@@ -20,25 +15,25 @@
     const btnElement = document.getElementById("contactButton")
     if (btnElement) {
         btnElement.addEventListener("click", function() {
-            test(userId, flowId)
+            test(flowId)
         })
     }
 
     const img = document.getElementById("qrContactImg") as HTMLImageElement | null;
-    GenerateCode(img, userId, flowId);
+    GenerateCode(img, flowId);
 })
 
-function test(userId : string, redirectedFlow : string) {
+function test(redirectedFlow : string) {
     var baseUrl = "/Question/ThankYou";
-    var queryParams = "?user=" + encodeURIComponent(userId) + "&redirectedFlow=" + encodeURIComponent(redirectedFlow);
+    var queryParams = "?redirectedFlow=" + encodeURIComponent(redirectedFlow);
     window.location.href = baseUrl + queryParams;
 }
 
-function GenerateCode(img : HTMLImageElement | null, userId : string, redirectedFlow : string) {
+function GenerateCode(img : HTMLImageElement | null, redirectedFlow : string) {
     let initialLocation = window.location.href;
     const parts = initialLocation.split('/');
     const result = parts.slice(0, 3).join('/');
-    var queryParams = "?user=" + encodeURIComponent(userId) + "&redirectedFlow=" + encodeURIComponent(redirectedFlow);
+    var queryParams = "?redirectedFlow=" + encodeURIComponent(redirectedFlow);
     console.log(result);
     const encodedUrl = encodeURIComponent(result + `/Question/ThankYou` + queryParams);
     if (img) {

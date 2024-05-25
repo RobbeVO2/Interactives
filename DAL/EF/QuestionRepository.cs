@@ -99,8 +99,13 @@ public class QuestionRepository : IQuestionRepository
                 Option = q.Option.Select(o => new Option { Id = o.Id, Text = o.Text }).ToList()
             })
             .ToList();
-            
+    }
 
+    public Question LinkImageToQuestion(string fileName, int questionId)
+    {
+        var question = _context.Questions.Find(questionId);
+        if (question != null) question.ImageName = fileName;
+        return question;
     }
 
     public IEnumerable<Question> ReadQuestionsForData()

@@ -42,8 +42,9 @@ public class ProjectRepository : IProjectRepository
         return _context.Projects.Find(id);
     }
 
-    public Project CreateProject(Project entity)
+    public Project CreateProject(Project entity, string companyName)
     {
+        entity.OwnerCompany = _context.Companies.SingleOrDefault(c => c.Name == companyName);
         var dbProject = _context.Projects.Add(entity);
         return dbProject.Entity;
     }
@@ -88,7 +89,12 @@ public class ProjectRepository : IProjectRepository
 
     public  IEnumerable<Project> ReadProjectsOfCompany(string company)
     {
-        return _context.Projects.Where(p => p.OwnerCompany == company);
+        return _context.Projects.Where(p => p.OwnerCompany.Name == company);
     }
 
+    public void LinkImageToProject(string fileName, int projectId)
+    {
+        var project = _context.Projects.Find(projectId);
+        if (project != null) project.ImageName = fileName;
+    }
 }

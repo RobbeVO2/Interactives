@@ -1,4 +1,5 @@
 ﻿using IA.Domain;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -13,13 +14,16 @@ public class EmployeeRepository : IEmployeeRepository
 
     public Employee ReadEmployeeByName(string name)
     {
-        return _ctx.Employees.SingleOrDefault(e => e.UserName == name);
+        return _ctx.Employees
+            .Include(e => e.Company)
+            .SingleOrDefault(e => e.UserName == name);
     }
 
-    public Employee CreateEmployee(Employee emp)
+    public Employee CreateEmployee(Employee emp, string companyName)
     {
+        var company = _ctx.Companies.SingleOrDefault(c => c.Name == companyName);
+        emp.Company = company;
         var dbEmp = _ctx.Employees.Add(emp);
-        _ctx.SaveChanges();
         return dbEmp.Entity;
     }
 }

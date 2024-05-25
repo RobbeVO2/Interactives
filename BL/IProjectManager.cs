@@ -29,4 +29,5 @@ public interface IProjectManager
     void ActivateProject(int id);
     
     void DeactivateProject(int id);
+    void LinkImageToProject(string fileName, int projectId);
 }

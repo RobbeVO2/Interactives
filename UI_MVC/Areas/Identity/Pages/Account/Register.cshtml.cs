@@ -11,6 +11,7 @@ using System.Text.Encodings.Web;
 using System.Threading;
 using System.Threading.Tasks;
 using IA.BL;
+using IA.DAL;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -30,7 +31,9 @@ namespace UI_MVC.Areas.Identity.Pages.Account
         private readonly IUserEmailStore<IdentityUser> _emailStore;
         private readonly ILogger<RegisterModel> _logger;
         private readonly IEmailSender _emailSender;
+        private readonly UnitOfWork _uow;
         private readonly IEmployeeManager _employeeManager;
+        private readonly ICompanyManager _companyManager;
 
         public RegisterModel(
             UserManager<IdentityUser> userManager,
@@ -38,7 +41,7 @@ namespace UI_MVC.Areas.Identity.Pages.Account
             SignInManager<IdentityUser> signInManager,
             ILogger<RegisterModel> logger,
             IEmailSender emailSender,
-            IEmployeeManager employeeManager)
+            IEmployeeManager employeeManager, ICompanyManager companyManager, UnitOfWork uow)
         {
             _userManager = userManager;
             _userStore = userStore;
@@ -47,6 +50,8 @@ namespace UI_MVC.Areas.Identity.Pages.Account
             _logger = logger;
             _emailSender = emailSender;
             _employeeManager = employeeManager;
+            _companyManager = companyManager;
+            _uow = uow;
         }
 
         /// <summary>
@@ -134,13 +139,26 @@ namespace UI_MVC.Areas.Identity.Pages.Account
                         {
                             if (User.IsInRole("beheerder"))
                             {
+                                _uow.StartTransaction();
                                 _employeeManager.AddEmployee(user,
-                                    _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company);
+                                    _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name);
+                                _uow.Commit();
                             }
                         }
                         else
                         {
-                            _employeeManager.AddEmployee(user, Input.Company);
+                            if (User.IsInRole("algemeenBeheerder"))
+                            {
+                                if (_companyManager.GetCompanyByName(Input.Company) == null)
+                                {
+                                    _uow.StartTransaction();
+                                    _companyManager.AddCompany(Input.Company);
+                                    _uow.Commit();
+                                }
+                                _uow.StartTransaction();
+                                _employeeManager.AddEmployee(user, Input.Company);
+                                _uow.Commit();
+                            }
                         }
                     }
                     _logger.LogInformation("User created a new account with password.");

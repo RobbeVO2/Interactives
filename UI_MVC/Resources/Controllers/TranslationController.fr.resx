@@ -364,4 +364,19 @@
     <data name="SkipQuestion" xml:space="preserve">
         <value>Sautez Question</value>
     </data>
+    <data name="AddImage" xml:space="preserve">
+        <value>Ajoutez photo</value>
+    </data>
+    <data name="UploadFile" xml:space="preserve">
+        <value>Choisissez un fichier</value>
+    </data>
+    <data name="File" xml:space="preserve">
+        <value>Fiechier</value>
+    </data>
+    <data name="Upload" xml:space="preserve">
+        <value>Télécharger</value>
+    </data>
+    <data name="ImageNotLoad" xml:space="preserve">
+        <value>l’image sera affichée ici</value>
+    </data>
 </root>

@@ -72,7 +72,13 @@ public class FlowRepository : IFlowRepository
     public  IEnumerable<Flow> ReadFlowsOfCompany(string company)
     {
         return _context.Flows
-            .Where(f => f.Project.OwnerCompany == company);
+            .Where(f => f.Project.OwnerCompany.Name == company);
+    }
+
+    public void LinkImageToFlow(string fileName, int flowId)
+    {
+        var flow = ReadFlow(flowId);
+        flow.ImageName = fileName;
     }
 
     public IEnumerable<Question> ReadAnsweredQuestions()
@@ -80,5 +86,10 @@ public class FlowRepository : IFlowRepository
         return _context.Questions
             .Include(q => q.Answers)
             .Where(q => q.Answers.Any());
+    }
+
+    public Flow ReadFlowWithProject(int id)
+    {
+        return _context.Flows.Include(f => f.Project).SingleOrDefault(f => f.Id == id);
     }
 }

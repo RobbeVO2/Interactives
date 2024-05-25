@@ -14,19 +14,19 @@
                 method: 'POST',
                 body: new URLSearchParams(formData as any),
                 headers: {
-                'Accept': 'application/json',
+                    'Accept': 'application/json',
                     'Content-Type': 'application/x-www-form-urlencoded'
-            }
-        })
-        .then(response => {
-                if (response.ok) {
-                    if (successModal) {
-                        successModal.style.display = 'block';
-                    }
-                } else {
-                    throw new Error('Network response was not ok');
                 }
             })
+                .then(response => {
+                    if (response.ok) {
+                        if (successModal) {
+                            successModal.style.display = 'block';
+                        }
+                    } else {
+                        throw new Error('Network response was not ok');
+                    }
+                })
                 .catch(error => {
                     alert('Er is een fout opgetreden bij het verzenden van uw bericht. Probeer het opnieuw.');
                     console.error('There was a problem with the request:', error);

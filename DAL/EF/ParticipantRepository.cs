@@ -21,13 +21,11 @@ public class ParticipantRepository : IParticipantRepository
     {
         if (user == null) return;
         _context.Participants.Remove(user);
-        _context.SaveChanges();
     }
 
     public Participant CreateUser(Participant user)
     {
         var dbUser = _context.Participants.Add(user);
-        _context.SaveChanges();
         return dbUser.Entity;
     }
 
@@ -42,6 +40,5 @@ public class ParticipantRepository : IParticipantRepository
         }
 
         _context.Participants.Remove(user);
-        _context.SaveChanges();
     }
 }

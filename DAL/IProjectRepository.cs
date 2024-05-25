@@ -10,7 +10,7 @@ public interface IProjectRepository
 
     public Project ReadProject(int id);
 
-    public Project CreateProject(Project entity);
+    public Project CreateProject(Project entity, string companyName);
 
     public void UpdateProject(Project entity);
     public void UpdateProject(int projectId ,Project entity);
@@ -18,4 +18,5 @@ public interface IProjectRepository
 
     public void DeleteProject(int id);
     IEnumerable<Project> ReadProjectsOfCompany(string company);
+    void LinkImageToProject(string fileName, int projectId);
 }

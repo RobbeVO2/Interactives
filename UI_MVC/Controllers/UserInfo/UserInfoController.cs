@@ -31,13 +31,13 @@ public class UserInfoController : Controller
         IEnumerable<IA.Domain.Flow> flows;
         if (User.Identity?.IsAuthenticated ?? false)
         {
-            flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name).Company);
+            flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name);
         }
         else
         {
             flows = _flowManager.GetAllFlows();
         }
-        if (!User.IsInRole("algemeenBeheerder"))
+        if (User.IsInRole("algemeenBeheerder"))
         {
             flows = _flowManager.GetAllFlows();
         }
@@ -65,7 +65,7 @@ public class UserInfoController : Controller
             Console.WriteLine(e);
             return View(userInfo);
         }
-        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Participant.FlowId, user = user});
+        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Participant.FlowId});
     }
     
     [HttpPost]

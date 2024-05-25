@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
+using IA.DAL;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
@@ -12,9 +13,11 @@ namespace UI_MVC.Controllers.Api;
 public class NotesController : Controller
 {
     private readonly INoteManager _noteManager;
-    public NotesController(INoteManager nmgr)
+    private readonly UnitOfWork _uow;
+    public NotesController(INoteManager nmgr, UnitOfWork uow)
     {
         _noteManager = nmgr;
+        _uow = uow;
     }
     
     [HttpPost("{questionId:int}")]
@@ -24,10 +27,14 @@ public class NotesController : Controller
         {
             if (DateTime.TryParse(note.CreatedOn, out var creationDate))
             {
+                _uow.StartTransaction();
                 _noteManager.AddNote(note.Text, creationDate, note.QuestionId, note.SessionId);
-                return Json(new { success = true, message = "Note successfully added" });            
+                _uow.Commit();
             }
-            return BadRequest(new { success = false, message = "Failed to add note" });
+            _uow.StartTransaction();
+            _noteManager.AddNote(note.Text, DateTime.Now, note.QuestionId, note.SessionId);
+            _uow.Commit();
+            return Json(new { success = true, message = "Note successfully added" });
         }
         catch (Exception e)
         {

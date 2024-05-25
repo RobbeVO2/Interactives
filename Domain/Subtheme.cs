@@ -10,6 +10,7 @@ public class Subtheme
     [Required]
     [StringLength(255)]
     public string Title { get; set; }
+    public string ImageName { get; set; }
     public IEnumerable<Question.Question> Questions { get; set; }
     public Flow Flow { get; set; }
     

@@ -98,8 +98,8 @@ public class SubThemeManager : ISubThemeManager
         _subThemeRepository.UpdateQuestionOrder(questionIds);
     }
 
-    public IEnumerable<Subtheme> GetSubthemes()
+    public void LinkImageToSubTheme(string fileName, int subthemeId)
     {
-        return _subThemeRepository.ReadAllSubThemes();
+        _subThemeRepository.LinkImageToSubTheme(fileName, subthemeId);
     }
 }
