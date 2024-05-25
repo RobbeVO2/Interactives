@@ -22,7 +22,7 @@
         <value>Titel</value>
     </data>
     <data name="ChooseProject" xml:space="preserve">
-        <value>Kies Project</value>
+        <value>Kies een Project</value>
     </data>
     <data name="Submit" xml:space="preserve">
         <value>Dien in</value>
@@ -37,10 +37,10 @@
         <value>Scan deze QR-code</value>
     </data>
     <data name="ChooseFlow" xml:space="preserve">
-        <value>Kies Flow</value>
+        <value>Kies een Flow</value>
     </data>
     <data name="Home" xml:space="preserve">
-        <value>Home</value>
+        <value>Home Pagina</value>
     </data>
     <data name="ContactDetails" xml:space="preserve">
         <value>Contactgegevens</value>
@@ -253,7 +253,7 @@
         <value>Voeg een nieuw subthema toe</value>
     </data>
     <data name="SessionDashboard" xml:space="preserve">
-        <value>Sessie dashboard</value>
+        <value>Sessiedashboard</value>
     </data>
     <data name="Login" xml:space="preserve">
         <value>Inloggen</value>
@@ -349,11 +349,56 @@
     <data name="Resume" xml:space="preserve">
         <value>Hervat</value>
     </data>
-    <data name="PauseFlow" xml:space="preserve">
-        <value>Pauzeer De Flow</value>
+    <data name="WriteYourName" xml:space="preserve">
+        <value>Schrijf je antwoord...</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Schrijf je naam...</value>
     </data>
     <data name="SkipQuestion" xml:space="preserve">
-        <value>Sla De Vraag Over</value>
+        <value>Sla vraag over</value>
+    </data>
+    <data name="ShowAnswers" xml:space="preserve">
+        <value>Toon antwoorden</value>
+    </data>
+    <data name="React" xml:space="preserve">
+        <value>Reageren</value>
+    </data>
+    <data name="PostQuestion" xml:space="preserve">
+        <value>Plaats vraag</value>
+    </data>
+    <data name="PostedBy" xml:space="preserve">
+        <value>Geplaatst door</value>
+    </data>
+    <data name="PostAnswer" xml:space="preserve">
+        <value>Plaats antwoord</value>
+    </data>
+    <data name="PauseFlow" xml:space="preserve">
+        <value>Pauzeer flow</value>
+    </data>
+    <data name="HideAnswers" xml:space="preserve">
+        <value>Verberg antwoorden</value>
+    </data>
+    <data name="GoToForum" xml:space="preserve">
+        <value>Ga naar het forum</value>
+    </data>
+    <data name="FormulateYourQuestion" xml:space="preserve">
+        <value>Formuleer je vraag...</value>
+    </data>
+    <data name="Content" xml:space="preserve">
+        <value>Inhoud</value>
+    </data>
+    <data name="Author" xml:space="preserve">
+        <value>Auteur</value>
+    </data>
+    <data name="AskQuestion" xml:space="preserve">
+        <value>Stel een vraag</value>
+    </data>
+    <data name="Answers" xml:space="preserve">
+        <value>Antwoorden</value>
+    </data>
+    <data name="Anonymous" xml:space="preserve">
+        <value>Anoniem</value>
     </data>
     <data name="AddImage" xml:space="preserve">
         <value>Voeg Afbeelding toe</value>
@@ -369,5 +414,8 @@
     </data>
     <data name="ImageNotLoad" xml:space="preserve">
         <value>de afbeelding zal hier worden getoond</value>
+    </data>
+    <data name="Forum" xml:space="preserve">
+        <value>Forum</value>
     </data>
 </root>

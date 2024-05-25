@@ -23,6 +23,8 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Participant> Participants { get; set; }
     public DbSet<Company> Companies { get; set; }
     public DbSet<Employee> Employees { get; set; }
+    public DbSet<ForumQuestion> ForumQuestions { get; set; }
+    public DbSet<ForumAnswer> ForumAnswers { get; set; }
    
 
     public IaDbContext(DbContextOptions<IaDbContext> options)
@@ -84,7 +86,22 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
         {
             pa.HasKey(participant => participant.Id);
         });
+        modelBuilder.Entity<ForumQuestion>(fq =>
+        {
+            fq.HasKey(forumQuestion => forumQuestion.Id);
+            fq.HasMany(forumQuestion => forumQuestion.ForumAnswers)
+                .WithOne(forumAnswer => forumAnswer.ForumQuestion)
+                .HasForeignKey(forumAnswer => forumAnswer.ForumQuestionId)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
         
+        modelBuilder.Entity<ForumAnswer>(fa =>
+        {
+            fa.HasKey(forumAnswer => forumAnswer.Id);
+            fa.HasMany(forumAnswer => forumAnswer.ForumAnswers)
+                .WithOne(forumAnswer => forumAnswer.ParentForumAnswer)
+                .OnDelete(DeleteBehavior.Cascade);
+        });
         
         
         modelBuilder.Entity<Answer>()

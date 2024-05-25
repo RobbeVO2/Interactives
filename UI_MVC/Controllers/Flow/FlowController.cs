@@ -18,12 +18,7 @@ public class FlowController : Controller
         _uow = uow;
     }
 
-    [HttpGet]
-    public IActionResult Index()
-    {
-        var flows = _mgr.GetAllFlows();
-        return View(flows);
-    }
+
 
     [HttpGet]
     public IActionResult UpdateFlow(int flowId)

@@ -9,6 +9,16 @@
         <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
         <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
         <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
+        <UserSecretsId>aspnet-WebPWrecover-8b4e7522-5422-4bca-8609-782debf69cde</UserSecretsId>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
         <IsPackable>false</IsPackable>
         <MpaRoot>ClientApp\</MpaRoot>
@@ -18,19 +28,19 @@
 
     <ItemGroup>
 
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12"/>
 
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0"/>
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.SignalR" Version="1.1.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12"/>
         <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="6.0.3"/>
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.18" />
-        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="QRCoder" Version="1.4.3" />
-        <PackageReference Include="SendGrid" Version="9.29.3" />
-        <PackageReference Include="ZXing.Net" Version="0.16.9" />
-        
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.18"/>
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12"/>
+        <PackageReference Include="QRCoder" Version="1.4.3"/>
+        <PackageReference Include="SendGrid" Version="9.29.3"/>
+        <PackageReference Include="ZXing.Net" Version="0.16.9"/>
+
     </ItemGroup>
 
     <ItemGroup>
@@ -38,119 +48,119 @@
         <None Remove="$(MpaRoot)**"/>
         <None Include="$(MpaRoot)**" Exclude="$(MpaRoot)node_modules\**"/>
         <Content Update="ClientApp\src\css\AnswerForm.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\Collapsible.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\Multiplechoice.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\OpenQuestion.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\RangeQuestion.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\ThankYou.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\index.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\css\QuestionDetails.css">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Project\RemoveFlowFromProject.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Question\AddOptionsToQuestionsPage.ts">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Question\AddOptionsToQuestionsPage.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Subtheme\QuestionsOrder.ts">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Subtheme\QuestionsOrder.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Subtheme\Subthemes.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Subtheme\UpdateSubtheme.ts">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Subtheme\UpdateSubtheme.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Question\OpenQuestion\QrCode.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Question\RangeQuestion\RangeQuestion.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Question\Response\Response.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Project\flow\UpdateFlow.ts">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\js\modules\Project\flow\UpdateFlow.js">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
         <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
         </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-        <Content Remove="ClientApp\src\images\**" />
-        <None Remove="ClientApp\src\images\**" />
+        <None Include="wwwroot\Contact us-amico.svg"/>
+        <None Include="wwwroot\Digital presentation-bro.svg"/>
+        <None Include="wwwroot\Launching-amico.svg"/>
+        <Content Remove="ClientApp\src\images\**"/>
+        <None Remove="ClientApp\src\images\**"/>
     </ItemGroup>
 
     <Target Name="NpmInstall" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(MpaRoot)node_modules') ">
         <Exec Command="node --version" ContinueOnError="true">
-            <Output TaskParameter="ExitCode" PropertyName="ErrorCode" />
+            <Output TaskParameter="ExitCode" PropertyName="ErrorCode"/>
         </Exec>
-        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE." />
-        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..." />
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
+        <Error Condition="'$(ErrorCode)' != '0'" Text="Node.js is required to build and run this project. To continue, please install Node.js from https://nodejs.org/, and then restart your command prompt or IDE."/>
+        <Message Importance="high" Text="Restoring dependencies using 'npm'. This may take several minutes..."/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
     </Target>
 
     <Target Name="NpmRunBuild" BeforeTargets="Build" DependsOnTargets="NpmInstall">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
     </Target>
 
     <Target Name="PublishRunWebpack" AfterTargets="ComputeFilesToPublish">
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install" />
-        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build" />
-        
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm install"/>
+        <Exec WorkingDirectory="$(MpaRoot)" Command="npm run build"/>
+
         <ItemGroup>
-            <DistFiles Include="$(WWWRoot)dist\**" />
+            <DistFiles Include="$(WWWRoot)dist\**"/>
             <ResolvedFileToPublish Include="@(DistFiles->'%(FullPath)')" Exclude="@(ResolvedFileToPublish)">
                 <RelativePath>%(DistFiles.Identity)</RelativePath>
                 <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -160,8 +170,8 @@
     </Target>
 
     <Target Name="NpmClean" BeforeTargets="Clean">
-        <RemoveDir Directories="$(WWWRoot)dist" />
-        <RemoveDir Directories="$(MpaRoot)node_modules" />
+        <RemoveDir Directories="$(WWWRoot)dist"/>
+        <RemoveDir Directories="$(MpaRoot)node_modules"/>
     </Target>
 
     <ItemGroup>
@@ -171,268 +181,583 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.12" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.12" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="7.0.12"/>
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12"/>
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="7.0.12"/>
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="7.0.12"/>
         <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.12">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="7.0.12" />
-        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="7.0.11" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <ProjectReference Include="..\BL\BL.csproj" />
-        <ProjectReference Include="..\Domain\Domain.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
-
-      <Folder Include="wwwroot\dist\" />
-      <Folder Include="Controllers\QrCode\" />
-
-    </ItemGroup>
-
-    <ItemGroup>
-      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js.map" />
-
-      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js.map" />
-
-      <_ContentIncludedByDefault Remove="Pages\Answer\Index.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Note\AddNote.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Note\Index.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Question\Flow.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
-      <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
-      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
-        <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-
-      <Folder Include="Controllers\QrCode\" />
-
-      <Folder Include="wwwroot\dist\" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="SendGrid" Version="9.29.3" />
-        <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
-
-
-
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
-      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
-        <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
-
-      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
-
-
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
-
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
-
-      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
-      <Folder Include="wwwroot\dist\" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
-        <PackageReference Include="SendGrid" Version="9.29.3" />
-        <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
-
-
-
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
-      <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
-      <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
-        <Content Update="ClientApp\src\images\Login-rafiki.svg">
-          <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
-          <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
-        </Content>
-        <None Include="wwwroot\Contact us-amico.svg" />
-        <None Include="wwwroot\Digital presentation-bro.svg" />
-        <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
-        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
-        <PackageReference Include="SendGrid" Version="9.29.3" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
-
+        <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="7.0.12"/>
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="7.0.11"/>
     </ItemGroup>
 
     
+    <ItemGroup>
+        <ProjectReference Include="..\BL\BL.csproj"/>
+        <ProjectReference Include="..\Domain\Domain.csproj"/>
+    </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Resources\Controllers\TranslationController.en.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>TranslationController.en.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\Controllers\TranslationController.nl.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>TranslationController.nl.resx</DependentUpon>
-      </Compile>
-      <Compile Update="Resources\Controllers\TranslationController.fr.Designer.cs">
-        <DesignTime>True</DesignTime>
-        <AutoGen>True</AutoGen>
-        <DependentUpon>TranslationController.fr.resx</DependentUpon>
-      </Compile>
+        <ProjectReference Include="..\Domain\Domain.csproj"/>
+
+    </ItemGroup>
+
+    <ItemGroup>
+        <Folder Include="Controllers\QrCode\"/>
+      <Folder Include="Controllers\QrCode\" />
+        <Folder Include="Controllers\QrCode\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\analytics.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bootstrap_js.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\flow.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\openQuestion.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\projectDetails.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionOption.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionOrder.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questions.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questions.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\rangeQuestion.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\response.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\site.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\thankyou.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\updateproject.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\validation.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\artificieel.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\circulair.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\updateFlow.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\assistanceHub.entry.js.map" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\logout.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\logout.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\nextQuestion.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\translate.entry.js.map" />
+
+        <_ContentIncludedByDefault Remove="Pages\Answer\Index.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\Note\AddNote.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\Note\Index.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\Question\Flow.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\Question\Index.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Answer.cshtml" />
+        <_ContentIncludedByDefault Remove="Pages\RangeQuestion\Create.cshtml" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+
+        <Folder Include="Controllers\QrCode\" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+
+
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+        
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+      <Folder Include="Controllers\QrCode\" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+    </ItemGroup>
+
+
+    <ItemGroup>
+        <Compile Update="Resources\Controllers\TranslationController.en.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>TranslationController.en.resx</DependentUpon>
+        </Compile>
+        <Compile Update="Resources\Controllers\TranslationController.nl.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>TranslationController.nl.resx</DependentUpon>
+        </Compile>
+        <Compile Update="Resources\Controllers\TranslationController.fr.Designer.cs">
+            <DesignTime>True</DesignTime>
+            <AutoGen>True</AutoGen>
+            <DependentUpon>TranslationController.fr.resx</DependentUpon>
+        </Compile>
+        <Compile Remove="ClientApp\src\images\**" />
+    </ItemGroup>
+
+
+    <ItemGroup>
+        <EmbeddedResource Remove="ClientApp\src\images\**" />
+
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <Content Remove="ClientApp\src\images\**" />
+        <None Remove="ClientApp\src\images\**" />
+        <Folder Include="Controllers\QrCode\" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+
+
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <Compile Remove="ClientApp\src\images\**" />
+    </ItemGroup>
+
+
+    <ItemGroup>
+        <EmbeddedResource Remove="ClientApp\src\images\**" />
+
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Content Remove="ClientApp\src\images\**" />
+        <None Remove="ClientApp\src\images\**" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\forum.entry.js.map" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+
+        <Folder Include="Controllers\QrCode\" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+
+
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\39795c0b4513de014cf8.woff" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\b7bcc075b395c14ce8c2.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+
+
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboard.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\login.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\multiplechoide.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\index.css.map" />
+        <_ContentIncludedByDefault Remove="Views\Bucket\Index.cshtml" />
+        <Content Update="ClientApp\src\images\Login-rafiki.svg">
+            <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+            <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+        </Content>
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+        <Folder Include="Controllers\QrCode\" />
+        <None Include="wwwroot\Contact us-amico.svg" />
+        <None Include="wwwroot\Digital presentation-bro.svg" />
+        <None Include="wwwroot\Launching-amico.svg" />
+      <Folder Include="Controllers\QrCode\" />
+        <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
+        <PackageReference Include="SendGrid" Version="9.29.3" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
       <Compile Remove="ClientApp\src\images\**" />
     </ItemGroup>
 
@@ -449,8 +774,6 @@
         <None Remove="ClientApp\src\images\**" />
       <Folder Include="Controllers\QrCode\" />
 
-      <Folder Include="wwwroot\dist\" />
-
       <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\addNote.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\answerform.entry.js" />
@@ -479,8 +802,6 @@
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
       <Folder Include="Controllers\QrCode\" />
-
-      <Folder Include="wwwroot\dist\" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />
@@ -526,7 +847,6 @@
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
       <Folder Include="Controllers\QrCode\" />
-      <Folder Include="wwwroot\dist\" />
 
       <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js.map" />
@@ -551,7 +871,6 @@
       <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.entry.js.map" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js" />
       <_ContentIncludedByDefault Remove="wwwroot\dist\questionassistanceHub.entry.js.map" />
-      <Folder Include="wwwroot\dist\" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Microsoft.AspNetCore.DataProtection.StackExchangeRedis" Version="7.0.12" />

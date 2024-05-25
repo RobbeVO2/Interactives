@@ -351,10 +351,58 @@
         <value>Resume</value>
     </data>
     <data name="PauseFlow" xml:space="preserve">
-        <value>Pause Flow</value>
+        <value>Pause flow</value>
     </data>
     <data name="SkipQuestion" xml:space="preserve">
         <value>Skip Question</value>
+    </data>
+    <data name="PostedBy" xml:space="preserve">
+        <value>Posted by</value>
+    </data>
+    <data name="GoToForum" xml:space="preserve">
+        <value>Go to the forum</value>
+    </data>
+    <data name="ShowAnswers" xml:space="preserve">
+        <value>Show answers</value>
+    </data>
+    <data name="Answers" xml:space="preserve">
+        <value>Answers</value>
+    </data>
+    <data name="HideAnswers" xml:space="preserve">
+        <value>Hide answers</value>
+    </data>
+    <data name="AskQuestion" xml:space="preserve">
+        <value>Ask a question</value>
+    </data>
+    <data name="Anonymous" xml:space="preserve">
+        <value>Anonymous</value>
+    </data>
+    <data name="Content" xml:space="preserve">
+        <value>Content</value>
+    </data>
+    <data name="PostQuestion" xml:space="preserve">
+        <value>Post Question</value>
+    </data>
+    <data name="Author" xml:space="preserve">
+        <value>Author</value>
+    </data>
+    <data name="React" xml:space="preserve">
+        <value>React</value>
+    </data>
+    <data name="PostAnswer" xml:space="preserve">
+        <value>Post answer</value>
+    </data>
+    <data name="WriteYourName" xml:space="preserve">
+        <value>Write your name...</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Write your answer...</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Write your answer...</value>
+    </data>
+    <data name="FormulateYourQuestion" xml:space="preserve">
+        <value>Formulate your question...</value>
     </data>
     <data name="AddImage" xml:space="preserve">
         <value>Add image</value>
@@ -370,5 +418,71 @@
     </data>
     <data name="ImageNotLoad" xml:space="preserve">
         <value>The image will be displayed here</value>
+    </data>
+    <data name="PostedBy" xml:space="preserve">
+        <value>Posted by</value>
+    </data>
+    <data name="GoToForum" xml:space="preserve">
+        <value>Go to the forum</value>
+    </data>
+    <data name="ShowAnswers" xml:space="preserve">
+        <value>Show answers</value>
+    </data>
+    <data name="Answers" xml:space="preserve">
+        <value>Answers</value>
+    </data>
+    <data name="HideAnswers" xml:space="preserve">
+        <value>Hide answers</value>
+    </data>
+    <data name="AskQuestion" xml:space="preserve">
+        <value>Ask a question</value>
+    </data>
+    <data name="Anonymous" xml:space="preserve">
+        <value>Anonymous</value>
+    </data>
+    <data name="Content" xml:space="preserve">
+        <value>Content</value>
+    </data>
+    <data name="PostQuestion" xml:space="preserve">
+        <value>Post Question</value>
+    </data>
+    <data name="Author" xml:space="preserve">
+        <value>Author</value>
+    </data>
+    <data name="React" xml:space="preserve">
+        <value>React</value>
+    </data>
+    <data name="PostAnswer" xml:space="preserve">
+        <value>Post answer</value>
+    </data>
+    <data name="WriteYourName" xml:space="preserve">
+        <value>Write your name...</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Write your answer...</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Write your answer...</value>
+    </data>
+    <data name="FormulateYourQuestion" xml:space="preserve">
+        <value>Formulate your question...</value>
+    </data>
+    <data name="AddImage" xml:space="preserve">
+        <value>Add image</value>
+    </data>
+    <data name="UploadFile" xml:space="preserve">
+        <value>Choose a file</value>
+    </data>
+    <data name="File" xml:space="preserve">
+        <value>File</value>
+    </data>
+    <data name="Upload" xml:space="preserve">
+        <value>Upload</value>
+    </data>
+    <data name="ImageNotLoad" xml:space="preserve">
+        <value>The image will be displayed here</value>
+    </data>
+    <data name="Forum" xml:space="preserve">
+        <value>Forum</value>
     </data>
 </root>
