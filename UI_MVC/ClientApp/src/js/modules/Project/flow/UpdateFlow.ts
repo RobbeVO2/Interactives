@@ -8,7 +8,8 @@
             const nameInput = document.querySelector('#nameInput') as HTMLInputElement;
             const typeInput = document.querySelector('#typeInput') as HTMLSelectElement;
             const flowIdElement = document.querySelector('#flowId') as HTMLElement;
-
+            const projectIdElement = document.getElementById("projectId") as HTMLElement;
+            
             if (!flowIdElement) {
                 console.error("Flow ID element not found");
                 return;
@@ -22,7 +23,10 @@
 
             try {
                 await updateFlow(flowId, updateFlowDto);
-                window.location.href = `/Project/ProjectDetails/${flowId}`
+                if (projectIdElement) {
+                    const projectId : number = parseInt(projectIdElement.innerText.trim())
+                    window.location.href = `/Project/ProjectDetails/${projectId}`
+                }
             } catch (error) {
                 console.error("An error occurred while updating the flow:", error);
             }

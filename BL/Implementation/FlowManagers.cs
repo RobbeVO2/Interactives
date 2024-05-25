@@ -65,7 +65,12 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.DeleteFlow(id);
     }
-    
+
+    public Flow GetFlowWithProject(int id)
+    {
+        return _flowRepository.ReadFlowWithProject(id);
+    }
+
     public Flow GetFlowWithSubThemesAndQuestions(int id)
     {
         return _flowRepository.ReadFlowWithSubThemesAndQuestions(id);
@@ -76,8 +81,8 @@ public class FlowManager : IFlowManager
         return _flowRepository.ReadFlowsOfCompany(company);
     }
 
-    public IEnumerable<Flow> GetFlows()
+    public void LinkImageToFlow(string fileName, int flowId)
     {
-        return _flowRepository.ReadAllFlows();
+        _flowRepository.LinkImageToFlow(fileName, flowId);
     }
 }

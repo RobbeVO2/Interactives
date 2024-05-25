@@ -24,7 +24,7 @@ public class ProjectController : Controller
     [HttpGet]
     public IActionResult Index()
     {
-        var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name;
         IEnumerable<IA.Domain.Project> platformProjects;
         if (User.IsInRole("algemeenBeheerder"))
         {

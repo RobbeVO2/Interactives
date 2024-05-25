@@ -15,8 +15,9 @@ public class Flow
     public IEnumerable<Session> Sessions { get; set; }
     public Project Project { get; set; }
     public IEnumerable<Participant> Participants { get; set; }
+    public string ImageName { get; set; }
 
-    
+
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         List<ValidationResult> errors = new List<ValidationResult>();

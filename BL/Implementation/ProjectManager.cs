@@ -28,6 +28,11 @@ public class ProjectManager : IProjectManager
         _projectRepository.UpdateProject(project);
     }
 
+    public void LinkImageToProject(string fileName, int projectId)
+    {
+        _projectRepository.LinkImageToProject(fileName, projectId);
+    }
+
     public Project GetProject(int id)
     {
         return _projectRepository.ReadProject(id);
@@ -66,8 +71,8 @@ public class ProjectManager : IProjectManager
     public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description, string ownerCompany)
     {
         var project = new Project { Name = name, StartDate = startDate, EndDate = endDate, Description = description, 
-            IsActive = false, OwnerCompany = ownerCompany};
-        return _projectRepository.CreateProject(project);
+            IsActive = false};
+        return _projectRepository.CreateProject(project, ownerCompany);
     }
 
     public  IEnumerable<Project> GetProjectsOfCompany(string company)

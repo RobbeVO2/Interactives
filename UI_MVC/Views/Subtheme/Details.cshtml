@@ -1,6 +1,7 @@
 ﻿@using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
 @using Type = IA.Domain.Question.Type
+@using IA.Domain
 @model IA.Domain.Subtheme
 
 @inject IStringLocalizer<TranslationController> Localizer
@@ -50,6 +51,12 @@
                 else
                 {
                     <td> </td>
+                }
+                @if (User.IsInRole("beheerder"))
+                {
+                    <td>
+                        <a asp-action="Index" asp-controller="Bucket" asp-route-linkObjectId="@question.Id" asp-route-imagePurpose="@ImagePurpose.LinkToQuestion" class="btn btn-outline-warning">@Localizer["AddImage"]</a>
+                    </td>
                 }
                 <td>
                     <button class="btn btn-outline-danger deleteQuestionButton" data-question-id="@question.Id">@Localizer["Delete"] @Localizer["Question"] <i class="bi bi-trash"></i></button>

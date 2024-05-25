@@ -2,7 +2,16 @@
 @using UI_MVC.Controllers
 @using UI_MVC.Resources
 @using UI_MVC.Resources.Controllers
+@using IA.BL
+@using IA.Domain
 @inject IStringLocalizer<TranslationController> Localizer
+@inject IEmployeeManager EmployeeManager
+
+@{
+    var currentEmployee = EmployeeManager.GetEmployeeByName(User.Identity?.Name);
+    var currentCompany = currentEmployee?.Company;
+    var logoFileName = currentCompany?.LogoFileName;
+}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -11,6 +20,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <title>@ViewData["Title"]</title>
     <script src="~/dist/site.entry.js" defer></script>
+    @if (logoFileName != null)
+    {
+        <script src="~/dist/loadLogo.entry.js"></script>
+    }
     <script src="~/dist/translateCookie.entry.js" defer></script>
     @await RenderSectionAsync("Scripts", required: false)
     <link rel="stylesheet" href="~/dist/site.css"/>
@@ -19,9 +32,43 @@
 <header>
     <nav class="navbar navbar-expand-lg paypal-navbar">
         <div class="container-fluid">
-            <a class="navbar-brand paypal-brand" asp-controller="Home" asp-action="Index">
-                PHYGITAL
-            </a>
+            @if (logoFileName != null)
+            {
+                <input type="hidden" id="companyLogoFileName" value="@logoFileName"/>
+                if (User.IsInRole("beheerder"))
+                {
+                    <a class="navbar-brand paypal-brand" asp-controller="Bucket" asp-action="Index" asp-route-imagePurpose="@ImagePurpose.ChangeLogo">
+                        <img src="" id="logo-image" class="mt-4 company-logo" alt="logo will be displayed here"/>
+                    </a>
+                }
+                else
+                {
+                    <a class="navbar-brand paypal-brand" asp-controller="Home" asp-action="Index">
+                        <img src="" id="logo-image" class="mt-4 company-logo" alt="logo will be displayed here"/>
+                    </a>
+                }
+            }
+            else if (currentEmployee != null)
+            {
+                if (User.IsInRole("beheerder"))
+                {
+                    <a class="navbar-brand paypal-brand" asp-controller="Bucket" asp-action="Index" asp-route-imagePurpose="@ImagePurpose.ChangeLogo">
+                        INTERACTIVES
+                    </a>
+                }
+                else
+                {
+                    <a class="navbar-brand paypal-brand" asp-controller="Home" asp-action="Index">
+                        INTERACTIVES
+                    </a>
+                }
+            }
+            else
+            {
+                <a class="navbar-brand paypal-brand" asp-controller="Home" asp-action="Index">
+                    INTERACTIVES
+                </a>
+            }
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
@@ -59,8 +106,7 @@
                             </li>
                         </ul>
                     </div>
-
-
+                    
                     <div>
                         @if (User.IsInRole("algemeenBeheerder") || User.IsInRole("beheerder"))
                         {

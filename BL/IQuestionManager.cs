@@ -22,5 +22,6 @@ public interface IQuestionManager
     void AddRangeQuestion(RangeQuestion rangeQuestion);
     Question GetQuestionWithSubThemeAndFlowAndSession(int id);
     IEnumerable<Question> GetDataQuestions();
+    Question LinkImageToQuestion(string fileName, int questionId);
     IEnumerable<Question> GetQuestionsForData();
 }

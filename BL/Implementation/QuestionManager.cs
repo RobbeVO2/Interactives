@@ -44,6 +44,11 @@ public class QuestionManager : IQuestionManager
         return _questionRepository.ReadDataQuestions();
     }
 
+    public Question LinkImageToQuestion(string fileName, int questionId)
+    {
+        return _questionRepository.LinkImageToQuestion(fileName, questionId);
+    }
+    
     public IEnumerable<Question> GetQuestionsForData()
     {
         return _questionRepository.ReadQuestionsForData();

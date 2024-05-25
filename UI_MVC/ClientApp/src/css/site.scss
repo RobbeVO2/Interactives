@@ -15,77 +15,106 @@ $button-radius: 5px;
 
 /* Base layout and typography */
 body {
-    font-family: $paypal-font;
-    margin: 0;
-    background: $background-color;
-    color: $text-color;
-    display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+  font-family: $paypal-font;
+  margin: 0;
+  background: $background-color;
+  color: $text-color;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 
-    h2 {
-        margin-top: 70px;
-    }
+  h2 {
+    margin-top: 70px;
+  }
 }
 
 .main-container {
-    flex: 1;
+  flex: 1;
 }
 
 footer {
-    margin-top: auto;
+  margin-top: auto;
 }
 
 /* Navbar styles */
 .paypal-navbar {
-    background-color: $paypal-blue;
-    padding: 0.5rem 1rem;
-    width: 100vw;
-    z-index: 1000;
+  background-color: $paypal-blue;
+  padding: 0.5rem 1rem;
+  width: 100vw;
+  z-index: 1000;
 
-    .paypal-brand {
-        color: #ffffff !important;
-        font-weight: bold;
-        text-transform: uppercase;
-        letter-spacing: 1px;
-        display: flex;
-        align-items: center;
-    }
-    
-    .paypal-nav-link {
-        color: #ffffff !important;
-        font-weight: bold;
-        margin-right: 1rem;
-        transition: color 0.3s;
+  .paypal-brand {
+    color: #ffffff !important;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+  }
 
-        &:hover {
-            color: #00a8ea !important;
-            text-decoration: none;
-        }
-    }
+  .paypal-nav-link {
+    color: #ffffff !important;
+    font-weight: bold;
+    margin-right: 1rem;
+    transition: color 0.3s;
 
-    .nav-item.dropdown:hover .dropdown-menu {
-        display: block;
+    &:hover {
+      color: #00a8ea !important;
+      text-decoration: none;
     }
+  }
 
-    .nav-item.dropdown:hover .nav-link {
-        color: #00a8ea !important;
-    }
+  .nav-item.dropdown:hover .dropdown-menu {
+    display: block;
+  }
 
-    .navbar-nav.ms-auto {
-        display: flex;
-        align-items: center;
-    }
+  .nav-item.dropdown:hover .nav-link {
+    color: #00a8ea !important;
+  }
+
+  .navbar-nav.ms-auto {
+    display: flex;
+    align-items: center;
+  }
 }
 
 .btn-primary {
-    background-color: $paypal-blue;
-    color: white;
-    padding: 10px 20px;
-    text-decoration: none;
-    border-radius: 5px;
+  background-color: $paypal-blue;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 5px;
 }
 
 .btn-primary:hover {
-    background-color: #007bff;
+  background-color: #007bff;
+}
+
+.fixed-height-card {
+  height: 800px; /* Adjust height as needed */
+  display: flex;
+  flex-direction: column;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.mt-auto {
+  margin-top: auto;
+}
+
+.btn-block {
+  display: block;
+  width: 100%;
+}
+
+.company-logo {
+  padding-bottom: 25px;
+}
+
+#uploaded-image {
+  height: 500px;
+  width: 500px;
 }
