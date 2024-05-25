@@ -10,7 +10,6 @@
 <link rel="stylesheet" href="~/dist/questions.css">
 <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
 <form id="QuestionForm" asp-action="AddAnswerToQuestion" asp-route-user="@Model.Item2" asp-controller="Answer" method="post">
-
     <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
     <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
     <input type="hidden" id="answerText" name="answerText"/>
@@ -20,23 +19,20 @@
         <input type="range" min="1" max="@Model.Item1.Option.Count()" value="1" id="rangeInput">
         @foreach (var option in Model.Item1.Option)
         {
-        <input type="hidden" id="option@option.Id" value="@option.Id"/>
+            <input type="hidden" id="option@option.Id" value="@option.Id"/>
         }
     </div>
     <ul class="range-labels">
         @foreach (var option in Model.Item1.Option)
         {
-        <li data-option-id="@option.Id">@option.Text</li>
+            <li data-option-id="@option.Id">@option.Text</li>
         }
     </ul>
-    <div  id="slidersContainer"></div>
-
-
-
+    <div id="slidersContainer"></div>
 
     <button id="SubmitQuestionButton" class="styled-button" type="submit">@Localizer["Submit"]</button>
-
 </form>
+
 <div id="interactionContainer">
     <div id="timerContainer">
         <div id="timer" data-seconds-left-text="@Localizer["SecondsLeft"]">30 @Localizer["SecondsLeft"]</div>

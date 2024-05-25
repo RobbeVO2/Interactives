@@ -196,7 +196,6 @@
     <ItemGroup>
 
       <Folder Include="wwwroot\dist\" />
-      <Folder Include="Controllers\QrCode\" />
 
     </ItemGroup>
 
@@ -292,8 +291,6 @@
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
 
-      <Folder Include="Controllers\QrCode\" />
-
       <Folder Include="wwwroot\dist\" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
@@ -339,7 +336,6 @@
         <None Include="wwwroot\Contact us-amico.svg" />
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
       <Folder Include="wwwroot\dist\" />
 
       <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
@@ -410,7 +406,6 @@
         <None Include="wwwroot\Contact us-amico.svg" />
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
       <Folder Include="wwwroot\dist\" />
 
     </ItemGroup>
@@ -447,7 +442,6 @@
         <PackageReference Include="Microsoft.Extensions.Caching.StackExchangeRedis" Version="7.0.12" />
         <Content Remove="ClientApp\src\images\**" />
         <None Remove="ClientApp\src\images\**" />
-      <Folder Include="Controllers\QrCode\" />
 
       <Folder Include="wwwroot\dist\" />
 
@@ -478,7 +472,6 @@
         <None Include="wwwroot\Contact us-amico.svg" />
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
 
       <Folder Include="wwwroot\dist\" />
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
@@ -525,7 +518,6 @@
         <None Include="wwwroot\Contact us-amico.svg" />
         <None Include="wwwroot\Digital presentation-bro.svg" />
         <None Include="wwwroot\Launching-amico.svg" />
-      <Folder Include="Controllers\QrCode\" />
       <Folder Include="wwwroot\dist\" />
 
       <_ContentIncludedByDefault Remove="wwwroot\dist\contact.entry.js" />
