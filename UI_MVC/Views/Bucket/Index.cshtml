@@ -1,0 +1,48 @@
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model Tuple<IA.Domain.ImagePurpose, int>
+
+@inject IStringLocalizer<TranslationController> Localizer
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question</title>
+    <link rel="stylesheet" type="text/css" href="~/dist/site.css"/>
+</head>
+<body>
+<h2 class="mb-3">@Localizer["UploadFile"]</h2>
+
+<form id="upload-form" enctype="multipart/form-data" method="post">
+    <dl>
+        <dt>
+            <label for="upload-input" class="form-label">@Localizer["File"]</label>
+        </dt>
+        <dd>
+            <input id="upload-input" type="file" name="file" class="form-control" />
+        </dd>
+    </dl>
+
+    <button id="upload-button" class="btn btn-primary" type="button">@Localizer["Upload"]</button>
+</form>
+
+<input type="hidden" id="imagePurpose" value="@Model.Item1.ToString()"/>
+<input type="hidden" id="companyName" value="@ViewBag.Company"/>
+<input type="hidden" id="linkObjectId" value="@Model.Item2"/>
+
+<img id="uploaded-image" class="mt-4" src="" alt="@Localizer["ImageNotLoad"]">
+
+</body>
+</html>
+
+@section Scripts
+{
+    <script src="/dist/uploadImage.entry.js"></script>
+}
+

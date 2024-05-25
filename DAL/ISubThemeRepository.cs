@@ -25,4 +25,5 @@ public interface ISubThemeRepository
     void UpdateQuestionOrder(List<int> questionIds);
 
     Subtheme ReadSubThemeWithFlowAndQuestions(int id);
+    void LinkImageToSubTheme(string fileName, int subthemeId);
 }

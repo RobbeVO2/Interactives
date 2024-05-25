@@ -15,27 +15,35 @@
     <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 </head>
 <body class="question-page">
-@{
-    switch (Model.Type)
+<div>
+    @if (Model.Id > 0 && Model.ImageName != null)
     {
-        case Type.Range:
-            @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
-            break;
-        case Type.MultipleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
-            break;
-        case Type.Open:
-            @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
-            break;
-        case Type.SingleChoice:
-            @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, ViewBag.User))
-            break;
-        default:
-            <p>@Localizer["UnknownQuestionType"]</p>
-            break;
+        <input type="hidden" id="questionId" value="@Model.Id"/>
+        <img id="question-image" class="mt-4" src="" alt="The uploaded image will be shown here">
     }
-}
-<form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" asp-route-user="@ViewBag.User" method="post">
+    @{
+        switch (Model.Type)
+        {
+            case Type.Range:
+                @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, null))
+                break;
+            case Type.MultipleChoice:
+                @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                break;
+            case Type.Open:
+                @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, null))
+                break;
+            case Type.SingleChoice:
+                @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                break;
+            default:
+                <p>@Localizer["UnknownQuestionType"]</p>
+                break;
+        }
+    }
+
+</div>
+<form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" method="post">
     <button id="SkipQuestionButton" class="button" type="submit">@Localizer["Skip"]</button>
 </form>
 
@@ -53,7 +61,6 @@
 }
 
 <input type="hidden" id="question-Id" value="@Model.Id"/>
-<input type="hidden" id="userId" value="@ViewBag.User"/>
 <input type="hidden" id="flow-Id" value="@Model.Subtheme.Flow.Id"/>
 
 <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
@@ -73,9 +80,17 @@
         <p>@Localizer["NoDescriptionAvailable"]</p>
     }
 </details>
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
-<script src="/dist/contact.entry.js"></script>
-<script src="/dist/rangeQuestion.entry.js"></script>
-<script src="/dist/questionassistanceHub.entry.js"></script>
+
+@section Scripts
+{
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="/dist/contact.entry.js"></script>
+    <script src="/dist/rangeQuestion.entry.js" defer></script>
+    <script src="/dist/questionassistanceHub.entry.js"></script>
+    @if (Model.Id > 0 && Model.ImageName != null)
+    {
+        <script src="/dist/loadImageFromQuestion.entry.js" defer></script>
+    }
+}
 </body >
 </html >

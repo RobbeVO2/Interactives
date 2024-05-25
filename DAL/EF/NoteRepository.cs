@@ -17,7 +17,6 @@ public class NoteRepository : INoteRepository
         var session = _context.Sessions.Find(sessionId);
         note.Session = session;
         var newNote = _context.Notes.Add(note).Entity;
-        _context.SaveChanges();
         return newNote;
     }
 }

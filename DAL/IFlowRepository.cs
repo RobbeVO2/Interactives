@@ -17,5 +17,7 @@ public interface IFlowRepository
     public void DeleteFlow(int id);
     public Flow ReadFlowWithSubThemesAndQuestions(int id);
     IEnumerable<Flow> ReadFlowsOfCompany(string company);
+    void LinkImageToFlow(string fileName, int flowId);
     IEnumerable<Question> ReadAnsweredQuestions();
+    Flow ReadFlowWithProject(int id);
 }

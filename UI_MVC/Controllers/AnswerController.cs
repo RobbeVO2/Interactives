@@ -30,10 +30,9 @@ public class AnswerController : Controller
 
     [HttpGet("answerForm/{id}")]
     [HttpGet("answerForm/{id:int}")]
-    public IActionResult AnswerForm(int id, string user)
+    public IActionResult AnswerForm(int id)
     {
         var question = _questionManager.GetQuestion(id);
-        ViewBag.User = user;
         return View(question);
     }
 

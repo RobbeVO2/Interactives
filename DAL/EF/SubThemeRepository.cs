@@ -103,4 +103,10 @@ public class SubThemeRepository : ISubThemeRepository
             .Include(s => s.Questions)
             .SingleOrDefault(s => s.Id == id);
     }
+
+    public void LinkImageToSubTheme(string fileName, int subthemeId)
+    {
+        var subtheme = _context.Subthemes.Find(subthemeId);
+        if (subtheme != null) subtheme.ImageName = fileName;
+    }
 }

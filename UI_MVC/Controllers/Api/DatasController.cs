@@ -80,8 +80,8 @@ namespace UI_MVC.Controllers.Api
         {
             
             var answeredQuestions = _answerManager.GetAnswers().Count();
-            var flows = _flowManager.GetFlows().Count();
-            var subthemes = _subThemeManager.GetSubthemes().Count();
+            var flows = _flowManager.GetAllFlows().Count();
+            var subthemes = _subThemeManager.GetAllSubThemes().Count();
 
             return Ok(new
             {

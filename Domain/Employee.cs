@@ -4,5 +4,5 @@ namespace IA.Domain;
 
 public class Employee : IdentityUser
 {
-    public string Company { get; set; }
+    public Company Company { get; set; }
 }

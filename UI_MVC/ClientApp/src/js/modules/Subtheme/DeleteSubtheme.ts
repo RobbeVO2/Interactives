@@ -1,26 +1,27 @@
-﻿document.addEventListener("DOMContentLoaded", function () {
-    const table = document.querySelector(".table");
+﻿document.addEventListener('DOMContentLoaded', function () {
+    const container = document.querySelector('.row') as HTMLElement;
 
-    if (table) {
-        table.addEventListener("click", function (event) {
+    if (container) {
+        container.addEventListener('click', function (event) {
             const target = event.target as HTMLElement;
-            if (target.classList.contains("deleteSubthemeButton")) {
-                const subthemeId = target.getAttribute('data-subtheme-id');
+            if (target && target.classList.contains('deleteSubthemeButton')) {
+                const button = target as HTMLButtonElement;
+                const subthemeId = button.getAttribute('data-subtheme-id');
                 if (subthemeId) {
-                    removeSubthemeFromFlow(subthemeId, target);
+                    removeSubtheme(subthemeId, button);
                 } else {
                     console.error('Subtheme ID not found');
                 }
             }
         });
     } else {
-        console.error('Table element not found');
+        console.error("Container element not found");
     }
 });
 
-async function removeSubthemeFromFlow(subthemeId: string, button: HTMLElement): Promise<void> {
+async function removeSubtheme(subthemeId: string, button: HTMLButtonElement): Promise<void> {
     try {
-        const response = await fetch(`/api/Subthemes/${subthemeId}`, {
+        const response = await fetch(`/api/SubThemes/${subthemeId}`, {
             method: "DELETE",
             headers: {
                 "Accept": "application/json",
@@ -29,11 +30,11 @@ async function removeSubthemeFromFlow(subthemeId: string, button: HTMLElement): 
         });
 
         if (response.ok) {
-            const row = button.closest("tr");
-            if (row) {
-                row.remove();
+            const card = button.closest('.col-md-4') as HTMLElement;
+            if (card) {
+                card.remove();
             } else {
-                console.error('Row element not found');
+                console.error('Card element not found');
             }
         } else {
             console.error("Failed to delete the subtheme");

@@ -18,5 +18,6 @@ public interface IQuestionRepository
 
     int? GetMaxQuestionOrderPlacement();
     IEnumerable<Question> ReadDataQuestions();
+    Question LinkImageToQuestion(string fileName, int questionId);
     IEnumerable<Question> ReadQuestionsForData();
 }

@@ -21,6 +21,7 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     public DbSet<Session> Sessions { get; set; }
     public DbSet<Option> Options { get; set; }
     public DbSet<Participant> Participants { get; set; }
+    public DbSet<Company> Companies { get; set; }
     public DbSet<Employee> Employees { get; set; }
    
 
@@ -145,6 +146,18 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
         modelBuilder.Entity<Flow>()
             .HasOne(f => f.Project)
             .WithMany(p => p.Flows)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Project>()
+            .HasOne(p => p.OwnerCompany)
+            .WithMany(c => c.Projects)
+            .IsRequired(false)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<Employee>()
+            .HasOne(e => e.Company)
+            .WithMany(c => c.Employees)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
     }

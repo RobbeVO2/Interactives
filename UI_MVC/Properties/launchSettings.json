@@ -15,6 +15,7 @@
       "applicationUrl": "http://localhost:5220",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
+        "GOOGLE_APPLICATION_CREDENTIALS": "/integratieproject_local_files/interactives-ip-61c12785176c.json",
         "SENDGRID_API_KEY": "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"
       }
     },
@@ -33,7 +34,8 @@
       "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "SENDGRID_API_KEY": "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"
+        "SENDGRID_API_KEY": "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",
+        "GOOGLE_APPLICATION_CREDENTIALS": "/integratieproject_local_files/interactives-ip-61c12785176c.json"
       }
     }
   },

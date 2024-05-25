@@ -18,7 +18,8 @@ public interface IFlowManager
     public void UpdateFlow(int flowId , String name, FlowType type);
     
     public void RemoveFlow(int id);
+    Flow GetFlowWithProject(int id);
     public Flow GetFlowWithSubThemesAndQuestions(int id);
     public  IEnumerable<Flow> GetFlowsOfCompany(string company);
-    IEnumerable<Flow> GetFlows();
+    void LinkImageToFlow(string fileName, int flowId);
 }

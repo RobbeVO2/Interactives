@@ -28,7 +28,7 @@ public class FlowController : Controller
     [HttpGet]
     public IActionResult UpdateFlow(int flowId)
     {
-        var flow = _mgr.GetFlow(flowId);
+        var flow = _mgr.GetFlowWithProject(flowId);
         return View(flow);
     }
 }
