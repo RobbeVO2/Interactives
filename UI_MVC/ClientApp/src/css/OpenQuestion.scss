@@ -1,3 +1,22 @@
+#openQuestionForm {
+    
+    button {
+        display: block;
+        width: 100%;
+        padding: 10px;
+        background-color: #142c8e;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 18px;
+
+        &:hover {
+            background-color: #003d82;
+        }
+    }
+}
+
 textarea {
     width: 100%;
     padding: 10px;
@@ -31,7 +50,8 @@ textarea {
 }
 
 #TogglePauseButton {
-    width: 100%;
+    width: 560px;
+    height: 47px;
     padding: 10px;
     background-color: #0056b3;
     color: white;
@@ -45,6 +65,23 @@ textarea {
     }
 }
 
+#SkipQuestionButton {
+    width: 560px;
+    height: 47px;
+    padding: 10px;
+    background-color: #142c8e;
+    color: white;
+    border: none;
+    border-radius: var(--button-radius);
+    cursor: pointer;
+    font-size: 18px;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: var(--hover-color);
+    }
+}
+
 #TogglePauseButtonContainer {
     .clicked {
         background-color: #66a3ff;
@@ -55,26 +92,6 @@ textarea {
     }
 }
 
-.qrContainer {
-    text-align: center;
-
-    p {
-        font-size: 18px;
-        margin-bottom: 10px;
-    }
-}
-
-.imgContainer {
-    display: inline-block;
-    border-radius: 10px;
-    overflow: hidden;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-}
-
-#qrImg {
-    width: 200px;
-    height: 200px;
-}
 
 .h2container {
     text-align: center;
@@ -95,11 +112,7 @@ h2 {
     align-items: stretch;
 }
 
-.qrContainer {
-    flex: 0 0 15%;
-    padding: 10px;
-    margin: 140px auto 20px;
-}
+
 
 .formContainer {
     flex: 0 0 80%;

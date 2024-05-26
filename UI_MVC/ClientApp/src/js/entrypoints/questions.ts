@@ -5,3 +5,4 @@ import '../../css/Multiplechoice.scss';
 import '../../css/OpenQuestion.scss';
 import '../../css/QuestionDetails.scss';
 import '../../css/RangeQuestion.scss';
+import '../../css/Question.scss';

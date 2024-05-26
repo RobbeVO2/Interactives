@@ -13,7 +13,7 @@ $btn-primary-border: #1861ac;
 $border-color: #e5e5e5;
 $button-radius: 5px;
 
-/* Base layout and typography */
+
 body {
   font-family: $paypal-font;
   margin: 0;
@@ -24,7 +24,7 @@ body {
   min-height: 100vh;
 
   h2 {
-    margin-top: 70px;
+    margin-top: 60px;
   }
 }
 
@@ -36,7 +36,7 @@ footer {
   margin-top: auto;
 }
 
-/* Navbar styles */
+
 .paypal-navbar {
   background-color: $paypal-blue;
   padding: 0.5rem 1rem;
@@ -91,7 +91,7 @@ footer {
 }
 
 .fixed-height-card {
-  height: 800px; /* Adjust height as needed */
+  height: 800px; 
   display: flex;
   flex-direction: column;
 }

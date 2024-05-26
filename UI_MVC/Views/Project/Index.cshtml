@@ -19,8 +19,8 @@
     <title>@Localizer["ProjectsTitle"]</title>
     <link rel="stylesheet" href="/dist/questions.css">
 </head>
+<div class="titleDiv"><h2>@Localizer["ProjectsTitle"]</h2></div>
 
-<h2>@Localizer["ProjectsTitle"]</h2>
 @foreach (var group in groupedProjects)
 {
     if (User.IsInRole("algemeenBeheerder"))

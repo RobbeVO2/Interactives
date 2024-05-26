@@ -1,10 +1,6 @@
 ﻿@using IA.Domain.Question
-@using Microsoft.AspNetCore.Mvc.TagHelpers
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@using UI_MVC.Resources
-@using UI_MVC.Resources.Controllers
-@using ZXing.QrCode.Internal
 @model Tuple<Question, string>
 
 @inject IStringLocalizer<TranslationController> Localizer
@@ -20,12 +16,7 @@
 
 
 <div class="mainContainer">
-    <div class="qrContainer">
-        <p>@Localizer["ScanQr"]</p>
-        <div class="imgContainer">
-            <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
-        </div>
-    </div>
+
         <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id method="post">
             <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
             <input type="hidden" name="questionId" value="@Model.Item1.Id"/>

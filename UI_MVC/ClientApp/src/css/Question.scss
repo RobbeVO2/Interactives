@@ -1,0 +1,56 @@
+﻿#gridSystem {
+  display: grid;
+  grid-template-columns: 15% 70% 15%;
+}
+
+.sidebar, .subtheme-sidebar {
+  color: black;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box; /* Ensure padding is included in the height */
+}
+
+.sidebar {
+  height: 700px;
+}
+
+.sidebar .qrContainer, .subtheme-sidebar .detailsContainer {
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.sidebar .qrContainer p, .subtheme-sidebar .detailsContainer p {
+  margin: 10px 0;
+}
+
+.sidebar .qrContainer .imgContainer, .subtheme-sidebar .detailsContainer .imgContainer {
+  margin-top: 10px;
+}
+
+.main-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  overflow-y: auto;
+  box-sizing: border-box; 
+}
+
+.imgContainer {
+  display: inline-block;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#qrImg, #qrContactImg {
+  width: 150px;
+  height: 150px;
+}
+
+.qrContainer {
+  padding: 50px;
+}
