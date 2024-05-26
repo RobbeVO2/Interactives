@@ -12,22 +12,10 @@
         flowId = flowElement.value
     }
     
-    const btnElement = document.getElementById("contactButton")
-    if (btnElement) {
-        btnElement.addEventListener("click", function() {
-            test(flowId)
-        })
-    }
 
     const img = document.getElementById("qrContactImg") as HTMLImageElement | null;
     GenerateCode(img, flowId);
 })
-
-function test(redirectedFlow : string) {
-    var baseUrl = "/Question/ThankYou";
-    var queryParams = "?redirectedFlow=" + encodeURIComponent(redirectedFlow);
-    window.location.href = baseUrl + queryParams;
-}
 
 function GenerateCode(img : HTMLImageElement | null, redirectedFlow : string) {
     let initialLocation = window.location.href;

@@ -12,12 +12,6 @@
 <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
 <div class="mainContainer">
-    <div class="qrContainer">
-        <p>@Localizer["ScanQr"]</p>
-        <div class="imgContainer">
-            <img src="" alt="" id="qrImg" data-question-id="@Model.Item1.Id"/>
-        </div>
-    </div>
     <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-controller="Answer" method="post">
         <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
         <input type="hidden" id="answerText" name="answerText"/>

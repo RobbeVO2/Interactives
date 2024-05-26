@@ -6,8 +6,10 @@
 
 @inject IStringLocalizer<TranslationController> Localizer
 
-<!DOCTYPE html>
-<html lang="en">
+@{
+    ViewBag.Title = "Questions";
+}
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -15,82 +17,90 @@
     <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 </head>
 <body class="question-page">
-<div>
-    @if (Model.Id > 0 && Model.ImageName != null)
-    {
-        <input type="hidden" id="questionId" value="@Model.Id"/>
-        <img id="question-image" class="mt-4" src="" alt="The uploaded image will be shown here">
-    }
-    @{
-        switch (Model.Type)
+<div id="gridSystem">
+    <div class="sidebar">
+        @if (Model.Type != Type.Range)
         {
-            case Type.Range:
-                @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, null))
-                break;
-            case Type.MultipleChoice:
-                @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
-                break;
-            case Type.Open:
-                @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, null))
-                break;
-            case Type.SingleChoice:
-                @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
-                break;
-            default:
-                <p>@Localizer["UnknownQuestionType"]</p>
-                break;
+            <div class="qrContainer">
+                <p>@Localizer["ScanQrCodeToAnswer"]</p>
+                <div class="imgContainer">
+                    <img src="" alt="" id="qrImg" data-question-id="@Model.Id"/>
+                </div>
+            </div>
         }
-    }
-
-</div>
-<form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" method="post">
-    <button id="SkipQuestionButton" class="button" type="submit">@Localizer["Skip"]</button>
-</form>
-
-@if (Model.Subtheme.Flow.FlowType == FlowType.Circular)
-{
-    <div class="qrContainer">
-        <p>Scan deze QR code</p>
-        <div class="imgContainer">
-            <img src="" alt="" id="qrContactImg" data-question-id="@Model.Id"/>
-        </div>
+        @if (Model.Subtheme.Flow.FlowType == FlowType.Circular)
+        {
+            <div class="qrContainer">
+                <p>@Localizer["ScanQr"]</p>
+                <div class="imgContainer">
+                    <img src="" alt="" id="qrContactImg" data-question-id="@Model.Id"/>
+                </div>
+            </div>
+        }
     </div>
-    
-    <button id="contactButton" class="thank-you-button">Laat hier je contactgegevens achter</button>
-    
-}
+    <div class="main-content">
+        @if (Model.Id > 0 && Model.ImageName != null)
+        {
+            <input type="hidden" id="questionId" value="@Model.Id"/>
+            <img id="question-image" class="mt-4" src="" alt="The uploaded image will be shown here">
+        }
+        @{
+            switch (Model.Type)
+            {
+                case Type.Range:
+                    @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, null))
+                    break;
+                case Type.MultipleChoice:
+                    @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                    break;
+                case Type.Open:
+                    @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, null))
+                    break;
+                case Type.SingleChoice:
+                    @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                    break;
+                default:
+                    <p>@Localizer["UnknownQuestionType"]</p>
+                    break;
+            }
+        }
 
-<input type="hidden" id="question-Id" value="@Model.Id"/>
-<input type="hidden" id="flow-Id" value="@Model.Subtheme.Flow.Id"/>
+        <form asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Id" method="post">
+            <button id="SkipQuestionButton" class="button" type="submit">@Localizer["Skip"]</button>
+        </form>
 
-<p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
+        <input type="hidden" id="question-Id" value="@Model.Id"/>
+        <input type="hidden" id="flow-Id" value="@Model.Subtheme.Flow.Id"/>
+        
+        <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
+    </div>
+    <div class="subtheme-sidebar">
+        <details class="detailsContainer">
+            <summary>
+                @Localizer["InfoAboutSubtheme"]: @Model.Subtheme.Title
+                <span class="icon"><i class="bi bi-arrow-bar-down"></i></span>
+            </summary>
 
-<details>
-    <summary>
-        @Localizer["InfoAboutSubtheme"]: @Model.Subtheme.Title
-        <span class="icon">^</span>
-    </summary>
-
-    @if (Model.Subtheme.Description != null)
-    {
-        <p>@Model.Subtheme.Description</p>
-    }
-    else
-    {
-        <p>@Localizer["NoDescriptionAvailable"]</p>
-    }
-</details>
+            @if (Model.Subtheme.Description != null)
+            {
+                <p>@Model.Subtheme.Description</p>
+            }
+            else
+            {
+                <p>@Localizer["NoDescriptionAvailable"]</p>
+            }
+        </details>
+    </div>
+</div>
 
 @section Scripts
 {
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="/dist/contact.entry.js"></script>
-    <script src="/dist/rangeQuestion.entry.js" defer></script>
     <script src="/dist/questionassistanceHub.entry.js"></script>
     @if (Model.Id > 0 && Model.ImageName != null)
     {
         <script src="/dist/loadImageFromQuestion.entry.js" defer></script>
     }
 }
-</body >
-</html >
+</body>

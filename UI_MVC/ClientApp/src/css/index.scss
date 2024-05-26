@@ -14,6 +14,19 @@ h5, .card-text {
     }
 }
 
+.card-text {
+    margin-top: 20px;
+}
+
+.titleDiv {
+    align-items: center;
+    justify-content: center;
+}
+
+h2 {
+    text-align: center;
+}
+
 .select-button.inactive {
     pointer-events: none;
 }

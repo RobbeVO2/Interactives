@@ -9,8 +9,14 @@
     ViewBag.Title = "Choose Subtheme";
     Layout = "_Layout";
 }
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flows</title>
+    <link rel="stylesheet" href="/dist/flow.css">
+</head>
 
-<h2>@Localizer["SubthemesOf"] @Model.Name</h2>
+<div class="titleDiv"><h2>@Localizer["SubthemesOf"] @Model.Name</h2></div>
 
 <div class="row">
     @foreach (var subtheme in Model.Subthemes)

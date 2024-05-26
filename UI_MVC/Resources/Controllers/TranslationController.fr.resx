@@ -176,7 +176,7 @@
         <value>Type de question</value>
     </data>
     <data name="ScanQr" xml:space="preserve">
-        <value>Scannez ce QR-code</value>
+        <value>Scannez ce QR-code pour votre details de contact</value>
     </data>
     <data name="SecondsLeft" xml:space="preserve">
         <value>secondes restantes</value>
@@ -426,5 +426,8 @@
     </data>
     <data name="Forum" xml:space="preserve">
         <value>Forum</value>
+    </data>
+    <data name="ScanQrCodeToAnswer" xml:space="preserve">
+        <value>Scannez ce QR-code pour réponses à la question</value>
     </data>
 </root>

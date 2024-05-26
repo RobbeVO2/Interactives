@@ -435,6 +435,34 @@
         <PackageReference Include="Google.Cloud.Storage.V1" Version="4.10.0" />
         <PackageReference Include="SendGrid" Version="9.29.3" />
         <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="7.0.12" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\21cb8f55d8e0c5b89751.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\455ea818179b4def0c43.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\4d986b00ff9ca3828fbd.woff2" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\60127e352b7a11f7f1bc.ttf" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\bacd5de623fb563b961a.ttf" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\c8e090db312b0bea2aa2.ttf" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\dashboardassistanceHub.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\eb91f7b948a42799f678.ttf" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\flow.css" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\flow.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadFlowImage.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadFlowImage.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadImageFromQuestion.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadImageFromQuestion.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadLogo.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadLogo.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadProjectImage.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadProjectImage.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadSubThemeImage.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\loadSubThemeImage.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\moderation.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\moderation.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\register.css.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\translateCookie.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\translateCookie.entry.js.map" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\uploadImage.entry.js" />
+        <_ContentIncludedByDefault Remove="wwwroot\dist\uploadImage.entry.js.map" />
 
     </ItemGroup>
 

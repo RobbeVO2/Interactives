@@ -34,7 +34,7 @@
         <value> seconden over</value>
     </data>
     <data name="ScanQr" xml:space="preserve">
-        <value>Scan deze QR-code</value>
+        <value>Scan deze QR-code voor uw contact gegevens</value>
     </data>
     <data name="ChooseFlow" xml:space="preserve">
         <value>Kies een Flow</value>
@@ -417,5 +417,8 @@
     </data>
     <data name="Forum" xml:space="preserve">
         <value>Forum</value>
+    </data>
+    <data name="ScanQrCodeToAnswer" xml:space="preserve">
+        <value>Scan dezeQR-code om op de vraag te antwoorden</value>
     </data>
 </root>
