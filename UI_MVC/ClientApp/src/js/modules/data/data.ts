@@ -6,18 +6,15 @@ Chart.register(ChartDataLabels);
 interface SummaryDataItem {
     response: string;
 }
-
 interface Answer {
     id: number;
     content: string;
     question: Question;
 }
-
 interface Option {
     id: string;
     text: string;
 }
-
 interface SubthemeUsage {
     subtheme: string;
     usage: number;
@@ -42,43 +39,21 @@ interface Subtheme {
     questions: Question[];
 }
 
-interface QuestionDto {
-    id: string;
-    content: string;
-    type: number;
-    answers: AnswerDto[];
-    options: Option[];
-}
-
-interface AnswerDto {
-    id: number;
-    content: string;
-}
-
 let charts: { [key: string]: Chart<"bar", number[], string> } = {};
 
-async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: HTMLDivElement): Promise<void> {
-    const {id: questionId, content: questionText, options} = question;
-    console.log("Options:", options);
-
-    let optionMap = {} as { [key: string]: string };
-    if (Array.isArray(options)) {
-        optionMap = options.reduce((map, option) => {
-            map[option.id] = option.text;
-            return map;
-        }, {} as { [key: string]: string });
-    }
-    console.log("Option map:", optionMap);
+async function loadAndDisplaySummary(question: Question, subthemeContainer: HTMLDivElement): Promise<void> {
+    const { id: questionId, content: questionText, options } = question;
+    const optionMap = options.reduce((map, option) => {
+        map[option.id] = option.text;
+        return map;
+    }, {} as { [key: string]: string });
     try {
-        console.log("Fetching summary data for question:", questionId);
         const response = await fetch(`/api/Data/${questionId}`);
-            
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }
 
         const summaryData: SummaryDataItem[] = await response.json();
-        console.log("Summary data received:", summaryData);
         if (summaryData.length === 0) {
             console.log('No data available for this question.');
             return;
@@ -87,17 +62,16 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
         let counts: { [key: string]: number } = {};
         summaryData.forEach(item => {
             let responses = item.response ? item.response.split(',') : [];
-            console.log("Responses:", responses);
             responses.forEach(response => {
                 if (response.trim()) {
-                    const optionText = optionMap[response];
+                    const optionText = optionMap[response.trim()];
                     if (optionText) {
                         counts[optionText] = (counts[optionText] || 0) + 1;
                     }
                 }
             });
         });
-        console.log(counts);
+        
         const hasValidResponses = Object.keys(counts).length > 0;
 
         if (!hasValidResponses) {
@@ -105,7 +79,6 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
             return;
         }
         const canvasId = createCanvasElement(questionId, questionText, options);
-
 
         const labels = options.map(option => option.text);
         const data = labels.map(label => counts[label] || 0);
@@ -123,6 +96,7 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
         if (charts[canvasId]) {
             charts[canvasId].destroy();
         }
+        const maxCount = Math.max(...data);
 
         charts[canvasId] = new Chart(ctx, {
             type: 'bar',
@@ -141,7 +115,8 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
                 responsive: true,
                 scales: {
                     x: {
-                        beginAtZero: true
+                        beginAtZero: true,
+                        max: maxCount + 1
                     }
                 },
                 plugins: {
@@ -159,7 +134,7 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
                     },
                     tooltip: {
                         callbacks: {
-                            title: function (tooltipItems) {
+                            title: function(tooltipItems) {
                                 const index = tooltipItems[0].dataIndex;
                                 return options[index] ? options[index].text : '';
                             }
@@ -179,8 +154,9 @@ async function loadAndDisplaySummary(question: QuestionDto, subthemeContainer: H
     }
 }
 
-let loadedQuestions = new Set<string>();
 
+
+let loadedQuestions = new Set<string>();
 async function loadAndDisplayDashboardData(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/dashboard`);
@@ -320,28 +296,25 @@ async function loadAndDisplayFlowUsage(): Promise<void> {
 
 export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
-        console.log("Fetching questions...");
         const response = await fetch(`/api/Data/questions`);
-        console.log("Response received:", response);
         if (!response.ok) {
             if (response.status === 404) {
-                console.log('No multiplechoice, range, or singlechoice questions found.');
                 return;
             }
-            throw new Error(`Failed to fetch data: ${response.status}`);
         }
-        console.log("Before parsing response to JSON...");
-        const questions: QuestionDto[] = await response.json();
-        console.log("After parsing response to JSON:", questions);
+        const subthemes: Subtheme[] = await response.json();
 
-        questions.forEach(question => {
-            console.log("Processing question:", question);
-            if (!loadedQuestions.has(question.id)) {
-                loadedQuestions.add(question.id);
-                const subthemeContainer = createSubthemeContainer(question.content);
-                console.log("Before calling loadAndDisplaySummary...");
-                loadAndDisplaySummary(question, subthemeContainer);
-                console.log("After calling loadAndDisplaySummary...");
+        subthemes.forEach(subtheme => {
+            const validQuestions = subtheme.questions.filter(question => question.type === 0 || question.type === 2 || question.type === 3);
+            if (validQuestions.length > 0) {
+                const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
+
+                validQuestions.forEach(question => {
+                    if (!loadedQuestions.has(question.id)) {
+                        loadedQuestions.add(question.id);
+                        loadAndDisplaySummary(question, subthemeContainer);
+                    }
+                });
             }
         });
     } catch (error) {
@@ -349,11 +322,7 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
     }
 }
 
-
-function createCanvasElement(questionId: string, questionText: string, options: {
-    id: string;
-    text: string
-}[]): string {
+function createCanvasElement(questionId: string, questionText: string, options: { id: string; text: string }[]): string {
     const barCanvasId = `answersChart-bar-${questionId}`;
 
     const containerDiv = document.createElement('div');
@@ -445,7 +414,7 @@ async function exportDataToCSV() {
                 });
             });
             const csvData = convertToCSV(data);
-            const blob = new Blob([csvData], {type: 'text/csv;charset=utf-8;'});
+            const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
             link.setAttribute('download', 'exported_data.csv');
@@ -457,7 +426,6 @@ async function exportDataToCSV() {
         console.error('Error in exportDataToCSV:', error);
     }
 }
-
 document.addEventListener('DOMContentLoaded', () => {
 
     const exportButton = document.getElementById('exportButton');
