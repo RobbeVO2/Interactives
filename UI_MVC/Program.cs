@@ -86,6 +86,9 @@ builder.Services.AddScoped<INoteManager, NoteManager>();
 builder.Services.AddScoped<INoteRepository, NoteRepository>();
 builder.Services.AddScoped<ICompanyRepository, CompanyRepository>();
 builder.Services.AddTransient<CloudStorageService>();
+builder.Services.AddScoped<IForumManager, ForumManager>();
+builder.Services.AddScoped<IForumRepository, ForumRepository>();
+
 builder.Services
     .AddControllersWithViews()
     .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)

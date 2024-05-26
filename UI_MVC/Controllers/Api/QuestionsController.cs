@@ -32,7 +32,15 @@ public class QuestionsController : ControllerBase
     [HttpGet("key")]
     public IActionResult GetKey()
     {
-        var api = "AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA";
-        return Ok(api);
+        if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
+        {
+            var api = "AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA";
+            return Ok(api);
+        }
+        else
+        {
+            var api = Environment.GetEnvironmentVariable("API_KEY_CHECKER");
+            return Ok(api);
+        }
     }
 }

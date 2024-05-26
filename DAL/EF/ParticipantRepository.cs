@@ -1,5 +1,6 @@
 ﻿using IA.Domain;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -40,5 +41,12 @@ public class ParticipantRepository : IParticipantRepository
         }
 
         _context.Participants.Remove(user);
+    }
+
+    public Participant ReadParticipantByEmail(string email)
+    {
+        return _context.Participants
+            .Include(p => p.UserInfo)
+            .FirstOrDefault(p => p.UserInfo.Email == email);
     }
 }

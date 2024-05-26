@@ -31,7 +31,6 @@ module.exports = {
         login: './src/js/entrypoints/login.ts',
         register: './src/js/entrypoints/register.ts',
         addNote: './src/js/entrypoints/Note/addNote.js',
-        dashboard: './src/js/entrypoints/dashboard.ts',
         uploadImage: './src/js/entrypoints/BucketsAndImages/uploadImage.ts',
         loadImageFromQuestion: './src/js/entrypoints/BucketsAndImages/loadImageFromQuestion.ts',
         loadLogo: './src/js/entrypoints/BucketsAndImages/loadlogo.ts',
@@ -39,7 +38,8 @@ module.exports = {
         loadFlowImage: './src/js/entrypoints/BucketsAndImages/loadFlowImage.ts',
         loadSubThemeImage: './src/js/entrypoints/BucketsAndImages/loadSubthemeImage.ts',
         moderation: './src/js/entrypoints/Ai/contentmoderation.ts',
-        translateCookie: './src/js/entrypoints/Translation/translateCookie.ts'
+        translateCookie: './src/js/entrypoints/Translation/translateCookie.ts',
+        forum: './src/js/entrypoints/forum/forum.ts',
     },
     output: {
         filename: '[name].entry.js', 

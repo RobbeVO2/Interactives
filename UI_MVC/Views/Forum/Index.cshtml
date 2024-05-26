@@ -1,0 +1,292 @@
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IEnumerable<IA.Domain.ForumQuestion>
+
+@inject IStringLocalizer<TranslationController> Localizer
+@{
+    ViewBag.Title = "Forum Questions";
+    Layout = "_Layout";
+}
+
+<link rel="stylesheet" href="/dist/forum.css"/>
+<script src="~/dist/forum.entry.js" defer></script>
+
+<h2 hidden="hidden">@Localizer["Questions"]</h2>
+<label class="askQuestion"></label>
+<div class="card mb-4">
+    <div class="card-header colorForQuestions text-white">
+        <h3>@Localizer["AskQuestion"]</h3>
+    </div>
+    <div class="card-body">
+        <textarea id="postQuestionText" class="form-control" placeholder="@(Localizer["FormulateYourQuestion"])" readonly></textarea>
+    </div>
+</div>
+
+@foreach (var forumQuestion in Model)
+{
+    <div class="card mb-4">
+        <div class="colorForQuestions card-header text-white">
+            <h3 class="mb-0">@forumQuestion.Title</h3>
+        </div>
+        <div class="card-body">
+            <div class="mb-3 p-3 bg-light border rounded">
+                <p>@forumQuestion.Content</p>
+                <p class="text-muted">@Localizer["PostedBy"]: @(forumQuestion.Author ?? Localizer["Anonymous"])</p>
+                <p class="text-muted">@forumQuestion.CreatedAt</p>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-auto">
+                    <div class="btn-group" role="group" aria-label="Like Dislike Buttons">
+                        <button class="like-button btn btn-outline-success rounded-pill" data-id="@forumQuestion.Id" data-liked="false">
+                            <i class="fa fa-thumbs-up"></i>
+                        </button>
+                        <span id="like-count-forumQuestion-@forumQuestion.Id" class="like-count badge rounded-pill bg-success">@forumQuestion.Likes</span>
+                        <button class="dislike-button btn btn-outline-danger rounded-pill" data-id="@forumQuestion.Id">
+                            <i class="fa fa-thumbs-down"></i>
+                        </button>
+                        <span id="dislike-count-forumQuestion-@forumQuestion.Id" class="dislike-count badge rounded-pill bg-danger">@forumQuestion.Dislikes</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <button class="btn btn-link answer-question-button" data-id="@forumQuestion.Id">@Localizer["React"]</button>
+                </div>
+                @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
+                {
+                    <div class="col-auto">
+                        <button class="btn btn-outline-danger delete-question-button" data-id="@forumQuestion.Id">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </div>
+                }
+            </div>
+            <div id="answer-question-form-@forumQuestion.Id" class="answer-form" style="display: none;">
+                <form asp-action="AnswerQuestion" asp-controller="Forum" method="post">
+                    <div class="form-group">
+                        <textarea class="form-control" name="author" rows="1" placeholder="@Localizer["WriteYourName"]"></textarea>
+                        <textarea class="form-control" name="content" rows="3" placeholder="@Localizer["WriteYourAnswer"]" required></textarea>
+                        <input type="hidden" name="forumQuestionId" value="@forumQuestion.Id"/>
+                    </div>
+                    <button type="submit" class="btn btn-primary mt-2">@Localizer["Submit"]</button>
+                </form>
+            </div>
+            <div class="answers">
+                <h4>@Localizer["Answers"]</h4>
+                <ul class="list-unstyled">
+                    @foreach (var answer in forumQuestion.ForumAnswers.Take(2))
+                    {
+                        <li class="mb-2 p-2 border rounded d-flex align-items-center justify-content-between">
+                            <div class="answer-content">
+                                <strong>@(answer.Author ?? Localizer["Anonymous"])</strong>: @answer.Content
+                            </div>
+                            <button class="btn btn-link answer-answer-button" data-id="@answer.Id">@Localizer["React"]</button>
+                            @if (answer.ForumAnswers is { Count: > 0 })
+                            {
+                                <button class="btn btn-link show-nested-answers-button" type="button"
+                                        data-nested-answer-id="@answer.Id"
+                                        data-show-text="@Localizer["ShowAnswers"]"
+                                        data-hide-text="@Localizer["HideAnswers"]"
+                                        data-bs-toggle="collapse"
+                                        data-bs-target="#nested-answers-@(answer.Id)"
+                                        aria-expanded="false"
+                                        aria-controls="nested-answers-@(answer.Id)">
+                                    @Localizer["ShowAnswers"]
+                                </button>
+                            }
+                            <div class="answer-actions d-flex align-items-center">
+                                <button class="like-answer-button btn btn-success btn-sm me-2" data-id="@answer.Id" data-liked="false">
+                                    <i class="fa fa-thumbs-up"></i>
+                                </button>
+                                <span id="like-count-answer-@answer.Id" class="me-2">@answer.Likes</span>
+                                <button class="dislike-answer-button btn btn-danger btn-sm me-2" data-id="@answer.Id" data-liked="false">
+                                    <i class="fa fa-thumbs-down"></i>
+                                </button>
+                                <span id="dislike-count-answer-@answer.Id">@answer.Dislikes</span>
+                            </div>
+                            @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
+                            {
+                            <div class="col-auto">
+                                <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </div>
+                            }
+                        </li>
+
+                        <div id="answer-answer-form-@answer.Id" class="answer-form" style="display: none;">
+                            <form asp-action="AnswerAnswer" asp-controller="Forum" method="post">
+                                <div class="form-group">
+                                    <textarea class="form-control" name="author" rows="1" placeholder="@Localizer["WriteYourName"]"></textarea>
+                                    <textarea class="form-control" name="content" rows="3" placeholder="@Localizer["WriteYourAnswer"]" required></textarea>
+                                    <input type="hidden" name="forumQuestionId" value="@forumQuestion.Id"/>
+                                    <input type="hidden" name="forumAnswerId" value="@answer.Id"/>
+                                </div>
+                                <button type="submit" class="btn btn-primary mt-2">@Localizer["PostAnswer"]</button>
+                            </form>
+                        </div>
+
+                        @if (answer.ForumAnswers is { Count: > 0 })
+                        {
+                            <div id="nested-answers-@answer.Id" class="collapse nested-answers">
+                                <ul class="list-unstyled">
+                                    @foreach (var nestedAnswer in answer.ForumAnswers)
+                                    {
+                                        <li class="mb-2 p-2 border rounded d-flex align-items-center justify-content-between">
+                                            <div class="answer-content">
+                                                <strong>@(nestedAnswer.Author ?? Localizer["Anonymous"])</strong>: @nestedAnswer.Content
+                                            </div>
+                                            <div class="answer-actions d-flex align-items-center">
+                                                <button class="like-answer-button btn btn-success btn-sm me-2" data-id="@nestedAnswer.Id" data-liked="false">
+                                                    <i class="fa fa-thumbs-up"></i>
+                                                </button>
+                                                <span id="like-count-answer-@nestedAnswer.Id" class="me-2">@nestedAnswer.Likes</span>
+                                                <button class="dislike-answer-button btn btn-danger btn-sm me-2" data-id="@nestedAnswer.Id" data-liked="false">
+                                                    <i class="fa fa-thumbs-down"></i>
+                                                </button>
+                                                <span id="dislike-count-answer-@nestedAnswer.Id">@nestedAnswer.Dislikes</span>
+                                            </div>
+                                            @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
+                                            {
+                                            <div class="col-auto">
+                                                <button class="btn btn-outline-danger delete-answer-button" data-id="@nestedAnswer.Id">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    }
+                    @if (forumQuestion.ForumAnswers.Count > 2)
+                    {
+                        <div class="collapse answers" id="collapseAnswers@(forumQuestion.Id)">
+                            <ul class="list-unstyled">
+                                @foreach (var answer in forumQuestion.ForumAnswers.Skip(2))
+                                {
+                                    <li class="mb-2 p-2 border rounded d-flex align-items-center justify-content-between">
+                                        <div class="answer-content">
+                                            <strong>@(answer.Author ?? Localizer["Anonymous"])</strong>: @answer.Content
+                                        </div>
+                                        <button class="btn btn-link answer-answer-button" data-id="@answer.Id">@Localizer["React"]</button>
+                                        @if (answer.ForumAnswers is { Count: > 0 })
+                                        {
+                                            <button class="btn btn-link show-nested-answers-button" type="button"
+                                                    data-nested-answer-id="@answer.Id"
+                                                    data-show-text="@Localizer["ShowAnswers"]"
+                                                    data-hide-text="@Localizer["HideAnswers"]"
+                                                    data-bs-toggle="collapse"
+                                                    data-bs-target="#nested-answers-@(answer.Id)"
+                                                    aria-expanded="false"
+                                                    aria-controls="nested-answers-@(answer.Id)">
+                                                @Localizer["ShowAnswers"]
+                                            </button>
+                                        }
+                                        <div class="answer-actions d-flex align-items-center">
+                                            <button class="like-answer-button btn btn-success btn-sm me-2" data-id="@answer.Id" data-liked="false">
+                                                <i class="fa fa-thumbs-up"></i>
+                                            </button>
+                                            <span id="like-count-answer-@answer.Id" class="me-2">@answer.Likes</span>
+                                            <button class="dislike-answer-button btn btn-danger btn-sm me-2" data-id="@answer.Id" data-liked="false">
+                                                <i class="fa fa-thumbs-down"></i>
+                                            </button>
+                                            <span id="dislike-count-answer-@answer.Id">@answer.Dislikes</span>
+                                        </div>
+                                        @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
+                                        {
+                                        <div class="col-auto">
+                                            <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </div>
+                                        }
+                                    </li>
+
+                                    <div id="answer-answer-form-@answer.Id" class="answer-form" style="display: none;">
+                                        <form asp-action="AnswerAnswer" asp-controller="Forum" method="post">
+                                            <div class="form-group">
+                                                <textarea class="form-control" name="author" rows="1" placeholder="@Localizer["WriteYourName"]"></textarea>
+                                                <textarea class="form-control" name="content" rows="3" placeholder="@Localizer["WriteYourAnswer"]" required></textarea>
+                                                <input type="hidden" name="forumQuestionId" value="@forumQuestion.Id"/>
+                                                <input type="hidden" name="forumAnswerId" value="@answer.Id"/>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary mt-2">@Localizer["PostAnswer"]</button>
+                                        </form>
+                                    </div>
+
+                                    @if (answer.ForumAnswers is { Count: > 0 })
+                                    {
+                                        <div id="nested-answers-@answer.Id" class="collapse nested-answers">
+                                            <ul class="list-unstyled">
+                                                @foreach (var nestedAnswer in answer.ForumAnswers)
+                                                {
+                                                    <li class="mb-2 p-2 border rounded d-flex align-items-center justify-content-between">
+                                                        <div class="answer-content">
+                                                            <strong>@(nestedAnswer.Author ?? Localizer["Anonymous"])</strong>: @nestedAnswer.Content
+                                                        </div>
+                                                        <div class="answer-actions d-flex align-items-center">
+                                                            <button class="like-answer-button btn btn-success btn-sm me-2" data-id="@nestedAnswer.Id" data-liked="false">
+                                                                <i class="fa fa-thumbs-up"></i>
+                                                            </button>
+                                                            <span id="like-count-answer-@nestedAnswer.Id" class="me-2">@nestedAnswer.Likes</span>
+                                                            <button class="dislike-answer-button btn btn-danger btn-sm me-2" data-id="@nestedAnswer.Id" data-liked="false">
+                                                                <i class="fa fa-thumbs-down"></i>
+                                                            </button>
+                                                            <span id="dislike-count-answer-@nestedAnswer.Id">@nestedAnswer.Dislikes</span>
+                                                        </div>
+                                                        @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
+                                                        {
+                                                        <div class="col-auto">
+                                                            <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </div>
+                                                        }
+                                                    </li>
+                                                }
+                                            </ul>
+                                        </div>
+                                    }
+                                }
+                            </ul>
+                        </div>
+                    }
+                </ul>
+            </div>
+            @if (forumQuestion.ForumAnswers.Count > 2)
+            {
+                <button class="showButton btn btn-link" type="button"
+                        data-show-text="@Localizer["ShowAnswers"]"
+                        data-hide-text="@Localizer["HideAnswers"]"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#collapseAnswers@(forumQuestion.Id)"
+                        aria-expanded="false"
+                        aria-controls="collapseAnswers@(forumQuestion.Id)"
+                        data-forum-question-id="@forumQuestion.Id">
+                    @Localizer["ShowAnswers"]
+                </button>
+            }
+        </div>
+    </div>
+}
+
+<div id="postQuestionModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <form asp-action="PostQuestion" asp-controller="Forum" method="post">
+            <div class="form-group">
+                <label for="author">@Localizer["Author"]</label>
+                <input type="text" class="form-control" id="author" name="author"/>
+            </div>
+            <div class="form-group">
+                <label for="questionTitle">@Localizer["Title"]</label>
+                <input type="text" class="form-control" id="questionTitle" name="questionTitle" required>
+            </div>
+            <div class="form-group">
+                <label for="questionContent">@Localizer["Content"]</label>
+                <textarea class="form-control" id="questionContent" name="questionContent" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">@Localizer["PostQuestion"]</button>
+        </form>
+    </div>
+</div>

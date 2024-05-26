@@ -358,11 +358,56 @@
     <data name="Resume" xml:space="preserve">
         <value>Recommencé</value>
     </data>
+    <data name="Anonymous" xml:space="preserve">
+        <value>Anonyme</value>
+    </data>
+    <data name="Answers" xml:space="preserve">
+        <value>Réponses</value>
+    </data>
+    <data name="AskQuestion" xml:space="preserve">
+        <value>Poser une question</value>
+    </data>
+    <data name="Author" xml:space="preserve">
+        <value>Auteur</value>
+    </data>
+    <data name="Content" xml:space="preserve">
+        <value>Contenu</value>
+    </data>
+    <data name="FormulateYourQuestion" xml:space="preserve">
+        <value>Formulez votre question...</value>
+    </data>
+    <data name="GoToForum" xml:space="preserve">
+        <value>Aller au forum</value>
+    </data>
+    <data name="HideAnswers" xml:space="preserve">
+        <value>Masquer les réponses</value>
+    </data>
     <data name="PauseFlow" xml:space="preserve">
-        <value>suspendre le flux</value>
+        <value>Mettre en pause le flux</value>
+    </data>
+    <data name="PostedBy" xml:space="preserve">
+        <value>Publié par</value>
+    </data>
+    <data name="PostQuestion" xml:space="preserve">
+        <value>Poster une question</value>
+    </data>
+    <data name="React" xml:space="preserve">
+        <value>Réagir</value>
+    </data>
+    <data name="ShowAnswers" xml:space="preserve">
+        <value>Afficher les réponses</value>
     </data>
     <data name="SkipQuestion" xml:space="preserve">
-        <value>Sautez Question</value>
+        <value>Passer la question</value>
+    </data>
+    <data name="WriteYourAnswer" xml:space="preserve">
+        <value>Écrivez votre nom...</value>
+    </data>
+    <data name="WriteYourName" xml:space="preserve">
+        <value>Écrivez votre réponse...</value>
+    </data>
+    <data name="PostAnswer" xml:space="preserve">
+        <value>Publier la réponse</value>
     </data>
     <data name="AddImage" xml:space="preserve">
         <value>Ajoutez photo</value>
@@ -378,5 +423,8 @@
     </data>
     <data name="ImageNotLoad" xml:space="preserve">
         <value>l’image sera affichée ici</value>
+    </data>
+    <data name="Forum" xml:space="preserve">
+        <value>Forum</value>
     </data>
 </root>
