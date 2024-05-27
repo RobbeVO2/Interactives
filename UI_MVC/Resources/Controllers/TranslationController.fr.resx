@@ -401,10 +401,10 @@
         <value>Passer la question</value>
     </data>
     <data name="WriteYourAnswer" xml:space="preserve">
-        <value>Écrivez votre nom...</value>
+        <value>Écrivez votre réponse..</value>
     </data>
     <data name="WriteYourName" xml:space="preserve">
-        <value>Écrivez votre réponse...</value>
+        <value>Écrivez votre nom...</value>
     </data>
     <data name="PostAnswer" xml:space="preserve">
         <value>Publier la réponse</value>
@@ -429,5 +429,26 @@
     </data>
     <data name="ScanQrCodeToAnswer" xml:space="preserve">
         <value>Scannez ce QR-code pour réponses à la question</value>
+    </data>
+    <data name="Options" xml:space="preserve">
+        <value>Options</value>
+    </data>
+    <data name="Add" xml:space="preserve">
+        <value>Ajouter</value>
+    </data>
+    <data name="Conditional" xml:space="preserve">
+        <value>Conditionelle</value>
+    </data>
+    <data name="EditOption" xml:space="preserve">
+        <value>Modifier option</value>
+    </data>
+    <data name="Taken" xml:space="preserve">
+        <value>Occupée</value>
+    </data>
+    <data name="ConditionalQuestionId" xml:space="preserve">
+        <value>Question conditionelle (id)</value>
+    </data>
+    <data name="LinkQuestion" xml:space="preserve">
+        <value>Reliez question</value>
     </data>
 </root>

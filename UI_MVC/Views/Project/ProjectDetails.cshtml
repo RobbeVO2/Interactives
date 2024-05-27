@@ -26,7 +26,7 @@
     @foreach (var flow in Model.Flows)
     {
         <div class="project-container col-md-4">
-            <div class="card mb-4 shadow-sm" data-flow-id="@flow.Id">
+            <div class="flex-card card mb-4 shadow-sm" data-flow-id="@flow.Id">
                 <div class="card-body d-flex flex-column">
                     <h5 class="card-title text-center">@flow.Name</h5>
                     @if (flow.ImageName != null)

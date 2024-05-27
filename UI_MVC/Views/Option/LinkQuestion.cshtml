@@ -1,0 +1,53 @@
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@model IA.Domain.Subtheme
+
+@inject IStringLocalizer<TranslationController> Localizer
+
+@{
+    ViewBag.Title = "Subtheme Details";
+    Layout = "_Layout";
+}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@Localizer["QuestionDetails"]</title>
+    <link rel="stylesheet" href="/dist/questions.css">
+</head>
+
+<h2>Questions in @Model.Title</h2>
+
+<div class="table-responsive">
+    <table class="table" id="questionsTable">
+        <thead>
+        <tr>
+            <th>id</th>
+            <th>@Localizer["Question"]</th>
+            <th>@Localizer["Type"]</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody ondrop="drop(event)" ondragover="allowDrop(event)">
+        @foreach (var question in Model.Questions)
+        {
+            <tr id="@("question-" + question.Id)">
+                <td>@question.Id</td>
+                <td>@question.Content</td>
+                <td>@question.Type</td>
+                @if (question.QuestionIdBeforeConditional != 0)
+                {
+                    <td>@Localizer["Taken"] (@Localizer["Question"] @question.QuestionIdBeforeConditional)</td>
+                }
+                else
+                {
+                    <td>
+                        <form asp-controller="Option" asp-action="MakeConditional" method="post" asp-route-optionId="@ViewBag.OptionId" asp-route-questionId="@question.Id">
+                            <button type="submit" class="btn btn-outline-primary">@Localizer["Select"] <i class="bi bi-node-plus-fill"></i></button>
+                        </form>
+                    </td>
+                }
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

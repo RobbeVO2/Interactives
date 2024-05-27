@@ -398,9 +398,6 @@
     <data name="WriteYourAnswer" xml:space="preserve">
         <value>Write your answer...</value>
     </data>
-    <data name="WriteYourAnswer" xml:space="preserve">
-        <value>Write your answer...</value>
-    </data>
     <data name="FormulateYourQuestion" xml:space="preserve">
         <value>Formulate your question...</value>
     </data>
@@ -487,5 +484,30 @@
     </data>
     <data name="ScanQrCodeToAnswer" xml:space="preserve">
         <value>Scan this QR-code to answer the question</value>
+    </data>
+    <data name="AskQuestion" xml:space="preserve">
+        <value>AskQuestion</value>
+        <comment>AskQuestion</comment>
+    </data>
+    <data name="Options" xml:space="preserve">
+        <value>Options</value>
+    </data>
+    <data name="Add" xml:space="preserve">
+        <value>Add</value>
+    </data>
+    <data name="Conditional" xml:space="preserve">
+        <value>Conditional</value>
+    </data>
+    <data name="EditOption" xml:space="preserve">
+        <value>Edit option</value>
+    </data>
+    <data name="Taken" xml:space="preserve">
+        <value>Taken</value>
+    </data>
+    <data name="ConditionalQuestionId" xml:space="preserve">
+        <value>Conditional question (id)</value>
+    </data>
+    <data name="LinkQuestion" xml:space="preserve">
+        <value>Link Question</value>
     </data>
 </root>

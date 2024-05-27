@@ -6,7 +6,7 @@
         multipleChoiceForm.addEventListener('submit', function(event) {
             event.preventDefault();
 
-            const selectedCheckboxes = document.querySelectorAll('input[name="Answers"]:checked') as NodeListOf<HTMLInputElement>;
+            const selectedCheckboxes = document.querySelectorAll('input[class="Answers"]:checked') as NodeListOf<HTMLInputElement>;
             const answerIds = Array.from(selectedCheckboxes).map(checkbox => checkbox.value);
 
             answerTextInput.value = answerIds.join(',');

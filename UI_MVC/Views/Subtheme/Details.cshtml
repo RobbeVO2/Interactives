@@ -30,21 +30,29 @@
             <th></th>
             <th></th>
             <th></th>
+            <th></th>
         </tr>
         </thead>
         <tbody ondrop="drop(event)" ondragover="allowDrop(event)">
         @foreach (var question in Model.Questions)
         {
-            <tr class="handle" draggable="true" ondragstart="drag(event)" id="@("question-" + question.Id)">
+            <tr id="@("question-" + question.Id)">
                 <td>@question.Id</td>
                 <td>@question.Content</td>
                 <td>@question.Type</td>
-                <td>@question.QuestionOrderPlacement</td>
+                @if (question.QuestionOrderPlacement == 0 && question.QuestionIdBeforeConditional != 0)
+                {
+                    <td>@Localizer["Conditional"] (@Localizer["Question"] @question.QuestionIdBeforeConditional)</td>
+                }
+                else
+                {
+                    <td>@question.QuestionOrderPlacement</td>
+                }
                 @if (question.Type == Type.Range || question.Type == Type.MultipleChoice || question.Type == Type.SingleChoice)
                 {
                     <td>
-                        <a asp-controller="Question" asp-action="AddOptionsToQuestion" asp-route-questionId="@question.Id">
-                            <button class="btn btn-outline-success">@Localizer["AddOptions"] <i class="bi bi-plus-circle"></i></button>
+                        <a asp-controller="Option" asp-action="OptionsOfQuestion" asp-route-questionId="@question.Id">
+                            <button class="btn btn-outline-warning">@Localizer["Edit"] @Localizer["Options"] <i class="bi bi-pencil-square"></i></button>
                         </a>
                     </td>
                 }
@@ -68,12 +76,15 @@
     </table>
 </div>
 
-<a asp-action="AddQuestion" asp-controller="Question" asp-route-subThemeId="@Model.Id">
-    <button class="btn btn-outline-success">
-        @Localizer["AddNewQuestion"] <i class="bi bi-plus-circle"></i>
-    </button>
-</a>
-<a asp-action="SubThemesOfFlow" asp-route-flowId="@Model.Flow.Id" class="btn btn-primary">@Localizer["Confirm"]</a>
+<div class="row pb-5">
+    <a class="col" asp-action="AddQuestion" asp-controller="Question" asp-route-subThemeId="@Model.Id">
+        <button class="btn btn-outline-success pb-5">
+            @Localizer["AddNewQuestion"] <i class="bi bi-plus-circle"></i>
+        </button>
+    </a>
+    <a asp-action="SubThemesOfFlow" asp-route-flowId="@Model.Flow.Id" class="btn btn-primary col">@Localizer["Confirm"]</a>
+</div>
+
 
 @section Scripts
 {

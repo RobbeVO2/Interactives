@@ -12,7 +12,7 @@ module.exports = {
         questions: './src/js/entrypoints/questions.ts',
         thankyou: './src/js/entrypoints/thankyou.ts',
         projectDetails: './src/js/entrypoints/Project/projectdetails.ts',
-        questionOption: './src/js/entrypoints/Question/optionquestion.ts',
+        questionOption: './src/js/entrypoints/Option/optionquestion.ts',
         questionOrder: './src/js/entrypoints/Subtheme/questionOrder.ts',
         openQuestion: './src/js/entrypoints/Question/OpenQuestion/openquestion.ts',
         response: './src/js/entrypoints/Question/Response/response.ts',
@@ -40,6 +40,8 @@ module.exports = {
         moderation: './src/js/entrypoints/Ai/contentmoderation.ts',
         translateCookie: './src/js/entrypoints/Translation/translateCookie.ts',
         forum: './src/js/entrypoints/forum/forum.ts',
+        updateOption: './src/js/entrypoints/Option/UpdateOption.ts',
+        deleteOption: './src/js/entrypoints/Option/deleteOption.ts',
     },
     output: {
         filename: '[name].entry.js', 

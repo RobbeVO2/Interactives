@@ -350,10 +350,10 @@
         <value>Hervat</value>
     </data>
     <data name="WriteYourName" xml:space="preserve">
-        <value>Schrijf je antwoord...</value>
+        <value>Schrijf je naam...</value>
     </data>
     <data name="WriteYourAnswer" xml:space="preserve">
-        <value>Schrijf je naam...</value>
+        <value>Schrijf je antwoord...</value>
     </data>
     <data name="SkipQuestion" xml:space="preserve">
         <value>Sla vraag over</value>
@@ -420,5 +420,26 @@
     </data>
     <data name="ScanQrCodeToAnswer" xml:space="preserve">
         <value>Scan dezeQR-code om op de vraag te antwoorden</value>
+    </data>
+    <data name="Options" xml:space="preserve">
+        <value>Opties</value>
+    </data>
+    <data name="Conditional" xml:space="preserve">
+        <value>Conditioneel</value>
+    </data>
+    <data name="EditOption" xml:space="preserve">
+        <value>Pas optie aan</value>
+    </data>
+    <data name="Taken" xml:space="preserve">
+        <value>bezet</value>
+    </data>
+    <data name="ConditionalQuestionId" xml:space="preserve">
+        <value>Conditionele vraag (id)</value>
+    </data>
+    <data name="Add" xml:space="preserve">
+        <value>Voeg toe</value>
+    </data>
+    <data name="LinkQuestion" xml:space="preserve">
+        <value>Link vraag</value>
     </data>
 </root>

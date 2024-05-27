@@ -16,6 +16,11 @@ public class OptionManager: IOptionManager
         return _repo.ReadOption(id);
     }
 
+    public Option GetOptionWithQuestion(int id)
+    {
+        return _repo.ReadOptionWithQuestion(id);
+    }
+
     public IEnumerable<Option> GetAllOptions()
     {
         return _repo.ReadAllOptions();
@@ -53,5 +58,15 @@ public class OptionManager: IOptionManager
     public void DeleteOption(int id)
     {
         _repo.DeleteOption(id);
+    }
+
+    public void UpdateOption(int id, string newText)
+    {
+        _repo.UpdateOption(id, newText);
+    }
+
+    public void LinkQuestionToOption(int questionId, int optionId)
+    {
+        _repo.LinkQuestionToOption(questionId, optionId);
     }
 }

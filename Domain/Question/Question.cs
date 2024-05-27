@@ -15,6 +15,7 @@ public class Question
     public bool IsAnswered { get; set; }
     [Range(1, Int32.MaxValue)]
     public int QuestionOrderPlacement { get; set; }
+    public int QuestionIdBeforeConditional { get; set; }
 
     public string ImageName { get; set; }
     
