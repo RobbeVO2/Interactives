@@ -55,8 +55,15 @@ public class QuestionRepository : IQuestionRepository
 
     public void DeleteQuestion(int id)
     {
-        _context.Questions.Remove(ReadQuestion(id));
-        _context.SaveChanges();
+        var question = ReadQuestion(id);
+        _context.Questions.Remove(question);
+        foreach (var option in question.Option)
+        {
+            if (option.NextQuestionId != null)
+            {
+                _context.Questions.Remove(ReadQuestion((int)option.NextQuestionId));
+            }
+        }
     }
 
     public Question ReadQuestionWithSubThemeAndFlowAndSession(int id)

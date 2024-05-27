@@ -1,0 +1,79 @@
+﻿@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
+@using IA.Domain.Question
+@using IA.Domain
+@model Question
+
+@inject IStringLocalizer<TranslationController> Localizer
+
+@{
+    ViewBag.Title = "Option Details";
+    Layout = "_Layout";
+}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Option Details</title>
+    <link rel="stylesheet" href="/dist/questions.css">
+</head>
+
+<h2>@Model.Content</h2>
+
+<div class="table-responsive">
+    <table class="table" id="optionsTable">
+        <thead>
+        <tr>
+            <th>id</th>
+            <th>@Localizer["Content"]</th>
+            <th>@Localizer["ConditionalQuestionId"]</th>
+            <th></th>
+            <th></th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var option in Model.Option)
+        {
+            <tr id="@("option-" + option.Id)">
+                <td>@option.Id</td>
+                <td>@option.Text</td>
+                <td>@option.NextQuestionId</td>
+                <td>
+                    <a asp-controller="Option" asp-action="EditOption" asp-route-id="@option.Id">
+                        <button class="btn btn-outline-warning">
+                            @Localizer["Edit"] <i class="bi bi-pencil-square"></i>
+                        </button>
+                    </a>
+                </td>
+                <td>
+                    @if (Model.QuestionIdBeforeConditional == default)
+                    {
+                        <a asp-controller="Option" asp-action="LinkQuestion" asp-route-subthemeId="@Model.Subtheme.Id" asp-route-optionId="@option.Id">
+                            <button class="btn btn-outline-warning">
+                                @Localizer["LinkQuestion"] <i class="bi bi-node-plus-fill"></i>
+                            </button>
+                        </a>
+                    }
+                </td>
+                <td>
+                    <button class="btn btn-outline-danger deleteOptionButton" data-option-id="@option.Id">
+                        @Localizer["Delete"] <i class="bi bi-trash"></i>
+                    </button>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="AddOptionsToQuestion" asp-route-questionId="@Model.Id">
+    <button class="btn btn-outline-success">
+        @Localizer["AddOptions"] <i class="bi bi-plus-circle"></i>
+    </button>
+</a>
+<a asp-controller="Subtheme" asp-action="Details" asp-route-id="@Model.Subtheme.Id" class="btn btn-primary">@Localizer["Confirm"]</a>
+
+@section Scripts
+{
+    <script src="/dist/deleteOption.entry.js"></script>
+}

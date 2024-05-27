@@ -1,4 +1,5 @@
 using IA.Domain.Question;
+using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 
@@ -48,6 +49,38 @@ public class OptionRepository : IOptionRepository
 
     public void DeleteOption(int id)
     {
-        _context.Options.Remove(ReadOption(id));
+        var option = ReadOption(id);
+        var conditionalQuestion = _context.Questions.Find(option.NextQuestionId);
+        if (conditionalQuestion != null)
+        {
+            _context.Questions.Remove(conditionalQuestion);
+        }
+        _context.Options.Remove(option);
+    }
+
+    public void UpdateOption(int id, string newText)
+    {
+        var option = _context.Options.Find(id);
+        if (option != null) option.Text = newText;
+    }
+
+    public Option ReadOptionWithQuestion(int id)
+    {
+        return _context.Options
+            .Include(o => o.Question)
+            .SingleOrDefault(o => o.Id == id);
+    }
+
+    public void LinkQuestionToOption(int questionId, int optionId)
+    {
+        var question = _context.Questions.Find(questionId);
+        var option = ReadOptionWithQuestion(optionId);
+
+        if (question != null && option != null)
+        {
+            question.QuestionOrderPlacement = 0;
+            question.QuestionIdBeforeConditional = option.Question.Id;
+            option.NextQuestionId = questionId;
+        }
     }
 }

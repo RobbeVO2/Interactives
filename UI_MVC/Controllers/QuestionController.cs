@@ -53,38 +53,6 @@ public class QuestionController : Controller
     }
 
 
-    [HttpGet("AddOptionsToQuestion/{questionId:int}")]
-    public IActionResult AddOptionsToQuestion(int questionId)
-    {
-        ViewBag.QuestionId = questionId;
-        return View();
-    }
-
-
-    [HttpPost("AddOptionsToQuestion/{questionId:int}")]
-    public IActionResult AddOptionsToQuestion(AddOptionsViewModel model, int questionId)
-    {
-        if (!ModelState.IsValid)
-        {
-            ViewBag.QuestionId = questionId;
-            return View();
-        }
-
-        var question = _questionManager.GetQuestion(questionId);
-
-        var option = new Option()
-        {
-            Text = model.Text
-        };
-
-
-        _unitOfWork.StartTransaction();
-        _optionManager.AddOption(option, question);
-        _unitOfWork.Commit();
-        return RedirectToAction("Details", "SubTheme", new { id = question.Subtheme.Id });
-    }
-
-
     [HttpGet("AddQuestion")]
     public IActionResult AddQuestion(int subThemeId)
     {
@@ -116,22 +84,4 @@ public class QuestionController : Controller
 
         return RedirectToAction("Details", "SubTheme", new { id = addedQuestion.Subtheme.Id });
     }
-
-    /*public IActionResult NextQuestion(int id)
-    {
-        var question = _questionManager.GetQuestion(id);
-
-        if (question.NextQuestionId != 0)
-        {
-            return RedirectToAction("Question", _questionManager.GetQuestion(question.NextQuestionId));
-        }
-
-        return RedirectToAction("ThankYou", new { redirectedFlow = question.Subtheme.Flow.Name });
-    }
-
-    [HttpPost]
-    public IActionResult RedirectAction(string redirectedUrl)
-    {
-        return Redirect(HttpUtility.UrlDecode(redirectedUrl));
-    }*/
 }

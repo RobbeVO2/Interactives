@@ -24,8 +24,9 @@
             <div>
                 @{
                     var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
+                    var nameValue = Model.Item1.Type == Type.SingleChoice ? "optionId" : null;
                 }
-                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
+                <input type="@inputType" class="Answers" name="@nameValue" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
                 <label for="@($"option{(int)option.Index}")">@option.Value</label>
             </div>
         }

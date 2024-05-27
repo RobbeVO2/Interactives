@@ -46,7 +46,15 @@ public static class DataSeeder
             OwnerCompany = c2
         };
 
-
+        var fl1 = new Flow
+        {
+            Name = "TestFlow", FlowType = FlowType.Circular
+        };
+        var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
+        var fl3 = new Flow { Name = "Menu", FlowType = FlowType.Circular };
+        var fl4 = new Flow { Name = "Studentenwensen", FlowType = FlowType.Linear };
+        var fl5 = new Flow { Name = "connecties en transport mogelijkheden", FlowType = FlowType.Linear };
+        
         var su1 = new Subtheme
         {
             Title = "Technologie en stemmen",
@@ -162,6 +170,16 @@ public static class DataSeeder
         {
             Content =
                 "Welke service van de lijn lijkt jouw het makkelijkst? (vaste lijnen voorzien voor enkel studenten)"
+        };
+        var q32 = new OpenQuestion()
+        {
+            Content = "Stel de acceptatievoorwaarden voor migranten worden herwerkt, wat zou jij veranderen?"
+        };
+
+        var q33 = new OpenQuestion()
+        {
+            Content =
+                "Wat zijn volgens jouw de belangrijkste initiatieven of projecten die je gemeente heeft opgezet om jongeren te ondersteunen?"
         };
 
         var o40 = new Option { Text = "Maes" };
@@ -350,34 +368,94 @@ public static class DataSeeder
         q29.QuestionOrderPlacement = 29;
         q30.QuestionOrderPlacement = 30;
         q31.QuestionOrderPlacement = 31;
-        var fl1 = new Flow
-        {
-            Name = "TestFlow", FlowType = FlowType.Circular
-        };
-        var fl2 = new Flow { Name = "Verkiezingen 2024", FlowType = FlowType.Linear };
-        var fl3 = new Flow { Name = "Menu", FlowType = FlowType.Circular };
-        var fl4 = new Flow { Name = "Studentenwensen", FlowType = FlowType.Linear };
-        var fl5 = new Flow { Name = "connecties en transport mogelijkheden", FlowType = FlowType.Linear };
-        dbContext.Flows.AddRange(fl1, fl2, fl3, fl4, fl5);
-        dbContext.SaveChanges();
         
-        var Ui1 = new UserInfo
+        fl1.Project = pr1;
+        fl2.Project = pr2;
+        fl3.Project = pr3;
+        fl4.Project = pr4;
+        fl5.Project = pr5;
+
+        su1.Flow = fl1;
+        su2.Flow = fl2;
+        su3.Flow = fl2;
+        su4.Flow = fl2;
+        su5.Flow = fl3;
+        su6.Flow = fl3;
+        su7.Flow = fl4;
+        su8.Flow = fl4;
+        su9.Flow = fl5;
+        su10.Flow = fl5;
+
+        q1.Subtheme = su1;
+        q2.Subtheme = su1;
+        q3.Subtheme = su1;
+        q4.Subtheme = su2;
+        q5.Subtheme = su3;
+        q6.Subtheme = su4;
+        q7.Subtheme = su4;
+        q8.Subtheme = su4;
+        q9.Subtheme = su4;
+        q10.Subtheme = su4;
+        q11.Subtheme = su4;
+        q12.Subtheme = su5;
+        q13.Subtheme = su5;
+        q14.Subtheme = su6;
+        q15.Subtheme = su6;
+        q16.Subtheme = su7;
+        q17.Subtheme = su7;
+        q18.Subtheme = su8;
+        q19.Subtheme = su8;
+        q20.Subtheme = su9;
+        q21.Subtheme = su8;
+        q22.Subtheme = su8;
+        q23.Subtheme = su8;
+        q24.Subtheme = su9;
+        q25.Subtheme = su9;
+        q26.Subtheme = su9;
+        q27.Subtheme = su9;
+        q28.Subtheme = su10;
+        q29.Subtheme = su10;
+        q30.Subtheme = su10;
+        q31.Subtheme = su10;
+        q32.Subtheme = su4;
+        q33.Subtheme = su4;
+        
+        dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
+        dbContext.Flows.AddRange(fl1, fl2, fl3, fl4, fl5);
+        dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
+        
+        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18,
+            q19, q20, q21 , q22 , q23 , q24 , q25 , q26 , q27 , q28 , q29 , q30 , q31, q32, q33);
+        
+        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27,
+            o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48,
+            o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67, o68, o69, o70, o71, o72, o73, o74, o75, o76, o77, o78, o79
+            , o81, o82,o83,o84,o85,o86,o87,o88,o89,o90,o91,o91, o91, o92, o93, o94, o95, o96, o97, o98, o99, o100, o101, o102, o103, o104, o105, o106, o107, o108, o109, o110, o111,
+            o112, o113, o114, o115, o116, o117);
+        dbContext.SaveChanges();
+
+        o8.NextQuestionId = q32.Id;
+        q32.QuestionIdBeforeConditional = q11.Id;
+        o39.NextQuestionId = q33.Id;
+        q33.QuestionIdBeforeConditional = q10.Id;
+
+        var ui1 = new UserInfo
             { Name = "Robbe Ceulemans", Email = "robbe.ceulemans@student.kdg.be", PhoneNumber = "+32427514408" };
-        var Ui2 = new UserInfo
+        var ui2 = new UserInfo
             { Name = "Robbe van Osselaer", Email = "robbe.vanosselaer@student.kdg.be", PhoneNumber = "+32479299774" };
-        var Ui3 = new UserInfo
+        var ui3 = new UserInfo
             { Name = "Jens Mertens", Email = "jens.mertens1@student.kdg.be", PhoneNumber = "+32466094442" };
-        var Ui4 = new UserInfo
+        var ui4 = new UserInfo
             { Name = "Afidullah Hamid", Email = "afidullah.hamid@student.kdg.be", PhoneNumber = "+32443833515" };
-        var Ui5 = new UserInfo
+        var ui5 = new UserInfo
             { Name = "Mathias Leys", Email = "mathias.leys@student.kdg.be", PhoneNumber = "+32488327027" };
 
-        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = Ui1 };
-        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = Ui2 };
-        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = Ui3 };
-        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = Ui4 };
-        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = Ui5 };
-        
+        var pa1 = new Participant { FlowId = fl1.Id, UserInfo = ui1 };
+        var pa2 = new Participant { FlowId = fl1.Id, UserInfo = ui2 };
+        var pa3 = new Participant { FlowId = fl1.Id, UserInfo = ui3 };
+        var pa4 = new Participant { FlowId = fl2.Id, UserInfo = ui4 };
+        var pa5 = new Participant { FlowId = fl1.Id, UserInfo = ui5 };
+
         var fq1 = new ForumQuestion
         {
             Id = 1, Title = "Is het stemrecht de beste manier om jongeren politiek betrokken te maken?",
@@ -461,9 +539,7 @@ public static class DataSeeder
             CreatedAt = DateTime.Today, ForumQuestion = fq2,
             ForumQuestionId = 2, Author = "Cecilia"
         };
-
         
-
         var algBeh = dbContext.Users.Find("algBeheerderId");
         var beheerder = dbContext.Users.Find("beheerderId");
         var begeleider = dbContext.Users.Find("begeleiderId");
@@ -472,7 +548,7 @@ public static class DataSeeder
         var robbe = dbContext.Users.Find("robbeId");
         var jens = dbContext.Users.Find("jensId");
         var echteRobbe = dbContext.Users.Find("echteRobbeId");
-
+        
         var e1 = new Employee
             { Company = c4, Email = algBeh?.Email, PhoneNumber = algBeh?.Email, UserName = algBeh?.UserName };
         var e2 = new Employee
@@ -496,70 +572,13 @@ public static class DataSeeder
         var e7 = new Employee
             { Company = c3, Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
         var e8 = new Employee { Company = c1, Email = echteRobbe?.Email, PhoneNumber = echteRobbe?.PhoneNumber, UserName = echteRobbe?.UserName};
+
         
-        fl1.Project = pr1;
-        fl2.Project = pr2;
-        fl3.Project = pr3;
-        fl4.Project = pr4;
-        fl5.Project = pr5;
-
-        su1.Flow = fl1;
-        su2.Flow = fl2;
-        su3.Flow = fl2;
-        su4.Flow = fl2;
-        su5.Flow = fl3;
-        su6.Flow = fl3;
-        su7.Flow = fl4;
-        su8.Flow = fl4;
-        su9.Flow = fl5;
-        su10.Flow = fl5;
-
-        q1.Subtheme = su1;
-        q2.Subtheme = su1;
-        q3.Subtheme = su1;
-        q4.Subtheme = su2;
-        q5.Subtheme = su3;
-        q6.Subtheme = su4;
-        q7.Subtheme = su4;
-        q8.Subtheme = su4;
-        q9.Subtheme = su4;
-        q10.Subtheme = su4;
-        q11.Subtheme = su4;
-        q12.Subtheme = su5;
-        q13.Subtheme = su5;
-        q14.Subtheme = su6;
-        q15.Subtheme = su6;
-        q16.Subtheme = su7;
-        q17.Subtheme = su7;
-        q18.Subtheme = su8;
-        q19.Subtheme = su8;
-        q20.Subtheme = su9;
-        q21.Subtheme = su8;
-        q22.Subtheme = su8;
-        q23.Subtheme = su8;
-        q24.Subtheme = su9;
-        q25.Subtheme = su9;
-        q26.Subtheme = su9;
-        q27.Subtheme = su9;
-        q28.Subtheme = su10;
-        q29.Subtheme = su10;
-        q30.Subtheme = su10;
-        q31.Subtheme = su10;
         
         var a1 = new Answer { Content = "vodka", Question = q13, User = null };
         var a2 = new Answer { Content = "NVA want ze zijn leuk idk?", Question = q7, User = null };
         var a3 = new Answer { Content = "jupiler 0.0", Question = q13, User = null };
         
-        dbContext.Companies.AddRange(c1, c2, c3, c4);
-        dbContext.Projects.AddRange(pr1, pr2, pr3, pr4, pr5);
-        dbContext.Subthemes.AddRange(su1, su2, su3, su4, su5, su6, su7, su8, su9, su10);
-        dbContext.Questions.AddRange(q1, q2, q3, q4, q5, q6, q7, q8, q9, q10, q11, q12, q13, q14, q15, q16, q17, q18,
-            q19, q20, q21 , q22 , q23 , q24 , q25 , q26 , q27 , q28 , q29 , q30 , q31);
-        dbContext.Options.AddRange(o1, o2, o3, o4, o5, o6, o7, o8, o9, o10, o11, o20, o22, o21, o23, o24, o25, o26, o27,
-            o28, o29, o30, o31, o32, o33, o34, o35, o36, o37, o38, o39, o40, o41, o42, o43, o44, o45, o46, o47, o48,
-            o49, o50, o51, o52, o53, o54, o55, o56, o57, o58, o59, o60, o61, o62, o63, o64, o65, o66, o67, o68, o69, o70, o71, o72, o73, o74, o75, o76, o77, o78, o79
-            , o81, o82,o83,o84,o85,o86,o87,o88,o89,o90,o91,o91, o91, o92, o93, o94, o95, o96, o97, o98, o99, o100, o101, o102, o103, o104, o105, o106, o107, o108, o109, o110, o111,
-            o112, o113, o114, o115, o116, o117);
         dbContext.Answers.AddRange(a1, a2, a3);
         dbContext.Participants.AddRange(pa1, pa2, pa3, pa4, pa5);
         dbContext.Employees.AddRange(e1, e2, e3, e4, e5, e6, e7, e8);

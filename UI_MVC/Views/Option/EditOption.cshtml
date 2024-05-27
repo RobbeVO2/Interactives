@@ -1,0 +1,38 @@
+﻿@using UI_MVC.Controllers
+@using Microsoft.Extensions.Localization
+@model IA.Domain.Question.Option
+
+@inject IStringLocalizer<TranslationController> Localizer
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>@Localizer["EditOption"]</h2>
+
+<table class="table">
+    <thead>
+    <tr>
+        <th>@Localizer["Content"]</th>
+        <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <input type="hidden" id="questionId" value="@Model.Question.Id"/>
+        <input type="hidden" id="optionId" value="@Model.Id"/>
+        <td>
+            <input asp-for="Text" id="newText" value="@Model.Text">
+        </td>
+        <td>
+            <button id="updateOptionBtn">@Localizer["UpdateData"]</button>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+@section Scripts
+{
+    <script src="/dist/UpdateOption.entry.js"></script>
+}

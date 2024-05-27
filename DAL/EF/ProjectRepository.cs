@@ -26,7 +26,7 @@ public class ProjectRepository : IProjectRepository
     
     public  IEnumerable<Project> ReadAllProjects()
     {
-        return _context.Projects;
+        return _context.Projects.Include(p => p.OwnerCompany);
     }
 
     public Project ReadProjectWithFlows(int id)

@@ -7,7 +7,7 @@
 
 @{
     Layout = "_Layout";
-    var groupedProjects = Model.GroupBy(p => p.OwnerCompany)
+    var groupedProjects = Model.GroupBy(p => p.OwnerCompany.Name)
         .OrderBy(g => g.Key);
     string company = ViewBag.Company;
     ViewBag.Title = "Projects";
@@ -32,7 +32,7 @@
         @foreach (var project in group.OrderBy(p => p.OwnerCompany))
         {
             <div class="project-container col-md-4">
-                <div class="card mb-4 shadow-sm @(project.IsActive ? "" : "inactive")" data-project-data="@project.Id">
+                <div class="flex-card card mb-4 shadow-sm @(project.IsActive ? "" : "inactive")" data-project-data="@project.Id">
                     <div class="card-body d-flex flex-column">
                         <div>
                             <h5 class="card-title text-center">@project.Name</h5>
@@ -41,7 +41,7 @@
                             @if (project.ImageName != null)
                             {
                                 <input type="hidden" class="projectImageFileName" value="@project.ImageName"/>
-                                <img src="" alt="The image will be displayed here" class="projectImage mt-4"/>
+                                <img src="" alt="The image will be displayed here" class="projectImage mt-4 pb-3"/>
                             }
                         </div>
                         @if (User.IsInRole("beheerder"))
