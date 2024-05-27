@@ -24,7 +24,7 @@ async function run(event: Event) {
 
     console.log(controleer);
 
-    const prompt = "Je kijkt teksten na op ongepaste inhoud. Hier is een tekst die je moet controleren: " + controleer + ". Zeg goed als het een gepaste inhoud is en zeg slecht als het ongepast is. Ik wil dat je alleen maar goed of  slecht zegt en niets anders.";
+    const prompt = "Je moet controleren of de volgende tekst scheldwoorden bevat: " + controleer + ". Antwoord alleen met 'goed' als de inhoud geschikt is, en met 'slecht' als er ongepaste woorden aanwezig zijn. Geef geen verdere uitleg of commentaar.";
 
     try {
         const result = await model.generateContent(prompt);
