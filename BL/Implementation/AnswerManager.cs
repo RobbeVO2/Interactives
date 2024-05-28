@@ -49,14 +49,11 @@ public class AnswerManager : IAnswerManager
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(answer, new ValidationContext(answer), errors,
             true);
-        if (!isValid)
-        {
-            var sb = new StringBuilder();
-            foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
-            throw new ValidationException(sb.ToString());
-        }
+        if (isValid) return _answerRepository.CreateAnswerToQuestion(answer);
+        var sb = new StringBuilder();
+        foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
+        throw new ValidationException(sb.ToString());
 
-        return _answerRepository.CreateAnswerToQuestion(answer);
     }
 
     public IEnumerable<AnswerSummary> GetAnswersSummary(int questionId)

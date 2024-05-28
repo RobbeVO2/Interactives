@@ -387,9 +387,6 @@
     <data name="Author" xml:space="preserve">
         <value>Author</value>
     </data>
-    <data name="React" xml:space="preserve">
-        <value>React</value>
-    </data>
     <data name="PostAnswer" xml:space="preserve">
         <value>Post answer</value>
     </data>

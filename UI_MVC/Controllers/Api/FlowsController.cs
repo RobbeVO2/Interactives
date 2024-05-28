@@ -6,7 +6,7 @@ using UI_MVC.Models.Dto;
 namespace UI_MVC.Controllers.Api;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("api/[controller]/{flowId:int}")]
 public class FlowsController : ControllerBase
 {
     private readonly IFlowManager _mgr;
@@ -18,7 +18,7 @@ public class FlowsController : ControllerBase
         _unitOfWork = unitOfWork;
     }
 
-    [HttpDelete("{flowId}")]
+    [HttpDelete("")]
     public IActionResult DeleteFlow(int flowId)
     {
         var flow = _mgr.GetFlow(flowId);
@@ -29,7 +29,7 @@ public class FlowsController : ControllerBase
         return NoContent();
     }
 
-    [HttpPut("{flowId}")]
+    [HttpPut("")]
     public IActionResult UpdateFlow(int flowId, UpdateFlowDto updateFlowDto)
     {
         if (updateFlowDto == null) return BadRequest("Invalid payload.");
@@ -41,7 +41,7 @@ public class FlowsController : ControllerBase
             _unitOfWork.Commit();
             return NoContent();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the flow.");

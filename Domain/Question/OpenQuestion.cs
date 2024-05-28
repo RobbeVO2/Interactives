@@ -7,9 +7,5 @@ public class OpenQuestion : Question
         Type = Type.Open;
     }
 
-    public void ShowQuestion()
-    {
-        Console.WriteLine($"Open Question: {Content}");
-        // Logica om de vraag te tonen
-    }
+    
 }

@@ -20,7 +20,7 @@ public class OptionRepository : IOptionRepository
 
     public void CreateOption(Option option)
     {
-        var dbOption = _context.Options.Add(option);
+        _context.Options.Add(option);
     }
 
     public void DeleteOption(int id)
@@ -49,11 +49,9 @@ public class OptionRepository : IOptionRepository
         var question = _context.Questions.Find(questionId);
         var option = ReadOptionWithQuestion(optionId);
 
-        if (question != null && option != null)
-        {
-            question.QuestionOrderPlacement = 0;
-            question.QuestionIdBeforeConditional = option.Question.Id;
-            option.NextQuestionId = questionId;
-        }
+        if (question == null || option == null) return;
+        question.QuestionOrderPlacement = 0;
+        question.QuestionIdBeforeConditional = option.Question.Id;
+        option.NextQuestionId = questionId;
     }
 }

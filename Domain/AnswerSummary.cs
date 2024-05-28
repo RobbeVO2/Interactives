@@ -1,4 +1,5 @@
-﻿namespace IA.Domain;
+﻿// ReSharper disable All
+namespace IA.Domain;
 
 public class AnswerSummary
 {

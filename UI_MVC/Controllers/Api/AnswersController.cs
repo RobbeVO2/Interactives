@@ -1,5 +1,4 @@
 using IA.BL;
-using IA.DAL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 
@@ -11,16 +10,14 @@ public class AnswersController : ControllerBase
 {
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
-    private readonly UnitOfWork _uow;
 
-    public AnswersController(IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork uow)
+    public AnswersController(IQuestionManager questionManager, ISubThemeManager subThemeManager)
     {
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
-        _uow = uow;
     }
 
-    [HttpPost("NextQuestion/{questionId}")]
+    [HttpPost("NextQuestion/{questionId:int}")]
     public IActionResult NextQuestion(int questionId)
     {
         try

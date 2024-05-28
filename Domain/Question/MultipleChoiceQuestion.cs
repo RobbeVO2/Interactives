@@ -6,9 +6,5 @@ public class MultipleChoiceQuestion : Question
     {
         Type = Type.MultipleChoice;
     }
-
-    public void ShowQuestion()
-    {
-        Console.WriteLine($"Multiple Choice Question: {Content}");
-    }
+    
 }

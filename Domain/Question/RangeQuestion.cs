@@ -6,10 +6,5 @@ public class RangeQuestion : Question
     {
         Type = Type.Range;
     }
-
-    public void ShowQuestion()
-    {
-        Console.WriteLine($"Range Question: {Content}");
-        // Logica om de vraag en het bereik te tonen
-    }
+    
 }

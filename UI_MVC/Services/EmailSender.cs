@@ -16,7 +16,7 @@ public class EmailSender : IEmailSender
         _logger = logger;
     }
 
-    public AuthMessageSenderOptions Options { get; } //Set with Secret Manager.
+    private AuthMessageSenderOptions Options { get; } //Set with Secret Manager.
 
     public async Task SendEmailAsync(string toEmail, string subject, string message)
     {
@@ -24,7 +24,7 @@ public class EmailSender : IEmailSender
         await Execute(Options.SendGridKey, subject, message, toEmail);
     }
 
-    public async Task Execute(string apiKey, string subject, string message, string toEmail)
+    private async Task Execute(string apiKey, string subject, string message, string toEmail)
     {
         var client = new SendGridClient(apiKey);
         var msg = new SendGridMessage
@@ -40,7 +40,9 @@ public class EmailSender : IEmailSender
         // See https://sendgrid.com/docs/User_Guide/Settings/tracking.html
         msg.SetClickTracking(false, false);
         var response = await client.SendEmailAsync(msg);
+#pragma warning disable CA2254
         _logger.LogInformation(response.IsSuccessStatusCode
+#pragma warning restore CA2254
             ? $"Email to {toEmail} queued successfully!"
             : $"Failure Email to {toEmail}");
     }

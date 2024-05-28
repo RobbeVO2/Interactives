@@ -6,18 +6,18 @@ using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
+// ReSharper disable once RouteTemplates.ControllerRouteParameterIsNotPassedToMethods
 [Route("/{controller}")]
 public class QuestionController : Controller
 {
     private readonly IFlowManager _flowManager;
-    private readonly IOptionManager _optionManager;
     private readonly IParticipantManager _participantManager;
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
     private readonly UnitOfWork _unitOfWork;
 
     public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
-        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager,
+        UnitOfWork unitOfWork, IFlowManager flowManager,
         IParticipantManager participantManager)
     {
         _unitOfWork = unitOfWork;
@@ -25,11 +25,12 @@ public class QuestionController : Controller
         _participantManager = participantManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
-        _optionManager = optionManager;
     }
 
     [HttpGet("{id:int}")]
+    // ReSharper disable RouteTemplates.MethodMissingRouteParameters
     public IActionResult Question(int id)
+        
     {
         var question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
         if (question == null) return NotFound();
@@ -77,5 +78,6 @@ public class QuestionController : Controller
         _unitOfWork.Commit();
 
         return RedirectToAction("Details", "SubTheme", new { id = addedQuestion.Subtheme.Id });
+        // ReSharper restore RouteTemplates.MethodMissingRouteParameters
     }
 }

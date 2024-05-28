@@ -97,19 +97,16 @@ public class FilesController : ControllerBase
     {
         var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
 
-        if (company != null)
-        {
-            _uow.StartTransaction();
-            _companyManager.LinkLogoToCompany(fileName, company.Id);
-            _uow.Commit();
+        if (company == null) return NotFound();
+        _uow.StartTransaction();
+        _companyManager.LinkLogoToCompany(fileName, company.Id);
+        _uow.Commit();
 
-            if (_employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.LogoFileName != fileName)
-                return NotFound();
+        if (_employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.LogoFileName != fileName)
+            return NotFound();
 
-            return Ok();
-        }
+        return Ok();
 
-        return NotFound();
     }
 
     [HttpGet("{fileName}")]
@@ -117,7 +114,7 @@ public class FilesController : ControllerBase
     {
         var fileData = _cloudStorageService.GetFileFromBucket(fileName);
         if (fileData == null) return NotFound();
-        var mimeType = _cloudStorageService.GetMimeType(fileName);
+        var mimeType = CloudStorageService.GetMimeType(fileName);
         return File(fileData, mimeType, fileName);
     }
 

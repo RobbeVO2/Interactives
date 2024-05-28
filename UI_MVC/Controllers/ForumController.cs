@@ -8,13 +8,11 @@ namespace UI_MVC.Controllers;
 public class ForumController : Controller
 {
     private readonly IForumManager _forumManager;
-    private readonly IParticipantManager _participantManager;
     private readonly UnitOfWork _uow;
 
-    public ForumController(IForumManager forumManager, IParticipantManager participantManager, UnitOfWork uow)
+    public ForumController(IForumManager forumManager, UnitOfWork uow)
     {
         _forumManager = forumManager;
-        _participantManager = participantManager;
         _uow = uow;
     }
 

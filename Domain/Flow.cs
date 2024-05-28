@@ -5,28 +5,26 @@ namespace IA.Domain;
 
 public class Flow
 {
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
-    [Required] public string Name { get; set; }
+    [StringLength(255)][Required] public string Name { get; set; }
 
     [Required] public FlowType FlowType { get; set; }
 
-    public IEnumerable<Subtheme> Subthemes { get; set; }
-    public IEnumerable<Session> Sessions { get; set; }
+    public IEnumerable<Subtheme> Subthemes { get; init; }
+    public IEnumerable<Session> Sessions { get; init; }
     public Project Project { get; set; }
-    public IEnumerable<Participant> Participants { get; set; }
-    public string ImageName { get; set; }
+    public IEnumerable<Participant> Participants { get; init; }
+    [StringLength(255)]public string ImageName { get; set; }
 
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var errors = new List<ValidationResult>();
-        if (Subthemes.Count() > 10)
-        {
-            var error = new ValidationResult("No more then 10 subthemes for a flow are allowed!",
-                new[] { nameof(Subthemes) });
-            errors.Add(error);
-        }
+        if (Subthemes.Count() <= 10) return errors;
+        var error = new ValidationResult("No more then 10 subthemes for a flow are allowed!",
+            new[] { nameof(Subthemes) });
+        errors.Add(error);
 
         return errors;
     }

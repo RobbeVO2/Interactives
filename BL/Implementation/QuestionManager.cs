@@ -6,13 +6,11 @@ namespace IA.BL.Implementation;
 
 public class QuestionManager : IQuestionManager
 {
-    private readonly IAnswerRepository _answerRepository;
     private readonly IQuestionRepository _questionRepository;
 
-    public QuestionManager(IQuestionRepository questionRepository, IAnswerRepository answerRepository)
+    public QuestionManager(IQuestionRepository questionRepository)
     {
         _questionRepository = questionRepository;
-        _answerRepository = answerRepository;
     }
 
 
@@ -33,11 +31,7 @@ public class QuestionManager : IQuestionManager
         return _questionRepository.ReadQuestion(id);
     }
 
-    public IEnumerable<Question> GetAllQuestions()
-    {
-        return _questionRepository.ReadAllQuestions();
-    }
-
+    
 
     public Question AddQuestion(Question question, Subtheme subtheme)
     {
@@ -61,12 +55,5 @@ public class QuestionManager : IQuestionManager
         _questionRepository.DeleteQuestion(id);
     }
 
-    public Task<Question> GetNextQuestion()
-    {
-        var allQuestions = _questionRepository.ReadAllQuestions();
-
-        var nextQuestion = allQuestions.SingleOrDefault(q => !q.IsAnswered);
-
-        return Task.FromResult(nextQuestion);
-    }
+    
 }

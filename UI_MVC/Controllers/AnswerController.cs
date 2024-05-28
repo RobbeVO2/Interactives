@@ -32,7 +32,7 @@ public class AnswerController : Controller
     }
 
 
-    [HttpGet("answerForm/{id}")]
+    [HttpGet("answerForm/{id:int}")]
     [HttpGet("answerForm/{id:int}")]
     public IActionResult AnswerForm(int id)
     {
@@ -49,18 +49,16 @@ public class AnswerController : Controller
 
         var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == question.Id);
 
-        if (currentIndex != -1)
-        {
-            var nextIndex = currentIndex + 1;
-            if (nextIndex < questionsInSubtheme.Count)
-                nextQuestion = questionsInSubtheme[nextIndex];
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
-        }
+        if (currentIndex == -1) return null;
+        var nextIndex = currentIndex + 1;
+        if (nextIndex < questionsInSubtheme.Count)
+            nextQuestion = questionsInSubtheme[nextIndex];
+        else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
 
         return nextQuestion;
     }
 
-    private int GetMostChosenOption(List<int> chosenOptions)
+    private static int GetMostChosenOption(List<int> chosenOptions)
     {
         if (chosenOptions == null || !chosenOptions.Any())
             throw new ArgumentException("The list of chosen options cannot be null or empty.");
@@ -71,16 +69,12 @@ public class AnswerController : Controller
 
         foreach (var option in chosenOptions)
         {
-            if (!frequencyMap.ContainsKey(option))
-                frequencyMap[option] = 1;
-            else
+            if (!frequencyMap.TryAdd(option, 1))
                 frequencyMap[option]++;
 
-            if (frequencyMap[option] > maxCount)
-            {
-                mostFrequentOption = option;
-                maxCount = frequencyMap[option];
-            }
+            if (frequencyMap[option] <= maxCount) continue;
+            mostFrequentOption = option;
+            maxCount = frequencyMap[option];
         }
 
         return mostFrequentOption;
@@ -90,7 +84,7 @@ public class AnswerController : Controller
     {
         Question nextQuestion;
         var selectedOption = _optionManager.GetOption(optionId);
-        if (selectedOption != null && selectedOption.NextQuestionId != null)
+        if (selectedOption is { NextQuestionId: not null })
         {
             var nextQuestionId = (int)selectedOption.NextQuestionId;
             nextQuestion = _questionManager.GetQuestion(nextQuestionId);
@@ -165,13 +159,12 @@ public class AnswerController : Controller
         var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
 
         Question nextQuestion = null;
-        if (currentIndex != -1)
-        {
-            var nextIndex = currentIndex + 1;
-            if (nextIndex < questionsInSubtheme.Count)
-                nextQuestion = questionsInSubtheme[nextIndex];
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
-        }
+        if (currentIndex == -1)
+            return RedirectToAction("ThankYou", "Question");
+        var nextIndex = currentIndex + 1;
+        if (nextIndex < questionsInSubtheme.Count)
+            nextQuestion = questionsInSubtheme[nextIndex];
+        else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
 
         return nextQuestion != null
             ? RedirectToAction("Question", "Question", new { id = nextQuestion.Id })

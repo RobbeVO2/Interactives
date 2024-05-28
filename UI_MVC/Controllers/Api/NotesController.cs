@@ -2,6 +2,7 @@
 using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models.Dto;
+// ReSharper disable All
 
 namespace UI_MVC.Controllers.Api;
 

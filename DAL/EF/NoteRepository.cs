@@ -1,6 +1,4 @@
-using System.Collections;
-using IA.Domain;
-using IA.Domain.Question;
+﻿using IA.Domain;
 using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
@@ -21,14 +19,11 @@ public class NoteRepository : INoteRepository
         var noteExists = _context.Notes
             .Any(existingNote => existingNote.QuestionId == note.QuestionId && existingNote.Text == note.Text);
 
-        if (!noteExists)
-        {
-            var newNote = _context.Notes.Add(note).Entity;
-            _context.SaveChanges();
-            return newNote;
-        }
+        if (noteExists) return null;
+        var newNote = _context.Notes.Add(note).Entity;
+        _context.SaveChanges();
+        return newNote;
 
-        return null;
     }
 
     public IEnumerable<Note> ReadNotesOfSubtheme(int subthemeId)
@@ -37,13 +32,10 @@ public class NoteRepository : INoteRepository
             .Include(s => s.Questions)
             .SingleOrDefault(s => s.Id == subthemeId);
 
-        if (subtheme != null)
-        {
-            var questionIds = subtheme.Questions.Select(q => q.Id).ToList();
-            var notes = _context.Notes.Where(n => questionIds.Contains(n.QuestionId)).ToList();
-            return notes;
-        }
+        if (subtheme == null) return null;
+        var questionIds = subtheme.Questions.Select(q => q.Id).ToList();
+        var notes = _context.Notes.Where(n => questionIds.Contains(n.QuestionId)).ToList();
+        return notes;
 
-        return null;
     }
 }

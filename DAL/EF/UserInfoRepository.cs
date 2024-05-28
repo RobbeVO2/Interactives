@@ -1,5 +1,4 @@
 ﻿using IA.Domain;
-using IA.Domain.Question;
 
 namespace IA.DAL.EF;
 
@@ -14,21 +13,19 @@ public class UserInfoRepository : IUserInfoRepository
 
     public UserInfo CreateUserInfo(UserInfo userInfo, string userId, int? flowId)
     {
-        if (Guid.TryParse(userId, out var guid))
+        if (!Guid.TryParse(userId, out var guid)) return userInfo;
+        var user = _context.Participants.Find(guid);
+        if (user != null)
         {
-            var user = _context.Participants.Find(guid);
-            if (user != null)
+            user.UserInfo = userInfo;
+            if (flowId != null && _context.Flows.Find(flowId) != null)
             {
-                user.UserInfo = userInfo;
-                if (flowId != null && _context.Flows.Find(flowId) != null)
-                {
-                    var fId = (int)flowId;
-                    user.FlowId = fId;
-                }
+                var fId = (int)flowId;
+                user.FlowId = fId;
             }
-
-            userInfo.Participant = user;
         }
+
+        userInfo.Participant = user;
 
         return userInfo;
     }

@@ -14,13 +14,13 @@ public class Subtheme
     {
     }
 
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
-    public string Description { get; set; }
+    [StringLength(2500)] public string Description { get; set; }
 
     [Required] [StringLength(255)] public string Title { get; set; }
 
-    public string ImageName { get; set; }
-    public IEnumerable<Question.Question> Questions { get; set; }
+    [StringLength(255)] public string ImageName { get; set; }
+    public IEnumerable<Question.Question> Questions { get; init; }
     public Flow Flow { get; set; }
 }

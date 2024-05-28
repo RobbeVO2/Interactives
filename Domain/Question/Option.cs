@@ -13,13 +13,13 @@ public class Option
     {
     }
 
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
     [Required] [StringLength(255)] public string Text { get; set; }
 
     public int? NextQuestionId { get; set; }
 
-    public Question Question { get; set; }
+    public Question Question { get; init; }
 
     public override string ToString()
     {

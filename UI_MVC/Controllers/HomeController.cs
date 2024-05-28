@@ -1,24 +1,10 @@
-﻿using IA.BL;
-using IA.DAL;
-using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
 using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly ISubThemeManager _mgr;
-    private readonly UnitOfWork _uow;
-    private readonly IUserInfoManager _userInfoManager;
-
-    public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, UnitOfWork uow)
-    {
-        _mgr = mgr;
-        _userInfoManager = userInfoManager;
-        _uow = uow;
-    }
-
     public IActionResult Index()
     {
         return View();
@@ -31,6 +17,7 @@ public class HomeController : Controller
     }
 
     [HttpPost]
+    // ReSharper disable once UnusedParameter.Global
     public IActionResult Contact(ContactViewModel viewModel)
     {
         if (ModelState.IsValid) return RedirectToAction("Index");
