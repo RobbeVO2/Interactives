@@ -2,5 +2,8 @@
 
 public enum Type
 {
-    Range, Open, MultipleChoice, SingleChoice
+    Range,
+    Open,
+    MultipleChoice,
+    SingleChoice
 }

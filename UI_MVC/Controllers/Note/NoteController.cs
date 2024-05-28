@@ -4,5 +4,4 @@ namespace UI_MVC.Controllers.Note;
 
 public class NoteController : Controller
 {
-    
 }

@@ -12,10 +12,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 });
+
 // Allow drop by preventing the default handling of the event
 function allowDrop(ev) {
     ev.preventDefault();
 }
+
 // Initiate drag by setting the data type and the id of the dragged element
 function drag(ev) {
     if (ev.dataTransfer && ev.target) {
@@ -23,6 +25,7 @@ function drag(ev) {
         ev.dataTransfer.setData("text/plain", target.id);
     }
 }
+
 // Handle the drop of the dragged element
 function drop(ev) {
     var _a, _b;
@@ -40,11 +43,17 @@ function drop(ev) {
         updateQuestionOrderOnServer();
     }
 }
+
 console.log('QuestionsOrder.ts loaded');
+
 // Update the server with the new order of questions
 function updateQuestionOrderOnServer() {
     var rows = Array.from(document.querySelectorAll("#questionsTable tr"));
-    var ids = rows.map(function (row) { return row.id.replace("question-", ""); }).filter(function (id) { return id.trim() !== ""; });
+    var ids = rows.map(function (row) {
+        return row.id.replace("question-", "");
+    }).filter(function (id) {
+        return id.trim() !== "";
+    });
     console.log("Filtered IDs before sending:", ids);
     if (ids.length === 0) {
         console.error("No valid IDs found, not updating the order.");
@@ -64,6 +73,7 @@ function updateQuestionOrderOnServer() {
         console.error('Error updating order', error);
     });
 }
+
 function removeQuestionFromProject(questionId, button) {
     fetch("/api/Questions/".concat(questionId), {
         method: "DELETE",
@@ -73,17 +83,16 @@ function removeQuestionFromProject(questionId, button) {
         }
     })
         .then(function (response) {
-        if (response.ok) {
-            var row = button.closest('tr');
-            if (row) {
-                row.remove(); // Removes the row from the table on successful deletion
+            if (response.ok) {
+                var row = button.closest('tr');
+                if (row) {
+                    row.remove(); // Removes the row from the table on successful deletion
+                }
+            } else {
+                console.error("Failed to delete the question from the project");
             }
-        }
-        else {
-            console.error("Failed to delete the question from the project");
-        }
-    })
+        })
         .catch(function (error) {
-        console.error("Error deleting the question:", error);
-    });
+            console.error("Error deleting the question:", error);
+        });
 }

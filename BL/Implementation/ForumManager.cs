@@ -21,21 +21,12 @@ public class ForumManager : IForumManager
     {
         return _forumRepository.ReadForumAnswer(id);
     }
-
-    public ForumQuestion GetForumQuestionWithAnswers(int? id)
-    {
-        throw new NotImplementedException();
-    }
-
+    
     public IEnumerable<ForumQuestion> GetAllForumQuestionsWithAnswer()
     {
         return _forumRepository.ReadAllForumQuestionsWithAnswers();
     }
-
-    public void AddForumQuestion(ForumQuestion forumQuestion)
-    {
-        _forumRepository.CreateForumQuestion(forumQuestion);
-    }
+    
 
     public void AddForumQuestion(string author, string questionTitle, string questionContent)
     {
@@ -49,7 +40,7 @@ public class ForumManager : IForumManager
             Likes = 0,
             Dislikes = 0
         };
-        
+
         _forumRepository.CreateForumQuestion(newForumQuestion);
     }
 
@@ -67,14 +58,14 @@ public class ForumManager : IForumManager
             ForumQuestionId = forumQuestionId,
             ForumAnswers = new List<ForumAnswer>()
         };
-        
+
         _forumRepository.CreateForumAnswer(forumAnswer);
     }
 
     public void AddAnswerToAnswer(string author, string content, int forumAnswerId)
     {
         var forumAnswer = _forumRepository.ReadForumAnswerWithAnswers(forumAnswerId);
-        
+
         var newForumAnswer = new ForumAnswer
         {
             Author = author,
@@ -84,9 +75,9 @@ public class ForumManager : IForumManager
             Likes = 0,
             ParentForumAnswer = forumAnswer
         };
-        
+
         forumAnswer.ForumAnswers.Add(newForumAnswer);
-        
+
         _forumRepository.CreateForumAnswer(newForumAnswer);
     }
 

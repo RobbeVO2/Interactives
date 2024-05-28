@@ -8,14 +8,8 @@
     Layout = "_Layout";
 }
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Question</title>
-    <link rel="stylesheet" type="text/css" href="~/dist/site.css"/>
-</head>
+<title>Question</title>
+
 <body>
 <h2 class="mb-3">@Localizer["UploadFile"]</h2>
 
@@ -25,7 +19,7 @@
             <label for="upload-input" class="form-label">@Localizer["File"]</label>
         </dt>
         <dd>
-            <input id="upload-input" type="file" name="file" class="form-control" />
+            <input id="upload-input" type="file" name="file" class="form-control"/>
         </dd>
     </dl>
 
@@ -39,10 +33,8 @@
 <img id="uploaded-image" class="mt-4" src="" alt="@Localizer["ImageNotLoad"]">
 
 </body>
-</html>
 
 @section Scripts
 {
     <script src="/dist/uploadImage.entry.js"></script>
 }
-

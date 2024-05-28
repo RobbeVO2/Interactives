@@ -488,6 +488,7 @@ async function deleteQuestion(questionId: number): Promise<void> {
     }
     location.reload();
 }
+
 //===============================//
 
 //======== Delete Forum question ========//
@@ -526,4 +527,5 @@ async function deleteAnswer(answerId: number): Promise<void> {
     }
     location.reload();
 }
+
 //===============================//

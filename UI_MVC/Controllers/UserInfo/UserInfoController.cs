@@ -1,24 +1,24 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.BL;
 using IA.DAL;
-using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using UI_MVC.Models;
 
 namespace UI_MVC.Controllers.UserInfo;
 
 public class UserInfoController : Controller
 {
     private readonly IEmailSender _emailSender;
-    private readonly IUserInfoManager _userInfoManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly IFlowManager _flowManager;
     private readonly IParticipantManager _participantManager;
-    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _uow;
+    private readonly IUserInfoManager _userInfoManager;
 
-    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager, IParticipantManager participantManager, UnitOfWork uow, IEmployeeManager employeeManager, IEmailSender emailSender)
+    public UserInfoController(IUserInfoManager userInfoManager, IFlowManager flowManager,
+        IParticipantManager participantManager, UnitOfWork uow, IEmployeeManager employeeManager,
+        IEmailSender emailSender)
     {
         _userInfoManager = userInfoManager;
         _flowManager = flowManager;
@@ -33,27 +33,18 @@ public class UserInfoController : Controller
     {
         IEnumerable<IA.Domain.Flow> flows;
         if (User.Identity?.IsAuthenticated ?? false)
-        {
-            flows = _flowManager.GetFlowsOfCompany(_employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name);
-        }
+            flows = _flowManager.GetFlowsOfCompany(
+                _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name);
         else
-        {
             flows = _flowManager.GetAllFlows();
-        }
-        if (User.IsInRole("algemeenBeheerder"))
-        {
-            flows = _flowManager.GetAllFlows();
-        }
-        if (flows == null || !flows.Any())
-        {
-            return NoContent();
-        }
+        if (User.IsInRole("algemeenBeheerder")) flows = _flowManager.GetAllFlows();
+        if (flows == null || !flows.Any()) return NoContent();
         ViewBag.User = user;
         ViewBag.Flows = flows.Select(f => new SelectListItem { Value = f.Id.ToString(), Text = f.Name }).ToList();
         ViewBag.redirectedFlow = redirectedFlow;
         return View();
     }
-    
+
     [HttpPost]
     public IActionResult AddUserInfo(IA.Domain.UserInfo userInfo, int? flowId, string user)
     {
@@ -68,6 +59,7 @@ public class UserInfoController : Controller
             Console.WriteLine(e);
             return View(userInfo);
         }
+
         if (flowId != null)
         {
             var flowName = _flowManager.GetFlow((int)flowId)?.Name ?? "**REDACTED**";
@@ -81,17 +73,15 @@ public class UserInfoController : Controller
                 $" all ears!\n\nThanks again for staying in the loop. Exciting stuff ahead!\n\nCheers,\n{companyName}"
             );
         }
-        return RedirectToAction("ThankYou","Question", new {redirectedFlow = userInfo.Participant.FlowId, user = user});
+
+        return RedirectToAction("ThankYou", "Question", new { redirectedFlow = userInfo.Participant.FlowId, user });
     }
-    
+
     [HttpPost]
     public IActionResult CreateDummyParticipantFromAnywhere(bool comesFromThankYou)
     {
         var user = _participantManager.AddDummyUser();
-        if (comesFromThankYou)
-        {
-            return RedirectToAction("AddUserInfo", new { user = user.Id });
-        }
+        if (comesFromThankYou) return RedirectToAction("AddUserInfo", new { user = user.Id });
         return RedirectToAction("ThankYou", "Question", new { user = user.Id });
     }
 }

@@ -5,20 +5,19 @@ namespace IA.BL.Implementation;
 
 public class SessionManager : ISessionManager
 {
-    
     private readonly ISessionRepository _sessionRepository;
-    
+
     public SessionManager(ISessionRepository sessionRepository)
     {
         _sessionRepository = sessionRepository;
     }
-    
-    
+
+
     public Session GetSession(int sessionId)
     {
         return _sessionRepository.ReadSession(sessionId);
     }
-    
+
     public Session GetSessionWithFlowAndProject(int sessionId)
     {
         return _sessionRepository.ReadSessionWithFlowAndProject(sessionId);
@@ -29,7 +28,7 @@ public class SessionManager : ISessionManager
         return _sessionRepository.ReadAllSessions();
     }
 
-    public  IEnumerable<Session> GetAllSessionsWithFlowsAndProjects()
+    public IEnumerable<Session> GetAllSessionsWithFlowsAndProjects()
     {
         return _sessionRepository.ReadAllSessionsWithFlowsAndProjects();
     }

@@ -2,7 +2,7 @@
     const dynamicOptions = document.querySelector<HTMLDivElement>('#dynamic-options');
     const addButton = document.querySelector<HTMLButtonElement>('#add-more-option-button');
 
-    let optionIndex = 1; 
+    let optionIndex = 1;
 
     const addOption = () => {
         const newOptionInput = document.createElement('input');
@@ -14,5 +14,5 @@
         optionIndex++;
     };
 
-    addButton?.addEventListener('click', addOption); 
+    addButton?.addEventListener('click', addOption);
 });

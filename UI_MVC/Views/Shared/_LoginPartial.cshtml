@@ -4,8 +4,7 @@
 
 @if (User.Identity?.IsAuthenticated ?? false)
 {
-        <a class="nav-link paypal-nav-link" href="/Identity/Account/Logout">@Localizer["Logout"]</a>
-
+    <a class="nav-link paypal-nav-link" href="/Identity/Account/Logout">@Localizer["Logout"]</a>
 }
 else
 {

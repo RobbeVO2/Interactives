@@ -1,5 +1,4 @@
-﻿using System.Dynamic;
-using IA.Domain;
+﻿using IA.Domain;
 
 namespace IA.BL;
 

@@ -6,17 +6,13 @@ namespace IA.DAL.EF;
 public class OptionRepository : IOptionRepository
 {
     private readonly IaDbContext _context;
-    
+
     public OptionRepository(IaDbContext context)
     {
         _context = context;
     }
-    public  IEnumerable<Option> ReadAllOptions()
-    {
-        return _context.Options;
-    }
-    
-    
+
+
     public Option ReadOption(int id)
     {
         return _context.Options.Find(id);
@@ -27,34 +23,11 @@ public class OptionRepository : IOptionRepository
         var dbOption = _context.Options.Add(option);
     }
 
-    public void UpdateOption(Option option)
-    {
-        var existingOption = ReadOption(option.Id);
-
-        if (existingOption == null)
-        {
-            return;
-        }
-
-        var entityProperties = typeof(Option).GetProperties();
-
-        foreach (var prop in entityProperties)
-        {
-            if (prop.Name == "Id") continue;
-            var updatedValue = prop.GetValue(option);
-
-            prop.SetValue(existingOption, updatedValue);
-        }
-    }
-
     public void DeleteOption(int id)
     {
         var option = ReadOption(id);
         var conditionalQuestion = _context.Questions.Find(option.NextQuestionId);
-        if (conditionalQuestion != null)
-        {
-            _context.Questions.Remove(conditionalQuestion);
-        }
+        if (conditionalQuestion != null) _context.Questions.Remove(conditionalQuestion);
         _context.Options.Remove(option);
     }
 

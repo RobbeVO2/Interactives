@@ -1,7 +1,7 @@
+@using IA.Domain.Question
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
 @using Type = IA.Domain.Question.Type
-@using IA.Domain.Question
 @model IA.Domain.Question.Question
 
 @inject IStringLocalizer<TranslationController> Localizer
@@ -10,12 +10,9 @@
     ViewBag.Title = "Questions";
 }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Question</title>
-    <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
-</head>
+<title>Question</title>
+<link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
+
 <body class="question-page">
 <div id="gridSystem">
     <div class="sidebar">
@@ -71,14 +68,16 @@
 
         <input type="hidden" id="question-Id" value="@Model.Id"/>
         <input type="hidden" id="flow-Id" value="@Model.Subtheme.Flow.Id"/>
-        
+
         <p hidden="hidden" data-session-id="@Model.Subtheme.Flow.Sessions.Last()?.Id"></p>
     </div>
     <div class="subtheme-sidebar">
         <details class="detailsContainer">
             <summary>
                 @Localizer["InfoAboutSubtheme"]: @Model.Subtheme.Title
-                <span class="icon"><i class="bi bi-arrow-bar-down"></i></span>
+                <span class="icon">
+                    <i class="bi bi-arrow-bar-down"></i>
+                </span>
             </summary>
 
             @if (Model.Subtheme.Description != null)
@@ -103,4 +102,5 @@
         <script src="/dist/loadImageFromQuestion.entry.js" defer></script>
     }
 }
+
 </body>

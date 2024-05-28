@@ -1,6 +1,4 @@
-﻿import {imag} from "@tensorflow/tfjs";
-
-document.addEventListener("DOMContentLoaded", () => {
+﻿document.addEventListener("DOMContentLoaded", () => {
     const hiddenFileNameElement = document.getElementById("companyLogoFileName") as HTMLInputElement;
     const imageElement = document.getElementById("logo-image") as HTMLImageElement;
 

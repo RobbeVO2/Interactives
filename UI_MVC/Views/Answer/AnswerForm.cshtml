@@ -5,49 +5,45 @@
 
 @inject IStringLocalizer<TranslationController> Localizer
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/dist/questions.css"/>
-    <title>Open Vraag</title>
-</head>
+
+<link rel="stylesheet" href="/dist/questions.css"/>
+<title>Open Vraag</title>
 <body>
 @if (Model.Type == Type.Open)
 {
-<form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-cameFromQr="true" asp-route-questionId=@Model.Id method="post">
-    <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
-    <h2>@Model.Content</h2>
-    <div>
-        <textarea id="answerText" name="answerText" maxlength="255"></textarea>
-    </div>
-    <button type="submit">@Localizer["Submit"]</button>
-</form>
-} else if (Model.Type == Type.MultipleChoice || Model.Type == Type.SingleChoice)
-{
-<form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" asp-route-questionId="@Model.Id" asp-route-cameFromQr="true" method="post">
-    <input type="hidden" name="questionId" value="@Model.Id"/>
-    <input type="hidden" id="answerText" name="answerText"/>
-    <input type="hidden" id="questionType" value="@Model.Type"/>
-
-    <h2>@Model.Content</h2>
-    @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
-    {
-    <div>
-        @{
-        var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
-        }
-        <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
-        <label for="@($"option{(int)option.Index}")">@option.Value</label>
-    </div>
-    }
-    <button type="submit" class="styled-button">Submit</button>
-</form>
+    <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-cameFromQr="true" asp-route-questionId=@Model.Id method="post">
+        <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
+        <h2>@Model.Content</h2>
+        <div>
+            <textarea id="answerText" name="answerText" maxlength="255"></textarea>
+        </div>
+        <button type="submit">@Localizer["Submit"]</button>
+    </form>
 }
+else if (Model.Type == Type.MultipleChoice || Model.Type == Type.SingleChoice)
+{
+    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-controller="Answer" asp-route-questionId="@Model.Id" asp-route-cameFromQr="true" method="post">
+        <input type="hidden" name="questionId" value="@Model.Id"/>
+        <input type="hidden" id="answerText" name="answerText"/>
+        <input type="hidden" id="questionType" value="@Model.Type"/>
+
+        <h2>@Model.Content</h2>
+        @foreach (var option in Model.Option.Select((value, index) => new { Value = value, Index = index }))
+        {
+            <div>
+                @{
+                    var inputType = Model.Type == Type.SingleChoice ? "radio" : "checkbox";
+                }
+                <input type="@inputType" name="Answers" value="@option.Value.Id" id="@($"option{option.Index}")"/>
+                <label for="@($"option{option.Index}")">@option.Value</label>
+            </div>
+        }
+        <button type="submit" class="styled-button">Submit</button>
+    </form>
+}
+
 @section Scripts
 {
     <script src="~/dist/answerform.entry.js" defer></script>
 }
 </body>
-</html>

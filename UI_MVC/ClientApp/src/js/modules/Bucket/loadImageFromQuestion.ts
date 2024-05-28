@@ -8,7 +8,7 @@
     }
 
     const questionId = questionIdElement.value;
-    
+
     if (imageElement) {
         try {
             const response = await fetch(`/api/files/question/${questionId}`);

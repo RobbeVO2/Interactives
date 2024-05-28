@@ -2,8 +2,6 @@
 
 public class RangeQuestion : Question
 {
-
-
     public RangeQuestion()
     {
         Type = Type.Range;

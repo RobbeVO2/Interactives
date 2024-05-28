@@ -42,7 +42,9 @@
                 {
                     <td>
                         <form asp-controller="Option" asp-action="MakeConditional" method="post" asp-route-optionId="@ViewBag.OptionId" asp-route-questionId="@question.Id">
-                            <button type="submit" class="btn btn-outline-primary">@Localizer["Select"] <i class="bi bi-node-plus-fill"></i></button>
+                            <button type="submit" class="btn btn-outline-primary">
+                                @Localizer["Select"] <i class="bi bi-node-plus-fill"></i>
+                            </button>
                         </form>
                     </td>
                 }

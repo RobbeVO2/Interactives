@@ -6,6 +6,7 @@ namespace IA.DAL.EF;
 public class UserInfoRepository : IUserInfoRepository
 {
     private readonly IaDbContext _context;
+
     public UserInfoRepository(IaDbContext context)
     {
         _context = context;
@@ -25,8 +26,10 @@ public class UserInfoRepository : IUserInfoRepository
                     user.FlowId = fId;
                 }
             }
+
             userInfo.Participant = user;
         }
+
         return userInfo;
     }
 }

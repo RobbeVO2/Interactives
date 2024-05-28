@@ -6,14 +6,13 @@ using IA.DAL.EF;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc.Razor;
 using Microsoft.EntityFrameworkCore;
-using NuGet.Common;
-using UI_MVC;
-using StackExchange.Redis;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.Extensions.Options;
+using StackExchange.Redis;
+using UI_MVC;
 using UI_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -23,7 +22,7 @@ var supportedCultures = new[]
 {
     new CultureInfo("nl"),
     new CultureInfo("en"),
-    new CultureInfo("fr"),
+    new CultureInfo("fr")
 };
 
 builder.Services.AddLocalization(options => options.ResourcesPath = "Resources");
@@ -42,10 +41,10 @@ builder.Services.Configure<RequestLocalizationOptions>(options =>
     };
 });
 
-string connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
-                          Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
-                          Environment.GetEnvironmentVariable("DB_USER") + "; Password=" +
-                          Environment.GetEnvironmentVariable("DB_PASS");
+var connectionstring = "Host=" + Environment.GetEnvironmentVariable("DB_HOST") + "; Database=" +
+                       Environment.GetEnvironmentVariable("DB_DB") + "; Username=" +
+                       Environment.GetEnvironmentVariable("DB_USER") + "; Password=" +
+                       Environment.GetEnvironmentVariable("DB_PASS");
 if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
 {
     builder.Services.AddDbContext<IaDbContext>(optionsBuilder =>
@@ -94,7 +93,7 @@ builder.Services
     .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
     .AddDataAnnotationsLocalization();
 
-string REDISCONNECT = Environment.GetEnvironmentVariable("REDISCONNECT");
+var REDISCONNECT = Environment.GetEnvironmentVariable("REDISCONNECT");
 if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
 {
     builder.Services.AddSignalR();
@@ -130,29 +129,20 @@ builder.Services.Configure<AuthMessageSenderOptions>(options =>
 
     // Override SendGridKey if the environment variable is set
     var sendGridKeyFromEnv = Environment.GetEnvironmentVariable("SENDGRID_API_KEY");
-    if (!string.IsNullOrEmpty(sendGridKeyFromEnv))
-    {
-        options.SendGridKey = sendGridKeyFromEnv;
-    }
+    if (!string.IsNullOrEmpty(sendGridKeyFromEnv)) options.SendGridKey = sendGridKeyFromEnv;
 });
 
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Events.OnRedirectToLogin += context =>
     {
-        if (context.Request.Path.StartsWithSegments("/api"))
-        {
-            context.Response.StatusCode = 401;
-        }
+        if (context.Request.Path.StartsWithSegments("/api")) context.Response.StatusCode = 401;
 
         return Task.CompletedTask;
     };
     options.Events.OnRedirectToAccessDenied += context =>
     {
-        if (context.Request.Path.StartsWithSegments("/api"))
-        {
-            context.Response.StatusCode = 403;
-        }
+        if (context.Request.Path.StartsWithSegments("/api")) context.Response.StatusCode = 403;
 
         return Task.CompletedTask;
     };
@@ -177,27 +167,22 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development
 
 
 var app = builder.Build();
-if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development")
-{
-    app.UseSession();
-}
+if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development") app.UseSession();
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 AppContext.SetSwitch("Npgsql.DisableDateTimeInfinityConversions", true);
 
-using (IServiceScope scope = app.Services.CreateScope())
+using (var scope = app.Services.CreateScope())
 {
-    IaDbContext dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
+    var dbContext = scope.ServiceProvider.GetRequiredService<IaDbContext>();
     if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
-    {
         dbContext.Database.EnsureDeleted();
-    }
 
-    bool isCreated = dbContext.Database.EnsureCreated();
+    var isCreated = dbContext.Database.EnsureCreated();
     if (isCreated)
     {
-        UserManager<IdentityUser> userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
-        RoleManager<IdentityRole> roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
+        var userManager = scope.ServiceProvider.GetRequiredService<UserManager<IdentityUser>>();
+        var roleManager = scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
         IdentitySeeding(userManager, roleManager);
         DataSeeder.Seed(dbContext);
     }
@@ -325,17 +310,14 @@ app.UseAuthorization();
 
 var requestLocalizationOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>()?.Value;
 
-if (requestLocalizationOptions != null)
-{
-    app.UseRequestLocalization(requestLocalizationOptions);
-}
+if (requestLocalizationOptions != null) app.UseRequestLocalization(requestLocalizationOptions);
 
 app.MapRazorPages();
 
 app.MapHub<AssistanceHub>("/assistanceHub");
 
 app.MapControllerRoute(
-    name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    "default",
+    "{controller=Home}/{action=Index}/{id?}");
 
 app.Run();

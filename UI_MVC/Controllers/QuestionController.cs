@@ -1,27 +1,24 @@
-﻿using System.Web;
-using IA.BL;
+﻿using IA.BL;
 using IA.DAL;
-using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
 using UI_MVC.Models;
-using Type = IA.Domain.Question.Type;
 
 namespace UI_MVC.Controllers;
 
 [Route("/{controller}")]
 public class QuestionController : Controller
 {
+    private readonly IFlowManager _flowManager;
+    private readonly IOptionManager _optionManager;
+    private readonly IParticipantManager _participantManager;
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
-    private readonly IOptionManager _optionManager;
-    private readonly IFlowManager _flowManager;
-    private readonly IParticipantManager _participantManager;
     private readonly UnitOfWork _unitOfWork;
-    
+
     public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
-        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager, IParticipantManager participantManager)
+        IOptionManager optionManager, UnitOfWork unitOfWork, IFlowManager flowManager,
+        IParticipantManager participantManager)
     {
         _unitOfWork = unitOfWork;
         _flowManager = flowManager;
@@ -34,14 +31,11 @@ public class QuestionController : Controller
     [HttpGet("{id:int}")]
     public IActionResult Question(int id)
     {
-        Question question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
-        if (question == null)
-        {
-            return NotFound();
-        }
+        var question = _questionManager.GetQuestionWithSubThemeAndFlowAndSession(id);
+        if (question == null) return NotFound();
         return View(question);
     }
-    
+
     [HttpGet("ThankYou")]
     public IActionResult ThankYou(int redirectedFlow)
     {

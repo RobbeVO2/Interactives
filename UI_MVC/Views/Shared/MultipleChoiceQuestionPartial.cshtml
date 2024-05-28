@@ -1,10 +1,9 @@
-﻿@using Type = IA.Domain.Question.Type
-@using IA.Domain.Question
+﻿@using IA.Domain.Question
 @using Microsoft.AspNetCore.Mvc.TagHelpers
-@using IA.Domain
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@model Tuple<Question, string>
+@using Type = IA.Domain.Question.Type
+@model Tuple<IA.Domain.Question.Question, string>
 
 @inject IStringLocalizer<TranslationController> Localizer
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
@@ -12,10 +11,10 @@
 <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
 <div class="mainContainer">
-    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id asp-controller="Answer" method="post">
+    <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Item1.Id" asp-controller="Answer" method="post">
         <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
         <input type="hidden" id="answerText" name="answerText"/>
-         <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
+        <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
         <input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
         <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
@@ -26,8 +25,8 @@
                     var inputType = Model.Item1.Type == Type.SingleChoice ? "radio" : "checkbox";
                     var nameValue = Model.Item1.Type == Type.SingleChoice ? "optionId" : null;
                 }
-                <input type="@inputType" class="Answers" name="@nameValue" value="@option.Value.Id" id="@($"option{(int)option.Index}")"/>
-                <label for="@($"option{(int)option.Index}")">@option.Value</label>
+                <input type="@inputType" class="Answers" name="@nameValue" value="@option.Value.Id" id="@($"option{option.Index}")"/>
+                <label for="@($"option{option.Index}")">@option.Value</label>
             </div>
         }
         <button id="SubmitQuestionButton" type="submit" class="styled-button">@Localizer["Submit"]</button>

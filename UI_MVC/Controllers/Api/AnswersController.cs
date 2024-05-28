@@ -3,63 +3,58 @@ using IA.DAL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 
-namespace UI_MVC.Controllers.Api
+namespace UI_MVC.Controllers.Api;
+
+[Route("/api/[controller]")]
+[ApiController]
+public class AnswersController : ControllerBase
 {
-    [Route("/api/[controller]")]
-    [ApiController]
-    public class AnswersController : ControllerBase
+    private readonly IQuestionManager _questionManager;
+    private readonly ISubThemeManager _subThemeManager;
+    private readonly UnitOfWork _uow;
+
+    public AnswersController(IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork uow)
     {
-        private readonly IQuestionManager _questionManager;
-        private readonly ISubThemeManager _subThemeManager;
-        private readonly UnitOfWork _uow;
+        _questionManager = questionManager;
+        _subThemeManager = subThemeManager;
+        _uow = uow;
+    }
 
-        public AnswersController(IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork uow)
+    [HttpPost("NextQuestion/{questionId}")]
+    public IActionResult NextQuestion(int questionId)
+    {
+        try
         {
-            _questionManager = questionManager;
-            _subThemeManager = subThemeManager;
-            _uow = uow;
-        }
+            var question = _questionManager.GetQuestion(questionId);
 
-        [HttpPost("NextQuestion/{questionId}")]
-        public IActionResult NextQuestion(int questionId)
-        {
-            try
+            var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
+                .OrderBy(q => q.QuestionOrderPlacement)
+                .ToList();
+
+            var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
+
+            Question nextQuestion = null;
+            if (currentIndex != -1)
             {
-                var question = _questionManager.GetQuestion(questionId);
-
-                var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
-                    .OrderBy(q => q.QuestionOrderPlacement)
-                    .ToList();
-
-                var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
-
-                Question nextQuestion = null;
-                if (currentIndex != -1)
-                {
-                    int nextIndex = currentIndex + 1;
-                    if (nextIndex < questionsInSubtheme.Count)
-                    {
-                        nextQuestion = questionsInSubtheme[nextIndex];
-                    }
-                    else if (question.Subtheme.Flow.FlowType == FlowType.Circular)
-                    {
-                        nextQuestion = questionsInSubtheme.First(); 
-                    }
-                }
-
-                if (nextQuestion != null)
-                {
-                    string nextQuestionUrl = Url.Action("Question", "Question", new { id = nextQuestion.Id });
-                    return Ok(nextQuestionUrl);
-                }
-            }
-            catch (Exception e)
-            {
-                Console.WriteLine(e);
-                throw;
+                var nextIndex = currentIndex + 1;
+                if (nextIndex < questionsInSubtheme.Count)
+                    nextQuestion = questionsInSubtheme[nextIndex];
+                else if (question.Subtheme.Flow.FlowType == FlowType.Circular)
+                    nextQuestion = questionsInSubtheme.First();
             }
 
-            return NotFound();
+            if (nextQuestion != null)
+            {
+                var nextQuestionUrl = Url.Action("Question", "Question", new { id = nextQuestion.Id });
+                return Ok(nextQuestionUrl);
+            }
         }
+        catch (Exception e)
+        {
+            Console.WriteLine(e);
+            throw;
+        }
+
+        return NotFound();
     }
 }

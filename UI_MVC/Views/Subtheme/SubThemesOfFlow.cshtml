@@ -1,6 +1,6 @@
-﻿@using Microsoft.Extensions.Localization
+﻿@using IA.Domain
+@using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@using IA.Domain
 @model IA.Domain.Flow
 
 @inject IStringLocalizer<TranslationController> Localizer;
@@ -10,14 +10,12 @@
     Layout = "_Layout";
 }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flows</title>
-    <link rel="stylesheet" href="/dist/flow.css">
-</head>
+<title>Flows</title>
+<link rel="stylesheet" href="/dist/flow.css">
 
-<div class="titleDiv"><h2>@Localizer["SubthemesOf"] @Model.Name</h2></div>
+<div class="titleDiv">
+    <h2>@Localizer["SubthemesOf"] @Model.Name</h2>
+</div>
 
 <div class="row">
     @foreach (var subtheme in Model.Subthemes)
@@ -42,6 +40,7 @@
                                 questionsOfSubTheme.Remove(questionWithLowestOrder);
                                 questionWithLowestOrder = questionsOfSubTheme.First();
                             }
+
                             <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id" class="btn btn-outline-primary btn-block mx-1">
                                 @Localizer["Select"] <i class="bi bi-check2-square"></i>
                             </a>

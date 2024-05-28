@@ -1,6 +1,5 @@
-﻿@using IA.Domain
-@inject IStringLocalizer<TranslationController> Localizer
-
+﻿@inject IStringLocalizer<TranslationController> Localizer
+@using IA.Domain
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
 @model IEnumerable<IA.Domain.Project>
@@ -13,13 +12,12 @@
     ViewBag.Title = "Projects";
 }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@Localizer["ProjectsTitle"]</title>
-    <link rel="stylesheet" href="/dist/questions.css">
-</head>
-<div class="titleDiv"><h2>@Localizer["ProjectsTitle"]</h2></div>
+<title>@Localizer["ProjectsTitle"]</title>
+<link rel="stylesheet" href="/dist/questions.css">
+
+<div class="titleDiv">
+    <h2>@Localizer["ProjectsTitle"]</h2>
+</div>
 
 @foreach (var group in groupedProjects)
 {

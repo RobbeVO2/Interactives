@@ -27,43 +27,14 @@ public class QuestionRepository : IQuestionRepository
             .SingleOrDefault(q => q.Id == id);
     }
 
-    public Question CreateQuestions(Question entity)
-    {
-        var dbQuestion = _context.Questions.Add(entity);
-        return dbQuestion.Entity;
-    }
-
-    public void UpdateQuestion(Question entity)
-    {
-        var existingQuestion = ReadQuestion(entity.Id);
-
-        if (existingQuestion == null)
-        {
-            return;
-        }
-
-        var entityProperties = typeof(Question).GetProperties();
-
-        foreach (var prop in entityProperties)
-        {
-            if (prop.Name == "Id") continue;
-            var updatedValue = prop.GetValue(entity);
-
-            prop.SetValue(existingQuestion, updatedValue);
-        }
-    }
 
     public void DeleteQuestion(int id)
     {
         var question = ReadQuestion(id);
         _context.Questions.Remove(question);
         foreach (var option in question.Option)
-        {
             if (option.NextQuestionId != null)
-            {
                 _context.Questions.Remove(ReadQuestion((int)option.NextQuestionId));
-            }
-        }
     }
 
     public Question ReadQuestionWithSubThemeAndFlowAndSession(int id)
@@ -86,42 +57,11 @@ public class QuestionRepository : IQuestionRepository
         return _context.Questions.Max(q => (int?)q.QuestionOrderPlacement);
     }
 
-    public IEnumerable<Question> ReadDataQuestions()
-    {
-        if (_context.Questions == null)
-        {
-            throw new InvalidOperationException("Questions collection in the context is null.");
-        }
-
-        return _context.Questions
-            .Include(q => q.Option)
-            .Include(q => q.Subtheme)
-            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
-            .Select(q => new Question
-            {
-                Id = q.Id,
-                Content = q.Content,
-                Type = q.Type,
-                Subtheme = q.Subtheme != null ? new Subtheme { Id = q.Subtheme.Id, Title = q.Subtheme.Title } : null,
-                Option = q.Option.Select(o => new Option { Id = o.Id, Text = o.Text }).ToList()
-            })
-            .ToList();
-    }
 
     public Question LinkImageToQuestion(string fileName, int questionId)
     {
         var question = _context.Questions.Find(questionId);
         if (question != null) question.ImageName = fileName;
         return question;
-    }
-
-    public IEnumerable<Question> ReadQuestionsForData()
-    {
-        return _context.Questions
-            .Include(q => q.Answers)
-            .Include(q => q.Option)
-            .Include(q => q.Subtheme)
-            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) && q.Answers.Any())
-            .ToList();
     }
 }

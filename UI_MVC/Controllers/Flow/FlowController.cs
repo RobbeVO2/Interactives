@@ -1,23 +1,17 @@
 ﻿using IA.BL;
 using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.CodeAnalysis.Elfie.Serialization;
-using UI_MVC.Models;
 
 namespace UI_MVC.Controllers.Flow;
 
 public class FlowController : Controller
 {
-
     private readonly IFlowManager _mgr;
-    private readonly IProjectManager _pmgr;
-    private readonly UnitOfWork _uow;
-    public FlowController(IFlowManager manager, UnitOfWork uow)
+
+    public FlowController(IFlowManager manager)
     {
         _mgr = manager;
-        _uow = uow;
     }
-
 
 
     [HttpGet]

@@ -20,20 +20,15 @@ public class FlowManager : IFlowManager
             var flowId = (int)id;
             return _flowRepository.ReadFlow(flowId);
         }
-        return null;
 
+        return null;
     }
 
-    public  IEnumerable<Flow> GetAllFlows()
+    public IEnumerable<Flow> GetAllFlows()
     {
         return _flowRepository.ReadAllFlows();
     }
     
-    public Flow AddFlow(string name, FlowType type)
-    { 
-        var flow = new Flow {Name = name, FlowType = type};
-       return _flowRepository.CreateFlow(flow);
-    }
 
     public Flow AddFlow(string name, FlowType type, Project project)
     {
@@ -43,20 +38,11 @@ public class FlowManager : IFlowManager
         };
         return _flowRepository.CreateFlow(flow);
     }
+    
 
-    public Flow AddFlowWithSubThemes(string name, FlowType type, IEnumerable<Subtheme> subthemes)
-    {
-        var flow = new Flow {Name = name, FlowType = type, Subthemes = subthemes};
-        return _flowRepository.CreateFlow(flow);
-    }
-
-    public void UpdateFlow(Flow flow)
-    {
-        _flowRepository.UpdateFlow(flow);
-    }
     public void UpdateFlow(int flowId, string name, FlowType flowType)
     {
-        var flow = new Flow {Name = name, FlowType = flowType};
+        var flow = new Flow { Name = name, FlowType = flowType };
         _flowRepository.UpdateFlow(flowId, flow);
     }
 
@@ -76,7 +62,7 @@ public class FlowManager : IFlowManager
         return _flowRepository.ReadFlowWithSubThemesAndQuestions(id);
     }
 
-    public  IEnumerable<Flow> GetFlowsOfCompany(string company)
+    public IEnumerable<Flow> GetFlowsOfCompany(string company)
     {
         return _flowRepository.ReadFlowsOfCompany(company);
     }

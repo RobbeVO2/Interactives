@@ -1,5 +1,4 @@
 ﻿@inject IStringLocalizer<TranslationController> Localizer
-
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
 @model IA.Domain.Project
@@ -35,7 +34,9 @@
             <input id="descriptionInput" value="@Model.Description">
         </td>
         <td>
-            <button class="btn btn-outline-warning">@Localizer["UpdateData"] <i class="bi bi-pencil-square"></i></button>
+            <button class="btn btn-outline-warning">
+                @Localizer["UpdateData"] <i class="bi bi-pencil-square"></i>
+            </button>
         </td>
     </tr>
     </tbody>

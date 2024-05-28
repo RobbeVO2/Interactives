@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
             const descriptionInput = document.querySelector('#descriptionInput') as HTMLInputElement;
             const subThemeIdElement = document.querySelector('#subThemeId') as HTMLElement;
             const flowIdElement = document.querySelector('#flowId') as HTMLElement;
-            
+
             if (!subThemeIdElement) {
                 console.error("Subtheme ID element not found");
                 return;

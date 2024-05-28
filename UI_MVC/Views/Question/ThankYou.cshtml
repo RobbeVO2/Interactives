@@ -1,6 +1,6 @@
-@model IA.Domain.Flow
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
+@model IA.Domain.Flow
 
 @inject IStringLocalizer<TranslationController> Localizer
 
@@ -8,14 +8,9 @@
     var redirectedFlow = Model.Id;
 }
 
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@Localizer["ThankYou"]!</title>
-    <link rel="stylesheet" href="~/dist/thankyou.css">
-</head>
+<title>@Localizer["ThankYou"]!</title>
+<link rel="stylesheet" href="~/dist/thankyou.css">
+
 <body>
 <div class="thank-you-container">
     <div class="thank-you-card">
@@ -33,4 +28,3 @@
     </div>
 </div>
 </body>
-</html>

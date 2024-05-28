@@ -1,27 +1,27 @@
-using System.ComponentModel.DataAnnotations;
-using System.Formats.Asn1;
 using IA.BL;
 using IA.DAL;
 using IA.Domain.Question;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.Tokens;
-using UI_MVC.Models;
 using Type = IA.Domain.Question.Type;
 
 
 namespace UI_MVC.Controllers;
+
 [Route("/Answer")]
 public class AnswerController : Controller
 {
     private readonly IAnswerManager _answerManager;
-    private readonly IQuestionManager _questionManager;
-    private readonly IParticipantManager _participantManager;
-    private readonly ISubThemeManager _subThemeManager;
     private readonly IOptionManager _optionManager;
+    private readonly IParticipantManager _participantManager;
+    private readonly IQuestionManager _questionManager;
+    private readonly ISubThemeManager _subThemeManager;
     private readonly UnitOfWork _unitOfWork;
 
-    
-    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager, ISubThemeManager subThemeManager, UnitOfWork unitOfWork, IParticipantManager participantManager, IOptionManager optionManager)
+
+    public AnswerController(IAnswerManager answerManager, IQuestionManager questionManager,
+        ISubThemeManager subThemeManager, UnitOfWork unitOfWork, IParticipantManager participantManager,
+        IOptionManager optionManager)
     {
         _answerManager = answerManager;
         _questionManager = questionManager;
@@ -30,7 +30,7 @@ public class AnswerController : Controller
         _participantManager = participantManager;
         _optionManager = optionManager;
     }
-    
+
 
     [HttpGet("answerForm/{id}")]
     [HttpGet("answerForm/{id:int}")]
@@ -46,20 +46,15 @@ public class AnswerController : Controller
         var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
             .OrderBy(q => q.QuestionOrderPlacement)
             .ToList();
-        
-        int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == question.Id);
+
+        var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == question.Id);
 
         if (currentIndex != -1)
         {
-            int nextIndex = currentIndex + 1;
+            var nextIndex = currentIndex + 1;
             if (nextIndex < questionsInSubtheme.Count)
-            {
                 nextQuestion = questionsInSubtheme[nextIndex];
-            }
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) 
-            {
-                nextQuestion = questionsInSubtheme.First(); 
-            }
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
         }
 
         return nextQuestion;
@@ -68,24 +63,18 @@ public class AnswerController : Controller
     private int GetMostChosenOption(List<int> chosenOptions)
     {
         if (chosenOptions == null || !chosenOptions.Any())
-        {
             throw new ArgumentException("The list of chosen options cannot be null or empty.");
-        }
 
         var frequencyMap = new Dictionary<int, int>();
-        int mostFrequentOption = chosenOptions.First();
-        int maxCount = 0;
+        var mostFrequentOption = chosenOptions.First();
+        var maxCount = 0;
 
         foreach (var option in chosenOptions)
         {
             if (!frequencyMap.ContainsKey(option))
-            {
                 frequencyMap[option] = 1;
-            }
             else
-            {
                 frequencyMap[option]++;
-            }
 
             if (frequencyMap[option] > maxCount)
             {
@@ -101,7 +90,7 @@ public class AnswerController : Controller
     {
         Question nextQuestion;
         var selectedOption = _optionManager.GetOption(optionId);
-        if(selectedOption != null && selectedOption.NextQuestionId != null)
+        if (selectedOption != null && selectedOption.NextQuestionId != null)
         {
             var nextQuestionId = (int)selectedOption.NextQuestionId;
             nextQuestion = _questionManager.GetQuestion(nextQuestionId);
@@ -113,42 +102,37 @@ public class AnswerController : Controller
 
         return nextQuestion;
     }
-    
+
     [HttpPost]
-    public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user, bool cameFromQr, int optionId)
+    public IActionResult AddAnswerToQuestion(int questionId, string answerText, string user, bool cameFromQr,
+        int optionId)
     {
         _unitOfWork.StartTransaction();
         _answerManager.AddAnswerToQuestion(questionId, answerText, _participantManager.GetUserById(user));
         _unitOfWork.Commit();
-        
+
         var question = _questionManager.GetQuestion(questionId);
-        if (question == null)
-        {
-            return NotFound();
-        }
-        
+        if (question == null) return NotFound();
+
         Question nextQuestion;
         if (question.QuestionOrderPlacement == default && question.QuestionIdBeforeConditional != default)
         {
             var unconditionalQuestion = _questionManager.GetQuestion(question.QuestionIdBeforeConditional);
             nextQuestion = GetNextQuestionByQuestionOrderPlacement(unconditionalQuestion);
-            
-        } else if (optionId > 0)
+        }
+        else if (optionId > 0)
         {
             nextQuestion = GetNextQuestionByOption(optionId, question);
-        } else if (question.Type == Type.Range)
+        }
+        else if (question.Type == Type.Range)
         {
             if (!answerText.IsNullOrEmpty())
             {
                 var selectedOptions = answerText.Split(",");
-                List<int> chosenOptions = new List<int>();
+                var chosenOptions = new List<int>();
                 foreach (var option in selectedOptions)
-                {
-                    if (Int32.TryParse(option, out var optId))
-                    {
+                    if (int.TryParse(option, out var optId))
                         chosenOptions.Add(optId);
-                    }
-                }
                 var mostChosenOption = GetMostChosenOption(chosenOptions);
                 nextQuestion = GetNextQuestionByOption(mostChosenOption, question);
             }
@@ -156,7 +140,6 @@ public class AnswerController : Controller
             {
                 nextQuestion = GetNextQuestionByQuestionOrderPlacement(question);
             }
-            
         }
         else
         {
@@ -164,11 +147,9 @@ public class AnswerController : Controller
         }
 
         if (nextQuestion != null && !cameFromQr)
-        {
-            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user = user });
-        }
-        
-        return RedirectToAction("ThankYou", "Question" , new { user = user, redirectedFlow = question.Subtheme.Flow.Id});
+            return RedirectToAction("Question", "Question", new { id = nextQuestion.Id, user });
+
+        return RedirectToAction("ThankYou", "Question", new { user, redirectedFlow = question.Subtheme.Flow.Id });
     }
 
 
@@ -176,27 +157,24 @@ public class AnswerController : Controller
     public IActionResult NextQuestion(int questionId)
     {
         var question = _questionManager.GetQuestion(questionId);
-        
+
         var questionsInSubtheme = _subThemeManager.GetQuestionsBySubtheme(question.Subtheme.Id)
             .OrderBy(q => q.QuestionOrderPlacement)
             .ToList();
 
-        int currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
-    
+        var currentIndex = questionsInSubtheme.FindIndex(q => q.Id == questionId);
+
         Question nextQuestion = null;
         if (currentIndex != -1)
         {
-            int nextIndex = currentIndex + 1;
+            var nextIndex = currentIndex + 1;
             if (nextIndex < questionsInSubtheme.Count)
-            {
                 nextQuestion = questionsInSubtheme[nextIndex];
-            }
-            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) 
-            {
-                nextQuestion = questionsInSubtheme.First(); 
-            }
+            else if (question.Subtheme.Flow.FlowType == FlowType.Circular) nextQuestion = questionsInSubtheme.First();
         }
 
-        return nextQuestion != null ? RedirectToAction("Question", "Question", new { id = nextQuestion.Id }) : RedirectToAction("ThankYou", "Question");
+        return nextQuestion != null
+            ? RedirectToAction("Question", "Question", new { id = nextQuestion.Id })
+            : RedirectToAction("ThankYou", "Question");
     }
 }

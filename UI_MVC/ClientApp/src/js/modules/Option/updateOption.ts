@@ -6,7 +6,7 @@
 
     if (submitBtn) {
         submitBtn.addEventListener("click", updateOption);
-    }    
+    }
 
     async function updateOption() {
         if (questionIdElement && newTextElement && optionIdElement) {

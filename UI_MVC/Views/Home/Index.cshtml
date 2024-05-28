@@ -3,16 +3,12 @@
 @inject IStringLocalizer<TranslationController> Localizer
 
 @{
-    Layout = "_Layout"; 
+    Layout = "_Layout";
     ViewBag.Title = "Home";
 }
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Index</title>
-    <link rel="stylesheet" href="/dist/index.css">
-</head>
+<title>Index</title>
+<link rel="stylesheet" href="/dist/index.css">
 
 <section class="info-section">
     <div class="container">
@@ -28,7 +24,9 @@
                 <p>@Localizer["ShareIdeas"]</p>
                 @if (User.Identity?.IsAuthenticated ?? false)
                 {
-                    <a asp-controller="Project" asp-action="Index" class="btn btn-primary">@Localizer["StartParticipating"] <i class="bi bi-pencil-square"></i></a>
+                    <a asp-controller="Project" asp-action="Index" class="btn btn-primary">
+                        @Localizer["StartParticipating"] <i class="bi bi-pencil-square"></i>
+                    </a>
                 }
             </div>
             <div class="col-md-4">

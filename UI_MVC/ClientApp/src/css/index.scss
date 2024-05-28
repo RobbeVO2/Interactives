@@ -1,87 +1,87 @@
 ﻿.button-padding {
-    margin-right: 10px;
+  margin-right: 10px;
 }
 
 h5, .card-text {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .card {
-    position: relative;
+  position: relative;
 
-    &.inactive {
-        opacity: 0.6;
-    }
+  &.inactive {
+    opacity: 0.6;
+  }
 }
 
 .card-text {
-    margin-top: 20px;
+  margin-top: 20px;
 }
 
 .titleDiv {
-    align-items: center;
-    justify-content: center;
+  align-items: center;
+  justify-content: center;
 }
 
 h2 {
-    text-align: center;
+  text-align: center;
 }
 
 .select-button.inactive {
-    pointer-events: none;
+  pointer-events: none;
 }
 
 .switch {
+  position: absolute;
+  display: inline-table;
+  width: 60px;
+  height: 34px;
+
+  input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
     position: absolute;
-    display: inline-table;
-    width: 60px;
-    height: 34px;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
 
-    input {
-        opacity: 0;
-        width: 0;
-        height: 0;
+    &:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 4px;
+      bottom: 4px;
+      background-color: white;
+      transition: .4s;
     }
+  }
 
-    .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        transition: .4s;
+  input:checked + .slider {
+    background-color: #28a745;
 
-        &:before {
-            position: absolute;
-            content: "";
-            height: 26px;
-            width: 26px;
-            left: 4px;
-            bottom: 4px;
-            background-color: white;
-            transition: .4s;
-        }
+    &:before {
+      transform: translateX(26px);
     }
+  }
 
-    input:checked + .slider {
-        background-color: #28a745;
+  .slider.round {
+    border-radius: 34px;
 
-        &:before {
-            transform: translateX(26px);
-        }
+    &:before {
+      border-radius: 50%;
     }
-
-    .slider.round {
-        border-radius: 34px;
-
-        &:before {
-            border-radius: 50%;
-        }
-    }
+  }
 }
 
 .button-container {
-    margin-top: 1em;
+  margin-top: 1em;
 }

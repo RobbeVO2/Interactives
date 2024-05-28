@@ -2,7 +2,6 @@
 using System.Text;
 using IA.DAL;
 using IA.Domain;
-using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
@@ -30,16 +29,14 @@ public class NoteManager : INoteManager
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(note, new ValidationContext(note), errors,
-            validateAllProperties: true);
+            true);
         if (!isValid)
         {
             var sb = new StringBuilder();
-            foreach (var err in errors)
-            {
-                sb.Append("|" + err.ErrorMessage);
-            }
+            foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
             throw new ValidationException(sb.ToString());
         }
+
         _nrepo.CreateNote(note, sessionId);
     }
 }

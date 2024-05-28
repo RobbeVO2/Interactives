@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     async function setupCamera(): Promise<HTMLVideoElement> {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-            const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+            const stream = await navigator.mediaDevices.getUserMedia({video: true});
             video.srcObject = stream;
             return new Promise((resolve) => {
                 video.onloadedmetadata = () => {
@@ -90,8 +90,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             return acc;
         }, [] as string[]);
 
-        answerInput.value = selectedOptions.join(',') || ''; 
-        console.log(`Selected option IDs: ${answerInput.value}`); 
+        answerInput.value = selectedOptions.join(',') || '';
+        console.log(`Selected option IDs: ${answerInput.value}`);
     }
 
     function updateCanvas(person: cocoSsd.DetectedObject, x: number, y: number, width: number, height: number, color: string, ctx: CanvasRenderingContext2D) {

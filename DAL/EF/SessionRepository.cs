@@ -6,17 +6,17 @@ namespace IA.DAL.EF;
 public class SessionRepository : ISessionRepository
 {
     private readonly IaDbContext _context;
-    
+
     public SessionRepository(IaDbContext context)
     {
         _context = context;
     }
-    
+
     public Session ReadSession(int sessionId)
     {
         return _context.Sessions.Find(sessionId);
     }
-    
+
     public Session ReadSessionWithFlowAndProject(int sessionId)
     {
         return _context.Sessions.Include(s => s.Flow)
@@ -45,7 +45,7 @@ public class SessionRepository : ISessionRepository
         _context.Sessions.Remove(ReadSession(sessionId));
     }
 
-    public  IEnumerable<Session> ReadAllSessionsWithFlowsAndProjects()
+    public IEnumerable<Session> ReadAllSessionsWithFlowsAndProjects()
     {
         return _context.Sessions.Include(s => s.Flow).ThenInclude(f => f.Project);
     }

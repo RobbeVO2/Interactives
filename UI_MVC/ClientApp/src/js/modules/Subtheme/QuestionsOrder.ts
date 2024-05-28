@@ -1,5 +1,5 @@
 ﻿document.addEventListener('DOMContentLoaded', () => {
-    const table = document.querySelector('.table'); 
+    const table = document.querySelector('.table');
 
     if (table) {
         table.addEventListener('click', event => {
@@ -13,7 +13,6 @@
         });
     }
 });
-
 
 
 // Helper type to enhance the specificity of the element type
@@ -52,6 +51,7 @@ function drop(ev: DragEvent): void {
         updateQuestionOrderOnServer();
     }
 }
+
 console.log('QuestionsOrder.ts loaded');
 
 // Update the server with the new order of questions
@@ -80,7 +80,6 @@ function updateQuestionOrderOnServer(): void {
         console.error('Error updating order', error);
     });
 }
-
 
 
 function removeQuestionFromProject(questionId: number, button: HTMLElement): void {

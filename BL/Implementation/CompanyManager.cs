@@ -24,7 +24,7 @@ public class CompanyManager : ICompanyManager
 
     public Company AddCompany(string name, string logoFileName = null)
     {
-        var company = new Company { Name = name, LogoFileName = logoFileName};
+        var company = new Company { Name = name, LogoFileName = logoFileName };
         return _repo.CreateCompany(company);
     }
 }

@@ -7,15 +7,18 @@ interface SummaryDataItem {
     response: string;
     count: number;
 }
+
 interface Answer {
     id: number;
     content: string;
     question: Question;
 }
+
 interface Option {
     id: string;
     text: string;
 }
+
 interface SubthemeUsage {
     subtheme: string;
     usage: number;
@@ -43,7 +46,7 @@ interface Subtheme {
 let charts: { [key: string]: Chart<"bar", number[], string> } = {};
 
 async function loadAndDisplaySummary(question: Question, subthemeContainer: HTMLDivElement): Promise<void> {
-    const { id: questionId, content: questionText, options } = question;
+    const {id: questionId, content: questionText, options} = question;
     const optionMap = options.reduce((map, option) => {
         map[option.id] = option.text;
         return map;
@@ -74,6 +77,7 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             });
         });
         console.log('Counts by option text:', counts);
+
 
 
         const hasValidResponses = Object.keys(counts).length > 0;
@@ -138,7 +142,7 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
                     },
                     tooltip: {
                         callbacks: {
-                            title: function(tooltipItems) {
+                            title: function (tooltipItems) {
                                 const index = tooltipItems[0].dataIndex;
                                 return options[index] ? options[index].text : '';
                             }
@@ -159,8 +163,8 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
 }
 
 
-
 let loadedQuestions = new Set<string>();
+
 async function loadAndDisplayDashboardData(): Promise<void> {
     try {
         const response = await fetch(`/api/Data/dashboard`);
@@ -326,7 +330,10 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
     }
 }
 
-function createCanvasElement(questionId: string, questionText: string, options: { id: string; text: string }[]): string {
+function createCanvasElement(questionId: string, questionText: string, options: {
+    id: string;
+    text: string
+}[]): string {
     const barCanvasId = `answersChart-bar-${questionId}`;
 
     const containerDiv = document.createElement('div');
@@ -418,7 +425,7 @@ async function exportDataToCSV() {
                 });
             });
             const csvData = convertToCSV(data);
-            const blob = new Blob([csvData], { type: 'text/csv;charset=utf-8;' });
+            const blob = new Blob([csvData], {type: 'text/csv;charset=utf-8;'});
             const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
             link.setAttribute('download', 'exported_data.csv');
@@ -430,6 +437,7 @@ async function exportDataToCSV() {
         console.error('Error in exportDataToCSV:', error);
     }
 }
+
 document.addEventListener('DOMContentLoaded', () => {
 
     const exportButton = document.getElementById('exportButton');

@@ -4,13 +4,12 @@ namespace IA.DAL;
 
 public interface IOptionRepository
 {
-    public  IEnumerable<Option> ReadAllOptions();
+  
 
     public Option ReadOption(int id);
 
     public void CreateOption(Option option);
 
-    public void UpdateOption(Option option);
 
     public void DeleteOption(int id);
     void UpdateOption(int id, string newText);

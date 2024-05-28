@@ -1,5 +1,4 @@
-﻿@using Type = IA.Domain.Question.Type
-@using IA.Domain.Question
+﻿@using IA.Domain.Question
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
 @model IA.Domain.Flow
@@ -38,7 +37,9 @@
 
         </td>
         <td>
-            <button class="btn btn-outline-warning">@Localizer["UpdateData"] <i class="bi bi-pencil-square"></i></button>
+            <button class="btn btn-outline-warning">
+                @Localizer["UpdateData"] <i class="bi bi-pencil-square"></i>
+            </button>
         </td>
     </tr>
     </tbody>

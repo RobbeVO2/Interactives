@@ -5,7 +5,7 @@
 
 @inject IStringLocalizer<TranslationController> Localizer
 @{
-    ViewData["Title"] = @Localizer["Register"];
+    ViewData["Title"] = Localizer["Register"];
     Layout = "../../../Views/Shared/_Layout";
 }
 
@@ -77,4 +77,3 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial"/>
 }
-

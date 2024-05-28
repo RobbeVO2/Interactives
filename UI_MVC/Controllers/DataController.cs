@@ -17,5 +17,4 @@ public class DataController : Controller
         var data = _answerManager.GetAnswersWithQuestionAndSubtheme().ToList();
         return View(data);
     }
-
 }

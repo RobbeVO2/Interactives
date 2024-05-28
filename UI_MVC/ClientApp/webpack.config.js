@@ -46,7 +46,7 @@ module.exports = {
         scalePostIts: './src/js/entrypoints/Note/scalePostIts.ts'
     },
     output: {
-        filename: '[name].entry.js', 
+        filename: '[name].entry.js',
         path: path.resolve(__dirname, '..', 'wwwroot', 'dist')
     },
     resolve: {
@@ -77,10 +77,10 @@ module.exports = {
     },
     plugins: [
         new MiniCssExtractPlugin({
-            filename: '[name].css' 
+            filename: '[name].css'
         }),
         new webpack.DefinePlugin({
             'process.env.AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA': JSON.stringify(process.env.AIzaSyDdH71Qx5FSCSQdblV8KT4jie1urhVduo4)
-        })    
+        })
     ]
 };

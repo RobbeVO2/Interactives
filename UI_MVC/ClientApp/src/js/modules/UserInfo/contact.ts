@@ -1,6 +1,6 @@
-﻿document.addEventListener("DOMContentLoaded", function(event) {
+﻿document.addEventListener("DOMContentLoaded", function (event) {
     let questionId: string = "";
-    let flowId : string = "";
+    let flowId: string = "";
 
     let questionElement = document.getElementById("question-Id") as HTMLInputElement | null;
     if (questionElement) {
@@ -11,13 +11,13 @@
     if (flowElement) {
         flowId = flowElement.value
     }
-    
+
 
     const img = document.getElementById("qrContactImg") as HTMLImageElement | null;
     GenerateCode(img, flowId);
 })
 
-function GenerateCode(img : HTMLImageElement | null, redirectedFlow : string) {
+function GenerateCode(img: HTMLImageElement | null, redirectedFlow: string) {
     let initialLocation = window.location.href;
     const parts = initialLocation.split('/');
     const result = parts.slice(0, 3).join('/');

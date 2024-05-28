@@ -1,4 +1,1 @@
 ﻿import "../../css/IndexPage.scss";
-
-
-

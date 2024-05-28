@@ -1,7 +1,7 @@
-﻿@using Microsoft.Extensions.Localization
-@using UI_MVC.Controllers
-@using IA.BL
+﻿@using IA.BL
 @using IA.Domain
+@using Microsoft.Extensions.Localization
+@using UI_MVC.Controllers
 @inject IStringLocalizer<TranslationController> Localizer 
 @inject IEmployeeManager EmployeeManager 
 
@@ -23,7 +23,7 @@
         <script src="~/dist/loadLogo.entry.js"></script>
     }
     <script src="~/dist/translateCookie.entry.js" defer></script>
-    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("Scripts", false)
     <link rel="stylesheet" href="~/dist/site.css"/>
 
 </head>
