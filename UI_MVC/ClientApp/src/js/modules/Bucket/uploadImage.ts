@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const imageElement = document.getElementById("uploaded-image") as HTMLImageElement;
     const imagePurposeElement = document.getElementById("imagePurpose") as HTMLInputElement;
     const companyNameElement = document.getElementById("companyName") as HTMLInputElement;
+    const linkObjectIdElement = document.getElementById("linkObjectId") as HTMLInputElement;
     let fileName: string | null;
     const imagePurpose = imagePurposeElement.value;
     let imageType: string | null;
@@ -14,18 +15,36 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     async function updateFileVariables() {
-        fileName = getFileName();
-        if (!fileName) {
-            alert("Please select a file to upload.");
-            return;
-        }
+        if (linkObjectIdElement) {
+            fileName = getFileName();
+            if (!fileName) {
+                alert("Please select a file to upload.");
+                return;
+            }
 
-        if (imagePurpose === "ChangeLogo") {
-            if (companyNameElement) {
-                imageType = fileName.split(".")[1];
-                var companyName = companyNameElement.value
-                while (companyName.includes(" ")) companyName = companyName.replace(" ", "_")
-                fileName = `new_logo_${companyName}.${imageType}`;
+            const linkObjectId = linkObjectIdElement.value;
+
+            switch (imagePurpose) {
+                case "ChangeLogo" :
+                    if (companyNameElement) {
+                        imageType = fileName.split(".")[1];
+                        let companyName = companyNameElement.value
+                        while (companyName.includes(" ")) companyName = companyName.replace(" ", "_")
+                        fileName = `new_logo_${companyName}.${imageType}`;
+                    }
+                    break;
+                case "LinkToQuestion" :
+                    fileName = `Qu_${linkObjectId}_${fileName}`;
+                    break;
+                case "LinkToProject" :
+                    fileName = `Pr_${linkObjectId}_${fileName}`;
+                    break;
+                case "LinkToFlow" :
+                    fileName = `Fl_${linkObjectId}_${fileName}`;
+                    break;
+                case "LinkToSubTheme" :
+                    fileName = `Su_${linkObjectId}_${fileName}`;
+                    break;
             }
         }
     }
@@ -122,111 +141,64 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     async function uploadFile(): Promise<void> {
-        const linkObjectIdElement = document.getElementById("linkObjectId") as HTMLInputElement;
         const formData = new FormData(formElement);
 
         try {
             if (imagePurpose && fileName) {
-                // Check if the file already exists in the bucket
-                const fileExistsResponse = await fetch(`/api/files/${fileName}`);
-                if (fileExistsResponse.ok && imagePurpose != "ChangeLogo") {
-                    // File already exists, link it to the appropriate object
+                const uploadResponse = await fetch(`/api/files/upload/${fileName}`, {
+                    method: "POST",
+                    body: formData
+                });
+
+                if (uploadResponse.ok) {
+                    const responseObject = await uploadResponse.json() as { url: string };
+                    imageElement.src = responseObject.url;
+                    console.log(`Here is the image in the cloud: ${responseObject.url}`);
+
                     if (linkObjectIdElement && parseInt(linkObjectIdElement.value) > 0) {
                         switch (imagePurpose) {
                             case "LinkToQuestion":
-                                const questionSuccess = await linkImageToQuestion(fileName, linkObjectIdElement.value);
-                                if (questionSuccess) {
-                                    alert("Image linked to question successfully!");
-                                    imageElement.src = fileExistsResponse.url;
+                                const questionUploadSuccess = await linkImageToQuestion(fileName, linkObjectIdElement.value);
+                                if (questionUploadSuccess) {
+                                    alert("Upload succeeded and image linked to question!");
                                 } else {
-                                    alert("Failed to link the existing image to the question.");
+                                    alert("Image uploaded, but failed to link to question.");
                                 }
                                 break;
                             case "LinkToProject":
-                                const projectSuccess = await linkImageToProject(fileName, linkObjectIdElement.value);
-                                if (projectSuccess) {
-                                    alert("Image linked to project successfully!");
-                                    imageElement.src = fileExistsResponse.url;
+                                const projectUploadSuccess = await linkImageToProject(fileName, linkObjectIdElement.value);
+                                if (projectUploadSuccess) {
+                                    alert("Upload succeeded and image linked to project!");
                                 } else {
-                                    alert("Failed to link the existing image to the project.");
+                                    alert("Image uploaded, but failed to link to project.");
                                 }
                                 break;
                             case "LinkToFlow":
-                                const flowSuccess = await linkImageToFlow(fileName, parseInt(linkObjectIdElement.value));
-                                if (flowSuccess) {
-                                    alert("Image linked to flow successfully!");
-                                    imageElement.src = fileExistsResponse.url;
+                                const flowUploadSuccess = await linkImageToFlow(fileName, parseInt(linkObjectIdElement.value));
+                                if (flowUploadSuccess) {
+                                    alert("Upload succeeded and image linked to flow!");
                                 } else {
-                                    alert("Failed to link the existing image to the flow.");
+                                    alert("Image uploaded, but failed to link to flow.");
                                 }
                                 break;
                             case "LinkToSubTheme":
-                                const subthemeSuccess = await linkImageToSubTheme(fileName, parseInt(linkObjectIdElement.value));
-                                if (subthemeSuccess) {
-                                    alert("Image linked to subtheme successfully!");
-                                    imageElement.src = fileExistsResponse.url;
+                                const subthemeUploadSuccess = await linkImageToSubTheme(fileName, parseInt(linkObjectIdElement.value));
+                                if (subthemeUploadSuccess) {
+                                    alert("Upload succeeded and image linked to subtheme!");
                                 } else {
-                                    alert("Failed to link the existing image to the subtheme.");
+                                    alert("Image uploaded, but failed to link to subtheme.");
                                 }
                                 break;
+                            default:
+                                alert("Upload succeeded!");
+                                break;
                         }
-                    }
-                } else {
-                    const uploadResponse = await fetch(`/api/files/upload/${fileName}`, {
-                        method: "POST",
-                        body: formData
-                    });
-
-                    if (uploadResponse.ok) {
-                        const responseObject = await uploadResponse.json() as { url: string };
-                        imageElement.src = responseObject.url;
-                        console.log(`Here is the image in the cloud: ${responseObject.url}`);
-
-                        if (linkObjectIdElement && parseInt(linkObjectIdElement.value) > 0) {
-                            switch (imagePurpose) {
-                                case "LinkToQuestion":
-                                    const questionUploadSuccess = await linkImageToQuestion(fileName, linkObjectIdElement.value);
-                                    if (questionUploadSuccess) {
-                                        alert("Upload succeeded and image linked to question!");
-                                    } else {
-                                        alert("Image uploaded, but failed to link to question.");
-                                    }
-                                    break;
-                                case "LinkToProject":
-                                    const projectUploadSuccess = await linkImageToProject(fileName, linkObjectIdElement.value);
-                                    if (projectUploadSuccess) {
-                                        alert("Upload succeeded and image linked to project!");
-                                    } else {
-                                        alert("Image uploaded, but failed to link to project.");
-                                    }
-                                    break;
-                                case "LinkToFlow":
-                                    const flowUploadSuccess = await linkImageToFlow(fileName, parseInt(linkObjectIdElement.value));
-                                    if (flowUploadSuccess) {
-                                        alert("Upload succeeded and image linked to flow!");
-                                    } else {
-                                        alert("Image uploaded, but failed to link to flow.");
-                                    }
-                                    break;
-                                case "LinkToSubTheme":
-                                    const subthemeUploadSuccess = await linkImageToSubTheme(fileName, parseInt(linkObjectIdElement.value));
-                                    if (subthemeUploadSuccess) {
-                                        alert("Upload succeeded and image linked to subtheme!");
-                                    } else {
-                                        alert("Image uploaded, but failed to link to subtheme.");
-                                    }
-                                    break;
-                                default:
-                                    alert("Upload succeeded!");
-                                    break;
-                            }
-                        } else if (imagePurpose == "ChangeLogo") {
-                            const logoSuccess = await linkLogoToCompany(fileName);
-                            if (logoSuccess) {
-                                alert("Logo linked to company successfully!");
-                            } else {
-                                alert("Failed to link the logo to the company.");
-                            }
+                    } else if (imagePurpose == "ChangeLogo") {
+                        const logoSuccess = await linkLogoToCompany(fileName);
+                        if (logoSuccess) {
+                            alert("Logo linked to company successfully!");
+                        } else {
+                            alert("Failed to link the logo to the company.");
                         }
                     }
                 }

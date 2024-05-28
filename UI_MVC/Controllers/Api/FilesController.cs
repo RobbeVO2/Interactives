@@ -35,9 +35,9 @@ public class FilesController : ControllerBase
     [HttpPost("upload/{objectName}")]
     public IActionResult UploadFile([FromForm] IFormFile file, string objectName)
     {
-        var logoExists = GetFile(objectName);
+        var fileExists = GetFile(objectName);
 
-        if (logoExists is FileContentResult) DeleteFile(objectName);
+        if (fileExists is FileContentResult) DeleteFile(objectName);
 
         using var memoryStream = new MemoryStream();
         file.CopyTo(memoryStream);
