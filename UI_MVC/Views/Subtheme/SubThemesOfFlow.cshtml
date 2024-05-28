@@ -45,6 +45,9 @@
                             <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id" class="btn btn-outline-primary btn-block mx-1">
                                 @Localizer["Select"] <i class="bi bi-check2-square"></i>
                             </a>
+                            <a asp-controller="Note" asp-action="NotesOfSubtheme" asp-route-subthemeId="@subtheme.Id" class="btn btn-outline-primary btn-block mx-1 mt-1">
+                                @Localizer["Notes"] <i class="bi bi-sticky"></i>
+                            </a>
                         }
                         else
                         {

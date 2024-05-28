@@ -1,0 +1,25 @@
+﻿@model IEnumerable<NoteViewModel>
+
+@{
+    string[] colors = {"#FB6239", "#F6D4CB", "#96BF59", "#FFDC5E", "#9CDAE5", "#6495B3"};
+    Random random = new Random();
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+    <link rel="stylesheet" type="text/css" href="~/dist/notesDisplay.css"/>
+}
+
+<div class="row">
+    @foreach (var note in Model)
+    {
+        <div class="col-3 note-card" style="background-color: @colors[random.Next(0, colors.Length)]">
+            <h6 class="fw-bold fs-5">@note.Question</h6>
+            <p>@note.Text</p>
+            <small>@note.CreatedOn.ToString("g")</small>
+        </div>
+    }
+</div>
+
+@section Scripts
+{
+    <script src="/dist/scalePostIts.entry.js"></script>
+}

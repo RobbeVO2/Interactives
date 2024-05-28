@@ -442,4 +442,7 @@
     <data name="LinkQuestion" xml:space="preserve">
         <value>Link vraag</value>
     </data>
+    <data name="Notes" xml:space="preserve">
+        <value>Notities</value>
+    </data>
 </root>

@@ -15,6 +15,11 @@ public class NoteManager : INoteManager
         _nrepo = nrepo;
     }
 
+    public IEnumerable<Note> GetNotesOfSubtheme(int subthemeId)
+    {
+        return _nrepo.ReadNotesOfSubtheme(subthemeId);
+    }
+
     public void AddNote(string text, DateTime createdOn, int questionId, int sessionId)
     {
         var note = new Note

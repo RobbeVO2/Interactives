@@ -25,6 +25,7 @@ module.exports = {
         dashboardassistanceHub: './src/js/entrypoints/dashboardassistancehub.ts',
         nextQuestion: './src/js/entrypoints/Answer/nextQuestion.ts',
         logout: './src/css/logout.scss',
+        notesDisplay: './src/css/NotesDisplay.scss',
         multiplechoide: './src/js/entrypoints/Question/MultipleChoice/multiplechoice.ts',
         answerform: './src/js/entrypoints/answerform.ts',
         contact: './src/js/entrypoints/contact.ts',
@@ -42,6 +43,7 @@ module.exports = {
         forum: './src/js/entrypoints/forum/forum.ts',
         updateOption: './src/js/entrypoints/Option/UpdateOption.ts',
         deleteOption: './src/js/entrypoints/Option/deleteOption.ts',
+        scalePostIts: './src/js/entrypoints/Note/scalePostIts.ts'
     },
     output: {
         filename: '[name].entry.js', 

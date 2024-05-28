@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (cards) {
-        await new Promise(resolve => setTimeout(resolve, 7000));
+        await new Promise(resolve => setTimeout(resolve, 5000));
         await ScaleCardsToBiggest(cards);
     }
 });
