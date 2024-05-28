@@ -16,7 +16,9 @@
     <link rel="stylesheet" href="/dist/flow.css">
 </head>
 
-<div class="titleDiv"><h2>@Localizer["SubthemesOf"] @Model.Name</h2></div>
+<div class="titleDiv">
+    <h2>@Localizer["SubthemesOf"] @Model.Name</h2>
+</div>
 
 <div class="row">
     @foreach (var subtheme in Model.Subthemes)
@@ -40,9 +42,12 @@
                             {
                                 questionsOfSubTheme.Remove(questionWithLowestOrder);
                                 questionWithLowestOrder = questionsOfSubTheme.First();
-                            }                            
-                            <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id" class="btn btn-outline-primary btn-block mx-1">
+                            }
+                            <a asp-controller="Question" asp-action="Question" asp-route-Id="@questionWithLowestOrder.Id" class="btn btn-outline-primary btn-block mx-1 mt-1">
                                 @Localizer["Select"] <i class="bi bi-check2-square"></i>
+                            </a>
+                            <a asp-controller="Note" asp-action="NotesOfSubtheme" asp-route-subthemeId="@subtheme.Id" class="btn btn-outline-primary btn-block mx-1 mt-1">
+                                @Localizer["Notes"] <i class="bi bi-sticky"></i>
                             </a>
                         }
                         else

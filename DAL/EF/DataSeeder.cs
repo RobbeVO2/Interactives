@@ -572,8 +572,6 @@ public static class DataSeeder
         var e7 = new Employee
             { Company = c3, Email = jens?.Email, PhoneNumber = jens?.PhoneNumber, UserName = jens?.UserName };
         var e8 = new Employee { Company = c1, Email = echteRobbe?.Email, PhoneNumber = echteRobbe?.PhoneNumber, UserName = echteRobbe?.UserName};
-
-        
         
         var a1 = new Answer { Content = "vodka", Question = q13, User = null };
         var a2 = new Answer { Content = "NVA want ze zijn leuk idk?", Question = q7, User = null };

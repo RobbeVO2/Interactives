@@ -451,4 +451,7 @@
     <data name="LinkQuestion" xml:space="preserve">
         <value>Reliez question</value>
     </data>
+    <data name="Notes" xml:space="preserve">
+        <value>Remarques</value>
+    </data>
 </root>
