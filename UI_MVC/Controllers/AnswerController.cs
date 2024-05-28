@@ -33,7 +33,6 @@ public class AnswerController : Controller
 
 
     [HttpGet("answerForm/{id:int}")]
-    [HttpGet("answerForm/{id:int}")]
     public IActionResult AnswerForm(int id)
     {
         var question = _questionManager.GetQuestion(id);
