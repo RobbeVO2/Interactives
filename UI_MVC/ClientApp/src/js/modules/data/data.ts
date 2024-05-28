@@ -5,6 +5,7 @@ Chart.register(ChartDataLabels);
 
 interface SummaryDataItem {
     response: string;
+    count: number;
 }
 interface Answer {
     id: number;
@@ -63,15 +64,18 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
         summaryData.forEach(item => {
             let responses = item.response ? item.response.split(',') : [];
             responses.forEach(response => {
-                if (response.trim()) {
-                    const optionText = optionMap[response.trim()];
+                let cleanedResponse = response.trim();
+                if (cleanedResponse) {
+                    const optionText = optionMap[cleanedResponse];
                     if (optionText) {
-                        counts[optionText] = (counts[optionText] || 0) + 1;
+                        counts[optionText] = (counts[optionText] || 0) + item.count; // Use item.count for proper accumulation
                     }
                 }
             });
         });
-        
+        console.log('Counts by option text:', counts);
+
+
         const hasValidResponses = Object.keys(counts).length > 0;
 
         if (!hasValidResponses) {
