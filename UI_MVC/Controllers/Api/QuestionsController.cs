@@ -2,7 +2,6 @@
 using IA.DAL;
 using Microsoft.AspNetCore.Mvc;
 
-
 namespace UI_MVC.Controllers.Api;
 
 [ApiController]
@@ -17,7 +16,7 @@ public class QuestionsController : ControllerBase
         _questionManager = questionManager;
         _unitOfWork = unitOfWork;
     }
-    
+
     [HttpDelete("{questionId}")]
     public IActionResult DeleteQuestion(int questionId)
     {
@@ -28,7 +27,7 @@ public class QuestionsController : ControllerBase
         _unitOfWork.Commit();
         return NoContent();
     }
-    
+
     [HttpGet("key")]
     public IActionResult GetKey()
     {

@@ -104,11 +104,11 @@
                             </div>
                             @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
                             {
-                            <div class="col-auto">
-                                <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            </div>
+                                <div class="col-auto">
+                                    <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </div>
                             }
                         </li>
 
@@ -146,11 +146,11 @@
                                             </div>
                                             @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
                                             {
-                                            <div class="col-auto">
-                                                <button class="btn btn-outline-danger delete-answer-button" data-id="@nestedAnswer.Id">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </div>
+                                                <div class="col-auto">
+                                                    <button class="btn btn-outline-danger delete-answer-button" data-id="@nestedAnswer.Id">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </div>
                                             }
                                         </li>
                                     }
@@ -194,11 +194,11 @@
                                         </div>
                                         @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
                                         {
-                                        <div class="col-auto">
-                                            <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
-                                        </div>
+                                            <div class="col-auto">
+                                                <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </div>
                                         }
                                     </li>
 
@@ -236,11 +236,11 @@
                                                         </div>
                                                         @if (User.IsInRole("beheerder") || User.IsInRole("begeleider"))
                                                         {
-                                                        <div class="col-auto">
-                                                            <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </div>
+                                                            <div class="col-auto">
+                                                                <button class="btn btn-outline-danger delete-answer-button" data-id="@answer.Id">
+                                                                    <i class="fa fa-trash"></i>
+                                                                </button>
+                                                            </div>
                                                         }
                                                     </li>
                                                 }

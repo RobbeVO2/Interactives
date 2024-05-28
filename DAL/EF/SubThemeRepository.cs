@@ -7,7 +7,7 @@ namespace IA.DAL.EF;
 public class SubThemeRepository : ISubThemeRepository
 {
     private readonly IaDbContext _context;
-    
+
     public SubThemeRepository(IaDbContext context)
     {
         _context = context;
@@ -15,11 +15,10 @@ public class SubThemeRepository : ISubThemeRepository
 
     public Subtheme CreateSubTheme(Subtheme entity)
     {
-        
         var dbSubtheme = _context.Subthemes.Add(entity);
         return dbSubtheme.Entity;
     }
-    
+
     public IEnumerable<Question> GetQuestionsBySubtheme(int subthemeId)
     {
         return _context.Questions
@@ -27,7 +26,7 @@ public class SubThemeRepository : ISubThemeRepository
             .AsEnumerable();
     }
 
-    public  IEnumerable<Subtheme> ReadAllSubThemes()
+    public IEnumerable<Subtheme> ReadAllSubThemes()
     {
         return _context.Subthemes;
     }
@@ -41,7 +40,7 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.Subthemes.Include(s => s.Flow).SingleOrDefault(s => s.Id == id);
     }
-    
+
     public void UpdateSubTheme(int subThemeId, Subtheme entity)
     {
         var existingSubTheme = _context.Subthemes.Find(subThemeId);
@@ -53,25 +52,6 @@ public class SubThemeRepository : ISubThemeRepository
         }
     }
 
-    public void UpdateSubTheme(Subtheme entity)
-    {
-        var existingSubTheme = ReadSubTheme(entity.Id);
-
-        if (existingSubTheme == null)
-        {
-            return;
-        }
-
-        var entityProperties = typeof(Subtheme).GetProperties();
-
-        foreach (var prop in entityProperties)
-        {
-            if (prop.Name == "Id") continue;
-            var updatedValue = prop.GetValue(entity);
-
-            prop.SetValue(existingSubTheme, updatedValue);
-        }
-    }
 
     public void DeleteSubTheme(int id)
     {
@@ -82,7 +62,7 @@ public class SubThemeRepository : ISubThemeRepository
     {
         return _context.Subthemes.Include(s => s.Questions).SingleOrDefault(s => s.Id == id);
     }
-    
+
     public void UpdateQuestionOrder(List<int> questionIds)
     {
         var questions = _context.Questions
@@ -91,7 +71,7 @@ public class SubThemeRepository : ISubThemeRepository
 
         foreach (var question in questions)
         {
-            var newOrder = questionIds.IndexOf(question.Id) + 1;  
+            var newOrder = questionIds.IndexOf(question.Id) + 1;
             question.QuestionOrderPlacement = newOrder;
         }
     }

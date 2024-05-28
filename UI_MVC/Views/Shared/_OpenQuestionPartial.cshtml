@@ -1,37 +1,33 @@
 ﻿@using IA.Domain.Question
 @using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@model Tuple<Question, string>
+@model Tuple<IA.Domain.Question.Question, string>
 
 @inject IStringLocalizer<TranslationController> Localizer
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Open Vraag</title>
-    <link rel="stylesheet" href="/dist/questions.css">
-</head>
-<input type="hidden" id="questionType" value="@Model.Item1.Type"/>
+<title>Open Vraag</title>
+<link rel="stylesheet" href="/dist/questions.css">
 
+<input type="hidden" id="questionType" value="@Model.Item1.Type"/>
 
 
 <div class="mainContainer">
 
-        <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId=@Model.Item1.Id method="post">
-            <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
-            <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
-            <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
-            <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
-            <div>
-                <textarea id="answerText" name="answerText" maxlength="255"></textarea>
-            </div>
-            <button id="SubmitQuestionButton" class="styled-button" type="submit">Submit</button>
-        </form>
-    
+    <form id="openQuestionForm" asp-controller="Answer" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Item1.Id" method="post">
+        <input type="hidden" id="redirectUrl" name="redirectUrl" value=""/>
+        <input type="hidden" name="questionId" value="@Model.Item1.Id"/>
+        <p hidden="hidden" id="questionId">@Model.Item1.Id</p>
+        <h2 id="currentQuestionContent">@Model.Item1.Content</h2>
+        <div>
+            <textarea id="answerText" name="answerText" maxlength="255"></textarea>
+        </div>
+        <button id="SubmitQuestionButton" class="styled-button" type="submit">Submit</button>
+    </form>
+
 </div>
 
 @{
-    if (@Model.Item1.Subtheme.Flow.FlowType == @FlowType.Circular)
+    if (Model.Item1.Subtheme.Flow.FlowType == FlowType.Circular)
     {
         <div id="timerContainer">
             <div id="timer" data-seconds-left-text="@Localizer["SecondsLeft"]">30 @Localizer["SecondsLeft"]</div>

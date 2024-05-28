@@ -38,7 +38,7 @@ public class ForumRepository : IForumRepository
     }
 
     public void CreateForumQuestion(ForumQuestion forumQuestion)
-    {   
+    {
         _context.ForumQuestions.Add(forumQuestion);
     }
 
@@ -53,10 +53,7 @@ public class ForumRepository : IForumRepository
             .Include(fq => fq.ForumAnswers)
             .FirstOrDefault(q => q.Id == forumQuestionId);
 
-        if (forumQuestion != null)
-        {
-            _context.ForumQuestions.Remove(forumQuestion);
-        }
+        if (forumQuestion != null) _context.ForumQuestions.Remove(forumQuestion);
     }
 
     public void DeleteForumAnswer(int forumAnswerId)
@@ -65,9 +62,6 @@ public class ForumRepository : IForumRepository
             .Include(fa => fa.ForumAnswers)
             .FirstOrDefault(a => a.Id == forumAnswerId);
 
-        if (forumAnswer != null)
-        {
-            _context.ForumAnswers.Remove(forumAnswer);
-        }
+        if (forumAnswer != null) _context.ForumAnswers.Remove(forumAnswer);
     }
 }

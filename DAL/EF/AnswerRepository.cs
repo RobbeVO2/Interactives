@@ -1,19 +1,18 @@
 ﻿using IA.Domain;
-using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.ChangeTracking;
 
 namespace IA.DAL.EF;
 
 public class AnswerRepository : IAnswerRepository
 {
     private readonly IaDbContext _context;
-    
+
     public AnswerRepository(IaDbContext context)
     {
         _context = context;
     }
-    public  IEnumerable<Answer> ReadAllAnswers()
+
+    public IEnumerable<Answer> ReadAllAnswers()
     {
         return _context.Answers;
     }
@@ -23,20 +22,13 @@ public class AnswerRepository : IAnswerRepository
         return _context.Answers.Find(id);
     }
 
-    public Answer CreateAnswer(Answer entity)
-    {
-        var dbAnswer = _context.Answers.Add(entity);
-        return dbAnswer.Entity;
-    }
     
+
     public Answer UpdateAnswer(Answer entity)
     {
         var existingAnswer = ReadAnswer(entity.Id);
 
-        if (existingAnswer == null)
-        {
-            return null;
-        }
+        if (existingAnswer == null) return null;
 
         var entityProperties = typeof(Answer).GetProperties();
 
@@ -58,7 +50,7 @@ public class AnswerRepository : IAnswerRepository
     {
         _context.Answers.Remove(ReadAnswer(id));
     }
-    
+
     public Answer CreateAnswerToQuestion(Answer answer)
     {
         _context.Answers.Add(answer);
@@ -94,11 +86,7 @@ public class AnswerRepository : IAnswerRepository
             .Select(g => new SubthemeSummary { Subtheme = g.Key, Usage = g.Count() })
             .ToList();
     }
-
-    public IEnumerable<Answer> ReadAnsweredQuestions()
-    {
-        return _context.Answers;
-    }
+    
 
     public IEnumerable<Answer> ReadAnswersForExport()
     {
@@ -117,5 +105,6 @@ public class AnswerRepository : IAnswerRepository
         return _context.Answers
             .Include(a => a.Question)
             .ThenInclude(q => q.Subtheme)
-            .ToList();    }
+            .ToList();
+    }
 }

@@ -12,12 +12,12 @@ public class SubThemeManager : ISubThemeManager
     {
         _subThemeRepository = subThemeRepository;
     }
-    
+
     public Subtheme GetSubTheme(int id)
     {
         return _subThemeRepository.ReadSubTheme(id);
     }
-    
+
     public Subtheme GetSubThemeWithFlow(int id)
     {
         return _subThemeRepository.ReadSubThemeWithFlow(id);
@@ -28,49 +28,15 @@ public class SubThemeManager : ISubThemeManager
         return _subThemeRepository.ReadAllSubThemes();
     }
 
-    public Subtheme AddSubTheme(string description, string title, IEnumerable<Question> questions, Flow flow)
-    {
-        var subTheme = new Subtheme { Title = title, Description = description, Questions = questions, Flow = flow };
-        return _subThemeRepository.CreateSubTheme(subTheme);
-    }
-    
     public Subtheme AddSubTheme(string description, string title, Flow flow)
     {
         var subTheme = new Subtheme { Title = title, Description = description, Flow = flow };
         return _subThemeRepository.CreateSubTheme(subTheme);
     }
-    
-    public Subtheme AddSubTheme(string description, string title)
-    {
-        var subTheme = new Subtheme { Title = title, Description = description };
-        return _subThemeRepository.CreateSubTheme(subTheme);
-    }
-    
-    public Subtheme AddSubTheme(string title, IEnumerable<Question> questions, Flow flow)
-    {
-        var subTheme = new Subtheme { Title = title, Questions = questions, Flow = flow };
-        return _subThemeRepository.CreateSubTheme(subTheme);
-    }
-    
-    public Subtheme AddSubTheme(string title, Flow flow)
-    {
-        var subTheme = new Subtheme { Title = title, Flow = flow };
-        return _subThemeRepository.CreateSubTheme(subTheme);
-    }
-    
-    public Subtheme AddSubTheme(string title)
-    {
-        var subTheme = new Subtheme { Title = title };
-        return _subThemeRepository.CreateSubTheme(subTheme);
-    }
 
-    public void UpdateSubTheme(Subtheme subTheme)
-    {
-        _subThemeRepository.UpdateSubTheme(subTheme);
-    }
     public void UpdateSubTheme(int subThemeId, Subtheme subTheme)
     {
-        _subThemeRepository.UpdateSubTheme(subThemeId ,subTheme);
+        _subThemeRepository.UpdateSubTheme(subThemeId, subTheme);
     }
 
     public void RemoveSubTheme(int id)

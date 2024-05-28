@@ -9,8 +9,9 @@ namespace UI_MVC.Controllers;
 public class HomeController : Controller
 {
     private readonly ISubThemeManager _mgr;
-    private readonly IUserInfoManager _userInfoManager;
     private readonly UnitOfWork _uow;
+    private readonly IUserInfoManager _userInfoManager;
+
     public HomeController(ISubThemeManager mgr, IUserInfoManager userInfoManager, UnitOfWork uow)
     {
         _mgr = mgr;
@@ -32,10 +33,7 @@ public class HomeController : Controller
     [HttpPost]
     public IActionResult Contact(ContactViewModel viewModel)
     {
-        if (ModelState.IsValid)
-        {
-            return RedirectToAction("Index");
-        }
+        if (ModelState.IsValid) return RedirectToAction("Index");
 
         return View();
     }
@@ -43,21 +41,5 @@ public class HomeController : Controller
     public IActionResult Privacy()
     {
         return View();
-    }
-
-    [Authorize(Roles = "begeleider")]
-    public IActionResult StopApplication()
-    {
-        // Controleer of de huidige gebruiker de rol 'begeleider' heeft
-        if (User.IsInRole("begeleider"))
-        {
-            // Stop de applicatie
-            Environment.Exit(0);
-            return Ok("Applicatie is gestopt.");
-        }
-        else
-        {
-            return Unauthorized("Alleen een begeleider kan de applicatie stoppen.");
-        }
     }
 }

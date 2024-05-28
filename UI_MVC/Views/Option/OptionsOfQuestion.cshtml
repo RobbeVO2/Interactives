@@ -1,8 +1,6 @@
 ﻿@using Microsoft.Extensions.Localization
 @using UI_MVC.Controllers
-@using IA.Domain.Question
-@using IA.Domain
-@model Question
+@model IA.Domain.Question.Question
 
 @inject IStringLocalizer<TranslationController> Localizer
 
@@ -10,12 +8,8 @@
     ViewBag.Title = "Option Details";
     Layout = "_Layout";
 }
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Option Details</title>
-    <link rel="stylesheet" href="/dist/questions.css">
-</head>
+<title>Option Details</title>
+<link rel="stylesheet" href="/dist/questions.css">
 
 <h2>@Model.Content</h2>
 

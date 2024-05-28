@@ -4,8 +4,5 @@ namespace UI_MVC.Models.Dto;
 
 public class UpdateQuestionOrderDto
 {
-    [Required]
-    public List<int> QuestionIds { get; set; }
-    
-    
+    [Required] public List<int> QuestionIds { get; set; }
 }

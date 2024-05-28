@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using IA.Domain;
 using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;

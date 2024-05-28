@@ -23,8 +23,8 @@ public class ProjectRepository : IProjectRepository
             existingProject.EndDate = entity.EndDate;
         }
     }
-    
-    public  IEnumerable<Project> ReadAllProjects()
+
+    public IEnumerable<Project> ReadAllProjects()
     {
         return _context.Projects.Include(p => p.OwnerCompany);
     }
@@ -48,35 +48,13 @@ public class ProjectRepository : IProjectRepository
         var dbProject = _context.Projects.Add(entity);
         return dbProject.Entity;
     }
-
-    public void UpdateProject(Project entity)
-    {
-        var existingProject = ReadProject(entity.Id);
-
-        if (existingProject == null)
-        {
-            return;
-        }
-
-        var entityProperties = typeof(Project).GetProperties();
-
-        foreach (var prop in entityProperties)
-        {
-            if (prop.Name == "Id") continue;
-            var updatedValue = prop.GetValue(entity);
-
-            prop.SetValue(existingProject, updatedValue);
-        }
-    }
+    
 
     public void UpdateProjectStatus(int projectId, bool status)
     {
         var project = ReadProject(projectId);
 
-        if (project == null)
-        {
-            return;
-        }
+        if (project == null) return;
 
         project.IsActive = status;
     }
@@ -87,7 +65,7 @@ public class ProjectRepository : IProjectRepository
         _context.Projects.Remove(project);
     }
 
-    public  IEnumerable<Project> ReadProjectsOfCompany(string company)
+    public IEnumerable<Project> ReadProjectsOfCompany(string company)
     {
         return _context.Projects.Where(p => p.OwnerCompany.Name == company);
     }

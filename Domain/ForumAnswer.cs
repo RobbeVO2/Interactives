@@ -5,10 +5,10 @@ namespace IA.Domain;
 public class ForumAnswer
 {
     public int Id { get; set; }
-    [StringLength(255)]
-    public string Content { get; set; }
 
-    public string Author { get; set; }
+    [StringLength(2550)] public string Content { get; set; }
+
+    [StringLength(100)] public string Author { get; set; }
     public DateTime CreatedAt { get; set; }
     public int? ForumQuestionId { get; set; }
     public ForumQuestion ForumQuestion { get; set; }

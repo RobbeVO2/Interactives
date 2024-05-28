@@ -16,7 +16,7 @@ public class OptionsController : Controller
         _optionManager = optionManager;
         _uow = uow;
     }
-    
+
     [HttpDelete("{optionId:int}")]
     public IActionResult DeleteOption(int optionId)
     {
@@ -24,10 +24,7 @@ public class OptionsController : Controller
         _optionManager.DeleteOption(optionId);
         _uow.Commit();
 
-        if (_optionManager.GetOption(optionId) == null)
-        {
-            return Ok();
-        }
+        if (_optionManager.GetOption(optionId) == null) return Ok();
 
         return BadRequest();
     }

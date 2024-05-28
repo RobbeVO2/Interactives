@@ -6,18 +6,15 @@ using UI_MVC.Models.Dto;
 
 namespace UI_MVC.Controllers;
 
-
 public class SessionController : Controller
 {
-    
-    private readonly ISessionManager _sessionManager;
     private readonly IEmployeeManager _employeeManager;
-    private readonly UnitOfWork _uow;
-    
-    public SessionController(ISessionManager sessionManager, UnitOfWork uow, IEmployeeManager employeeManager)
+
+    private readonly ISessionManager _sessionManager;
+
+    public SessionController(ISessionManager sessionManager, IEmployeeManager employeeManager)
     {
         _sessionManager = sessionManager;
-        _uow = uow;
         _employeeManager = employeeManager;
     }
 
@@ -35,7 +32,4 @@ public class SessionController : Controller
         ViewBag.Begeleider = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Id;
         return View(new Tuple<Session, AddNoteDto>(session, new AddNoteDto()));
     }
-    
-    
-    
 }

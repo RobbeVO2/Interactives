@@ -2,5 +2,6 @@
 
 public enum FlowType
 {
-    Circular=1, Linear=2
+    Circular = 1,
+    Linear = 2
 }

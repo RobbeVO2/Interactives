@@ -25,7 +25,7 @@ public class EmployeeManager : IEmployeeManager
 
     public Employee AddEmployee(string userName, string email, string phoneNumber, string company)
     {
-        var emp = new Employee { UserName = userName, Email = email, PhoneNumber = phoneNumber};
+        var emp = new Employee { UserName = userName, Email = email, PhoneNumber = phoneNumber };
         return _employeeRepository.CreateEmployee(emp, company);
     }
 }

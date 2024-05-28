@@ -2,6 +2,7 @@ var submitButton = document.getElementById("noteSubmitBtn");
 if (submitButton) {
     submitButton.addEventListener('click', handleSubmit);
 }
+
 function handleSubmit(event) {
     var textElement = document.getElementById("noteText");
     var dateElement = document.getElementById("noteDate");
@@ -32,23 +33,23 @@ function handleSubmit(event) {
         body: JSON.stringify(formData)
     })
         .then(function (response) {
-        if (!response.ok) {
-            throw new Error("Failed to add note! " + response.statusText);
-        }
-        return response.json();
-    })
+            if (!response.ok) {
+                throw new Error("Failed to add note! " + response.statusText);
+            }
+            return response.json();
+        })
         .then(function (data) {
-        handleResponse(data);
-    })
+            handleResponse(data);
+        })
         .catch(function (error) {
-        alert(error.message);
-    });
+            alert(error.message);
+        });
 }
+
 function handleResponse(response) {
     if (response.success) {
         alert(response.message);
-    }
-    else {
+    } else {
         alert(response.message);
     }
 }

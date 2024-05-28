@@ -7,8 +7,9 @@ namespace IA.BL.Implementation;
 
 public class UserInfoManager : IUserInfoManager
 {
-    private readonly IUserInfoRepository _userInfoRepository;
     private readonly IFlowManager _flowManager;
+    private readonly IUserInfoRepository _userInfoRepository;
+
     public UserInfoManager(IUserInfoRepository userInfoRepository, IFlowManager flowManager)
     {
         _userInfoRepository = userInfoRepository;
@@ -26,14 +27,11 @@ public class UserInfoManager : IUserInfoManager
         };
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
-            validateAllProperties: true);
+            true);
         if (!isValid)
         {
             var sb = new StringBuilder();
-            foreach (var err in errors)
-            {
-                sb.Append("|" + err.ErrorMessage);
-            }
+            foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
 
             throw new ValidationException(sb.ToString());
         }

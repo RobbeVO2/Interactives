@@ -28,7 +28,7 @@
                 const answerText = selectedValues.join(',');
                 console.log(answerText);
                 const answerTextInput = multipleChoiceForm.querySelector("#answerText") as HTMLInputElement;
-                if(answerTextInput) {
+                if (answerTextInput) {
                     answerTextInput.value = answerText;
                 }
             }

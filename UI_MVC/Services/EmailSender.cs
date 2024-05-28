@@ -20,17 +20,14 @@ public class EmailSender : IEmailSender
 
     public async Task SendEmailAsync(string toEmail, string subject, string message)
     {
-        if (string.IsNullOrEmpty(Options.SendGridKey))
-        {
-            throw new Exception("Null SendGridKey");
-        }
+        if (string.IsNullOrEmpty(Options.SendGridKey)) throw new Exception("Null SendGridKey");
         await Execute(Options.SendGridKey, subject, message, toEmail);
     }
 
     public async Task Execute(string apiKey, string subject, string message, string toEmail)
     {
         var client = new SendGridClient(apiKey);
-        var msg = new SendGridMessage()
+        var msg = new SendGridMessage
         {
             From = new EmailAddress("noreply@interactives.site", "Interactives Email Sender"),
             Subject = subject,
@@ -43,7 +40,7 @@ public class EmailSender : IEmailSender
         // See https://sendgrid.com/docs/User_Guide/Settings/tracking.html
         msg.SetClickTracking(false, false);
         var response = await client.SendEmailAsync(msg);
-        _logger.LogInformation(response.IsSuccessStatusCode 
+        _logger.LogInformation(response.IsSuccessStatusCode
             ? $"Email to {toEmail} queued successfully!"
             : $"Failure Email to {toEmail}");
     }

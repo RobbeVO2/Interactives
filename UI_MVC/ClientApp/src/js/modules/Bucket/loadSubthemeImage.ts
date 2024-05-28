@@ -1,4 +1,4 @@
-﻿import { fetchAndDisplayImage, ScaleCardsToBiggest } from "./loadProjectImage";
+﻿import {fetchAndDisplayImage, ScaleCardsToBiggest} from "./loadProjectImage";
 
 document.addEventListener("DOMContentLoaded", async () => {
     const hiddenFileNameElements = document.querySelectorAll<HTMLInputElement>("input.subthemeImageFileName");

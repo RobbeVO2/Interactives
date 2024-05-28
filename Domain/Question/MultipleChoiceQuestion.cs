@@ -1,12 +1,8 @@
-﻿using System.ComponentModel.DataAnnotations;
-
-namespace IA.Domain.Question;
+﻿namespace IA.Domain.Question;
 
 public class MultipleChoiceQuestion : Question
 {
-    
-
-    public MultipleChoiceQuestion() : base()
+    public MultipleChoiceQuestion()
     {
         Type = Type.MultipleChoice;
     }
@@ -14,6 +10,5 @@ public class MultipleChoiceQuestion : Question
     public void ShowQuestion()
     {
         Console.WriteLine($"Multiple Choice Question: {Content}");
-        
     }
 }

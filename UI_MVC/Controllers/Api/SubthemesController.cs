@@ -18,14 +18,14 @@ public class SubthemesController : ControllerBase
         _subThemeManager = subThemeManager;
         _unitOfWork = unitOfWork;
     }
-    
-    
+
+
     [HttpDelete("{subthemeId}")]
     public IActionResult DeleteSubTheme(int subthemeId)
     {
         var subTheme = _subThemeManager.GetSubTheme(subthemeId);
         if (subTheme == null) return NotFound();
-        
+
         _unitOfWork.StartTransaction();
         _subThemeManager.RemoveSubTheme(subthemeId);
         _unitOfWork.Commit();
@@ -36,10 +36,7 @@ public class SubthemesController : ControllerBase
     [HttpGet]
     public IActionResult UpdateQuestionOrder(UpdateQuestionOrderDto updateOrderDto)
     {
-        if (updateOrderDto == null)
-        {
-            return BadRequest("Invalid payload.");
-        }
+        if (updateOrderDto == null) return BadRequest("Invalid payload.");
 
         try
         {
@@ -58,10 +55,7 @@ public class SubthemesController : ControllerBase
     [HttpPut("{subthemeId}")]
     public IActionResult UpdateSubTheme(int subThemeId, UpdateSubThemeDto updateSubThemeDto)
     {
-        if (updateSubThemeDto == null)
-        {
-            return BadRequest("Invalid payload.");
-        }
+        if (updateSubThemeDto == null) return BadRequest("Invalid payload.");
 
         var updatedSubTheme = new Subtheme(
             updateSubThemeDto.Title,
