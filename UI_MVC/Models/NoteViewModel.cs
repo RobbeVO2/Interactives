@@ -2,7 +2,7 @@
 
 public class NoteViewModel
 {
-    public string Text { get; set; }
-    public DateTime CreatedOn { get; set; }
-    public string Question { get; set; }
+    public string Text { get; init; }
+    public DateTime CreatedOn { get; init; }
+    public string Question { get; init; }
 }

@@ -14,8 +14,7 @@ public class ParticipantManager : IParticipantManager
 
     public Participant GetUserById(string id)
     {
-        if (Guid.TryParse(id, out var guid)) return _participantRepository.GetUserById(guid);
-        return null;
+        return Guid.TryParse(id, out var guid) ? _participantRepository.GetUserById(guid) : null;
     }
 
 

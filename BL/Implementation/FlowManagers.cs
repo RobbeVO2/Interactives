@@ -15,13 +15,10 @@ public class FlowManager : IFlowManager
 
     public Flow GetFlow(int? id)
     {
-        if (id != null)
-        {
-            var flowId = (int)id;
-            return _flowRepository.ReadFlow(flowId);
-        }
+        if (id == null) return null;
+        var flowId = (int)id;
+        return _flowRepository.ReadFlow(flowId);
 
-        return null;
     }
 
     public IEnumerable<Flow> GetAllFlows()

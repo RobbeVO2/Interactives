@@ -17,7 +17,7 @@ public class QuestionsController : ControllerBase
         _unitOfWork = unitOfWork;
     }
 
-    [HttpDelete("{questionId}")]
+    [HttpDelete("{questionId:int}")]
     public IActionResult DeleteQuestion(int questionId)
     {
         var question = _questionManager.GetQuestion(questionId);
@@ -33,7 +33,7 @@ public class QuestionsController : ControllerBase
     {
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
         {
-            var api = "AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA";
+            const string api = "AIzaSyDozpFz5zl_isOtrvTc03e3_F-zSIQ2eOA";
             return Ok(api);
         }
         else

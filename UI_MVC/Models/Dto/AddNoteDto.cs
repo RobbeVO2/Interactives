@@ -1,5 +1,5 @@
 ﻿namespace UI_MVC.Models.Dto;
-
+// ReSharper disable All
 public class AddNoteDto
 {
     public string Text { get; set; }

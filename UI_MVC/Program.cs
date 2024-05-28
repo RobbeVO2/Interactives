@@ -3,7 +3,6 @@ using IA.BL;
 using IA.BL.Implementation;
 using IA.DAL;
 using IA.DAL.EF;
-using IA.Domain.Question;
 using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.UI.Services;
@@ -16,8 +15,7 @@ using UI_MVC;
 using UI_MVC.Services;
 
 var builder = WebApplication.CreateBuilder(args);
-var connectionString = builder.Configuration.GetConnectionString("IaDbContextConnection") ??
-                       throw new InvalidOperationException("Connection string 'IaDbContextConnection' not found.");
+
 var supportedCultures = new[]
 {
     new CultureInfo("nl"),
@@ -93,7 +91,7 @@ builder.Services
     .AddViewLocalization(LanguageViewLocationExpanderFormat.Suffix)
     .AddDataAnnotationsLocalization();
 
-var REDISCONNECT = Environment.GetEnvironmentVariable("REDISCONNECT");
+var redisconnect = Environment.GetEnvironmentVariable("REDISCONNECT");
 if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
 {
     builder.Services.AddSignalR();
@@ -101,18 +99,19 @@ if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development
 else
 {
     // string REDISCONNECT = "localhost:6379";
-    var redis = ConnectionMultiplexer.Connect(REDISCONNECT);
+    var redis = ConnectionMultiplexer.Connect(redisconnect);
     builder.Services
         .AddDataProtection()
         .PersistKeysToStackExchangeRedis(redis, "DataProtectionKeys");
-    builder.Services.AddSignalR().AddStackExchangeRedis(REDISCONNECT, options =>
-    {
-        options.Configuration.ChannelPrefix = "SignalR";
-        options.Configuration.KeepAlive = 10;
+    if (redisconnect != null)
+        builder.Services.AddSignalR().AddStackExchangeRedis(redisconnect, options =>
+        {
+            options.Configuration.ChannelPrefix = "SignalR";
+            options.Configuration.KeepAlive = 10;
 
-        // options.Configuration.AbortOnConnectFail = false;
-        // options.Configuration.KeepAlive = 10;
-    });
+            // options.Configuration.AbortOnConnectFail = false;
+            // options.Configuration.KeepAlive = 10;
+        });
 }
 
 
@@ -149,7 +148,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") != "Development")
 {
-    var redisConfigurationOptions = ConfigurationOptions.Parse(REDISCONNECT);
+    var redisConfigurationOptions = ConfigurationOptions.Parse(redisconnect);
 
 
     builder.Services.AddStackExchangeRedisCache(redisCacheConfig =>
@@ -188,12 +187,45 @@ using (var scope = app.Services.CreateScope())
     }
 }
 
+if (!app.Environment.IsDevelopment())
+{
+    app.UseExceptionHandler("/Home/Error");
+    app.UseHsts();
+}
+else
+{
+    app.UseMigrationsEndPoint();
+}
+
+app.UseHttpsRedirection();
+app.UseStaticFiles();
+
+app.UseRouting();
+
+app.UseAuthentication();
+app.UseAuthorization();
+
+var requestLocalizationOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>()?.Value;
+
+if (requestLocalizationOptions != null) app.UseRequestLocalization(requestLocalizationOptions);
+
+app.MapRazorPages();
+
+app.MapHub<AssistanceHub>("/assistanceHub");
+
+app.MapControllerRoute(
+    "default",
+    "{controller=Home}/{action=Index}/{id?}");
+
+app.Run();
+return;
+
 void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<IdentityRole> roleManager)
 {
-    var beheerderRole = "beheerder";
-    var begeleiderRole = "begeleider";
-    var algBeheerderRole = "algemeenBeheerder";
-    var userRole = "user";
+    const string beheerderRole = "beheerder";
+    const string begeleiderRole = "begeleider";
+    const string algBeheerderRole = "algemeenBeheerder";
+    const string userRole = "user";
     roleManager.CreateAsync(new IdentityRole(beheerderRole)).Wait();
     roleManager.CreateAsync(new IdentityRole(begeleiderRole)).Wait();
     roleManager.CreateAsync(new IdentityRole(algBeheerderRole)).Wait();
@@ -289,35 +321,3 @@ void IdentitySeeding(UserManager<IdentityUser> userManager, RoleManager<Identity
     userManager.CreateAsync(echteRobbe, "Robbe371!").Wait();
     userManager.AddToRoleAsync(echteRobbe, beheerderRole).Wait();
 }
-
-if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Home/Error");
-    app.UseHsts();
-}
-else
-{
-    app.UseMigrationsEndPoint();
-}
-
-app.UseHttpsRedirection();
-app.UseStaticFiles();
-
-app.UseRouting();
-
-app.UseAuthentication();
-app.UseAuthorization();
-
-var requestLocalizationOptions = app.Services.GetService<IOptions<RequestLocalizationOptions>>()?.Value;
-
-if (requestLocalizationOptions != null) app.UseRequestLocalization(requestLocalizationOptions);
-
-app.MapRazorPages();
-
-app.MapHub<AssistanceHub>("/assistanceHub");
-
-app.MapControllerRoute(
-    "default",
-    "{controller=Home}/{action=Index}/{id?}");
-
-app.Run();

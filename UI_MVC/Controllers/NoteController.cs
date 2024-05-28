@@ -4,6 +4,7 @@ using UI_MVC.Models;
 
 namespace UI_MVC.Controllers;
 
+// ReSharper disable once RouteTemplates.ControllerRouteParameterIsNotPassedToMethods
 [Route("/{controller}")]
 public class NoteController : Controller
 {
@@ -17,6 +18,7 @@ public class NoteController : Controller
     }
 
     [HttpGet("{subthemeId:int}")]
+    // ReSharper disable once RouteTemplates.MethodMissingRouteParameters
     public IActionResult NotesOfSubtheme(int subthemeId)
     {
         var questions = _subThemeManager.GetSubThemeWithQuestions(subthemeId)?.Questions;
@@ -26,18 +28,18 @@ public class NoteController : Controller
 
         foreach (var note in notes)
         {
+            // ReSharper disable once PossibleMultipleEnumeration
+            // ReSharper disable once PossibleNullReferenceException
             foreach (var question in questions)
             {
-                if (note.QuestionId == question.Id)
+                if (note.QuestionId != question.Id) continue;
+                noteViewModels.Add(new NoteViewModel
                 {
-                    noteViewModels.Add(new NoteViewModel
-                    {
-                        Text = note.Text,
-                        CreatedOn = note.CreatedOn,
-                        Question = question.Content
-                    });
-                    break;
-                }
+                    Text = note.Text,
+                    CreatedOn = note.CreatedOn,
+                    Question = question.Content
+                });
+                break;
             }
         }
         

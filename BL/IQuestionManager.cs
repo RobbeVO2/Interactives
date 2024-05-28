@@ -16,5 +16,6 @@ public interface IQuestionManager
 
     Question GetQuestionWithSubThemeAndFlowAndSession(int id);
 
+    // ReSharper disable once UnusedMethodReturnValue.Global
     Question LinkImageToQuestion(string fileName, int questionId);
 }

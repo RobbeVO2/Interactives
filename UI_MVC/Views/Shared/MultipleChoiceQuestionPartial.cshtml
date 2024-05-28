@@ -8,7 +8,7 @@
 @inject IStringLocalizer<TranslationController> Localizer
 <link rel="stylesheet" type="text/css" href="~/dist/questions.css"/>
 
-<input type="hidden" id="questionType" value="@Model.Item1.Type"/>
+@* <input type="hidden" id="questionType" value="@Model.Item1.Type"/> *@
 
 <div class="mainContainer">
     <form id="MultipleChoiceForm" asp-action="AddAnswerToQuestion" asp-route-questionId="@Model.Item1.Id" asp-controller="Answer" method="post">

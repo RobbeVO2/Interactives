@@ -6,7 +6,6 @@ namespace UI_MVC.Services;
 public class CloudStorageService
 {
     private readonly string _bucketName;
-    private readonly string _projectId;
 
     /// <summary>
     ///     Check the documentation:
@@ -16,12 +15,11 @@ public class CloudStorageService
     {
         if (Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT") == "Development")
         {
-            _projectId = configuration["GCloud:ProjectId"];
             _bucketName = configuration["GCloud:Storage:BucketName"];
         }
         else
         {
-            _projectId = Environment.GetEnvironmentVariable("project_id");
+            Environment.GetEnvironmentVariable("project_id");
             _bucketName = Environment.GetEnvironmentVariable("bucket_name");
         }
     }
@@ -70,7 +68,7 @@ public class CloudStorageService
         }
     }
 
-    public string GetMimeType(string fileName)
+    public static string GetMimeType(string fileName)
     {
         var extension = Path.GetExtension(fileName).ToLowerInvariant();
         return extension switch

@@ -15,20 +15,20 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
     {
     }
 
-    public DbSet<Question> Questions { get; set; }
-    public DbSet<Answer> Answers { get; set; }
-    public DbSet<Flow> Flows { get; set; }
-    public DbSet<Subtheme> Subthemes { get; set; }
-    public DbSet<Project> Projects { get; set; }
+    public DbSet<Question> Questions { get; init; }
+    public DbSet<Answer> Answers { get; init; }
+    public DbSet<Flow> Flows { get; init; }
+    public DbSet<Subtheme> Subthemes { get; init; }
+    public DbSet<Project> Projects { get; init; }
 
-    public DbSet<Note> Notes { get; set; }
-    public DbSet<Session> Sessions { get; set; }
-    public DbSet<Option> Options { get; set; }
-    public DbSet<Participant> Participants { get; set; }
-    public DbSet<Company> Companies { get; set; }
-    public DbSet<Employee> Employees { get; set; }
-    public DbSet<ForumQuestion> ForumQuestions { get; set; }
-    public DbSet<ForumAnswer> ForumAnswers { get; set; }
+    public DbSet<Note> Notes { get; init; }
+    public DbSet<Session> Sessions { get; init; }
+    public DbSet<Option> Options { get; init; }
+    public DbSet<Participant> Participants { get; init; }
+    public DbSet<Company> Companies { get; init; }
+    public DbSet<Employee> Employees { get; init; }
+    public DbSet<ForumQuestion> ForumQuestions { get; init; }
+    public DbSet<ForumAnswer> ForumAnswers { get; init; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
@@ -148,13 +148,5 @@ public class IaDbContext : IdentityDbContext<IdentityUser>
             .WithMany(c => c.Employees)
             .IsRequired(false)
             .OnDelete(DeleteBehavior.Cascade);
-    }
-
-
-    public bool CreateDatabase(bool deleteDb)
-    {
-        if (deleteDb) Database.EnsureDeleted();
-        var isCreatedNow = Database.EnsureCreated();
-        return isCreatedNow && deleteDb;
     }
 }

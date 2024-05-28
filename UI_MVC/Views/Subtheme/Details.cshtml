@@ -44,7 +44,7 @@
                 {
                     <td>@question.QuestionOrderPlacement</td>
                 }
-                @if (question.Type == Type.Range || question.Type == Type.MultipleChoice || question.Type == Type.SingleChoice)
+                @if (question.Type is Type.Range or Type.MultipleChoice or Type.SingleChoice)
                 {
                     <td>
                         <a asp-controller="Option" asp-action="OptionsOfQuestion" asp-route-questionId="@question.Id">

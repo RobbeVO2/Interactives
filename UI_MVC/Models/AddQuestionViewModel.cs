@@ -1,7 +1,7 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.Domain.Question;
 using Type = IA.Domain.Question.Type;
-
+// ReSharper disable All
 
 namespace UI_MVC.Models;
 

@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using IA.Domain.Question;
-
+// ReSharper disable All
 namespace UI_MVC.Models;
 
 public class FlowViewModel

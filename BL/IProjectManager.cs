@@ -10,6 +10,7 @@ public interface IProjectManager
 
     Project GetProjectWithFlows(int id);
 
+    // ReSharper disable once UnusedMethodReturnValue.Global
     Project AddProject(string name, DateOnly startDate, string description, string ownerCompany);
     
 

@@ -39,7 +39,7 @@ public class ProjectManager : IProjectManager
             startDate: startDate);
     }
 
-    public Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description,
+    private Project AddProject(string name, DateOnly startDate, DateOnly endDate, string description,
         string ownerCompany)
     {
         var project = new Project

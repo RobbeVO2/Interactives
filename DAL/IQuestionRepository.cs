@@ -4,8 +4,6 @@ namespace IA.DAL;
 
 public interface IQuestionRepository
 {
-    public IEnumerable<Question> ReadAllQuestions();
-
     public Question ReadQuestion(int id);
 
 

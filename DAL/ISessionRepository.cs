@@ -4,8 +4,6 @@ namespace IA.DAL;
 
 public interface ISessionRepository
 {
-    Session ReadSession(int sessionId);
-
     Session ReadSessionWithFlowAndProject(int sessionId);
 
     IEnumerable<Session> ReadAllSessions();

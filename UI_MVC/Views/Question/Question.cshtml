@@ -45,16 +45,16 @@
             switch (Model.Type)
             {
                 case Type.Range:
-                    @Html.Partial("RangeQuestionPartial", new Tuple<Question, string>(Model, null))
+                    @await Html.PartialAsync("RangeQuestionPartial", new Tuple<Question, string>(Model, null))
                     break;
                 case Type.MultipleChoice:
-                    @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                    @await Html.PartialAsync("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
                     break;
                 case Type.Open:
-                    @Html.Partial("_OpenQuestionPartial", new Tuple<Question, string>(Model, null))
+                    @await Html.PartialAsync("_OpenQuestionPartial", new Tuple<Question, string>(Model, null))
                     break;
                 case Type.SingleChoice:
-                    @Html.Partial("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
+                    @await Html.PartialAsync("MultipleChoiceQuestionPartial", new Tuple<Question, string>(Model, null))
                     break;
                 default:
                     <p>@Localizer["UnknownQuestionType"]</p>

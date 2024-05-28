@@ -45,11 +45,9 @@ public class SubThemeRepository : ISubThemeRepository
     {
         var existingSubTheme = _context.Subthemes.Find(subThemeId);
 
-        if (existingSubTheme != null)
-        {
-            existingSubTheme.Title = entity.Title;
-            existingSubTheme.Description = entity.Description;
-        }
+        if (existingSubTheme == null) return;
+        existingSubTheme.Title = entity.Title;
+        existingSubTheme.Description = entity.Description;
     }
 
 

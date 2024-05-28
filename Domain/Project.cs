@@ -4,19 +4,19 @@ namespace IA.Domain;
 
 public class Project
 {
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
     [Required] [StringLength(255)] public string Name { get; set; }
 
     public bool IsActive { get; set; }
-    public DateOnly StartDate { get; set; }
+    public DateOnly StartDate { get; init; }
     public DateOnly? EndDate { get; set; }
-    public string Description { get; set; }
-    public string ImageName { get; set; }
+    [StringLength(2500)]public string Description { get; set; }
+    [StringLength(255)]public string ImageName { get; set; }
     public Company OwnerCompany { get; set; }
 
 
-    public ICollection<Flow> Flows { get; set; }
+    public ICollection<Flow> Flows { get; init; }
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
@@ -28,7 +28,7 @@ public class Project
             errors.Add(error);
         }
 
-        if (EndDate < StartDate)
+        if (!(EndDate < StartDate)) return errors;
         {
             var error = new ValidationResult("A project cannot be ended before it started!",
                 new[] { nameof(EndDate), nameof(StartDate) });

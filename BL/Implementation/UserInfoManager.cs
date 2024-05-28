@@ -1,19 +1,17 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.Text;
+using IA.DAL;
 using IA.Domain;
-using IA.Domain.Question;
 
 namespace IA.BL.Implementation;
 
 public class UserInfoManager : IUserInfoManager
 {
-    private readonly IFlowManager _flowManager;
     private readonly IUserInfoRepository _userInfoRepository;
 
-    public UserInfoManager(IUserInfoRepository userInfoRepository, IFlowManager flowManager)
+    public UserInfoManager(IUserInfoRepository userInfoRepository)
     {
         _userInfoRepository = userInfoRepository;
-        _flowManager = flowManager;
     }
 
 
@@ -28,14 +26,11 @@ public class UserInfoManager : IUserInfoManager
         var errors = new List<ValidationResult>();
         var isValid = Validator.TryValidateObject(userInfo, new ValidationContext(userInfo), errors,
             true);
-        if (!isValid)
-        {
-            var sb = new StringBuilder();
-            foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
+        if (isValid) return _userInfoRepository.CreateUserInfo(userInfo, userId, flowId);
+        var sb = new StringBuilder();
+        foreach (var err in errors) sb.Append("|" + err.ErrorMessage);
 
-            throw new ValidationException(sb.ToString());
-        }
+        throw new ValidationException(sb.ToString());
 
-        return _userInfoRepository.CreateUserInfo(userInfo, userId, flowId);
     }
 }

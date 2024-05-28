@@ -20,7 +20,7 @@ public class SubthemesController : ControllerBase
     }
 
 
-    [HttpDelete("{subthemeId}")]
+    [HttpDelete("{subthemeId:int}")]
     public IActionResult DeleteSubTheme(int subthemeId)
     {
         var subTheme = _subThemeManager.GetSubTheme(subthemeId);
@@ -45,14 +45,14 @@ public class SubthemesController : ControllerBase
             _unitOfWork.Commit();
             return NoContent();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the question order.");
         }
     }
 
-    [HttpPut("{subthemeId}")]
+    [HttpPut("{subthemeId:int}")]
     public IActionResult UpdateSubTheme(int subThemeId, UpdateSubThemeDto updateSubThemeDto)
     {
         if (updateSubThemeDto == null) return BadRequest("Invalid payload.");
@@ -68,7 +68,7 @@ public class SubthemesController : ControllerBase
             _unitOfWork.Commit();
             return NoContent();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the subtheme.");

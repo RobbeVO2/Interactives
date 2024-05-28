@@ -13,11 +13,6 @@ public class SessionManager : ISessionManager
     }
 
 
-    public Session GetSession(int sessionId)
-    {
-        return _sessionRepository.ReadSession(sessionId);
-    }
-
     public Session GetSessionWithFlowAndProject(int sessionId)
     {
         return _sessionRepository.ReadSessionWithFlowAndProject(sessionId);

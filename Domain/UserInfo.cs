@@ -5,14 +5,12 @@ namespace IA.Domain;
 //splitsen in participant met Id en flow + contactgegevens (participant: suggestie owned type)
 public class UserInfo
 {
-    public string Name { get; set; }
+    [StringLength(255)] public string Name { get; init; }
 
-    [Required] [EmailAddress] public string Email { get; set; }
+    [StringLength(500)][Required] [EmailAddress] public string Email { get; init; }
 
-    [Phone] public string PhoneNumber { get; set; }
-
-    public string Password { get; set; }
-    public string ConfirmPassword { get; set; }
+    [StringLength(255)][Phone] public string PhoneNumber { get; init; }
+    
 
 
     public Participant Participant { get; set; }

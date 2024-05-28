@@ -26,11 +26,7 @@ public class ProjectController : Controller
     public IActionResult Index()
     {
         var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name;
-        IEnumerable<IA.Domain.Project> platformProjects;
-        if (User.IsInRole("algemeenBeheerder"))
-            platformProjects = _projectManager.GetAllProjects();
-        else
-            platformProjects = _projectManager.GetProjectsOfCompany(currentUserCompany);
+        var platformProjects = User.IsInRole("algemeenBeheerder") ? _projectManager.GetAllProjects() : _projectManager.GetProjectsOfCompany(currentUserCompany);
         ViewBag.Company = currentUserCompany;
         return View(platformProjects);
     }
@@ -59,7 +55,7 @@ public class ProjectController : Controller
             return View();
 
         _uow.StartTransaction();
-        var createdProject = _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate,
+        _projectManager.AddProject(projectViewModel.Name, projectViewModel.StartDate,
             projectViewModel.Description, ownerCompany);
         _uow.Commit();
 

@@ -1,5 +1,4 @@
 ﻿using IA.Domain;
-using IA.Domain.Question;
 using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
@@ -17,11 +16,9 @@ public class FlowRepository : IFlowRepository
     {
         var existingFlow = _context.Flows.Find(flowId);
 
-        if (existingFlow != null)
-        {
-            existingFlow.Name = entity.Name;
-            existingFlow.FlowType = entity.FlowType;
-        }
+        if (existingFlow == null) return;
+        existingFlow.Name = entity.Name;
+        existingFlow.FlowType = entity.FlowType;
     }
 
     public IEnumerable<Flow> ReadAllFlows()

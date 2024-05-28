@@ -4,6 +4,7 @@ using IA.DAL;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+// ReSharper disable All
 
 namespace UI_MVC.Controllers.UserInfo;
 
@@ -60,19 +61,18 @@ public class UserInfoController : Controller
             return View(userInfo);
         }
 
-        if (flowId != null)
-        {
-            var flowName = _flowManager.GetFlow((int)flowId)?.Name ?? "**REDACTED**";
-            var companyName = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name ?? "interactives";
-            _emailSender.SendEmailAsync(userInfo.Email,
-                "Extra info flow " + flowName + " interactives",
-                $"Hey there {userInfo.Name},\n\nThanks a bunch for signing up and leaving your contact" +
-                $" details on www.interactives.site! We really appreciate it.\n\nBy opting in to receive updates on" +
-                $" {flowName}, you're helping us keep the conversation going. Got any questions or suggestions?" +
-                $" Feel free to shoot us a message anytime or interact with others on our discussion platform. We're" +
-                $" all ears!\n\nThanks again for staying in the loop. Exciting stuff ahead!\n\nCheers,\n{companyName}"
-            );
-        }
+        if (flowId == null)
+            return RedirectToAction("ThankYou", "Question", new { redirectedFlow = userInfo.Participant.FlowId, user });
+        var flowName = _flowManager.GetFlow((int)flowId)?.Name ?? "**REDACTED**";
+        var companyName = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name ?? "interactives";
+        _emailSender.SendEmailAsync(userInfo.Email,
+            "Extra info flow " + flowName + " interactives",
+            $"Hey there {userInfo.Name},\n\nThanks a bunch for signing up and leaving your contact" +
+            $" details on www.interactives.site! We really appreciate it.\n\nBy opting in to receive updates on" +
+            $" {flowName}, you're helping us keep the conversation going. Got any questions or suggestions?" +
+            $" Feel free to shoot us a message anytime or interact with others on our discussion platform. We're" +
+            $" all ears!\n\nThanks again for staying in the loop. Exciting stuff ahead!\n\nCheers,\n{companyName}"
+        );
 
         return RedirectToAction("ThankYou", "Question", new { redirectedFlow = userInfo.Participant.FlowId, user });
     }
@@ -81,7 +81,6 @@ public class UserInfoController : Controller
     public IActionResult CreateDummyParticipantFromAnywhere(bool comesFromThankYou)
     {
         var user = _participantManager.AddDummyUser();
-        if (comesFromThankYou) return RedirectToAction("AddUserInfo", new { user = user.Id });
-        return RedirectToAction("ThankYou", "Question", new { user = user.Id });
+        return comesFromThankYou ? RedirectToAction("AddUserInfo", new { user = user.Id }) : RedirectToAction("ThankYou", "Question", new { user = user.Id });
     }
 }

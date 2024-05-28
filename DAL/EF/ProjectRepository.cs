@@ -16,12 +16,10 @@ public class ProjectRepository : IProjectRepository
     {
         var existingProject = _context.Projects.Find(projectId);
 
-        if (existingProject != null)
-        {
-            existingProject.Name = entity.Name;
-            existingProject.Description = entity.Description;
-            existingProject.EndDate = entity.EndDate;
-        }
+        if (existingProject == null) return;
+        existingProject.Name = entity.Name;
+        existingProject.Description = entity.Description;
+        existingProject.EndDate = entity.EndDate;
     }
 
     public IEnumerable<Project> ReadAllProjects()

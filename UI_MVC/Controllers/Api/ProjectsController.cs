@@ -18,7 +18,7 @@ public class ProjectsController : ControllerBase
         _unitOfWork = unitOfWork;
     }
 
-    [HttpPut("ToggleStatus/{projectId}")]
+    [HttpPut("ToggleStatus/{projectId:int}")]
     public IActionResult ToggleStatus(int projectId)
     {
         try
@@ -36,7 +36,7 @@ public class ProjectsController : ControllerBase
     }
 
 
-    [HttpDelete("{projectId}")]
+    [HttpDelete("{projectId:int}")]
     public IActionResult DeleteProject(int projectId)
     {
         var project = _projectManager.GetProject(projectId);
@@ -54,7 +54,7 @@ public class ProjectsController : ControllerBase
         return NoContent();
     }
 
-    [HttpPut("{projectId}")]
+    [HttpPut("{projectId:int}")]
     public IActionResult UpdateProject(int projectId, UpdateProjectDto updateProjectDto)
     {
         if (updateProjectDto == null) return BadRequest("Invalid payload.");
@@ -67,7 +67,7 @@ public class ProjectsController : ControllerBase
             _unitOfWork.Commit();
             return NoContent();
         }
-        catch (Exception ex)
+        catch (Exception)
         {
             return StatusCode(StatusCodes.Status500InternalServerError,
                 "An error occurred while updating the project.");

@@ -14,23 +14,23 @@ public class Question
     {
     }
 
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
-    [Required] [StringLength(255)] public string Content { get; set; }
+    [Required] [StringLength(255)] public string Content { get; init; }
 
-    public Type Type { get; set; }
-    public bool IsAnswered { get; set; }
+    public Type Type { get; init; }
+    public bool IsAnswered { get; init; }
 
     [Range(1, int.MaxValue)] public int QuestionOrderPlacement { get; set; }
 
     public int QuestionIdBeforeConditional { get; set; }
 
-    public string ImageName { get; set; }
+    [StringLength(255)]public string ImageName { get; set; }
 
-    public IEnumerable<Answer> Answers { get; set; }
+    public IEnumerable<Answer> Answers { get; init; }
     public Subtheme Subtheme { get; set; }
 
     public IEnumerable<Option> Option { get; set; }
 
-    [NotMapped] public UserInfo User { get; set; }
+    [NotMapped] public UserInfo User { get; init; }
 }

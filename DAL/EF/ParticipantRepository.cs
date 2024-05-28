@@ -1,5 +1,4 @@
 ﻿using IA.Domain;
-using Microsoft.EntityFrameworkCore;
 
 namespace IA.DAL.EF;
 

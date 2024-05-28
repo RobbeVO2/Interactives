@@ -13,19 +13,15 @@ public class DataController : ControllerBase
     private readonly IAnswerManager _answerManager;
     private readonly IaDbContext _context;
     private readonly IFlowManager _flowManager;
-    private readonly ILogger<DataController> _logger;
-    private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
 
-    public DataController(IaDbContext context, IQuestionManager questionManager, IAnswerManager answerManager,
-        IFlowManager flowManager, ISubThemeManager subThemeManager, ILogger<DataController> logger)
+    public DataController(IaDbContext context, IAnswerManager answerManager,
+        IFlowManager flowManager, ISubThemeManager subThemeManager)
     {
         _context = context;
-        _questionManager = questionManager;
         _answerManager = answerManager;
         _flowManager = flowManager;
         _subThemeManager = subThemeManager;
-        _logger = logger;
     }
 
 
@@ -61,7 +57,7 @@ public class DataController : ControllerBase
     }
 
 
-    [HttpGet("{questionId}")]
+    [HttpGet("{questionId:int}")]
     public IActionResult GetAnswersSummary(int questionId)
     {
         var summary = _answerManager.GetAnswersSummary(questionId);

@@ -5,14 +5,16 @@ namespace IA.Domain;
 
 public class Session
 {
-    [Key] public int Id { get; set; }
+    [Key] public int Id { get; init; }
 
-    public DateTime StartTime { get; set; }
+    public DateTime StartTime { get; init; }
     public DateTime? EndTime { get; set; } //if null = ongoing or planned
-    public IEnumerable<Note> Notes { get; set; }
-    public IEnumerable<IdentityUser> Users { get; set; }
-    public Flow Flow { get; set; }
+    public IEnumerable<Note> Notes { get; init; }
+    public IEnumerable<IdentityUser> Users { get; init; }
+    public Flow Flow { get; init; }
 
+    // ReSharper disable once UnusedMember.Global
+    // ReSharper disable once UnusedParameter.Global
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
     {
         var errors = new List<ValidationResult>();
@@ -23,6 +25,7 @@ public class Session
             errors.Add(error);
         }
 
+        // ReSharper disable once InvertIf
         if (EndTime < StartTime)
         {
             var error = new ValidationResult("A project cannot be ended before it started!",
