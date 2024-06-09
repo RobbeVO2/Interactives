@@ -17,7 +17,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     const connection = new signalR.HubConnectionBuilder()
-        .withUrl("/assistanceHub?sessionId=" + sessionId)
+        .withUrl("/assistanceHub?sessionId=" + sessionId).withAutomaticReconnect()
         .build();
 
 
