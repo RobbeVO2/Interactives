@@ -460,4 +460,7 @@
     <data name="Notes" xml:space="preserve">
         <value>Remarques</value>
     </data>
+    <data name="backToSubthemes" xml:space="preserve">
+        <value>Retour à sous-thèmes</value>
+    </data>
 </root>

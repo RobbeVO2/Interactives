@@ -65,4 +65,17 @@ public class FlowRepository : IFlowRepository
     {
         return _context.Flows.Include(f => f.Project).SingleOrDefault(f => f.Id == id);
     }
+
+    public void SwitchContactCollection(int flowId)
+    {
+        var flow = ReadFlow(flowId);
+        if (flow.ContactCollection)
+        {
+            flow.ContactCollection = false;
+        }
+        else
+        {
+            flow.ContactCollection = true;
+        }
+    }
 }

@@ -20,4 +20,5 @@ public interface IFlowManager
     public Flow GetFlowWithSubThemesAndQuestions(int id);
     public IEnumerable<Flow> GetFlowsOfCompany(string company);
     void LinkImageToFlow(string fileName, int flowId);
+    void SwitchContactCollection(int flowId);
 }
