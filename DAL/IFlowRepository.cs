@@ -17,4 +17,5 @@ public interface IFlowRepository
     IEnumerable<Flow> ReadFlowsOfCompany(string company);
     void LinkImageToFlow(string fileName, int flowId);
     Flow ReadFlowWithProject(int id);
+    void SwitchContactCollection(int flowId);
 }

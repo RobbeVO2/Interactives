@@ -14,15 +14,17 @@ public class QuestionController : Controller
     private readonly IParticipantManager _participantManager;
     private readonly IQuestionManager _questionManager;
     private readonly ISubThemeManager _subThemeManager;
+    private readonly IEmployeeManager _employeeManager;
     private readonly UnitOfWork _unitOfWork;
 
     public QuestionController(IQuestionManager questionManager, ISubThemeManager subThemeManager,
         UnitOfWork unitOfWork, IFlowManager flowManager,
-        IParticipantManager participantManager)
+        IParticipantManager participantManager, IEmployeeManager employeeManager)
     {
         _unitOfWork = unitOfWork;
         _flowManager = flowManager;
         _participantManager = participantManager;
+        _employeeManager = employeeManager;
         _questionManager = questionManager;
         _subThemeManager = subThemeManager;
     }

@@ -68,4 +68,9 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.LinkImageToFlow(fileName, flowId);
     }
+
+    public void SwitchContactCollection(int flowId)
+    {
+        _flowRepository.SwitchContactCollection(flowId);
+    }
 }

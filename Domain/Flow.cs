@@ -16,6 +16,7 @@ public class Flow
     public Project Project { get; set; }
     public IEnumerable<Participant> Participants { get; init; }
     [StringLength(255)]public string ImageName { get; set; }
+    public bool ContactCollection { get; set; } = true;
 
 
     public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
