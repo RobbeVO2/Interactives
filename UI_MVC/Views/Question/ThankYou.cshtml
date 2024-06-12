@@ -6,6 +6,7 @@
 
 @{
     var redirectedFlow = Model.Id;
+    var contactCollection = Model.ContactCollection;
 }
 
 <title>@Localizer["ThankYou"]!</title>
@@ -22,9 +23,12 @@
         <p>@Localizer["WeAppreciateYou"]</p>
         @if (User.Identity?.IsAuthenticated ?? false)
         {
-            <a asp-controller="Subtheme" asp-action="SubThemesOfFlow" asp-route-flowId="@redirectedFlow" class="thank-you-button">Terug naar subthemas</a>
+            <a asp-controller="Subtheme" asp-action="SubThemesOfFlow" asp-route-flowId="@redirectedFlow" class="thank-you-button">@Localizer["BackToSubthemes"]</a>
         }
-        <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">Laat je contact gegevens achter</a>
+        @if (contactCollection)
+        {
+            <a asp-controller="UserInfo" asp-action="AddUserInfo" asp-route-redirectedFlow="@redirectedFlow" asp-route-user="@ViewBag.User" class="thank-you-button">@Localizer["LeaveYourContactDetails"]</a>
+        }
     </div>
 </div>
 </body>

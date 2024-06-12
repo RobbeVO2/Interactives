@@ -43,7 +43,8 @@ module.exports = {
         forum: './src/js/entrypoints/forum/forum.ts',
         updateOption: './src/js/entrypoints/Option/UpdateOption.ts',
         deleteOption: './src/js/entrypoints/Option/deleteOption.ts',
-        scalePostIts: './src/js/entrypoints/Note/scalePostIts.ts'
+        scalePostIts: './src/js/entrypoints/Note/scalePostIts.ts',
+        contactCollection: './src/js/entrypoints/contactCollection.ts'
     },
     output: {
         filename: '[name].entry.js',

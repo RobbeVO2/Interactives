@@ -8,6 +8,7 @@
 
 @{
     ViewBag.Title = "Questions";
+    var contactCollection = Model.Subtheme.Flow.ContactCollection;
 }
 
 <title>Question</title>
@@ -25,7 +26,7 @@
                 </div>
             </div>
         }
-        @if (Model.Subtheme.Flow.FlowType == FlowType.Circular)
+        @if (Model.Subtheme.Flow.FlowType == FlowType.Circular && contactCollection)
         {
             <div class="qrContainer">
                 <p>@Localizer["ScanQr"]</p>
