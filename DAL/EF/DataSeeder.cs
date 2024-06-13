@@ -471,6 +471,7 @@ public static class DataSeeder
         };
 
         var fq2 = new ForumQuestion
+
         {
             Id = 2, Title = "Hoe kunnen we de politieke interesse onder jongeren vergroten?",
             Content =

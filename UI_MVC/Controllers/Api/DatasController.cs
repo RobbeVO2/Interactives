@@ -36,18 +36,36 @@ public class DataController : ControllerBase
     [HttpGet("questions")]
     public IActionResult GetQuestions()
     {
+        // Haal de projecten van de huidige gebruiker op
+        var userName = User.Identity?.Name;
+        var employee = _employeeManager.GetEmployeeByName(userName);
+        var companyName = employee.Company.Name;
+        var projectsCurrentUser = _projectManager.GetProjectsOfCompany(companyName).ToList();
+
+        // Haal de flows op voor de projecten van de huidige gebruiker
+        var flows = projectsCurrentUser.SelectMany(p => _flowManager.GetFlowsByProjectId(p.Id)).ToList();
+
+        // Haal de subthema's op voor de flows
+        var subthemes = flows.SelectMany(f => _subThemeManager.GetSubThemesByFlowId(f.Id)).ToList();
+
+        // Haal de vragen op voor de subthema's
         var questions = _context.Questions
             .Include(q => q.Option)
             .Include(q => q.Subtheme)
             .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
-                        q.Answers.Any())
+                        q.Answers.Any() && subthemes.Contains(q.Subtheme))
             .Select(q => new
             {
                 q.Id,
                 q.Content,
                 q.Type,
                 Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
-                Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
+                Subtheme = q.Subtheme != null ? new
+                {
+                    SubthemeId = q.Subtheme.Id, 
+                    q.Subtheme.Title,
+                    ProjectId = q.Subtheme.Flow.Project.Id  // assuming there is a ProjectId field in the Subtheme entity
+                } : null
             })
             .ToList()
             .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
@@ -58,12 +76,11 @@ public class DataController : ControllerBase
             })
             .ToList();
 
-        var user = _context.Projects.Include(p => p.OwnerCompany).FirstOrDefault(p => p.Id == 1);
         if (!questions.Any()) return NotFound("No questions found.");
-
 
         return Ok(questions);
     }
+
 
     [HttpGet("User")]
     public IActionResult GetUser()
@@ -132,6 +149,22 @@ public class DataController : ControllerBase
             subthemes
         });
     }
+    
+    [HttpGet("flowsBySubtheme/{subthemeId:int}")]
+    public IActionResult GetFlowsBySubthemeId(int subthemeId)
+    {
+        var flows = _flowManager.GetFlowsBySubthemeId(subthemeId);
+        if (!flows.Any()) return NotFound("No flows found for this subtheme ID.");
+
+        var flowsDto = flows.Select(flow => new
+        {
+            flow.Id,
+            flow.Name
+        });
+
+        return Ok(flowsDto);
+    }
+
 
     [HttpGet("flows")]
     public IActionResult GetFlowUsage()
@@ -152,6 +185,27 @@ public class DataController : ControllerBase
 
         return Ok(subthemeUsage);
     }
+    
+    [HttpGet("projects")]
+    public IActionResult GetProjectsByFlowId(int flowId)
+    {
+        var projects = _projectManager.GetProjectsByFlowId(flowId);
+        if (!projects.Any()) return NotFound("No projects found for this flow ID.");
+
+        var projectsDto = projects.Select(pr => new
+        {
+            pr.Id,
+            pr.Name,
+            pr.IsActive,
+            pr.StartDate,
+            pr.EndDate,
+            pr.Description,
+            pr.ImageName
+        });
+
+        return Ok(projectsDto);
+    }
+
 
     [HttpGet("export")]
     public IActionResult ExportData()

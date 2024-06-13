@@ -78,4 +78,14 @@ public class FlowRepository : IFlowRepository
             flow.ContactCollection = true;
         }
     }
+
+    public IEnumerable<Flow> ReadFlowsByProjectId(int projectId)
+    {
+        return _context.Flows.Where(f => f.Project.Id == projectId);
+    }
+
+    public IEnumerable<Flow> ReadFlowsBySubthemeId(int subthemeId)
+    {
+        return _context.Flows.Where(f => f.Subthemes.Any(s => s.Id == subthemeId));
+    }
 }

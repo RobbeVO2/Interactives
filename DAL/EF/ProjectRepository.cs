@@ -73,4 +73,11 @@ public class ProjectRepository : IProjectRepository
         var project = _context.Projects.Find(projectId);
         if (project != null) project.ImageName = fileName;
     }
+
+    public IEnumerable<Project> ReadProjectsByFlowId(int flowId)
+    {
+        return _context.Projects
+            .Include(p => p.Flows)
+            .Where(p => p.Flows.Any(f => f.Id == flowId));
+    }
 }

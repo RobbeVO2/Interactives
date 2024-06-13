@@ -18,4 +18,5 @@ public interface IProjectRepository
     public void DeleteProject(int id);
     IEnumerable<Project> ReadProjectsOfCompany(string company);
     void LinkImageToProject(string fileName, int projectId);
+    IEnumerable<Project> ReadProjectsByFlowId(int flowId);
 }

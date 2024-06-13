@@ -22,4 +22,5 @@ public interface IProjectManager
     void RemoveProject(int id);
     
     void LinkImageToProject(string fileName, int projectId);
+    IEnumerable<Project> GetProjectsByFlowId(int flowId);
 }

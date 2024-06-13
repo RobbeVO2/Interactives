@@ -17,6 +17,11 @@ public class ProjectManager : IProjectManager
         _projectRepository.LinkImageToProject(fileName, projectId);
     }
 
+    public IEnumerable<Project> GetProjectsByFlowId(int flowId)
+    {
+        return _projectRepository.ReadProjectsByFlowId(flowId);
+    }
+
     public Project GetProject(int id)
     {
         return _projectRepository.ReadProject(id);

@@ -68,4 +68,9 @@ public class SubThemeManager : ISubThemeManager
     {
         _subThemeRepository.LinkImageToSubTheme(fileName, subthemeId);
     }
+
+    public IEnumerable<Subtheme> GetSubThemesByFlowId(int argId)
+    {
+        return _subThemeRepository.ReadSubThemesByFlowId(argId);
+    }
 }

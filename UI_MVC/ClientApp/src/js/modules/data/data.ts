@@ -45,8 +45,8 @@ interface Question {
 interface Subtheme {
     subtheme: string;
     questions: Question[];
-    id: number;
-    projectId: number;
+    SubthemeId: number;
+    ProjectId: number;
 }
 
 let charts: { [key: string]: Chart<"bar", number[], string> } = {};
@@ -168,11 +168,12 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
 }
 async function getProjectsForSubtheme(subthemeId: number): Promise<Project[]> {
     // Haal de flows voor het gegeven subthema op
-    const responseFlows = await fetch(`/api/Data/flows?subthemeId=${subthemeId}`);
+    const responseFlows = await fetch(`/api/Data/flowsBySubtheme/${subthemeId}`);
     if (!responseFlows.ok) {
         throw new Error(`Failed to fetch flows: ${responseFlows.status}`);
     }
     const flows = await responseFlows.json();
+    console.log('Flows for subtheme:', flows);
 
     // Haal de projecten op voor elke flow
     let projects: Project[] = [];
@@ -181,12 +182,13 @@ async function getProjectsForSubtheme(subthemeId: number): Promise<Project[]> {
         if (!responseProject.ok) {
             throw new Error(`Failed to fetch project: ${responseProject.status}`);
         }
-        const project = await responseProject.json();
-        projects.push(project);
+        const flowProjects: Project[] = await responseProject.json();
+        projects = projects.concat(flowProjects);
     }
 
     return projects;
 }
+
 
 
 
@@ -336,24 +338,22 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         if (!responseUser.ok) {
             throw new Error(`Failed to fetch user: ${responseUser.status}`);
         }
-        const projectsCurrentUser = await responseUser.json();
-        console.log('Current projects for the user:', projectsCurrentUser); // Log de projecten van de huidige gebruiker
+        const projectsCurrentUser: Project[] = await responseUser.json();
+        console.log('Current projects for the user:', projectsCurrentUser);
 
-        // Gebruik de projecten van de huidige gebruiker om de vragen op te halen
-        const response = await fetch(`/api/Data/questions`);
-        if (!response.ok) {
-            if (response.status === 404) {
+        // Haal de subthema's op
+        const responseSubthemes = await fetch(`/api/Data/questions`);
+        if (!responseSubthemes.ok) {
+            if (responseSubthemes.status === 404) {
                 return;
             }
         }
-        let subthemes: Subtheme[] = await response.json();
-        console.log('Subthemes:', subthemes); // Log de subthema's
+        let subthemes: Subtheme[] = await responseSubthemes.json();
+        console.log('Subthemes:', subthemes);
 
         for (let subtheme of subthemes) {
-            const projectsForSubtheme = await getProjectsForSubtheme(subtheme.id);
-            const matchingProjects = projectsForSubtheme.filter((project: Project) =>
-                projectsCurrentUser.some((currentUserProject: Project) => currentUserProject.id === project.id)
-            );
+            // Filter de subthema's om alleen die te tonen waar de gebruiker bij hoort
+            const matchingProjects = projectsCurrentUser.filter((project: Project) => project.id === subtheme.ProjectId);
 
             if (matchingProjects.length > 0) {
                 const validQuestions = subtheme.questions.filter(question => question.type === 0 || question.type === 2 || question.type === 3);
@@ -373,6 +373,10 @@ export async function loadAndDisplayAllQuestions(): Promise<void> {
         console.error('Error loading the questions:', error);
     }
 }
+
+
+
+
 
 function createCanvasElement(questionId: string, questionText: string, options: {
     id: string;

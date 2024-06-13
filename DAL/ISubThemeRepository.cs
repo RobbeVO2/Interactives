@@ -25,4 +25,5 @@ public interface ISubThemeRepository
 
     Subtheme ReadSubThemeWithFlowAndQuestions(int id);
     void LinkImageToSubTheme(string fileName, int subthemeId);
+    IEnumerable<Subtheme> ReadSubThemesByFlowId(int flowId);
 }

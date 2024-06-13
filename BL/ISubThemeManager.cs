@@ -24,4 +24,5 @@ public interface ISubThemeManager
 
     void ChangeQuestionOrder(List<int> questionIds);
     void LinkImageToSubTheme(string fileName, int subthemeId);
+    IEnumerable<Subtheme> GetSubThemesByFlowId(int argId);
 }

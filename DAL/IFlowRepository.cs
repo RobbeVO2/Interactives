@@ -18,4 +18,6 @@ public interface IFlowRepository
     void LinkImageToFlow(string fileName, int flowId);
     Flow ReadFlowWithProject(int id);
     void SwitchContactCollection(int flowId);
+    IEnumerable<Flow> ReadFlowsByProjectId(int projectId);
+    IEnumerable<Flow> ReadFlowsBySubthemeId(int subthemeId);
 }

@@ -21,4 +21,6 @@ public interface IFlowManager
     public IEnumerable<Flow> GetFlowsOfCompany(string company);
     void LinkImageToFlow(string fileName, int flowId);
     void SwitchContactCollection(int flowId);
+    IEnumerable<Flow> GetFlowsByProjectId(int projectId);
+    IEnumerable<Flow> GetFlowsBySubthemeId(int subthemeId);
 }

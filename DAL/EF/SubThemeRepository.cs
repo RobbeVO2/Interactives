@@ -87,4 +87,11 @@ public class SubThemeRepository : ISubThemeRepository
         var subtheme = _context.Subthemes.Find(subthemeId);
         if (subtheme != null) subtheme.ImageName = fileName;
     }
+
+    public IEnumerable<Subtheme> ReadSubThemesByFlowId(int flowId)
+    {
+        return _context.Subthemes
+            .Where(s => s.Flow.Id == flowId)
+            .AsEnumerable();
+    }
 }

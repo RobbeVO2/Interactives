@@ -73,4 +73,14 @@ public class FlowManager : IFlowManager
     {
         _flowRepository.SwitchContactCollection(flowId);
     }
+
+    public IEnumerable<Flow> GetFlowsByProjectId(int projectId)
+    {
+        return _flowRepository.ReadFlowsByProjectId(projectId);
+    }
+
+    public IEnumerable<Flow> GetFlowsBySubthemeId(int subthemeId)
+    {
+        return _flowRepository.ReadFlowsBySubthemeId(subthemeId).AsEnumerable();
+    }
 }
