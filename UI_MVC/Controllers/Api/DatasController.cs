@@ -1,7 +1,9 @@
-﻿using IA.BL;
+﻿using System.Security.Claims;
+using IA.BL;
 using IA.DAL.EF;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using UI_MVC.Models.Dto;
 using Type = IA.Domain.Question.Type;
 
 namespace UI_MVC.Controllers.Api;
@@ -14,14 +16,20 @@ public class DataController : ControllerBase
     private readonly IaDbContext _context;
     private readonly IFlowManager _flowManager;
     private readonly ISubThemeManager _subThemeManager;
+    private readonly IProjectManager _projectManager;
+    private readonly IEmployeeManager _employeeManager;
+
 
     public DataController(IaDbContext context, IAnswerManager answerManager,
-        IFlowManager flowManager, ISubThemeManager subThemeManager)
+        IFlowManager flowManager, ISubThemeManager subThemeManager, IProjectManager projectManager,
+        IEmployeeManager employeeManager)
     {
         _context = context;
         _answerManager = answerManager;
         _flowManager = flowManager;
         _subThemeManager = subThemeManager;
+        _projectManager = projectManager;
+        _employeeManager = employeeManager;
     }
 
 
@@ -50,10 +58,53 @@ public class DataController : ControllerBase
             })
             .ToList();
 
+        var user = _context.Projects.Include(p => p.OwnerCompany).FirstOrDefault(p => p.Id == 1);
         if (!questions.Any()) return NotFound("No questions found.");
 
 
         return Ok(questions);
+    }
+
+    [HttpGet("User")]
+    public IActionResult GetUser()
+    {
+        if (User.Identity?.Name == null || !User.Identity.IsAuthenticated)
+        {
+            return NotFound("No user found.");
+        }
+
+        var userName = User.Identity.Name;
+        var employee = _employeeManager.GetEmployeeByName(userName);
+
+        if (employee == null || employee.Company == null)
+        {
+            return NotFound("No company found for the current user.");
+        }
+
+        var companyName = employee.Company.Name;
+        var projects = _projectManager.GetProjectsOfCompany(companyName).ToList();
+        var projectsDto = new List<CompanyProjectsDto>();
+        foreach (var pr in projects)
+        {
+            var prodto = new CompanyProjectsDto
+            {
+                Id = pr.Id,
+                Name = pr.Name,
+                IsActive = pr.IsActive,
+                StartDate = pr.StartDate,
+                EndDate = pr.EndDate,
+                Description = pr.Description,
+                ImageName = pr.ImageName,
+            };
+            projectsDto.Add(prodto);
+        }
+
+        if (!projectsDto.Any())
+        {
+            return NotFound("No projects found for the current user's company.");
+        }
+
+        return Ok(projectsDto);
     }
 
 

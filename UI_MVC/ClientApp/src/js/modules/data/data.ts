@@ -3,6 +3,10 @@ import ChartDataLabels from 'chartjs-plugin-datalabels';
 
 Chart.register(ChartDataLabels);
 
+interface Project {
+    id: number;
+}
+
 interface SummaryDataItem {
     response: string;
     count: number;
@@ -41,6 +45,8 @@ interface Question {
 interface Subtheme {
     subtheme: string;
     questions: Question[];
+    id: number;
+    projectId: number;
 }
 
 let charts: { [key: string]: Chart<"bar", number[], string> } = {};
@@ -77,7 +83,6 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
             });
         });
         console.log('Counts by option text:', counts);
-
 
 
         const hasValidResponses = Object.keys(counts).length > 0;
@@ -161,6 +166,28 @@ async function loadAndDisplaySummary(question: Question, subthemeContainer: HTML
         console.error('Error loading the data:', error);
     }
 }
+async function getProjectsForSubtheme(subthemeId: number): Promise<Project[]> {
+    // Haal de flows voor het gegeven subthema op
+    const responseFlows = await fetch(`/api/Data/flows?subthemeId=${subthemeId}`);
+    if (!responseFlows.ok) {
+        throw new Error(`Failed to fetch flows: ${responseFlows.status}`);
+    }
+    const flows = await responseFlows.json();
+
+    // Haal de projecten op voor elke flow
+    let projects: Project[] = [];
+    for (let flow of flows) {
+        const responseProject = await fetch(`/api/Data/projects?flowId=${flow.id}`);
+        if (!responseProject.ok) {
+            throw new Error(`Failed to fetch project: ${responseProject.status}`);
+        }
+        const project = await responseProject.json();
+        projects.push(project);
+    }
+
+    return projects;
+}
+
 
 
 let loadedQuestions = new Set<string>();
@@ -304,27 +331,44 @@ async function loadAndDisplayFlowUsage(): Promise<void> {
 
 export async function loadAndDisplayAllQuestions(): Promise<void> {
     try {
+        // Haal de projecten van de huidige gebruiker op
+        const responseUser = await fetch(`/api/Data/User`);
+        if (!responseUser.ok) {
+            throw new Error(`Failed to fetch user: ${responseUser.status}`);
+        }
+        const projectsCurrentUser = await responseUser.json();
+        console.log('Current projects for the user:', projectsCurrentUser); // Log de projecten van de huidige gebruiker
+
+        // Gebruik de projecten van de huidige gebruiker om de vragen op te halen
         const response = await fetch(`/api/Data/questions`);
         if (!response.ok) {
             if (response.status === 404) {
                 return;
             }
         }
-        const subthemes: Subtheme[] = await response.json();
+        let subthemes: Subtheme[] = await response.json();
+        console.log('Subthemes:', subthemes); // Log de subthema's
 
-        subthemes.forEach(subtheme => {
-            const validQuestions = subtheme.questions.filter(question => question.type === 0 || question.type === 2 || question.type === 3);
-            if (validQuestions.length > 0) {
-                const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
+        for (let subtheme of subthemes) {
+            const projectsForSubtheme = await getProjectsForSubtheme(subtheme.id);
+            const matchingProjects = projectsForSubtheme.filter((project: Project) =>
+                projectsCurrentUser.some((currentUserProject: Project) => currentUserProject.id === project.id)
+            );
 
-                validQuestions.forEach(question => {
-                    if (!loadedQuestions.has(question.id)) {
-                        loadedQuestions.add(question.id);
-                        loadAndDisplaySummary(question, subthemeContainer);
-                    }
-                });
+            if (matchingProjects.length > 0) {
+                const validQuestions = subtheme.questions.filter(question => question.type === 0 || question.type === 2 || question.type === 3);
+                if (validQuestions.length > 0) {
+                    const subthemeContainer = createSubthemeContainer(subtheme.subtheme);
+
+                    validQuestions.forEach(question => {
+                        if (!loadedQuestions.has(question.id)) {
+                            loadedQuestions.add(question.id);
+                            loadAndDisplaySummary(question, subthemeContainer);
+                        }
+                    });
+                }
             }
-        });
+        }
     } catch (error) {
         console.error('Error loading the questions:', error);
     }
