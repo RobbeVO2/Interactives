@@ -1,5 +1,6 @@
 ﻿using IA.BL;
 using IA.DAL.EF;
+using IA.Domain;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Type = IA.Domain.Question.Type;
@@ -8,31 +9,32 @@ namespace UI_MVC.Controllers.Api;
 
 [ApiController]
 [Route("api/[controller]")]
-public class DataController : ControllerBase
+public class DataController : Controller
 {
     private readonly IAnswerManager _answerManager;
     private readonly IaDbContext _context;
     private readonly IFlowManager _flowManager;
-    private readonly ISubThemeManager _subThemeManager;
+    private readonly IEmployeeManager _employeeManager;
 
     public DataController(IaDbContext context, IAnswerManager answerManager,
-        IFlowManager flowManager, ISubThemeManager subThemeManager)
+        IFlowManager flowManager, IEmployeeManager employeeManager)
     {
         _context = context;
         _answerManager = answerManager;
         _flowManager = flowManager;
-        _subThemeManager = subThemeManager;
+        _employeeManager = employeeManager;
     }
 
 
     [HttpGet("questions")]
     public IActionResult GetQuestions()
     {
+        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
         var questions = _context.Questions
             .Include(q => q.Option)
             .Include(q => q.Subtheme)
             .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
-                        q.Answers.Any())
+                        q.Answers.Any() && q.Subtheme.Flow.Project.OwnerCompany == company)
             .Select(q => new
             {
                 q.Id,
@@ -70,22 +72,26 @@ public class DataController : ControllerBase
     [HttpGet("dashboard")]
     public IActionResult GetDashboardData()
     {
-        var answeredQuestions = _answerManager.GetAnswers().Count();
-        var flows = _flowManager.GetAllFlows().Count();
-        var subthemes = _subThemeManager.GetAllSubThemes().Count();
-
+        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        var answeredQuestions = _answerManager.GetAnswersWithQuestionAndSubthemeOfCompany(company).Count();
+        var flows = _flowManager.GetFlowsOfCompany(company?.Name).ToList();
+        var flowCount = flows.Count;
+        var subthemes = new List<Subtheme>();
+        flows.ForEach(f => subthemes.AddRange(f.Subthemes));
+        
         return Ok(new
         {
             answeredQuestions,
-            flows,
-            subthemes
+            flows = flowCount,
+            subthemes = subthemes.Count
         });
     }
 
     [HttpGet("flows")]
     public IActionResult GetFlowUsage()
     {
-        var flowUsage = _answerManager.GetFlowUsage();
+        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        var flowUsage = _answerManager.GetFlowUsage(company);
 
         if (!flowUsage.Any()) return NotFound("No data found for flow usage.");
 
@@ -95,7 +101,8 @@ public class DataController : ControllerBase
     [HttpGet("subthemes")]
     public IActionResult GetSubthemeUsage()
     {
-        var subthemeUsage = _answerManager.GetSubthemeUsage();
+        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        var subthemeUsage = _answerManager.GetSubthemeUsage(company);
 
         if (!subthemeUsage.Any()) return NotFound("No data found for subtheme usage.");
 
@@ -105,7 +112,8 @@ public class DataController : ControllerBase
     [HttpGet("export")]
     public IActionResult ExportData()
     {
-        var answers = _answerManager.GetAnswersForExport();
+        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+        var answers = _answerManager.GetAnswersForExport(company);
         if (!answers.Any()) return NotFound("No data found for export.");
 
         return Ok(answers);

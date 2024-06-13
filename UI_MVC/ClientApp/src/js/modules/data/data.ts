@@ -167,7 +167,9 @@ let loadedQuestions = new Set<string>();
 
 async function loadAndDisplayDashboardData(): Promise<void> {
     try {
-        const response = await fetch(`/api/Data/dashboard`);
+        const response = await fetch(`/api/Data/dashboard`, {
+            method: 'GET'
+        });
         if (!response.ok) {
             throw new Error(`Failed to fetch data: ${response.status}`);
         }

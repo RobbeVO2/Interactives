@@ -18,7 +18,8 @@ public interface IAnswerRepository
     public Answer CreateAnswerToQuestion(Answer answer);
     IEnumerable<AnswerSummary> ReadAnswersSummary(int questionId);
     IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme();
-    IEnumerable<FlowSummary> ReadFlowUsage();
-    IEnumerable<SubthemeSummary> ReadSubthemeUsage();
-    IEnumerable<Answer> ReadAnswersForExport();
+    IEnumerable<FlowSummary> ReadFlowUsage(Company company);
+    IEnumerable<SubthemeSummary> ReadSubthemeUsage(Company company);
+    IEnumerable<Answer> ReadAnswersForExport(Company company);
+    IEnumerable<Answer> GetAnswersWithQuestionAndSubthemeOfCompany(Company company);
 }

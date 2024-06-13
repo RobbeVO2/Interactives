@@ -61,14 +61,14 @@ public class AnswerManager : IAnswerManager
         return _answerRepository.ReadAnswersSummary(questionId);
     }
 
-    public IEnumerable<FlowSummary> GetFlowUsage()
+    public IEnumerable<FlowSummary> GetFlowUsage(Company company)
     {
-        return _answerRepository.ReadFlowUsage();
+        return _answerRepository.ReadFlowUsage(company);
     }
 
-    public IEnumerable<SubthemeSummary> GetSubthemeUsage()
+    public IEnumerable<SubthemeSummary> GetSubthemeUsage(Company company)
     {
-        return _answerRepository.ReadSubthemeUsage();
+        return _answerRepository.ReadSubthemeUsage(company);
     }
 
     public IEnumerable<Answer> GetAnswers()
@@ -76,13 +76,18 @@ public class AnswerManager : IAnswerManager
         return _answerRepository.ReadAllAnswers();
     }
 
-    public IEnumerable<Answer> GetAnswersForExport()
+    public IEnumerable<Answer> GetAnswersForExport(Company company)
     {
-        return _answerRepository.ReadAnswersForExport();
+        return _answerRepository.ReadAnswersForExport(company);
     }
 
     public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
     {
         return _answerRepository.GetAnswersWithQuestionAndSubtheme();
+    }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubthemeOfCompany(Company company)
+    {
+        return _answerRepository.GetAnswersWithQuestionAndSubthemeOfCompany(company);
     }
 }
