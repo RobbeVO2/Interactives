@@ -66,37 +66,49 @@ public class AnswerRepository : IAnswerRepository
             .Select(g => new AnswerSummary { Response = g.Key, Count = g.Count() });
     }
 
-    public IEnumerable<FlowSummary> ReadFlowUsage()
+    public IEnumerable<FlowSummary> ReadFlowUsage(Company company)
     {
         return _context.Answers
             .Include(a => a.Question)
             .ThenInclude(q => q.Subtheme)
             .ThenInclude(s => s.Flow)
+            .Where(a => a.Question.Subtheme.Flow.Project.OwnerCompany == company)
             .GroupBy(a => new { a.Question.Subtheme.Flow.Name, a.Question.Subtheme.Title })
             .Select(g => new FlowSummary { Flow = g.Key.Name, Subtheme = g.Key.Title, Usage = g.Count() })
             .ToList();
     }
 
-    public IEnumerable<SubthemeSummary> ReadSubthemeUsage()
+    public IEnumerable<SubthemeSummary> ReadSubthemeUsage(Company company)
     {
         return _context.Answers
             .Include(a => a.Question)
             .ThenInclude(q => q.Subtheme)
+            .Where(a => a.Question.Subtheme.Flow.Project.OwnerCompany == company)
             .GroupBy(a => a.Question.Subtheme.Title)
             .Select(g => new SubthemeSummary { Subtheme = g.Key, Usage = g.Count() })
             .ToList();
     }
     
 
-    public IEnumerable<Answer> ReadAnswersForExport()
+    public IEnumerable<Answer> ReadAnswersForExport(Company company)
     {
         return _context.Answers
+            .Where(a => a.Question.Subtheme.Flow.Project.OwnerCompany == company)
             .Select(a => new Answer
             {
                 Id = a.Id,
                 Content = a.Content,
                 Question = a.Question
             })
+            .ToList();
+    }
+
+    public IEnumerable<Answer> GetAnswersWithQuestionAndSubthemeOfCompany(Company company)
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .Where(a => a.Question.Subtheme.Flow.Project.OwnerCompany == company)
             .ToList();
     }
 

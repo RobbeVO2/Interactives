@@ -51,6 +51,7 @@ public class FlowRepository : IFlowRepository
     public IEnumerable<Flow> ReadFlowsOfCompany(string company)
     {
         return _context.Flows
+            .Include(f => f.Subthemes)
             .Where(f => f.Project.OwnerCompany.Name == company);
     }
 
