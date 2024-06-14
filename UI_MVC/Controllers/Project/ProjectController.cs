@@ -27,6 +27,10 @@ public class ProjectController : Controller
     {
         var currentUserCompany = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company.Name;
         var platformProjects = User.IsInRole("algemeenBeheerder") ? _projectManager.GetAllProjects() : _projectManager.GetProjectsOfCompany(currentUserCompany);
+        if (User.IsInRole("begeleider"))
+        {
+            platformProjects = platformProjects.Where(p => p.IsActive);
+        }
         ViewBag.Company = currentUserCompany;
         return View(platformProjects);
     }

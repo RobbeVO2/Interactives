@@ -16,9 +16,13 @@ public class DataController : Controller
 
     public IActionResult DataAnalysis()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var companyData = _answerManager.GetAnswersWithQuestionAndSubthemeOfCompany(company).ToList();
-        //var data = _answerManager.GetAnswersWithQuestionAndSubtheme().ToList();
-        return View(companyData);
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            var companyData = _answerManager.GetAnswersWithQuestionAndSubthemeOfCompany(company).ToList();
+            return View(companyData);
+        }
+        var data = _answerManager.GetAnswersWithQuestionAndSubtheme().ToList();
+        return View(data);
     }
 }

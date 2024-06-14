@@ -23,7 +23,7 @@ public class FlowRepository : IFlowRepository
 
     public IEnumerable<Flow> ReadAllFlows()
     {
-        return _context.Flows;
+        return _context.Flows.Include(f => f.Subthemes);
     }
 
     public Flow ReadFlow(int id)

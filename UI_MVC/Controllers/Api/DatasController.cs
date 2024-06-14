@@ -29,33 +29,61 @@ public class DataController : Controller
     [HttpGet("questions")]
     public IActionResult GetQuestions()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var questions = _context.Questions
-            .Include(q => q.Option)
-            .Include(q => q.Subtheme)
-            .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
-                        q.Answers.Any() && q.Subtheme.Flow.Project.OwnerCompany == company)
-            .Select(q => new
-            {
-                q.Id,
-                q.Content,
-                q.Type,
-                Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
-                Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
-            })
-            .ToList()
-            .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
-            .Select(g => new
-            {
-                Subtheme = g.Key,
-                Questions = g.ToList()
-            })
-            .ToList();
-
-        if (!questions.Any()) return NotFound("No questions found.");
-
-
-        return Ok(questions);
+        if (User.IsInRole("algemeenBeheerder"))
+        {
+            var questions = _context.Questions
+                .Include(q => q.Option)
+                .Include(q => q.Subtheme)
+                .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
+                            q.Answers.Any())
+                .Select(q => new
+                {
+                    q.Id,
+                    q.Content,
+                    q.Type,
+                    Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
+                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
+                })
+                .ToList()
+                .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
+                .Select(g => new
+                {
+                    Subtheme = g.Key,
+                    Questions = g.ToList()
+                })
+                .ToList();
+            
+            if (!questions.Any()) return NotFound("No questions found.");
+            return Ok(questions);
+        }
+        else
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            var questions = _context.Questions
+                .Include(q => q.Option)
+                .Include(q => q.Subtheme)
+                .Where(q => (q.Type == Type.Range || q.Type == Type.MultipleChoice || q.Type == Type.SingleChoice) &&
+                            q.Answers.Any() && q.Subtheme.Flow.Project.OwnerCompany == company)
+                .Select(q => new
+                {
+                    q.Id,
+                    q.Content,
+                    q.Type,
+                    Options = q.Option.Select(o => new { o.Id, o.Text }).ToList(),
+                    Subtheme = q.Subtheme != null ? new { q.Subtheme.Id, q.Subtheme.Title } : null
+                })
+                .ToList()
+                .GroupBy(q => q.Subtheme?.Title ?? "Geen subthema")
+                .Select(g => new
+                {
+                    Subtheme = g.Key,
+                    Questions = g.ToList()
+                })
+                .ToList();
+            
+            if (!questions.Any()) return NotFound("No questions found.");
+            return Ok(questions);
+        }
     }
 
 
@@ -72,9 +100,20 @@ public class DataController : Controller
     [HttpGet("dashboard")]
     public IActionResult GetDashboardData()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var answeredQuestions = _answerManager.GetAnswersWithQuestionAndSubthemeOfCompany(company).Count();
-        var flows = _flowManager.GetFlowsOfCompany(company?.Name).ToList();
+        int answeredQuestions;
+        List<IA.Domain.Flow> flows;
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            answeredQuestions = _answerManager.GetAnswersWithQuestionAndSubthemeOfCompany(company).Count();
+            flows = _flowManager.GetFlowsOfCompany(company?.Name).ToList();
+        }
+        else
+        {
+            answeredQuestions = _answerManager.GetAnswersWithQuestionAndSubtheme().Count();
+            flows = _flowManager.GetAllFlows().ToList();
+        }
+        
         var flowCount = flows.Count;
         var subthemes = new List<Subtheme>();
         flows.ForEach(f => subthemes.AddRange(f.Subthemes));
@@ -90,9 +129,16 @@ public class DataController : Controller
     [HttpGet("flows")]
     public IActionResult GetFlowUsage()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var flowUsage = _answerManager.GetFlowUsage(company);
-
+        IEnumerable<FlowSummary> flowUsage;
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            flowUsage = _answerManager.GetFlowUsage(company);
+        }
+        else
+        {
+            flowUsage = _answerManager.GetFlowUsage();
+        }
         if (!flowUsage.Any()) return NotFound("No data found for flow usage.");
 
         return Ok(flowUsage);
@@ -101,10 +147,17 @@ public class DataController : Controller
     [HttpGet("subthemes")]
     public IActionResult GetSubthemeUsage()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var subthemeUsage = _answerManager.GetSubthemeUsage(company);
-
-        if (!subthemeUsage.Any()) return NotFound("No data found for subtheme usage.");
+        IEnumerable<SubthemeSummary> subthemeUsage;
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            subthemeUsage = _answerManager.GetSubthemeUsage(company);
+        }
+        else
+        {
+            subthemeUsage = _answerManager.GetSubthemeUsage();
+        }
+        if (!subthemeUsage.Any()) return NotFound("No data found for flow usage.");
 
         return Ok(subthemeUsage);
     }
@@ -112,8 +165,17 @@ public class DataController : Controller
     [HttpGet("export")]
     public IActionResult ExportData()
     {
-        var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
-        var answers = _answerManager.GetAnswersForExport(company);
+        IEnumerable<Answer> answers;
+        if (!User.IsInRole("algemeenBeheerder"))
+        {
+            var company = _employeeManager.GetEmployeeByName(User.Identity?.Name)?.Company;
+            answers = _answerManager.GetAnswersForExport(company);
+        }
+        else
+        {
+            answers = _answerManager.GetAnswersForExport();
+        }
+        
         if (!answers.Any()) return NotFound("No data found for export.");
 
         return Ok(answers);

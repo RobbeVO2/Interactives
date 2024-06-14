@@ -90,4 +90,19 @@ public class AnswerManager : IAnswerManager
     {
         return _answerRepository.GetAnswersWithQuestionAndSubthemeOfCompany(company);
     }
+
+    public IEnumerable<FlowSummary> GetFlowUsage()
+    {
+        return _answerRepository.ReadFlowUsage();
+    }
+
+    public IEnumerable<SubthemeSummary> GetSubthemeUsage()
+    {
+        return _answerRepository.ReadSubthemeUsage();
+    }
+
+    public IEnumerable<Answer> GetAnswersForExport()
+    {
+        return _answerRepository.ReadAnswersForExport();
+    }
 }

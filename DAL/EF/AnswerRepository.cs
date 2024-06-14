@@ -112,6 +112,39 @@ public class AnswerRepository : IAnswerRepository
             .ToList();
     }
 
+    public IEnumerable<FlowSummary> ReadFlowUsage()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .ThenInclude(s => s.Flow)
+            .GroupBy(a => new { a.Question.Subtheme.Flow.Name, a.Question.Subtheme.Title })
+            .Select(g => new FlowSummary { Flow = g.Key.Name, Subtheme = g.Key.Title, Usage = g.Count() })
+            .ToList();
+    }
+
+    public IEnumerable<SubthemeSummary> ReadSubthemeUsage()
+    {
+        return _context.Answers
+            .Include(a => a.Question)
+            .ThenInclude(q => q.Subtheme)
+            .GroupBy(a => a.Question.Subtheme.Title)
+            .Select(g => new SubthemeSummary { Subtheme = g.Key, Usage = g.Count() })
+            .ToList();
+    }
+
+    public IEnumerable<Answer> ReadAnswersForExport()
+    {
+        return _context.Answers
+            .Select(a => new Answer
+            {
+                Id = a.Id,
+                Content = a.Content,
+                Question = a.Question
+            })
+            .ToList();
+    }
+
     public IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme()
     {
         return _context.Answers
