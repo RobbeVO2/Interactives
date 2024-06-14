@@ -13,4 +13,7 @@ public interface IAnswerManager
     IEnumerable<Answer> GetAnswersForExport(Company company);
     IEnumerable<Answer> GetAnswersWithQuestionAndSubtheme();
     IEnumerable<Answer> GetAnswersWithQuestionAndSubthemeOfCompany(Company company);
+    IEnumerable<FlowSummary> GetFlowUsage();
+    IEnumerable<SubthemeSummary> GetSubthemeUsage();
+    IEnumerable<Answer> GetAnswersForExport();
 }

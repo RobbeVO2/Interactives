@@ -22,4 +22,7 @@ public interface IAnswerRepository
     IEnumerable<SubthemeSummary> ReadSubthemeUsage(Company company);
     IEnumerable<Answer> ReadAnswersForExport(Company company);
     IEnumerable<Answer> GetAnswersWithQuestionAndSubthemeOfCompany(Company company);
+    IEnumerable<FlowSummary> ReadFlowUsage();
+    IEnumerable<SubthemeSummary> ReadSubthemeUsage();
+    IEnumerable<Answer> ReadAnswersForExport();
 }
